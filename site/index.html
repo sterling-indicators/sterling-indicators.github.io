@@ -2477,7 +2477,7 @@ function qbox(no, cls) {
 function paint() {
   const tb = document.querySelector("#tabmsg .chbadge"); if (tb) { const n = user ? unreadN() : 0; tb.hidden = !n; tb.textContent = n || ""; }
   const hasName = !!(prof && prof.name) || admin;
-  bar.innerHTML = user ? (admin ? `<span class="bme"><button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button><button type="button" class="bme-m">メッセージ${unreadN() ? `<span class="chbadge">${unreadN()}</span>` : ""}</button></span>` : hasName ? `<span class="bme"><button type="button" class="bu" data-uid="${esc(user.uid)}" data-name="${esc(prof.name)}">${avatar(user.uid, prof.name)}<b>${esc(prof.name)}</b></button>${tag(user.uid)}<button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button><button type="button" class="bme-m">メッセージ${unreadN() ? `<span class="chbadge">${unreadN()}</span>` : ""}</button></span>` : `<span></span>`) + `<button type="button" class="bout">ログアウト</button>`
+  bar.innerHTML = user ? (admin ? `<span class="bme"><button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button></span>` : hasName ? `<span class="bme"><button type="button" class="bu" data-uid="${esc(user.uid)}" data-name="${esc(prof.name)}">${avatar(user.uid, prof.name)}<b>${esc(prof.name)}</b></button>${tag(user.uid)}<button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button></span>` : `<span></span>`) + `<button type="button" class="bout">ログアウト</button>`
     : `<span class="note">掲示板を見る・書き込むには、Googleでログインしてください。</span><button type="button" class="bin">Googleでログイン</button>`;
   nform.hidden = !user || admin || prof === null || (hasName && !editName);
   form.hidden = !user || !hasName || editName;
