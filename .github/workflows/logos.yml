@@ -9,6 +9,10 @@ permissions:
   contents: write
   actions: write
 
+concurrency:
+  group: logos
+  cancel-in-progress: false
+
 jobs:
   logos:
     runs-on: ubuntu-latest
@@ -28,5 +32,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "会社ロゴを更新"
-          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push && break; sleep 10; done
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q origin main && git push && break; sleep 10; done
           gh workflow run update.yml --ref main
