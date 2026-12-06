@@ -72,6 +72,7 @@ html[lang=en] .rt{margin-left:.35em}
 .bpvx{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;border:0;background:#26304d;color:#fff;font-size:18px;cursor:pointer}
 .bpvh{display:flex;align-items:center;gap:14px;margin-bottom:10px}.bpvh .bbig{width:72px;height:72px;border-radius:50%;flex:none;background:#28304d;display:grid;place-items:center;font-style:normal;font-size:30px;font-weight:700;overflow:hidden}
 .bpvh .bbig img{width:100%;height:100%;object-fit:cover}.bpvn{font-size:20px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+html[lang=en] .bio-ja,html:not([lang=en]) .bio-en{display:none}
 .bpvbio{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;color:#cfd5e2;margin:6px 0 12px}
 .bpvcnt{display:flex;gap:16px;margin-bottom:14px}.bpvcnt button{background:none;border:0;padding:0;color:var(--mute,#9a9fa6);font:inherit;cursor:pointer}.bpvcnt b{color:var(--ink);font-size:17px;margin-right:4px}
 .bpvbtn{min-height:40px;padding:0 20px;border-radius:999px;border:1px solid #3ecfb2;background:#3ecfb2;color:#0b1715;font-weight:700;cursor:pointer}.bpvbtn.on{background:none;color:#3ecfb2}
@@ -2429,6 +2430,9 @@ const FB_VERS = ["13.4.0", "12.6.0", "11.10.0", "10.14.1"];
 const el = document.getElementById("board");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ADMIN_TAG = "運営";
+// 運営の自己紹介の初期値（表示言語で日英を切り替える）
+const ADMIN_BIO_JA = "Sterling Indicatorsの公式アカウントです。お知らせや機能の更新をお伝えします。表示されるシグナルは投資判断の参考情報であり、売買を勧めるものではありません。";
+const ADMIN_BIO_EN = "This is the official account of Sterling Indicators. We share announcements and feature updates. Signals shown in the app are for reference only and are not a recommendation to buy or sell.";
 let admins = new Set();
 const FREE = "free";  // 銘柄に関係ない「広場」。boards/free/posts に入れる
 let flt = "all", fset = new Set(), fsetUid = null;  // 広場の「みんな／フォロー中」と、自分がフォローしている人
@@ -2638,14 +2642,15 @@ function pvPaint() {
       <div><label class="bsec" style="display:inline-grid;place-items:center;margin:0;color:var(--ink)">画像を選ぶ<input type="file" accept="image/*" hidden class="bpvf"></label>
       ${okIcon(ic) ? `<div><button type="button" class="bsec bpvrm" style="margin-top:6px">アイコンを消す</button></div>` : ""}</div></div>
       <label>名前（20文字まで）</label><input type="text" class="bpvnm" maxlength="20" value="${esc((p && p.name) || (prof && prof.name) || (admin && me ? "運営" : ""))}">`}
-      <label>自己紹介（160文字まで）</label><textarea class="bpvbi" maxlength="160" rows="4">${esc((p && p.bio) || "")}</textarea>
+      ${admins.has(pv.uid) ? `<label>自己紹介・日本語（160文字まで）</label><textarea class="bpvbi" maxlength="160" rows="4">${esc((p && p.bio) || ADMIN_BIO_JA)}</textarea>
+      <label>自己紹介・英語（300文字まで）</label><textarea class="bpvbe" maxlength="300" rows="5">${esc((p && p.bioEn) || ADMIN_BIO_EN)}</textarea>` : `<label>自己紹介（160文字まで）</label><textarea class="bpvbi" maxlength="160" rows="4">${esc((p && p.bio) || "")}</textarea>`}
       <div class="note berr">${esc(pv.err || "")}</div>
       <div class="brow"><button type="submit" class="bpvbtn">保存</button><button type="button" class="bsec bpvcan">やめる</button></div></form>`;
   } else {
     const n = v => v == null ? "…" : v.toLocaleString();
     const rows = pv.list ? (pv.rows === null ? `<p class="note">読み込み中…</p>` : pv.rows.length ? pv.rows.map(u => { const q = profC[u]; return `<button type="button" class="bu" data-uid="${esc(u)}" data-name="${esc((q && q.name) || "")}">${avatar(u, (q && q.name) || "?")}<b>${esc((q && q.name) || "名無し")}</b>${tag(u)}</button>`; }).join("") : `<p class="note">まだいません。</p>`) : "";
     body = `<div class="bpvh">${big}<div>${admins.has(pv.uid) ? "" : `<div class="bpvn">${esc(nm)}</div>`}${tag(pv.uid)}</div></div>
-      ${p && p.bio ? `<div class="bpvbio">${esc(p.bio)}</div>` : ""}
+      ${p && p.bio && p.bioEn ? `<div class="bpvbio bio-ja" data-notr>${esc(p.bio)}</div><div class="bpvbio bio-en" data-notr>${esc(p.bioEn)}</div>` : p && p.bio ? `<div class="bpvbio">${esc(p.bio)}</div>` : ""}
       <div class="bpvcnt"><button type="button" class="bpvfg"><b>${n(pv.fg)}</b>フォロー</button><button type="button" class="bpvfr"><b>${n(pv.fr)}</b>フォロワー</button></div>
       ${me ? `<button type="button" class="bpvbtn on bpved">プロフィールを編集</button>` : `<div class="bpvact"><button type="button" class="bpvbtn${pv.isF ? " on" : ""} bpvfo">${pv.isF ? "フォロー中" : "フォローする"}</button>${pv.isF && pv.fb ? `<button type="button" class="bpvbtn bpvmsg">メッセージ</button>` : ""}</div>${pv.fb && !pv.isF ? `<div class="note bpvhint">フォローされています。フォローし返すとメッセージを送れます。</div>` : pv.isF && pv.fb === false ? `<div class="note bpvhint">相手からもフォローされるとメッセージを送れます。</div>` : ""}`}
       <div class="note berr">${esc(pv.err || "")}</div>
@@ -2670,7 +2675,7 @@ function toIcon(file) {
 }
 async function saveProfile(patch) {
   const cur0 = profC[user.uid] && profC[user.uid] !== "loading" ? profC[user.uid] : {};
-  const d = { name: (prof && prof.name) || cur0.name || "", ...(cur0.bio ? { bio: cur0.bio } : {}), ...(okIcon(cur0.icon) ? { icon: cur0.icon } : {}), ...patch, ts: fb.fs.serverTimestamp() };
+  const d = { name: (prof && prof.name) || cur0.name || "", ...(cur0.bio ? { bio: cur0.bio } : {}), ...(cur0.bioEn ? { bioEn: cur0.bioEn } : {}), ...(okIcon(cur0.icon) ? { icon: cur0.icon } : {}), ...patch, ts: fb.fs.serverTimestamp() };
   for (const k of Object.keys(d)) if (d[k] === null) delete d[k];
   await fb.fs.setDoc(fb.fs.doc(fb.D, "profiles", user.uid), d);
   const { ts, ...rest } = d; profC[user.uid] = rest;
@@ -2707,6 +2712,7 @@ pvEl.addEventListener("submit", async e => {
   if (!nm) { pv.err = "名前を入れてください"; pvPaint(); return; }
   try {
     const patch = { name: nm, bio: bi || null };
+    const beEl = pvEl.querySelector(".bpvbe"); if (beEl) patch.bioEn = beEl.value.trim().slice(0, 300) || null;
     if (pv.icon !== undefined) patch.icon = pv.icon || null;
     await saveProfile(patch);
     if (!admin && (!prof || prof.name !== nm)) await saveProf({ name: nm });
