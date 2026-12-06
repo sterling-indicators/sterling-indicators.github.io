@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sterling Indicators</title>
 <meta name="google-site-verification" content="nOPhgl2uGXxgU6cnvwJiCYjTMWE6E-JQfjspnMRHlYI">
-<meta name="apple-mobile-web-app-title" content="Sterling Indicators"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#060914"><meta name="application-name" content="Sterling Indicators">
+<meta name="apple-mobile-web-app-title" content="Sterling Indicators"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><link rel="icon" href="icon-192.png?v=2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#060914"><meta name="application-name" content="Sterling Indicators">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&display=swap&text=16%20Indicators" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap&text=Sterling%20Indicators" rel="stylesheet">
 <style>
 /* VOICE: 落ち着いた道具。判定と数字がすぐ読める、証券会社の相場表のような実務の画面
@@ -349,8 +349,9 @@ html[lang=en] .sig{width:4.4em}
 .card .px{text-align:right}
 .top{flex-wrap:nowrap}
 .top h1{font-size:clamp(15px,calc(8.5vw - 11px),32px);white-space:nowrap}
-.brand{display:flex;align-items:flex-end;gap:.2em;min-width:0;font-size:clamp(15px,calc(8.2vw - 11px),32px)}.brand h1{font-size:inherit!important}
-.brandmk{height:1.4em;width:auto;flex:none;margin-bottom:.1em}
+.brand{display:flex;align-items:baseline;gap:.25em;flex:none;font-size:clamp(15px,calc(9.4vw - 14px),40px)}.brand h1{font-size:inherit!important}
+/* マークの高さ＝文字の上端（lの頭）から下端（gの足）まで。下端を g の足にそろえる */
+.brandmk{height:1.02em;width:auto;flex:none;position:relative;top:.29em}
 .upd{font-size:12px}
 /* 検索欄の×ボタン */
 .qw{position:relative;flex:1;display:flex}
