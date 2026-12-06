@@ -1,0 +1,37 @@
+name: テスト用の架空ユーザー（広場・フォロー・DM）
+
+# GitHub の Actions 画面から手で動かす。文面は scripts/testbots.mjs の定型文の組み合わせ（AIは使わない）
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "seed＝まとめて入れる / more＝少し足して返事させる / clear＝全部消す"
+        type: choice
+        options: [more, seed, clear]
+        default: more
+      me:
+        description: "自分のuid（空なら運営アカウント）"
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testbots
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 架空ユーザーを動かす
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          ME: ${{ inputs.me }}
+          MODE: ${{ inputs.mode }}
+        run: node scripts/testbots.mjs "$MODE"
