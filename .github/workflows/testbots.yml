@@ -1,7 +1,11 @@
 name: テスト用の架空ユーザー（広場・フォロー・DM）
 
-# GitHub の Actions 画面から手で動かす。文面は scripts/testbots.mjs の定型文の組み合わせ（AIは使わない）
+# 30分ごとに more を自動で動かす（まだいなければ seed から）。手で動かすこともできる
+# 文面は scripts/testbots.mjs の定型文の組み合わせ（AIは使わない）
+# 止めるとき：Actions 画面でこのワークフローを開き、右上「…」→「Disable workflow」。片付けは手で mode=clear
 on:
+  schedule:
+    - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -33,5 +37,6 @@ jobs:
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
           ME: ${{ inputs.me }}
-          MODE: ${{ inputs.mode }}
+          MODE: ${{ inputs.mode || 'more' }}
+          SCHEDULED: ${{ github.event_name == 'schedule' && '1' || '' }}
         run: node scripts/testbots.mjs "$MODE"

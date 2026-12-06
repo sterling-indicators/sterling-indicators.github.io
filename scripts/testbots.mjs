@@ -181,7 +181,9 @@ async function more(ME0, quiet) {
   // 自分の書き込みに、まだ架空ユーザーの返信がなければ1〜3人が返信する
   for (const p of mine) if (!answered.has(p.no)) for (let k = RI(1, 3); k > 0; k--) { const i = RI(0, NB - 1); items.push({ uid: BOT(i), name: NAMES[i], text: R(REPLY) + R(END), r: p.no }); }
   // 新しい書き込みと、最近の書き込みへの返信
-  for (let k = RI(10, 20); k > 0; k--) {
+  // 定期実行（30分ごと）は少なめにする
+  const few = !!process.env.SCHEDULED;
+  for (let k = few ? RI(3, 8) : RI(10, 20); k > 0; k--) {
     const i = RI(0, NB - 1), tgt = recent.length && P(0.35) ? R(recent.slice(0, 30)) : null;
     items.push(tgt ? { uid: BOT(i), name: NAMES[i], text: R(REPLY) + R(END), r: tgt.no } : { uid: BOT(i), name: NAMES[i], text: say(), up: P(0.4) ? RI(0, 4) : 0 });
   }
@@ -206,7 +208,7 @@ async function more(ME0, quiet) {
     }
     // 自分をまだフォローしていない架空ユーザーが3〜8人フォローしてくる
     const fol = await getMany(BOTS.map(b => `follows/${b}_${m}`));
-    for (const b of shuffle(BOTS.filter(b => !fol[`follows/${b}_${m}`])).slice(0, RI(3, 8))) put(`follows/${b}_${m}`, { from: b, to: m, ts: new Date() });
+    for (const b of shuffle(BOTS.filter(b => !fol[`follows/${b}_${m}`])).slice(0, few ? RI(0, 2) : RI(3, 8))) put(`follows/${b}_${m}`, { from: b, to: m, ts: new Date() });
   }
   await flush(); if (nr) console.log("DMの返事", nr, "件");
 }
@@ -237,4 +239,5 @@ async function clear() {
 
 if (MODE === "seed") await seed();
 else if (MODE === "clear") await clear();
+else if (!await get("profiles/" + BOT(0))) { console.log("架空ユーザーがまだいないので seed から"); await seed(); }
 else await more();
