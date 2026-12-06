@@ -67,6 +67,13 @@ def main():
         except Exception as e:
             got = [x for x in prev if x[2] == mk]
             print(mk, "failed, keeping previous:", e, len(got))
+        if mk == "U":
+            # Wikidata が落ちた日でも、前回の日本語名を英語名で上書きしない
+            jp = re.compile(r"[ぁ-んァ-ヶ一-龯]")
+            pj = {x[0]: x[1] for x in prev if x[2] == "U" and jp.search(x[1])}
+            for x in got:
+                if not jp.search(x[1]) and x[0] in pj and x[3] != "ETF":
+                    x[1] = pj[x[0]]
         rows += got; have |= {x[0] for x in got}
     rows.sort(key=lambda x: x[0])
     old = {x[0] for x in prev}
@@ -74,9 +81,58 @@ def main():
     print("stocks:", len(rows), "added:", len(new - old), "removed:", len(old - new))
     with open(p, "w", encoding="utf-8") as f:
         json.dump(rows, f, ensure_ascii=False, separators=(",", ":"))
+    write_en(rows)
+
+
+def write_en(rows):
+    pe = os.path.join(ROOT, "site", "en_names.json")
+    try:
+        en = json.load(open(pe, encoding="utf-8"))
+    except Exception:
+        en = {}
+    try:
+        en.update(jpx_en())
+    except Exception as e:
+        print("JPX English list failed, keeping previous:", e)
+    en.update(EN)
+    codes = {x[0] for x in rows}
+    en = {c: n for c, n in sorted(en.items()) if c in codes}
+    print("english names:", len(en))
+    with open(pe, "w", encoding="utf-8") as f:
+        json.dump(en, f, ensure_ascii=False, separators=(",", ":"))
 
 
 UA = {"User-Agent": "Mozilla/5.0"}
+EN = {}  # 英語表示用の銘柄名（Yahoo の名前が無いときの予備）。site/en_names.json に書く
+
+
+def jpx_en():
+    """JPX 英語版の上場銘柄一覧から英語の銘柄名を取る。"""
+    page = "https://www.jpx.co.jp/english/markets/statistics-equities/misc/01.html"
+    html = urllib.request.urlopen(urllib.request.Request(page, headers=UA), timeout=60).read().decode("utf-8", "ignore")
+    link = next(x for x in re.findall(r'href=["\']([^"\']+\.xlsx?)["\']', html, re.I))
+    data = urllib.request.urlopen(urllib.request.Request(urllib.parse.urljoin(page, link), headers=UA), timeout=60).read()
+    if data[:2] == b"PK":
+        import openpyxl
+        table = [list(r) for r in openpyxl.load_workbook(io.BytesIO(data), read_only=True).worksheets[0].iter_rows(values_only=True)]
+    else:
+        import xlrd
+        sh = xlrd.open_workbook(file_contents=data).sheet_by_index(0)
+        table = [sh.row_values(r) for r in range(sh.nrows)]
+    head = [str(c or "").strip().lower() for c in table[0]]
+    ic = next(i for i, h in enumerate(head) if "code" in h)
+    iname = next(i for i, h in enumerate(head) if "name" in h)
+    out = {}
+    for v in table[1:]:
+        c, n = v[ic], str(v[iname] or "").strip()
+        c = str(int(c)) if isinstance(c, (int, float)) else str(c).strip().upper()
+        if c and n:
+            if n == n.upper():  # 全部大文字の名前は読みやすくする（短い略語はそのまま）
+                n = re.sub(r"[A-Z][A-Z'&\-]{4,}", lambda m: m.group(0).capitalize(), n)
+                n = re.sub(r"\bCO\.,\s*LTD\.", "Co., Ltd.", n).replace(" INC.", " Inc.").replace(" CORP.", " Corp.")
+            out[c] = n
+    print("JPX English names:", len(out))
+    return out
 
 
 def get(url, timeout=60):
@@ -158,11 +214,24 @@ def ja_names():
         return {}
 
 
+def ja_tsv():
+    """scripts/us_ja.tsv: 手で用意した米国銘柄のカタカナ名（Wikidata より優先）。"""
+    out = {}
+    try:
+        for ln in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "us_ja.tsv"), encoding="utf-8"):
+            v = ln.rstrip("\n").split("\t")
+            if len(v) == 2 and v[0] and v[1]:
+                out[v[0].strip().upper()] = v[1].strip()
+    except OSError as e:
+        print("us_ja.tsv missing:", e)
+    return out
+
+
 def us():
     raw = get("https://en.wikipedia.org/w/index.php?title=List_of_S%26P_500_companies&action=raw")
     tab = raw[raw.find('id="constituents"'):]
     tab = tab[: tab.find("|}")]
-    ja = ja_names()
+    ja = {**ja_names(), **ja_tsv()}
     out = []
     for blk in tab.split("\n|-")[1:]:
         cells = [c.strip() for c in re.split(r"\n\|\|?", blk) if c.strip()]
@@ -173,6 +242,7 @@ def us():
             continue
         t = m.group(1).upper()
         en = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]", r"\1", cells[1]).strip()
+        EN[t] = en
         out.append([t, JA_FIX.get(t) or ja.get(t) or ja.get(t.replace(".", "-")) or en, "U", GICS.get(cells[2].strip(), "")])
     have = {x[0] for x in out}
     for t, n in US_EXTRA:
@@ -212,6 +282,7 @@ def us_more(have, ja):
     print("US listed candidates:", len(syms))
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from live import session
+    from etf_ja import etf_ja
     op, crumb = session()
     out = []; ts = sorted(syms)
     for i in range(0, len(ts), 150):
@@ -227,12 +298,13 @@ def us_more(have, ja):
                 print("  quote retry", i, e); res = []; import time; time.sleep(3 * (attempt + 1))
         for x in res:
             t = x["symbol"].replace("-", "."); nm, etf = syms.get(t, ("", False))
+            EN[t] = x.get("longName") or x.get("shortName") or nm
             cap = x.get("marketCap") or 0
             tv = (x.get("averageDailyVolume3Month") or 0) * (x.get("regularMarketPrice") or 0)
             qt = x.get("quoteType")
             if qt == "ETF" or etf:
                 if tv >= US_MIN_ETF_TV:
-                    out.append([t, x.get("longName") or x.get("shortName") or nm, "U", "ETF", 1])
+                    out.append([t, etf_ja(x.get("longName") or x.get("shortName") or nm), "U", "ETF", 1])
             elif qt == "EQUITY" and cap >= US_MIN_CAP:
                 out.append([t, ja.get(t) or x.get("longName") or x.get("shortName") or nm, "U", "", 1])
         import time; time.sleep(0.4)
@@ -240,4 +312,7 @@ def us_more(have, ja):
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--en"]:  # 英語名だけ作り直す
+        write_en(json.load(open(os.path.join(ROOT, "site", "stocks.json"), encoding="utf-8")))
+    else:
+        main()

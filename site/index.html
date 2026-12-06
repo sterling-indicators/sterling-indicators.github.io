@@ -2326,9 +2326,11 @@ function applyIndex(ix) {
   window.T16EN = {};
   async function loadEn() {
     try {
-      const [en, list] = await Promise.all([fetch("data/en.json").then(r => r.json()), fetch("stocks.json").then(r => r.json())]);
-      for (const [c, n] of Object.entries(en)) window.T16EN[c] = shortEn(n);
-      for (const x of list) if (window.T16EN[x[0]]) JP2EN[x[1]] = window.T16EN[x[0]];
+      const [en, list, en2] = await Promise.all([fetch("data/en.json").then(r => r.json()).catch(() => ({})), fetch("stocks.json").then(r => r.json()),
+        fetch("en_names.json").then(r => r.json()).catch(() => ({}))]);
+      for (const [c, n] of Object.entries(en2)) window.T16EN[c] = shortEn(n);
+      for (const [c, n] of Object.entries(en)) if (n && !JP.test(n)) window.T16EN[c] = shortEn(n);
+      for (const x of list) if (window.T16EN[x[0]]) { JP2EN[x[1]] = window.T16EN[x[0]]; JP2EN[x[1].normalize("NFKC")] = window.T16EN[x[0]]; }
       walk(document.body);
     } catch (e) {}
   }
@@ -2349,6 +2351,8 @@ function applyIndex(ix) {
         else if (pe.matches(".del span")) { const m = v.match(/^(.+)を一覧から削除しますか？$/); if (m) n.nodeValue = `Remove ${JP2EN[m[1]] || m[1]} from your list?`; }
         continue;
       }
+      const k = v.trim(), e = JP2EN[k] || JP2EN[k.normalize("NFKC")];
+      if (e) { orig.set(n, v); n.nodeValue = v.replace(k, e); continue; }
       const t = tr(v); if (t !== v) { orig.set(n, v); n.nodeValue = t; } }
     const q = document.getElementById("q"); if (q && JP.test(q.placeholder)) q.placeholder = tr(q.placeholder);
   }
