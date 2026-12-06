@@ -54,6 +54,9 @@ html[lang=en] .rt{margin-left:.35em}
 .ft thead th{border-top:0;font-weight:600;color:var(--mut,#9aa0a6);font-size:12px}
 .ft th:first-child{text-align:left}.ft td.neg{color:#4fd1c5}
 .board{margin-top:4px}
+.bflt{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;margin:0 0 10px}.bflt[hidden]{display:none}
+.bflt button{border:0;border-left:1px solid var(--line);background:var(--card);color:var(--mute);min-height:36px;padding:0 16px;font:inherit;font-size:13px;cursor:pointer}.bflt button:first-child{border-left:0}
+.bflt button.on{background:var(--acc);color:#0a0c0f;font-weight:700}.frnote{margin:0 2px 12px}
 .bbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .bbar button,.bform button{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
 .bform button{background:#3ecfb2;border-color:#3ecfb2;color:#0b1715;border-radius:10px;flex:none;white-space:nowrap;min-width:84px;padding:0 18px}
@@ -205,6 +208,11 @@ html[lang=en] .rt{margin-left:.35em}
 <section id="board" class="board" hidden></section>
 <footer class="foot"><p>Sterling Indicators は、テクニカル指標で売買シグナルを表示する無料のアプリです。Googleでログインすると、掲示板への書き込み、登録銘柄と設定の同期、通知が使えます。</p><p><a href="privacy.html">プライバシーポリシー</a></p></footer>
 </div>
+<nav class="tabbar" aria-label="メニュー">
+  <a href="#" class="tab" id="tabhome"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>検索</span></a>
+  <a href="#free" class="tab" id="tabfree"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4.5"/></svg><span>広場</span></a>
+  <button type="button" class="tab" id="tabmsg"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>メッセージ</span><b class="chbadge" hidden></b></button>
+</nav>
 <style>
 .card{position:relative;display:block;width:100%;text-align:left;background:var(--card);border-bottom:1px solid var(--line);padding:9px 12px 8px 16px;margin:0;cursor:pointer;text-decoration:none;color:inherit}
 .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--nt)}
@@ -390,6 +398,11 @@ body{background:transparent}
 .ivb{background:#2a3456}.ivg button{background:#151c33}
 .bh i{background:#28304d}
 .top{border-bottom-color:rgba(220,228,245,.85)}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;width:min(440px,calc(100% - 24px));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px;border-radius:999px;background:rgba(22,26,40,.86);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border:0;border-radius:999px;background:none;color:#c9ced8;text-decoration:none;font:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.tab.on{background:rgba(0,0,0,.55);color:#3ecfb2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.tab .chbadge{position:absolute;top:4px;left:calc(50% + 8px);margin:0}.tab .chbadge[hidden]{display:none}
+.wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .foot{margin:40px 0 24px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:12px;line-height:1.7}.foot p{margin:0 0 6px}.foot a{color:var(--mute)}
 .top h1{position:relative;padding:.08em 0 .22em;margin-bottom:-.3em}
 .top h1{animation:t16shine 7s ease-in-out infinite}@keyframes t16shine{0%,70%{background-position:120% 0,0 0}100%{background-position:-20% 0,0 0}}@media (prefers-reduced-motion:reduce){.top h1{animation:none}}
@@ -1865,7 +1878,8 @@ function render() {
   const wide = WIDE.matches;
   // 横長の画面では一覧だけの画面を出さず、先頭の銘柄を右側に開く
   if (wide && !h && S.loaded && S.items.length) { const f = S.items[0]; h = "s" + (f.code || f.id); history.replaceState(null, "", "#" + h); S.lastH = h; }
-  if (h === "screen") { v.innerHTML = wide ? `<div class="narrow scrw">${screenView()}</div>` : screenView(); }
+  if (h === "free") { const fv = `<h2 class="scr-h">広場</h2><p class="note frnote">銘柄に関係なく、なんでも自由に書き込めます。</p><div id="boardslot" data-code="free"></div>`; v.innerHTML = wide ? `<div class="narrow">${fv}</div>` : fv; }
+  else if (h === "screen") { v.innerHTML = wide ? `<div class="narrow scrw">${screenView()}</div>` : screenView(); }
   else if (h.startsWith("s") && h.length > 1) {
     if (S.paneCode !== h) { S.pane = 0; S.paneCode = h; }
     const key = h.slice(1);
@@ -1879,6 +1893,7 @@ function render() {
   }
   else { v.innerHTML = wide ? `<div class="narrow">${listView()}</div>` : listView(); if ($("#q")) { $("#q").value = qv; if ($("#qx")) $("#qx").hidden = !qv; if (focusQ) $("#q").focus(); } }
   if (bd) { const sl = $("#boardslot"); if (sl) { sl.appendChild(bd); bd.hidden = false; window.T16Board && window.T16Board(sl.dataset.code); } else bd.hidden = true; }
+  const tf = $("#tabfree"), th = $("#tabhome"); if (tf) { tf.classList.toggle("on", h === "free"); th.classList.toggle("on", h !== "free"); if (h === "free") tf.setAttribute("aria-current", "page"); else tf.removeAttribute("aria-current"); }
   paintLed(); fitNames();
 }
 
@@ -2415,6 +2430,8 @@ const el = document.getElementById("board");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ADMIN_TAG = "運営";
 let admins = new Set();
+const FREE = "free";  // 銘柄に関係ない「広場」。boards/free/posts に入れる
+let flt = "all", fset = new Set(), fsetUid = null;  // 広場の「みんな／フォロー中」と、自分がフォローしている人
 const tag = uid => admins.has(uid) ? `<b class="badmt" title="${ADMIN_TAG}" aria-label="${ADMIN_TAG}" data-notr><img class="badmk" src="mark.svg" alt="">Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators <span class="badof">Off<span class="gi">i</span>c<span class="gi">i</span>al</span></b>` : `<span class="note">#${esc(String(uid || "").slice(0, 4))}</span>`;
 let fb = null, cur = null, unsub = null, posts = [], user = null, prof = null, err = "", busy = false, last = 0, editName = false, rep = null, done = new Set(), admin = false, delAsk = null, quote = null, reply = null, openR = new Set(), qcache = {};
 const REASONS = ["誹謗中傷", "個人情報", "根拠のない噂・なりすまし", "宣伝・スパム", "その他"];
@@ -2430,8 +2447,9 @@ Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Goog
   "最初のメッセージを送ってみましょう。": "Say hello!", "お互いにフォローするとメッセージを送れます。": "You can message each other once you both follow each other.",
   "送信": "Send", "送信を取り消す": "Unsend", "写真": "Photo", "📷 写真": "📷 Photo", "写真が大きすぎます": "The photo is too large", "写真を読み込めませんでした": "Couldn't read the photo",
   "送れませんでした。お互いにフォローしているか確かめてください。": "Couldn't send. Check that you both follow each other.",
-  "フォローされています。フォローし返すとメッセージを送れます。": "Follows you. Follow back to send messages.", "相手からもフォローされるとメッセージを送れます。": "You can message once they follow you back." });
-el.innerHTML = `<h3>掲示板</h3><div class="bbar"></div>
+  "フォローされています。フォローし返すとメッセージを送れます。": "Follows you. Follow back to send messages.",
+  "広場": "Plaza", "検索": "Search", "みんな": "Everyone", "なんでも自由に書き込む（500文字まで）": "Write about anything (up to 500 characters)", "フォロー中の人の書き込みはまだありません。": "No posts from people you follow yet.", "銘柄に関係なく、なんでも自由に書き込めます。": "Post about anything, not tied to a stock.", "相手からもフォローされるとメッセージを送れます。": "You can message once they follow you back." });
+el.innerHTML = `<h3>掲示板</h3><div class="bbar"></div><div class="bflt" hidden><button type="button" data-f="all">みんな</button><button type="button" data-f="fol">フォロー中</button></div>
 <form class="bname" hidden><span class="note">ニックネームを決めてください（20文字まで）</span><div class="brow"><input maxlength="20" placeholder="ニックネーム"><button type="submit">保存</button></div></form>
 <form class="bform" hidden><div class="bqprev"></div><textarea maxlength="500" rows="3" placeholder="この銘柄について書き込む（500文字まで）"></textarea>
 <div class="brow"><span class="note">書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。</span><button type="submit">投稿</button></div></form>
@@ -2453,6 +2471,7 @@ function qbox(no, cls) {
   return `<div class="bq ${cls || ""}" data-jump="${no}"><div class="bqh">${admins.has(q.uid) ? "" : `<b>${esc(q.name || "名無し")}</b>`}${tag(q.uid)}<span class="note">${no}</span></div><div class="bqt">${esc(q.text)}</div></div>`;
 }
 function paint() {
+  const tb = document.querySelector("#tabmsg .chbadge"); if (tb) { const n = user ? unreadN() : 0; tb.hidden = !n; tb.textContent = n || ""; }
   const hasName = !!(prof && prof.name) || admin;
   bar.innerHTML = user ? (admin ? `<span class="bme"><button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button><button type="button" class="bme-m">メッセージ${unreadN() ? `<span class="chbadge">${unreadN()}</span>` : ""}</button></span>` : hasName ? `<span class="bme"><button type="button" class="bu" data-uid="${esc(user.uid)}" data-name="${esc(prof.name)}">${avatar(user.uid, prof.name)}<b>${esc(prof.name)}</b></button>${tag(user.uid)}<button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button><button type="button" class="bme-m">メッセージ${unreadN() ? `<span class="chbadge">${unreadN()}</span>` : ""}</button></span>` : `<span></span>`) + `<button type="button" class="bout">ログアウト</button>`
     : `<span class="note">掲示板を見る・書き込むには、Googleでログインしてください。</span><button type="button" class="bin">Googleでログイン</button>`;
@@ -2462,9 +2481,14 @@ function paint() {
   const rp = reply && findNo(reply);
   qprev.innerHTML = (reply ? `<div class="brw"><span><span class="brl">&gt;&gt;${reply}</span> ${rp && !rp.gone ? (admins.has(rp.uid) ? "運営への返信" : esc(rp.name || "名無し") + " さんへの返信") : "への返信"}</span><button type="button" class="brxx" aria-label="返信をやめる">×</button></div>` : "")
     + (quote ? `<div class="bqw">${qbox(quote)}<button type="button" class="bqx" aria-label="引用をやめる">×</button></div>` : "");
-  ta.placeholder = reply ? "返信を書く（500文字まで）" : "この銘柄について書き込む（500文字まで）";
-  const bl = blocked();
-  const vis = posts === null ? null : posts.filter(p => !bl.has(p.uid));
+  ta.placeholder = reply ? "返信を書く（500文字まで）" : cur === FREE ? "なんでも自由に書き込む（500文字まで）" : "この銘柄について書き込む（500文字まで）";
+  const isFree = cur === FREE;
+  el.querySelector("h3").hidden = isFree;
+  const fe = el.querySelector(".bflt"); fe.hidden = !isFree || !user;
+  for (const b of fe.querySelectorAll("button")) { const on = b.dataset.f === flt; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }
+  if (isFree && user) needFollows();
+  const bl = blocked(), onlyF = isFree && flt === "fol";
+  const vis = posts === null ? null : posts.filter(p => !bl.has(p.uid) && (!onlyF || p.uid === user.uid || fset.has(p.uid)));
   if (user) { getProf(user.uid); for (const x of vis || []) if (x.uid) getProf(x.uid); }
   const byNo = {}; for (const x of vis || []) if (x.no) byNo[x.no] = x;
   const rootOf = x => { let c = x, g = 0; while (c.r && byNo[c.r] && g++ < 50) c = byNo[c.r]; return c; };
@@ -2472,7 +2496,7 @@ function paint() {
   for (const x of vis || []) { const r = x.r ? rootOf(x) : x; if (r !== x) (kids[r.no] = kids[r.no] || []).push(x); else roots.push(x); }
   const card = (p, sub, rootNo) => `<div class="${sub ? "bpost bsub" : "bpost"}" id="bp${p.no || ""}"><div class="bh">${p.no ? `<span class="bno">${p.no}</span>` : ""}${admins.has(p.uid) ? `<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="運営">${avatar(p.uid, "運")}${tag(p.uid)}</button>` : `<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="${esc(p.name || "")}">${avatar(p.uid, p.name)}<b>${esc(p.name || "名無し")}</b></button>${tag(p.uid)}`}<span class="note bts">${when(p.ts)}</span>${admin ? (delAsk === p.id ? `<button type="button" class="badel on" data-id="${esc(p.id)}">本当に削除</button>` : `<button type="button" class="badel" data-id="${esc(p.id)}">削除</button>`) : ""}${user && p.uid !== user.uid ? (done.has(p.id) ? `<span class="note">通報しました</span>` : `<button type="button" class="brep" data-id="${esc(p.id)}">通報</button>`) + `<button type="button" class="bblock" data-uid="${esc(p.uid)}" data-name="${esc(p.name)}">ブロック</button>` : ""}</div>${p.r && (!sub || p.r !== rootNo) ? `<a class="brl" data-jump="${p.r}">&gt;&gt;${p.r}</a>` : ""}<div class="bt">${esc(p.text)}</div>${p.q ? qbox(p.q) : ""}${user && p.no ? `<div class="bfoot">${voteBtns(p)}<span class="bsp"></span>${prof && prof.name ? `<button type="button" class="breply" data-no="${p.no}">返信</button><button type="button" class="bquote" data-no="${p.no}">引用する</button>` : ""}</div>` : ""}${rep === p.id ? `<div class="brr"><span class="note">通報の理由：</span>${REASONS.map((r, i) => `<button type="button" class="brs" data-id="${esc(p.id)}" data-r="${i}">${r}</button>`).join("")}<button type="button" class="brx">やめる</button></div>` : ""}</div>`;
   if (!user) { list.innerHTML = ""; blk.innerHTML = ""; return; }
-  list.innerHTML = vis === null ? `<p class="note">読み込み中…</p>` : roots.length ? roots.map(p => `<div class="bthread">${card(p, false)}${kids[p.no] ? `<div class="btree">${kids[p.no].slice().sort((a, b) => a.no - b.no).map(x => card(x, true, p.no)).join("")}</div>` : ""}</div>`).join("") : `<p class="note">まだ書き込みはありません。</p>`;
+  list.innerHTML = vis === null ? `<p class="note">読み込み中…</p>` : roots.length ? roots.map(p => `<div class="bthread">${card(p, false)}${kids[p.no] ? `<div class="btree">${kids[p.no].slice().sort((a, b) => a.no - b.no).map(x => card(x, true, p.no)).join("")}</div>` : ""}</div>`).join("") : `<p class="note">${onlyF ? "フォロー中の人の書き込みはまだありません。" : "まだ書き込みはありません。"}</p>`;
   const bn = (prof && prof.bnames) || {};
   blk.innerHTML = user && bl.size ? `<details><summary>ブロック中のユーザー（${bl.size}人）</summary>${[...bl].map(u => `<div class="brow"><span>${esc(bn[u] || "")}${tag(u)}</span><button type="button" class="bunb" data-uid="${esc(u)}">解除</button></div>`).join("")}</details>` : "";
 }
@@ -2489,7 +2513,7 @@ async function init() {
   fs.getDocs(fs.collection(fb.D, "admins")).then(q => { admins = new Set(q.docs.map(d => d.id)); paint(); }).catch(x => console.warn("admins", x));
   let pu = null;
   auth.onAuthStateChanged(fb.A, u => {
-    user = u; prof = u ? null : undefined; admin = false; if (pu) { pu(); pu = null; }
+    user = u; prof = u ? null : undefined; admin = false; fset = new Set(); fsetUid = null; if (pu) { pu(); pu = null; }
     if (window.T16OnUser) window.T16OnUser(u);
     chatOnUser(u);
     if (cur) sub(cur);
@@ -2517,13 +2541,20 @@ async function sub(code) {
   try {
     const { fs, D, A } = await init(); if (code !== cur) return;
     if (!A.currentUser) { posts = []; paint(); return; }  // 掲示板はログインした人だけが見られる
-    const q = fs.query(fs.collection(D, "boards", code, "posts"), fs.orderBy("ts", "desc"), fs.limit(100));
+    const q = fs.query(fs.collection(D, "boards", code, "posts"), fs.orderBy("ts", "desc"), fs.limit(code === FREE ? 200 : 100));
     unsub = fs.onSnapshot(q, s => { posts = s.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })); paint(); }, e => { err = "読み込めませんでした（" + e.code + "）"; posts = []; paint(); });
   } catch (e) { err = "掲示板を読み込めませんでした"; posts = []; paint(); }
 }
 async function saveProf(patch) {
   const p = { name: (prof && prof.name) || "", blocked: (prof && prof.blocked) || [], bnames: (prof && prof.bnames) || {}, ...patch };
   await fb.fs.setDoc(fb.fs.doc(fb.D, "users", user.uid), p);
+}
+// 広場の「フォロー中」用に、自分がフォローしている人を読む
+function needFollows() {
+  if (!fb || !user || fsetUid === user.uid) return;
+  const uid = fsetUid = user.uid, { fs, D } = fb;
+  fs.getDocs(fs.query(fs.collection(D, "follows"), fs.where("from", "==", uid), fs.limit(500)))
+    .then(s => { if (!user || user.uid !== uid) return; fset = new Set(s.docs.map(d => d.data().to)); paint(); }).catch(x => console.warn("follows", x));
 }
 // ===== 👍・👎 =====
 // 自分の票は boards/{code}/posts/{id}/votes/{uid}、数は書き込み本体の up / down（ルールで票の変化と一致するか確かめる）
@@ -2650,8 +2681,9 @@ pvEl.addEventListener("click", async e => {
     if (t === pvEl || t.closest(".bpvx")) { pv = null; pvPaint(); }
     else if (t.closest(".bpvfo")) {
       const { fs, D } = fb, ref = fs.doc(D, "follows", user.uid + "_" + pv.uid);
-      if (pv.isF) { await fs.deleteDoc(ref); pv.isF = false; if (pv.fr) pv.fr--; }
-      else { await fs.setDoc(ref, { from: user.uid, to: pv.uid, ts: fs.serverTimestamp() }); pv.isF = true; pv.fr = (pv.fr || 0) + 1; }
+      if (pv.isF) { await fs.deleteDoc(ref); pv.isF = false; if (pv.fr) pv.fr--; fset.delete(pv.uid); }
+      else { await fs.setDoc(ref, { from: user.uid, to: pv.uid, ts: fs.serverTimestamp() }); pv.isF = true; pv.fr = (pv.fr || 0) + 1; fset.add(pv.uid); }
+      paint();
       if (pv.list === "fr") { pv.list = null; await pvList("fr"); } else pvPaint();
     }
     else if (t.closest(".bpvmsg")) chatOpen(pv.uid);
@@ -2682,6 +2714,8 @@ pvEl.addEventListener("submit", async e => {
   } catch (x) { pv.err = "保存できませんでした（" + (x.code || x.message) + "）"; pvPaint(); }
 });
 addEventListener("keydown", e => { if (e.key === "Escape" && pv) { pv = null; pvPaint(); } });
+// 下のタブの「メッセージ」。ログインしていなければ広場（ログインボタンがある）へ
+document.getElementById("tabmsg").addEventListener("click", async () => { if (user) chatOpen(); else { location.hash = "#free"; try { await init(); } catch (x) {} } });
 window.T16Board = code => { if (code === cur) return; cur = code; err = ""; ta.value = ""; quote = null; reply = null; openR = new Set(); qcache = {}; sub(code); };
 el.addEventListener("click", async e => {
   const t = e.target;
@@ -2695,6 +2729,7 @@ el.addEventListener("click", async e => {
       if (delAsk !== id) { delAsk = id; paint(); return; }
       delAsk = null; await fb.fs.deleteDoc(fb.fs.doc(fb.D, "boards", cur, "posts", id));
     }
+    else if (t.closest(".bflt button")) { flt = t.closest(".bflt button").dataset.f; paint(); }
     else if (t.closest(".bquote")) { quote = +t.closest(".bquote").dataset.no; paint(); form.scrollIntoView({ block: "center", behavior: "smooth" }); ta.focus(); }
     else if (t.closest(".bqx")) { quote = null; paint(); }
     else if (t.closest(".breply")) { reply = +t.closest(".breply").dataset.no; paint(); form.scrollIntoView({ block: "center", behavior: "smooth" }); ta.focus(); }
