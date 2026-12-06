@@ -2610,7 +2610,7 @@ function pvPaint() {
   } else {
     const n = v => v == null ? "…" : v.toLocaleString();
     const rows = pv.list ? (pv.rows === null ? `<p class="note">読み込み中…</p>` : pv.rows.length ? pv.rows.map(u => { const q = profC[u]; return `<button type="button" class="bu" data-uid="${esc(u)}" data-name="${esc((q && q.name) || "")}">${avatar(u, (q && q.name) || "?")}<b>${esc((q && q.name) || "名無し")}</b>${tag(u)}</button>`; }).join("") : `<p class="note">まだいません。</p>`) : "";
-    body = `<div class="bpvh">${big}<div><div class="bpvn">${esc(nm)}</div>${tag(pv.uid)}</div></div>
+    body = `<div class="bpvh">${big}<div>${admins.has(pv.uid) ? "" : `<div class="bpvn">${esc(nm)}</div>`}${tag(pv.uid)}</div></div>
       ${p && p.bio ? `<div class="bpvbio">${esc(p.bio)}</div>` : ""}
       <div class="bpvcnt"><button type="button" class="bpvfg"><b>${n(pv.fg)}</b>フォロー</button><button type="button" class="bpvfr"><b>${n(pv.fr)}</b>フォロワー</button></div>
       ${me ? `<button type="button" class="bpvbtn on bpved">プロフィールを編集</button>` : `<div class="bpvact"><button type="button" class="bpvbtn${pv.isF ? " on" : ""} bpvfo">${pv.isF ? "フォロー中" : "フォローする"}</button>${pv.isF && pv.fb ? `<button type="button" class="bpvbtn bpvmsg">メッセージ</button>` : ""}</div>${pv.fb && !pv.isF ? `<div class="note bpvhint">フォローされています。フォローし返すとメッセージを送れます。</div>` : pv.isF && pv.fb === false ? `<div class="note bpvhint">相手からもフォローされるとメッセージを送れます。</div>` : ""}`}
