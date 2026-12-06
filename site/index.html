@@ -352,6 +352,8 @@ html[lang=en] .sig{width:4.4em}
 .brand{display:flex;align-items:baseline;gap:.25em;flex:none;font-size:clamp(15px,calc(9.4vw - 14px),40px)}.brand h1{font-size:inherit!important}
 /* マークの高さ＝文字の上端（lの頭）から下端（gの足）まで。下端を g の足にそろえる */
 .brandmk{height:1.02em;width:auto;flex:none;position:relative;top:.29em}
+/* 運営バッジ：文字ロゴの左に小さくマーク（高さは文字の上端〜下端） */
+.badmk{height:1.02em;width:auto;vertical-align:-.29em;margin-right:.22em;display:inline-block}
 .upd{font-size:12px}
 /* 検索欄の×ボタン */
 .qw{position:relative;flex:1;display:flex}
@@ -2411,7 +2413,7 @@ const el = document.getElementById("board");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ADMIN_TAG = "運営";
 let admins = new Set();
-const tag = uid => admins.has(uid) ? `<b class="badmt" title="${ADMIN_TAG}" aria-label="${ADMIN_TAG}" data-notr>Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators</b>` : `<span class="note">#${esc(String(uid || "").slice(0, 4))}</span>`;
+const tag = uid => admins.has(uid) ? `<b class="badmt" title="${ADMIN_TAG}" aria-label="${ADMIN_TAG}" data-notr><img class="badmk" src="mark.svg" alt="">Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators</b>` : `<span class="note">#${esc(String(uid || "").slice(0, 4))}</span>`;
 let fb = null, cur = null, unsub = null, posts = [], user = null, prof = null, err = "", busy = false, last = 0, editName = false, rep = null, done = new Set(), admin = false, delAsk = null, quote = null, reply = null, openR = new Set(), qcache = {};
 const REASONS = ["誹謗中傷", "個人情報", "根拠のない噂・なりすまし", "宣伝・スパム", "その他"];
 Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Googleでログイン": "Sign in with Google", "ログアウト": "Sign out", "投稿": "Post",
@@ -2559,7 +2561,7 @@ function getProf(uid) {
 const okIcon = v => typeof v === "string" && /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
 function avatar(uid, name, cls) {
   const p = profC[uid];
-  if (admins.has(uid) && !(p && okIcon(p.icon))) return `<i class="bav ${cls || ""}"><img src="icon-192.png" alt=""></i>`;  // 運営はアイコン未設定ならアプリのロゴマーク
+  if (admins.has(uid) && !(p && okIcon(p.icon))) return "";  // 運営はアイコン未設定なら丸い頭文字を出さない（ロゴのバッジだけ）
   return p && okIcon(p.icon) ? `<i class="bav ${cls || ""}"><img src="${p.icon}" alt=""></i>` : `<i class="${cls || ""}">${esc(((p && p.name) || name || "?").slice(0, 1))}</i>`;
 }
 const pvEl = document.createElement("div"); pvEl.className = "bpv"; pvEl.hidden = true; document.body.appendChild(pvEl);
