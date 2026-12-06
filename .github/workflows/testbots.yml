@@ -27,9 +27,10 @@ on:
 permissions:
   contents: read
 
+# 同時に動くのは1つだけ。新しい版が main に入ったときと手で動かしたときは、動いている回を止めて入れ替わる
 concurrency:
   group: testbots
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
   run:
