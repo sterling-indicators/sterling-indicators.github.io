@@ -1,7 +1,8 @@
-// テスト用の架空ユーザー（testbot0001〜）で、広場と銘柄の掲示板の書き込み・返信・引用・👍👎・フォロー・DMを本番のFirestoreに入れる／消す
-// 文面は下の定型文の組み合わせ（AIは使わない）。架空ユーザーの uid はすべて "testbot" で始まり、画面では「#test」と出る
+// テスト用の架空ユーザー（1500人）で、広場と銘柄の掲示板の書き込み・返信・引用・👍👎・フォロー・DMを本番のFirestoreに入れる／消す
+// 文面は下の定型文の組み合わせ（AIは使わない）。架空ユーザーの uid は番号から決まる英数字28文字。自己紹介に「テスト用アカウント」と入れる
 //   node scripts/testbots.mjs seed   … 架空ユーザーを作って、書き込み・フォロー・DMをまとめて入れる
 //   node scripts/testbots.mjs more   … 書き込みを少し足し、自分（ME）の書き込みやDMに架空ユーザーが返事する
+//   node scripts/testbots.mjs live   … ずっと動かす（1〜3分ごとに書き込み、自分の書き込みやDMに返事）。LIVE_MIN 分で終わる
 //   node scripts/testbots.mjs clear  … 架空ユーザーに関するものを全部消す（自分の書き込みについた架空ユーザーの👍👎も戻す）
 // 必要なもの：環境変数 FIREBASE_SA（サービスアカウントのJSON）。ME（自分のuid、カンマ区切りで複数可）がなければ admins の全員を「自分」とする
 import crypto from "node:crypto";
@@ -11,8 +12,13 @@ const MODE = process.argv[2] || "more";
 const SA = process.env.FIREBASE_SA;
 if (!SA) { console.log("FIREBASE_SA がないので何もしない"); process.exit(0); }
 const sa = JSON.parse(SA);
-const NB = 1500, BOT = i => "testbot" + String(i + 1).padStart(4, "0"), BOTS = Array.from({ length: NB }, (_, i) => BOT(i));
-const isBot = u => typeof u === "string" && u.startsWith("testbot");
+// uid は本物と同じ見た目（英数字28文字）にする。番号から毎回同じものが決まるので、消すときもこの一覧で見分ける
+const NB = 1500, B62 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+const BOTS = Array.from({ length: NB }, (_, i) => [...crypto.createHash("sha256").update("sterling-testbot:" + i).digest()].slice(0, 28).map(x => B62[x % 62]).join(""));
+const BOT = i => BOTS[i], BOTSET = new Set(BOTS);
+const isBot = u => BOTSET.has(u);
+// 番号ごとに決まる乱数（名前・アイコンを毎回同じにするため）
+const rng = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 const R = a => a[Math.floor(Math.random() * a.length)], RI = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), P = p => Math.random() < p;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -72,13 +78,55 @@ async function queryBots(parent, coll, field) {
 }
 
 // ===== 架空ユーザーと定型文 =====
-const NAMES = ["たけのこ", "朝活トレーダー", "みかん", "ゆるりと投資", "ぽんず", "しろくま", "コツコツ太郎", "まめ", "夜更かし猫", "りんご飴", "のんびり屋", "そら", "ひよこ豆", "ちくわ", "テクニカル初心者", "こたつ", "はなまる", "うどん県民", "しずく", "カフェオレ",
-  "さくら餅", "あおい", "ねぎま", "ローソク足好き", "ぴよ", "まったり", "くろねこ", "ほうじ茶", "おにぎり", "みどり", "つばめ", "やまびこ", "こまち", "ちょこ", "ぎんなん", "もみじ", "なぎさ", "とうふ", "ふくろう", "いちご大福"];
-// 足りない分は「前半＋後半（＋番号）」の組み合わせで作る。毎回同じ名前になるよう、並びは固定
-const NA = ["朝の", "夜の", "週末", "のんびり", "コツコツ", "ゆるふわ", "見習い", "まったり", "北の", "南の", "海辺の", "山の", "猫好き", "珈琲", "読書家の", "早起き", "東京の", "大阪の", "福岡の", "札幌の", "名古屋の", "兼業", "長期", "ひよっこ", "ベテラン"];
-const NB2 = ["投資家", "チャート係", "たぬき", "うさぎ", "パンダ", "ペンギン", "ひつじ", "かえる", "らっこ", "こぐま", "トレーダー", "研究生", "見張り番", "旅人", "すずめ", "きつね", "いるか", "こあら", "もぐら", "ハムスター", "インコ", "くじら", "サラリーマン", "主婦", "学生", "おじさん", "ねこ", "いぬ"];
-{ const combos = NA.flatMap(a => NB2.map(b => a + b)), seen = new Set(NAMES);
-  for (let k = 0; NAMES.length < NB; k++) { const c = combos[(k * 389) % combos.length] + (k >= combos.length ? String(Math.floor(k / combos.length) + 1) : ""); if (!seen.has(c)) { seen.add(c); NAMES.push(c); } } }
+// 名前：日本語のニックネーム・ローマ字のハンドル・組み合わせなどを番号ごとにランダムに作る（20文字まで・重ならない）
+const JW = ["たけのこ", "みかん", "ぽんず", "しろくま", "まめ", "りんご", "そら", "ひよこ", "ちくわ", "こたつ", "はなまる", "しずく", "さくら", "あおい", "ねぎま", "ぴよ", "くろねこ", "ほうじ茶", "おにぎり", "みどり",
+  "つばめ", "やまびこ", "こまち", "ちょこ", "ぎんなん", "もみじ", "なぎさ", "とうふ", "ふくろう", "だいふく", "あんこ", "きなこ", "もち", "わさび", "しらす", "うに", "いくら", "めんたい", "すだち", "ゆず",
+  "かぼす", "たまご", "こんぶ", "ひじき", "はるか", "ゆうき", "けんた", "まこと", "ひろし", "あきら", "みさき", "ゆい", "りょう", "しょう", "なおき", "たくみ", "ともこ", "さとし", "かずや", "まさる",
+  "ぽち", "たま", "ころ", "むぎ", "こむぎ", "あずき", "ぽてと", "らむね", "ぷりん", "まろん", "ここあ", "みるく", "くるみ", "さつき", "やよい", "うずら", "すずめ", "かもめ", "とんぼ", "ほたる"];
+const KW = ["タロウ", "ハナコ", "ポチ", "ミケ", "トラ", "モモ", "ソラ", "レオ", "ルナ", "ココ", "チャーリー", "マックス", "ジョージ", "ベル", "ノア", "ハル", "リン", "ケン", "ユウ", "ショウ",
+  "カブ", "チャート", "ローソク", "トレンド", "ボリンジャー", "ゴールデン", "ブル", "ベア", "シグナル", "ウォッチ", "ラッキー", "ハッピー", "スマイル", "マロン", "クッキー", "ビスケット", "ドーナツ", "マフィン", "ワッフル", "プリン"];
+const PRE = ["朝の", "夜の", "週末", "のんびり", "コツコツ", "ゆるふわ", "見習い", "まったり", "北国の", "南国の", "海辺の", "山の", "猫好き", "珈琲", "読書家の", "早起き", "東京の", "大阪の", "福岡の", "札幌の",
+  "名古屋の", "兼業", "長期", "ひよっこ", "ベテラン", "眠い", "腹ペコ", "元気な", "静かな", "気まぐれ", "雨の日の", "月曜の", "金曜の", "定時退社", "在宅", "通勤中の", "散歩好き", "甘党", "辛党", "夜型"];
+const NOUN = ["投資家", "チャート係", "たぬき", "うさぎ", "パンダ", "ペンギン", "ひつじ", "かえる", "らっこ", "こぐま", "トレーダー", "研究生", "見張り番", "旅人", "きつね", "いるか", "こあら", "もぐら", "ハムスター", "インコ",
+  "くじら", "会社員", "主婦", "学生", "おじさん", "ねこ", "いぬ", "おばあちゃん", "店長", "エンジニア", "看護師", "先生", "農家", "釣り人", "ランナー", "カメラマン", "料理人", "大学院生", "公務員", "自営業"];
+const ROMA = ["ken", "taku", "yuki", "mai", "sho", "ryo", "hiro", "nao", "aki", "kazu", "masa", "tomo", "yu", "rin", "haru", "sora", "mochi", "kuma", "neko", "inu", "tora", "momo", "chibi", "pon", "kabu", "toushi", "chart", "candle", "bull", "bear", "moon", "sun", "kei", "jun", "dai", "sato", "tana", "yama", "kawa", "mori"];
+const EMO = ["", "", "", "", "🐱", "🐶", "🐻", "🐼", "🐸", "🐧", "🌸", "🍀", "☕", "🍵", "🍙", "🌙", "⭐", "📈", "🎣", "⚾"];
+function makeName(i) {
+  const r = rng(i * 7919 + 17), pick = a => a[Math.floor(r() * a.length)], num = (lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
+  const k = r();
+  let n;
+  if (k < 0.22) n = pick(JW) + pick(["", "", "", "さん", "ちゃん", "くん", "丸", "太郎", "子", "っち", "2号", String(num(1, 99))]);
+  else if (k < 0.40) n = pick(PRE) + pick(NOUN);
+  else if (k < 0.58) { const a = pick(ROMA), b = r() < 0.5 ? pick(ROMA) : ""; n = (r() < 0.3 ? a[0].toUpperCase() + a.slice(1) : a) + pick(["", "_", ".", "-", ""]) + b + pick(["", String(num(0, 99)), String(num(1970, 2005)), "_jp", "x", String(num(100, 999))]); }
+  else if (k < 0.70) n = pick(KW) + pick(["", "", "さん", "@" + pick(["株", "投資", "長期", "兼業", "勉強中"]), String(num(1, 9)), "の部屋"]);
+  else if (k < 0.80) n = pick(JW) + pick(["@", "｜", " "]) + pick(["株修行中", "長期投資", "兼業投資家", "高配当", "チャート勉強中", "のんびり投資", "NISA", "積立派"]);
+  else if (k < 0.90) n = pick(["株", "相場", "チャート", "ローソク足", "移動平均", "出来高", "配当", "決算"]) + pick(["好きの", "見習いの", "大好き", "研究中の", "沼の"]) + pick(JW);
+  else n = pick(["mr.", "Mr", "the", "", ""]) + pick(ROMA) + pick(ROMA) + String(num(1, 9999));
+  n = n + pick(EMO);
+  return [...n].slice(0, 20).join("");
+}
+const NAMES = []; { const seen = new Set(); for (let i = 0; NAMES.length < NB; i++) { let n = makeName(i); while (seen.has(n)) n = [...(n + (i % 10))].slice(-20).join(""); seen.add(n); NAMES.push(n); } }
+// アイコン：番号ごとにランダムな模様（ドット絵・顔・景色・水玉・しま模様）を 96px の JPEG にする。3割はアイコンなし（頭文字）
+let jpeg = null; try { jpeg = (await import("jpeg-js")).default; } catch (e) { console.log("jpeg-js がないのでアイコンなし"); }
+function makeIcon(i) {
+  const r = rng(i * 104729 + 3); if (!jpeg || r() < 0.3) return null;
+  const S = 96, px = Buffer.alloc(S * S * 4), hsl = (h, s2, l) => { const k = n => (n + h / 30) % 12, a = s2 * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)); return [f(0) * 255, f(8) * 255, f(4) * 255]; };
+  const h0 = r() * 360, bg = hsl(h0, 0.3 + r() * 0.5, 0.75 + r() * 0.15), fg = hsl((h0 + 120 + r() * 120) % 360, 0.5 + r() * 0.4, 0.35 + r() * 0.25), ac = hsl(r() * 360, 0.7, 0.55);
+  const set = (x, y, c) => { const o = (y * S + x) * 4; px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; px[o + 3] = 255; };
+  const style = Math.floor(r() * 5), cells = [], blobs = Array.from({ length: 3 + Math.floor(r() * 5) }, () => [r() * S, r() * S, 6 + r() * 22, r() < 0.5 ? fg : ac]);
+  for (let k = 0; k < 15; k++) cells.push(r() < 0.5);
+  const sky = r() < 0.5, sunX = 20 + r() * 56, mt = [r() * S, 30 + r() * 30, r() * S, 40 + r() * 30];
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    let c = bg;
+    if (style === 0) { const cx = Math.floor(x / (S / 5)), cy = Math.floor(y / (S / 5)), m = cx < 3 ? cx : 4 - cx; if (cells[cy * 3 + m]) c = fg; }
+    else if (style === 1) { const d = Math.hypot(x - 48, y - 52); if (d < 34) c = fg; if (Math.hypot(x - 36, y - 46) < 5 || Math.hypot(x - 60, y - 46) < 5) c = [30, 30, 40]; if (Math.abs(Math.hypot(x - 48, y - 58) - 12) < 2 && y > 60) c = [30, 30, 40]; if (Math.hypot(x - 22, y - 26) < 10 || Math.hypot(x - 74, y - 26) < 10) c = fg; }
+    else if (style === 2) { c = sky ? hsl(200 + y / 4, 0.6, 0.8 - y / 400) : hsl(20 + y / 3, 0.7, 0.7 - y / 500); if (Math.hypot(x - sunX, y - 26) < 12) c = [255, 230, 120]; if (y > mt[1] + Math.abs(x - mt[0]) * 0.8 || y > mt[3] + Math.abs(x - mt[2]) * 0.9) c = fg; }
+    else if (style === 3) { for (const [bx, by, br, bc] of blobs) if (Math.hypot(x - bx, y - by) < br) c = bc; }
+    else { if (Math.floor((x + y * (0.5 + cells[0])) / (8 + 6 * cells[1])) % 2) c = fg; }
+    set(x, y, c);
+  }
+  return "data:image/jpeg;base64," + Buffer.from(jpeg.encode({ data: px, width: S, height: S }, 80).data).toString("base64");
+}
 const BIOS = ["チャートを見るのが好きです。", "投資歴3年。のんびりやってます。", "テクニカル指標を勉強中。", "朝の気配値チェックが日課。", "長期でゆっくり。", "最近はじめました。よろしくお願いします。", "猫と株と珈琲。", "週末にまとめてチャートを見てます。", "商社株が好き。", "海運株をよく見てます。", "", ""];
 const TOPIC = ["おはようございます", "こんばんは", "今日もおつかれさまです", "雨ですね", "寒くなってきましたね", "週末ですね", "やっと金曜", "月曜からがんばりましょう"];
 const BODY = [
@@ -156,7 +204,7 @@ function sendDm(from, to, text, t) {
 async function seed() {
   const ME = await me(); console.log("自分:", ME.join(", ") || "（なし）");
   // プロフィール
-  for (let i = 0; i < NB; i++) { const bio = R(BIOS); put("profiles/" + BOT(i), { name: NAMES[i], bio: (bio ? bio : "") + "（テスト用アカウント）", ts: new Date() }); }
+  for (let i = 0; i < NB; i++) { const bio = R(BIOS), icon = makeIcon(i); put("profiles/" + BOT(i), { name: NAMES[i], bio: (bio ? bio : "") + "（テスト用アカウント）", ...(icon ? { icon } : {}), ts: new Date() }); if (i % 100 === 99) await flush(); }
   await flush(); console.log("プロフィール", NB, "人");
   // 架空ユーザーどうしのフォロー（1人あたり2〜10人。Firestoreの無料枠に収まるように控えめ）
   const now = Date.now(); let nf = 0;
@@ -252,7 +300,55 @@ async function clear() {
   await flush(); console.log("フォロー", fs.size, "件・DM", nc, "件・プロフィール", NB, "人を削除");
 }
 
+// ずっと動かす：1〜3分ごとに、どこかの掲示板に1〜2件書く。5分ごとに自分の書き込み・DMを見て返事する
+// GitHub Actions の1回の実行は6時間までなので、LIVE_MIN 分（既定350分）で終わり、次の実行が引き継ぐ。Firestoreの読み取りは控えめにする
+async function live() {
+  const ME = await me(), end = Date.now() + (+process.env.LIVE_MIN || 350) * 60e3, done = new Set();
+  const boards = ["free", "free", "free", ...STOCKS.map(s => s.code)];
+  const stockOf = code => STOCKS.find(s => s.code === code);
+  let lastCheck = 0, np = 0, nr = 0;
+  console.log("live 開始。自分:", ME.join(", "));
+  while (Date.now() < end) {
+    try {
+      // 書く（夜中の1〜6時はゆっくり）
+      const code = R(boards), st = stockOf(code), cnt = await get("boards/" + code), n = cnt ? cnt.n || 0 : 0, i = RI(0, NB - 1);
+      const it = n > 3 && P(0.35) ? { uid: BOT(i), name: NAMES[i], text: st ? R(SREPLY) + R(RE) : R(REPLY) + R(RE), r: RI(Math.max(1, n - 15), n) }
+        : { uid: BOT(i), name: NAMES[i], text: st ? sayStock(st) : say() };
+      np += (await postBoard(code, [it])).length;
+      // 自分の書き込みとDMを見る
+      if (Date.now() - lastCheck > (process.env.TICK_MS ? 0 : 5 * 60e3)) {
+        lastCheck = Date.now();
+        for (const c of ["free", ...STOCKS.map(s => s.code)]) {
+          const mine = (await query("boards/" + c, "posts", F("uid", "IN", ME.slice(0, 30)), { limit: 30 })).filter(p => Date.now() - +p.ts < 2 * 86400e3 && !done.has(c + "/" + p.no));
+          for (const p of mine) {
+            done.add(c + "/" + p.no);
+            if ((await query("boards/" + c, "posts", F("r", "EQUAL", p.no), { limit: 1 })).length) continue;  // もう返事がある
+            const s2 = stockOf(c), items = [];
+            for (let k = RI(1, 3); k > 0; k--) { const j = RI(0, NB - 1); items.push({ uid: BOT(j), name: NAMES[j], text: s2 ? R(SREPLY) + R(RE) : R(REPLY) + R(RE), r: p.no }); }
+            nr += (await postBoard(c, items)).length;
+            for (const b of shuffle(BOTS).slice(0, RI(2, 10))) { const v = P(0.85) ? 1 : -1; put(`boards/${c}/posts/${p.id}/votes/${b}`, { v }); inc(`boards/${c}/posts/${p.id}`, v === 1 ? "up" : "down", 1); }
+            await flush();
+          }
+        }
+        for (const m of ME) for (const c of await query(null, "chats", F("members", "ARRAY_CONTAINS", m))) {
+          const b = (c.members || []).find(x => x !== m); if (!isBot(b) || c.lastBy !== m) continue;
+          const t = new Date(), l = sendDm(b, m, R(DM_TALK), t);
+          put("chats/" + c.id, { members: c.members, last: l.last, lastTs: t, lastBy: b, seen: { ...(c.seen || {}), [b]: t } }); nr++;
+        }
+        // たまにフォロワーが増える
+        if (P(0.3)) for (const m of ME) { const b = R(BOTS); if (!await get(`follows/${b}_${m}`)) put(`follows/${b}_${m}`, { from: b, to: m, ts: new Date() }); }
+        await flush();
+        console.log(new Date().toISOString(), "書き込み", np, "件・返事", nr, "件");
+      }
+    } catch (e) { console.log("エラー（続ける）:", e.message); }
+    const h = (new Date().getUTCHours() + 9) % 24, slow = h >= 1 && h < 6 ? 3 : 1;
+    await new Promise(ok => setTimeout(ok, process.env.TICK_MS ? +process.env.TICK_MS : RI(60, 180) * 1000 * slow));
+  }
+  console.log("live 終了。書き込み", np, "件・返事", nr, "件");
+}
+
 if (MODE === "seed") await seed();
 else if (MODE === "clear") await clear();
-else if (!await get("profiles/" + BOT(0))) { console.log("架空ユーザーがまだいないので seed から"); await seed(); }
+else if (!await get("profiles/" + BOT(0))) { console.log("架空ユーザーがまだいないので seed から"); await seed(); if (MODE === "live") await live(); }
+else if (MODE === "live") await live();
 else await more();
