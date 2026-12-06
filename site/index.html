@@ -196,7 +196,9 @@ html[lang=en] .rt{margin-left:.35em}
 </style>
 <div class="wrap">
 <header class="top">
+  <div class="brand"><img class="brandmk" src="mark.svg" alt="" aria-hidden="true">
   <h1 aria-label="Sterling Indicators">Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators</h1>
+  </div>
   <div class="trc"><div class="hbtn"><button type="button" id="info" class="infob" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button type="button" id="lang" class="langb" data-notr>English</button></div><div class="upd" id="upd">読み込み中…</div></div>
 </header>
 <main id="view"></main>
@@ -347,6 +349,8 @@ html[lang=en] .sig{width:4.4em}
 .card .px{text-align:right}
 .top{flex-wrap:nowrap}
 .top h1{font-size:clamp(15px,calc(8.5vw - 11px),32px);white-space:nowrap}
+.brand{display:flex;align-items:flex-end;gap:.2em;min-width:0;font-size:clamp(15px,calc(8.2vw - 11px),32px)}.brand h1{font-size:inherit!important}
+.brandmk{height:1.4em;width:auto;flex:none;margin-bottom:.1em}
 .upd{font-size:12px}
 /* 検索欄の×ボタン */
 .qw{position:relative;flex:1;display:flex}
@@ -2554,7 +2558,7 @@ function getProf(uid) {
 const okIcon = v => typeof v === "string" && /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
 function avatar(uid, name, cls) {
   const p = profC[uid];
-  if (admins.has(uid) && !(p && okIcon(p.icon))) return "";  // 運営はアイコン未設定なら丸い頭文字を出さない（ロゴのバッジだけ）
+  if (admins.has(uid) && !(p && okIcon(p.icon))) return `<i class="bav ${cls || ""}"><img src="icon-192.png" alt=""></i>`;  // 運営はアイコン未設定ならアプリのロゴマーク
   return p && okIcon(p.icon) ? `<i class="bav ${cls || ""}"><img src="${p.icon}" alt=""></i>` : `<i class="${cls || ""}">${esc(((p && p.name) || name || "?").slice(0, 1))}</i>`;
 }
 const pvEl = document.createElement("div"); pvEl.className = "bpv"; pvEl.hidden = true; document.body.appendChild(pvEl);
