@@ -54,6 +54,9 @@ html[lang=en] .rt{margin-left:.35em}
 .ft thead th{border-top:0;font-weight:600;color:var(--mut,#9aa0a6);font-size:12px}
 .ft th:first-child{text-align:left}.ft td.neg{color:#4fd1c5}
 .board{margin-top:4px}
+.bflt{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;margin:0 0 10px}.bflt[hidden]{display:none}
+.bflt button{border:0;border-left:1px solid var(--line);background:var(--card);color:var(--mute);min-height:36px;padding:0 16px;font:inherit;font-size:13px;cursor:pointer}.bflt button:first-child{border-left:0}
+.bflt button.on{background:var(--acc);color:#0a0c0f;font-weight:700}.frnote{margin:0 2px 12px}
 .bbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .bbar button,.bform button{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
 .bform button{background:#3ecfb2;border-color:#3ecfb2;color:#0b1715;border-radius:10px;flex:none;white-space:nowrap;min-width:84px;padding:0 18px}
@@ -451,7 +454,7 @@ body{background:transparent}
 .main .back{visibility:hidden}
 .main .fig{height:460px}
 .main .fig2{height:140px}
-.narrow{max-width:720px;margin:0 auto}.narrow.scrw{max-width:960px}
+.scrbs{display:inline-flex;gap:8px}.narrow{max-width:720px;margin:0 auto}.narrow.scrw{max-width:960px}
 }
 </style>
 <script>
@@ -1180,14 +1183,14 @@ function listView() {
   const form = `<form class="add" id="addf"><span class="qw"><input id="q" placeholder="銘柄名・コード" aria-label="追加する銘柄" autocomplete="off" enterkeyhint="done"><button type="button" id="qx" class="qx" aria-label="入力を消す" hidden>×</button><button type="button" id="qmkb" class="qmkb${qmkAll() ? "" : " on"}" aria-label="検索対象市場" title="検索対象市場"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></button></span><button>追加</button></form>`;
   const formW = `<div class="addw">${form}<div class="sug" id="sug">${sugHTML()}</div>${S.qmkOpen ? qmkPanel() : ""}</div>`;
   if (!S.loaded) return formW + `<div class="msg" id="msg"></div><div class="empty"><h2>読み込み中…</h2></div>`;
-  if (!items.length) return formW + `<div class="bar"><a class="scrb" href="#screen">条件検索</a><span></span></div><div class="msg" id="msg"></div><div class="empty"><h2>まず銘柄を追加しよう</h2>
+  if (!items.length) return formW + `<div class="bar"><span class="scrbs"><a class="scrb" href="#screen">条件検索</a><a class="scrb" href="#free">広場</a></span><span></span></div><div class="msg" id="msg"></div><div class="empty"><h2>まず銘柄を追加しよう</h2>
     <div>登録した銘柄ごとに、テクニカル指標を「買い・売り・中立」で判定して、ランプで並べるで。</div>
     <div class="demo" aria-hidden="true">${"bnbnbnnbnsnbnnsbbnb".split("").map(k => `<i style="background:var(${k === "b" ? "--up" : k === "s" ? "--dn" : "--nt"})"></i>`).join("")}</div>
     <div class="note">↑ ランプの見本（左から 移動平均線 … 52週高値・安値）</div>
     <ol><li>上の欄に「8058」や「三菱商事」と入れて追加</li><li>株価は平日の取引時間中と引け後に自動で更新されます</li><li>カードをタップすると、チャートや判定の中身が見られる</li></ol>
     <div class="legend"><span class="b">買い</span><span class="s">売り</span><span>中立</span></div></div>` + foot();
   const ref = `<div class="ref">${updArea("all", "更新", "16指標アプリを更新して")}<span class="note">${progInfo() ? "" : statusNote()}</span></div>${progHTML()}<div class="msg" id="msg"></div>`;
-  return ref + formW + `<div class="bar"><a class="scrb" href="#screen">条件検索</a><div class="seg">${[["add", "登録順"], ["score", "スコア順"], ["sector", "業種別"]].map(([k, l]) => `<button data-sort="${k}"${S.sort === k ? ' class="on" aria-pressed="true"' : ""}>${l}</button>`).join("")}</div></div>`
+  return ref + formW + `<div class="bar"><span class="scrbs"><a class="scrb" href="#screen">条件検索</a><a class="scrb" href="#free">広場</a></span><div class="seg">${[["add", "登録順"], ["score", "スコア順"], ["sector", "業種別"]].map(([k, l]) => `<button data-sort="${k}"${S.sort === k ? ' class="on" aria-pressed="true"' : ""}>${l}</button>`).join("")}</div></div>`
     + `<div class="rows"><div class="lh"><span>銘柄名</span><span>現在値</span><span>前日比</span></div>` + bodyRows(items) + `</div>` + `<div class="legend"><span class="b">買い</span><span class="s">売り</span><span>中立</span></div>` + foot();
 }
 const foot = () => "";
@@ -1865,7 +1868,8 @@ function render() {
   const wide = WIDE.matches;
   // 横長の画面では一覧だけの画面を出さず、先頭の銘柄を右側に開く
   if (wide && !h && S.loaded && S.items.length) { const f = S.items[0]; h = "s" + (f.code || f.id); history.replaceState(null, "", "#" + h); S.lastH = h; }
-  if (h === "screen") { v.innerHTML = wide ? `<div class="narrow scrw">${screenView()}</div>` : screenView(); }
+  if (h === "free") { const fv = `<a class="back" href="#">← 一覧へ</a><h2 class="scr-h">広場</h2><p class="note frnote">銘柄に関係なく、なんでも自由に書き込めます。</p><div id="boardslot" data-code="free"></div>`; v.innerHTML = wide ? `<div class="narrow">${fv}</div>` : fv; }
+  else if (h === "screen") { v.innerHTML = wide ? `<div class="narrow scrw">${screenView()}</div>` : screenView(); }
   else if (h.startsWith("s") && h.length > 1) {
     if (S.paneCode !== h) { S.pane = 0; S.paneCode = h; }
     const key = h.slice(1);
@@ -2415,6 +2419,8 @@ const el = document.getElementById("board");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ADMIN_TAG = "運営";
 let admins = new Set();
+const FREE = "free";  // 銘柄に関係ない「広場」。boards/free/posts に入れる
+let flt = "all", fset = new Set(), fsetUid = null;  // 広場の「みんな／フォロー中」と、自分がフォローしている人
 const tag = uid => admins.has(uid) ? `<b class="badmt" title="${ADMIN_TAG}" aria-label="${ADMIN_TAG}" data-notr><img class="badmk" src="mark.svg" alt="">Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators <span class="badof">Off<span class="gi">i</span>c<span class="gi">i</span>al</span></b>` : `<span class="note">#${esc(String(uid || "").slice(0, 4))}</span>`;
 let fb = null, cur = null, unsub = null, posts = [], user = null, prof = null, err = "", busy = false, last = 0, editName = false, rep = null, done = new Set(), admin = false, delAsk = null, quote = null, reply = null, openR = new Set(), qcache = {};
 const REASONS = ["誹謗中傷", "個人情報", "根拠のない噂・なりすまし", "宣伝・スパム", "その他"];
@@ -2430,8 +2436,9 @@ Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Goog
   "最初のメッセージを送ってみましょう。": "Say hello!", "お互いにフォローするとメッセージを送れます。": "You can message each other once you both follow each other.",
   "送信": "Send", "送信を取り消す": "Unsend", "写真": "Photo", "📷 写真": "📷 Photo", "写真が大きすぎます": "The photo is too large", "写真を読み込めませんでした": "Couldn't read the photo",
   "送れませんでした。お互いにフォローしているか確かめてください。": "Couldn't send. Check that you both follow each other.",
-  "フォローされています。フォローし返すとメッセージを送れます。": "Follows you. Follow back to send messages.", "相手からもフォローされるとメッセージを送れます。": "You can message once they follow you back." });
-el.innerHTML = `<h3>掲示板</h3><div class="bbar"></div>
+  "フォローされています。フォローし返すとメッセージを送れます。": "Follows you. Follow back to send messages.",
+  "広場": "Plaza", "みんな": "Everyone", "なんでも自由に書き込む（500文字まで）": "Write about anything (up to 500 characters)", "フォロー中の人の書き込みはまだありません。": "No posts from people you follow yet.", "銘柄に関係なく、なんでも自由に書き込めます。": "Post about anything, not tied to a stock.", "相手からもフォローされるとメッセージを送れます。": "You can message once they follow you back." });
+el.innerHTML = `<h3>掲示板</h3><div class="bbar"></div><div class="bflt" hidden><button type="button" data-f="all">みんな</button><button type="button" data-f="fol">フォロー中</button></div>
 <form class="bname" hidden><span class="note">ニックネームを決めてください（20文字まで）</span><div class="brow"><input maxlength="20" placeholder="ニックネーム"><button type="submit">保存</button></div></form>
 <form class="bform" hidden><div class="bqprev"></div><textarea maxlength="500" rows="3" placeholder="この銘柄について書き込む（500文字まで）"></textarea>
 <div class="brow"><span class="note">書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。</span><button type="submit">投稿</button></div></form>
@@ -2462,9 +2469,14 @@ function paint() {
   const rp = reply && findNo(reply);
   qprev.innerHTML = (reply ? `<div class="brw"><span><span class="brl">&gt;&gt;${reply}</span> ${rp && !rp.gone ? (admins.has(rp.uid) ? "運営への返信" : esc(rp.name || "名無し") + " さんへの返信") : "への返信"}</span><button type="button" class="brxx" aria-label="返信をやめる">×</button></div>` : "")
     + (quote ? `<div class="bqw">${qbox(quote)}<button type="button" class="bqx" aria-label="引用をやめる">×</button></div>` : "");
-  ta.placeholder = reply ? "返信を書く（500文字まで）" : "この銘柄について書き込む（500文字まで）";
-  const bl = blocked();
-  const vis = posts === null ? null : posts.filter(p => !bl.has(p.uid));
+  ta.placeholder = reply ? "返信を書く（500文字まで）" : cur === FREE ? "なんでも自由に書き込む（500文字まで）" : "この銘柄について書き込む（500文字まで）";
+  const isFree = cur === FREE;
+  el.querySelector("h3").hidden = isFree;
+  const fe = el.querySelector(".bflt"); fe.hidden = !isFree || !user;
+  for (const b of fe.querySelectorAll("button")) { const on = b.dataset.f === flt; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }
+  if (isFree && user) needFollows();
+  const bl = blocked(), onlyF = isFree && flt === "fol";
+  const vis = posts === null ? null : posts.filter(p => !bl.has(p.uid) && (!onlyF || p.uid === user.uid || fset.has(p.uid)));
   if (user) { getProf(user.uid); for (const x of vis || []) if (x.uid) getProf(x.uid); }
   const byNo = {}; for (const x of vis || []) if (x.no) byNo[x.no] = x;
   const rootOf = x => { let c = x, g = 0; while (c.r && byNo[c.r] && g++ < 50) c = byNo[c.r]; return c; };
@@ -2472,7 +2484,7 @@ function paint() {
   for (const x of vis || []) { const r = x.r ? rootOf(x) : x; if (r !== x) (kids[r.no] = kids[r.no] || []).push(x); else roots.push(x); }
   const card = (p, sub, rootNo) => `<div class="${sub ? "bpost bsub" : "bpost"}" id="bp${p.no || ""}"><div class="bh">${p.no ? `<span class="bno">${p.no}</span>` : ""}${admins.has(p.uid) ? `<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="運営">${avatar(p.uid, "運")}${tag(p.uid)}</button>` : `<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="${esc(p.name || "")}">${avatar(p.uid, p.name)}<b>${esc(p.name || "名無し")}</b></button>${tag(p.uid)}`}<span class="note bts">${when(p.ts)}</span>${admin ? (delAsk === p.id ? `<button type="button" class="badel on" data-id="${esc(p.id)}">本当に削除</button>` : `<button type="button" class="badel" data-id="${esc(p.id)}">削除</button>`) : ""}${user && p.uid !== user.uid ? (done.has(p.id) ? `<span class="note">通報しました</span>` : `<button type="button" class="brep" data-id="${esc(p.id)}">通報</button>`) + `<button type="button" class="bblock" data-uid="${esc(p.uid)}" data-name="${esc(p.name)}">ブロック</button>` : ""}</div>${p.r && (!sub || p.r !== rootNo) ? `<a class="brl" data-jump="${p.r}">&gt;&gt;${p.r}</a>` : ""}<div class="bt">${esc(p.text)}</div>${p.q ? qbox(p.q) : ""}${user && p.no ? `<div class="bfoot">${voteBtns(p)}<span class="bsp"></span>${prof && prof.name ? `<button type="button" class="breply" data-no="${p.no}">返信</button><button type="button" class="bquote" data-no="${p.no}">引用する</button>` : ""}</div>` : ""}${rep === p.id ? `<div class="brr"><span class="note">通報の理由：</span>${REASONS.map((r, i) => `<button type="button" class="brs" data-id="${esc(p.id)}" data-r="${i}">${r}</button>`).join("")}<button type="button" class="brx">やめる</button></div>` : ""}</div>`;
   if (!user) { list.innerHTML = ""; blk.innerHTML = ""; return; }
-  list.innerHTML = vis === null ? `<p class="note">読み込み中…</p>` : roots.length ? roots.map(p => `<div class="bthread">${card(p, false)}${kids[p.no] ? `<div class="btree">${kids[p.no].slice().sort((a, b) => a.no - b.no).map(x => card(x, true, p.no)).join("")}</div>` : ""}</div>`).join("") : `<p class="note">まだ書き込みはありません。</p>`;
+  list.innerHTML = vis === null ? `<p class="note">読み込み中…</p>` : roots.length ? roots.map(p => `<div class="bthread">${card(p, false)}${kids[p.no] ? `<div class="btree">${kids[p.no].slice().sort((a, b) => a.no - b.no).map(x => card(x, true, p.no)).join("")}</div>` : ""}</div>`).join("") : `<p class="note">${onlyF ? "フォロー中の人の書き込みはまだありません。" : "まだ書き込みはありません。"}</p>`;
   const bn = (prof && prof.bnames) || {};
   blk.innerHTML = user && bl.size ? `<details><summary>ブロック中のユーザー（${bl.size}人）</summary>${[...bl].map(u => `<div class="brow"><span>${esc(bn[u] || "")}${tag(u)}</span><button type="button" class="bunb" data-uid="${esc(u)}">解除</button></div>`).join("")}</details>` : "";
 }
@@ -2489,7 +2501,7 @@ async function init() {
   fs.getDocs(fs.collection(fb.D, "admins")).then(q => { admins = new Set(q.docs.map(d => d.id)); paint(); }).catch(x => console.warn("admins", x));
   let pu = null;
   auth.onAuthStateChanged(fb.A, u => {
-    user = u; prof = u ? null : undefined; admin = false; if (pu) { pu(); pu = null; }
+    user = u; prof = u ? null : undefined; admin = false; fset = new Set(); fsetUid = null; if (pu) { pu(); pu = null; }
     if (window.T16OnUser) window.T16OnUser(u);
     chatOnUser(u);
     if (cur) sub(cur);
@@ -2517,13 +2529,20 @@ async function sub(code) {
   try {
     const { fs, D, A } = await init(); if (code !== cur) return;
     if (!A.currentUser) { posts = []; paint(); return; }  // 掲示板はログインした人だけが見られる
-    const q = fs.query(fs.collection(D, "boards", code, "posts"), fs.orderBy("ts", "desc"), fs.limit(100));
+    const q = fs.query(fs.collection(D, "boards", code, "posts"), fs.orderBy("ts", "desc"), fs.limit(code === FREE ? 200 : 100));
     unsub = fs.onSnapshot(q, s => { posts = s.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })); paint(); }, e => { err = "読み込めませんでした（" + e.code + "）"; posts = []; paint(); });
   } catch (e) { err = "掲示板を読み込めませんでした"; posts = []; paint(); }
 }
 async function saveProf(patch) {
   const p = { name: (prof && prof.name) || "", blocked: (prof && prof.blocked) || [], bnames: (prof && prof.bnames) || {}, ...patch };
   await fb.fs.setDoc(fb.fs.doc(fb.D, "users", user.uid), p);
+}
+// 広場の「フォロー中」用に、自分がフォローしている人を読む
+function needFollows() {
+  if (!fb || !user || fsetUid === user.uid) return;
+  const uid = fsetUid = user.uid, { fs, D } = fb;
+  fs.getDocs(fs.query(fs.collection(D, "follows"), fs.where("from", "==", uid), fs.limit(500)))
+    .then(s => { if (!user || user.uid !== uid) return; fset = new Set(s.docs.map(d => d.data().to)); paint(); }).catch(x => console.warn("follows", x));
 }
 // ===== 👍・👎 =====
 // 自分の票は boards/{code}/posts/{id}/votes/{uid}、数は書き込み本体の up / down（ルールで票の変化と一致するか確かめる）
@@ -2650,8 +2669,9 @@ pvEl.addEventListener("click", async e => {
     if (t === pvEl || t.closest(".bpvx")) { pv = null; pvPaint(); }
     else if (t.closest(".bpvfo")) {
       const { fs, D } = fb, ref = fs.doc(D, "follows", user.uid + "_" + pv.uid);
-      if (pv.isF) { await fs.deleteDoc(ref); pv.isF = false; if (pv.fr) pv.fr--; }
-      else { await fs.setDoc(ref, { from: user.uid, to: pv.uid, ts: fs.serverTimestamp() }); pv.isF = true; pv.fr = (pv.fr || 0) + 1; }
+      if (pv.isF) { await fs.deleteDoc(ref); pv.isF = false; if (pv.fr) pv.fr--; fset.delete(pv.uid); }
+      else { await fs.setDoc(ref, { from: user.uid, to: pv.uid, ts: fs.serverTimestamp() }); pv.isF = true; pv.fr = (pv.fr || 0) + 1; fset.add(pv.uid); }
+      paint();
       if (pv.list === "fr") { pv.list = null; await pvList("fr"); } else pvPaint();
     }
     else if (t.closest(".bpvmsg")) chatOpen(pv.uid);
@@ -2695,6 +2715,7 @@ el.addEventListener("click", async e => {
       if (delAsk !== id) { delAsk = id; paint(); return; }
       delAsk = null; await fb.fs.deleteDoc(fb.fs.doc(fb.D, "boards", cur, "posts", id));
     }
+    else if (t.closest(".bflt button")) { flt = t.closest(".bflt button").dataset.f; paint(); }
     else if (t.closest(".bquote")) { quote = +t.closest(".bquote").dataset.no; paint(); form.scrollIntoView({ block: "center", behavior: "smooth" }); ta.focus(); }
     else if (t.closest(".bqx")) { quote = null; paint(); }
     else if (t.closest(".breply")) { reply = +t.closest(".breply").dataset.no; paint(); form.scrollIntoView({ block: "center", behavior: "smooth" }); ta.focus(); }
