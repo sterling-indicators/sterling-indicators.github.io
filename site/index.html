@@ -2494,6 +2494,7 @@ function getProf(uid) {
 const okIcon = v => typeof v === "string" && /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
 function avatar(uid, name, cls) {
   const p = profC[uid];
+  if (admins.has(uid) && !(p && okIcon(p.icon))) return "";  // 運営はアイコン未設定なら丸い頭文字を出さない（ロゴのバッジだけ）
   return p && okIcon(p.icon) ? `<i class="bav ${cls || ""}"><img src="${p.icon}" alt=""></i>` : `<i class="${cls || ""}">${esc(((p && p.name) || name || "?").slice(0, 1))}</i>`;
 }
 const pvEl = document.createElement("div"); pvEl.className = "bpv"; pvEl.hidden = true; document.body.appendChild(pvEl);
@@ -2527,7 +2528,7 @@ function pvPaint() {
   requestAnimationFrame(() => window.goldDots && window.goldDots());
   if (!pv) { pvEl.hidden = true; pvEl.innerHTML = ""; return; }
   const p = profC[pv.uid], me = user && pv.uid === user.uid, nm = (p && p.name) || pv.name || "名無し";
-  const big = p && okIcon(p.icon) ? `<i class="bbig"><img src="${p.icon}" alt=""></i>` : `<i class="bbig">${esc(nm.slice(0, 1))}</i>`;
+  const big = p && okIcon(p.icon) ? `<i class="bbig"><img src="${p.icon}" alt=""></i>` : admins.has(pv.uid) ? "" : `<i class="bbig">${esc(nm.slice(0, 1))}</i>`;
   let body;
   if (pv.edit) {
     const ic = pv.icon !== undefined ? pv.icon : (p && p.icon) || "";
