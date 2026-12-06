@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "seed＝まとめて入れる / more＝少し足して返事させる / clear＝全部消す"
+        description: "seed＝まとめて入れる（1500人・広場と銘柄の掲示板） / more＝少し足して返事させる / clear＝全部消す"
         type: choice
         options: [more, seed, clear]
         default: more
