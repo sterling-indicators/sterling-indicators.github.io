@@ -1,14 +1,24 @@
-name: テスト用の架空ユーザー（広場・フォロー・DM）
+name: テスト用の架空ユーザー（広場・銘柄の掲示板・フォロー・DM）
 
-# GitHub の Actions 画面から手で動かす。文面は scripts/testbots.mjs の定型文の組み合わせ（AIは使わない）
+# 架空ユーザー1500人を、途切れずに動かし続ける（mode=live）。まだいなければ最初に作る（seed）
+# 1回の実行は約6時間で終わるので、毎時起動して次の回が引き継ぐ（同時に動くのは1つだけ）
+# 文面は scripts/testbots.mjs の定型文の組み合わせ（AIは使わない）
+# 止めるとき：Actions 画面でこのワークフローを開き、右上「…」→「Disable workflow」、動いている実行も「Cancel run」
+# 全部消すとき：止めてから、手で mode=clear を実行
 on:
+  # このファイルかスクリプトが main に入ったら、すぐ動かす
+  push:
+    branches: [main]
+    paths: [".github/workflows/testbots.yml", "scripts/testbots.mjs"]
+  schedule:
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "seed＝まとめて入れる / more＝少し足して返事させる / clear＝全部消す"
+        description: "live＝ずっと動かす / seed＝まとめて入れる / more＝少し足す / clear＝全部消す"
         type: choice
-        options: [more, seed, clear]
-        default: more
+        options: [live, seed, more, clear]
+        default: live
       me:
         description: "自分のuid（空なら運営アカウント）"
         type: string
@@ -24,6 +34,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,5 +44,8 @@ jobs:
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
           ME: ${{ inputs.me }}
-          MODE: ${{ inputs.mode }}
-        run: node scripts/testbots.mjs "$MODE"
+          MODE: ${{ inputs.mode || 'live' }}
+          LIVE_MIN: "345"
+        run: |
+          npm i --no-save --no-package-lock --silent jpeg-js@0.4.4
+          node scripts/testbots.mjs "$MODE"

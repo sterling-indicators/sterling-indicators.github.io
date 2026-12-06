@@ -1,17 +1,24 @@
-// テスト用の架空ユーザー（testbot01〜）で、広場の書き込み・返信・引用・👍👎・フォロー・DMを本番のFirestoreに入れる／消す
-// 文面は下の定型文の組み合わせ（AIは使わない）。架空ユーザーの uid はすべて "testbot" で始まり、画面では「#test」と出る
+// テスト用の架空ユーザー（1500人）で、広場と銘柄の掲示板の書き込み・返信・引用・👍👎・フォロー・DMを本番のFirestoreに入れる／消す
+// 文面は下の定型文の組み合わせ（AIは使わない）。架空ユーザーの uid は番号から決まる英数字28文字。自己紹介に「テスト用アカウント」と入れる
 //   node scripts/testbots.mjs seed   … 架空ユーザーを作って、書き込み・フォロー・DMをまとめて入れる
 //   node scripts/testbots.mjs more   … 書き込みを少し足し、自分（ME）の書き込みやDMに架空ユーザーが返事する
+//   node scripts/testbots.mjs live   … ずっと動かす（1〜3分ごとに書き込み、自分の書き込みやDMに返事）。LIVE_MIN 分で終わる
 //   node scripts/testbots.mjs clear  … 架空ユーザーに関するものを全部消す（自分の書き込みについた架空ユーザーの👍👎も戻す）
 // 必要なもの：環境変数 FIREBASE_SA（サービスアカウントのJSON）。ME（自分のuid、カンマ区切りで複数可）がなければ admins の全員を「自分」とする
 import crypto from "node:crypto";
+import fsys from "node:fs";
 
 const MODE = process.argv[2] || "more";
 const SA = process.env.FIREBASE_SA;
 if (!SA) { console.log("FIREBASE_SA がないので何もしない"); process.exit(0); }
 const sa = JSON.parse(SA);
-const NB = 150, BOT = i => "testbot" + String(i + 1).padStart(2, "0"), BOTS = Array.from({ length: NB }, (_, i) => BOT(i));
-const isBot = u => typeof u === "string" && u.startsWith("testbot");
+// uid は本物と同じ見た目（英数字28文字）にする。番号から毎回同じものが決まるので、消すときもこの一覧で見分ける
+const NB = 1500, B62 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+const BOTS = Array.from({ length: NB }, (_, i) => [...crypto.createHash("sha256").update("sterling-testbot:" + i).digest()].slice(0, 28).map(x => B62[x % 62]).join(""));
+const BOT = i => BOTS[i], BOTSET = new Set(BOTS);
+const isBot = u => BOTSET.has(u);
+// 番号ごとに決まる乱数（名前・アイコンを毎回同じにするため）
+const rng = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 const R = a => a[Math.floor(Math.random() * a.length)], RI = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), P = p => Math.random() < p;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -71,13 +78,56 @@ async function queryBots(parent, coll, field) {
 }
 
 // ===== 架空ユーザーと定型文 =====
-const NAMES = ["たけのこ", "朝活トレーダー", "みかん", "ゆるりと投資", "ぽんず", "しろくま", "コツコツ太郎", "まめ", "夜更かし猫", "りんご飴", "のんびり屋", "そら", "ひよこ豆", "ちくわ", "テクニカル初心者", "こたつ", "はなまる", "うどん県民", "しずく", "カフェオレ",
-  "さくら餅", "あおい", "ねぎま", "ローソク足好き", "ぴよ", "まったり", "くろねこ", "ほうじ茶", "おにぎり", "みどり", "つばめ", "やまびこ", "こまち", "ちょこ", "ぎんなん", "もみじ", "なぎさ", "とうふ", "ふくろう", "いちご大福"];
-// 足りない分は「前半＋後半」の組み合わせで作る（重ならないように）
-const NA = ["朝の", "夜の", "週末", "のんびり", "コツコツ", "ゆるふわ", "見習い", "まったり", "北の", "南の", "海辺の", "山の", "猫好き", "珈琲", "読書家の", "早起き"];
-const NB2 = ["投資家", "チャート係", "たぬき", "うさぎ", "パンダ", "ペンギン", "ひつじ", "かえる", "らっこ", "こぐま", "トレーダー", "研究生", "見張り番", "旅人", "すずめ", "きつね"];
-for (const c of shuffle(NA.flatMap(a => NB2.map(b => a + b)))) { if (NAMES.length >= NB) break; if (!NAMES.includes(c)) NAMES.push(c); }
-const BIOS = ["チャートを見るのが好きです。", "投資歴3年。のんびりやってます。", "テクニカル指標を勉強中。", "朝の気配値チェックが日課。", "長期でゆっくり。", "最近はじめました。よろしくお願いします。", "猫と株と珈琲。", "週末にまとめてチャートを見てます。", "", ""];
+// 名前：日本語のニックネーム・ローマ字のハンドル・組み合わせなどを番号ごとにランダムに作る（20文字まで・重ならない）
+const JW = ["たけのこ", "みかん", "ぽんず", "しろくま", "まめ", "りんご", "そら", "ひよこ", "ちくわ", "こたつ", "はなまる", "しずく", "さくら", "あおい", "ねぎま", "ぴよ", "くろねこ", "ほうじ茶", "おにぎり", "みどり",
+  "つばめ", "やまびこ", "こまち", "ちょこ", "ぎんなん", "もみじ", "なぎさ", "とうふ", "ふくろう", "だいふく", "あんこ", "きなこ", "もち", "わさび", "しらす", "うに", "いくら", "めんたい", "すだち", "ゆず",
+  "かぼす", "たまご", "こんぶ", "ひじき", "はるか", "ゆうき", "けんた", "まこと", "ひろし", "あきら", "みさき", "ゆい", "りょう", "しょう", "なおき", "たくみ", "ともこ", "さとし", "かずや", "まさる",
+  "ぽち", "たま", "ころ", "むぎ", "こむぎ", "あずき", "ぽてと", "らむね", "ぷりん", "まろん", "ここあ", "みるく", "くるみ", "さつき", "やよい", "うずら", "すずめ", "かもめ", "とんぼ", "ほたる"];
+const KW = ["タロウ", "ハナコ", "ポチ", "ミケ", "トラ", "モモ", "ソラ", "レオ", "ルナ", "ココ", "チャーリー", "マックス", "ジョージ", "ベル", "ノア", "ハル", "リン", "ケン", "ユウ", "ショウ",
+  "カブ", "チャート", "ローソク", "トレンド", "ボリンジャー", "ゴールデン", "ブル", "ベア", "シグナル", "ウォッチ", "ラッキー", "ハッピー", "スマイル", "マロン", "クッキー", "ビスケット", "ドーナツ", "マフィン", "ワッフル", "プリン"];
+const PRE = ["朝の", "夜の", "週末", "のんびり", "コツコツ", "ゆるふわ", "見習い", "まったり", "北国の", "南国の", "海辺の", "山の", "猫好き", "珈琲", "読書家の", "早起き", "東京の", "大阪の", "福岡の", "札幌の",
+  "名古屋の", "兼業", "長期", "ひよっこ", "ベテラン", "眠い", "腹ペコ", "元気な", "静かな", "気まぐれ", "雨の日の", "月曜の", "金曜の", "定時退社", "在宅", "通勤中の", "散歩好き", "甘党", "辛党", "夜型"];
+const NOUN = ["投資家", "チャート係", "たぬき", "うさぎ", "パンダ", "ペンギン", "ひつじ", "かえる", "らっこ", "こぐま", "トレーダー", "研究生", "見張り番", "旅人", "きつね", "いるか", "こあら", "もぐら", "ハムスター", "インコ",
+  "くじら", "会社員", "主婦", "学生", "おじさん", "ねこ", "いぬ", "おばあちゃん", "店長", "エンジニア", "看護師", "先生", "農家", "釣り人", "ランナー", "カメラマン", "料理人", "大学院生", "公務員", "自営業"];
+const ROMA = ["ken", "taku", "yuki", "mai", "sho", "ryo", "hiro", "nao", "aki", "kazu", "masa", "tomo", "yu", "rin", "haru", "sora", "mochi", "kuma", "neko", "inu", "tora", "momo", "chibi", "pon", "kabu", "toushi", "chart", "candle", "bull", "bear", "moon", "sun", "kei", "jun", "dai", "sato", "tana", "yama", "kawa", "mori"];
+const EMO = ["", "", "", "", "🐱", "🐶", "🐻", "🐼", "🐸", "🐧", "🌸", "🍀", "☕", "🍵", "🍙", "🌙", "⭐", "📈", "🎣", "⚾"];
+function makeName(i) {
+  const r = rng(i * 7919 + 17), pick = a => a[Math.floor(r() * a.length)], num = (lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
+  const k = r();
+  let n;
+  if (k < 0.22) n = pick(JW) + pick(["", "", "", "さん", "ちゃん", "くん", "丸", "太郎", "子", "っち", "2号", String(num(1, 99))]);
+  else if (k < 0.40) n = pick(PRE) + pick(NOUN);
+  else if (k < 0.58) { const a = pick(ROMA), b = r() < 0.5 ? pick(ROMA) : ""; n = (r() < 0.3 ? a[0].toUpperCase() + a.slice(1) : a) + pick(["", "_", ".", "-", ""]) + b + pick(["", String(num(0, 99)), String(num(1970, 2005)), "_jp", "x", String(num(100, 999))]); }
+  else if (k < 0.70) n = pick(KW) + pick(["", "", "さん", "@" + pick(["株", "投資", "長期", "兼業", "勉強中"]), String(num(1, 9)), "の部屋"]);
+  else if (k < 0.80) n = pick(JW) + pick(["@", "｜", " "]) + pick(["株修行中", "長期投資", "兼業投資家", "高配当", "チャート勉強中", "のんびり投資", "NISA", "積立派"]);
+  else if (k < 0.90) n = pick(["株", "相場", "チャート", "ローソク足", "移動平均", "出来高", "配当", "決算"]) + pick(["好きの", "見習いの", "大好き", "研究中の", "沼の"]) + pick(JW);
+  else n = pick(["mr.", "Mr", "the", "", ""]) + pick(ROMA) + pick(ROMA) + String(num(1, 9999));
+  n = n + pick(EMO);
+  return [...n].slice(0, 20).join("");
+}
+const NAMES = []; { const seen = new Set(); for (let i = 0; NAMES.length < NB; i++) { let n = makeName(i); while (seen.has(n)) n = [...(n + (i % 10))].slice(-20).join(""); seen.add(n); NAMES.push(n); } }
+// アイコン：番号ごとにランダムな模様（ドット絵・顔・景色・水玉・しま模様）を 96px の JPEG にする。3割はアイコンなし（頭文字）
+let jpeg = null; try { jpeg = (await import("jpeg-js")).default; } catch (e) { console.log("jpeg-js がないのでアイコンなし"); }
+function makeIcon(i) {
+  const r = rng(i * 104729 + 3); if (!jpeg || r() < 0.3) return null;
+  const S = 96, px = Buffer.alloc(S * S * 4), hsl = (h, s2, l) => { const k = n => (n + h / 30) % 12, a = s2 * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)); return [f(0) * 255, f(8) * 255, f(4) * 255]; };
+  const h0 = r() * 360, bg = hsl(h0, 0.3 + r() * 0.5, 0.75 + r() * 0.15), fg = hsl((h0 + 120 + r() * 120) % 360, 0.5 + r() * 0.4, 0.35 + r() * 0.25), ac = hsl(r() * 360, 0.7, 0.55);
+  const set = (x, y, c) => { const o = (y * S + x) * 4; px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; px[o + 3] = 255; };
+  const style = Math.floor(r() * 5), cells = [], blobs = Array.from({ length: 3 + Math.floor(r() * 5) }, () => [r() * S, r() * S, 6 + r() * 22, r() < 0.5 ? fg : ac]);
+  for (let k = 0; k < 15; k++) cells.push(r() < 0.5);
+  const sky = r() < 0.5, sunX = 20 + r() * 56, mt = [r() * S, 30 + r() * 30, r() * S, 40 + r() * 30];
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    let c = bg;
+    if (style === 0) { const cx = Math.floor(x / (S / 5)), cy = Math.floor(y / (S / 5)), m = cx < 3 ? cx : 4 - cx; if (cells[cy * 3 + m]) c = fg; }
+    else if (style === 1) { const d = Math.hypot(x - 48, y - 52); if (d < 34) c = fg; if (Math.hypot(x - 36, y - 46) < 5 || Math.hypot(x - 60, y - 46) < 5) c = [30, 30, 40]; if (Math.abs(Math.hypot(x - 48, y - 58) - 12) < 2 && y > 60) c = [30, 30, 40]; if (Math.hypot(x - 22, y - 26) < 10 || Math.hypot(x - 74, y - 26) < 10) c = fg; }
+    else if (style === 2) { c = sky ? hsl(200 + y / 4, 0.6, 0.8 - y / 400) : hsl(20 + y / 3, 0.7, 0.7 - y / 500); if (Math.hypot(x - sunX, y - 26) < 12) c = [255, 230, 120]; if (y > mt[1] + Math.abs(x - mt[0]) * 0.8 || y > mt[3] + Math.abs(x - mt[2]) * 0.9) c = fg; }
+    else if (style === 3) { for (const [bx, by, br, bc] of blobs) if (Math.hypot(x - bx, y - by) < br) c = bc; }
+    else { if (Math.floor((x + y * (0.5 + cells[0])) / (8 + 6 * cells[1])) % 2) c = fg; }
+    set(x, y, c);
+  }
+  return "data:image/jpeg;base64," + Buffer.from(jpeg.encode({ data: px, width: S, height: S }, 80).data).toString("base64");
+}
+const BIOS = ["チャートを見るのが好きです。", "投資歴3年。のんびりやってます。", "テクニカル指標を勉強中。", "朝の気配値チェックが日課。", "長期でゆっくり。", "最近はじめました。よろしくお願いします。", "猫と株と珈琲。", "週末にまとめてチャートを見てます。", "商社株が好き。", "海運株をよく見てます。", "", ""];
 const TOPIC = ["おはようございます", "こんばんは", "今日もおつかれさまです", "雨ですね", "寒くなってきましたね", "週末ですね", "やっと金曜", "月曜からがんばりましょう"];
 const BODY = [
   "RSIの見方がやっと分かってきた気がする", "MACDとシグナルの交差、だましも多いですよね", "ボリンジャーバンドの±2σって皆さんどう使ってます？", "移動平均線は5日と25日を見てます",
@@ -92,7 +142,16 @@ const REPLY = ["わかります", "それな", "参考になります！", "た�
   "自分は25日線を見てます", "最初は全部ちがって見えますよね", "設定はデフォルトのままです", "ゆっくりいきましょう", "いいですね👍", "わかる、つい見ちゃう", "よろしくお願いします！", "それ便利ですよね"];
 const DM_OPEN = ["フォローありがとうございます！", "はじめまして、よろしくお願いします", "広場の書き込み見ました", "いつも参考にしてます", "こんばんは〜"];
 const DM_TALK = ["最近どの指標をよく見てますか？", "このアプリいつから使ってます？", "通知の設定どうしてます？", "週末はチャート見ないようにしてます笑", "またお話ししましょう", "なるほどです！", "ありがとうございます😊", "了解です！", "たしかにそうですね", "自分もそう思います"];
+const RE = ["", "", "", "！", "笑", "🙏", "👍"];
 const say = () => (P(0.3) ? R(TOPIC) + "。" : "") + R(BODY) + R(END);
+// 銘柄の掲示板。codes.txt の主要銘柄に書く。売買をすすめる言い方はしない（様子・感想・質問だけ）
+const STOCKS = fsys.readFileSync(new URL("../codes.txt", import.meta.url), "utf8").split("\n").map(l => l.match(/^\s*([0-9][0-9A-Z]{3})\s*#\s*(.+?)\s*$/)).filter(Boolean).map(m => ({ code: m[1], name: m[2] }));
+const SBODY = ["{n}、今日は出来高多めですね", "{n}の決算発表っていつでしたっけ", "{n}、25日線に近づいてきた", "{n}はずっとウォッチしてます", "{n}の判定、中立に変わってた", "{n}の配当って何月でしたっけ",
+  "{n}、ニュース出てましたね", "{n}の週足、きれいな形してる", "{n}のRSI、今どのくらいですか", "{n}、今日は静かでしたね", "{n}のチャート、ボリンジャーの上のほう歩いてる", "{n}は長い目で見てます",
+  "{n}、寄り付きから動いてましたね", "{n}の掲示板はじめて書き込みます", "{n}、52週高値どのへんでしたっけ", "{n}、MACDがシグナルに近づいてる", "{n}の出来高、平均よりだいぶ少ない", "{n}、為替の影響どのくらいあるんでしょう",
+  "同業の中で{n}がいちばん気になってる", "{n}の分足、今日はギザギザ", "{n}、指標がバラバラで読めない", "{n}、引けにかけて動いた"];
+const SREPLY = ["たしかに", "自分も見てました", "決算はたしか来月だったはず", "様子見してます", "出来高は増えてましたね", "週足で見ると落ち着いて見えます", "ニュース見ました", "参考になります", "わかります", "ですね〜", "配当月は公式サイトで確認しました", "自分はまだ見てるだけです"];
+const sayStock = s => R(SBODY).replace("{n}", s.name) + R(END);
 
 // ===== 自分（ME）=====
 async function me() {
@@ -101,28 +160,42 @@ async function me() {
   return (await list("admins")).map(x => x.id);
 }
 
-// 広場に書き込む（番号はトランザクションで取る）
-async function postFree(items) {
+// 掲示板に書き込む（番号はトランザクションで取る）。r / q は相対（items の何番目か）で指すときは rk / qk
+async function postBoard(code, items) {
   if (!items.length) return [];
   const tx = (await call(ROOT + ":beginTransaction", {})).transaction;
-  const b = await call(`${nm("boards/free")}?transaction=${encodeURIComponent(tx)}`).catch(e => { if (e.status === 404) return null; throw e; });
-  let n = b ? decF(b.fields).n || 0 : 0;
+  const b = await call(`${nm("boards/" + code)}?transaction=${encodeURIComponent(tx)}`).catch(e => { if (e.status === 404) return null; throw e; });
+  const base = b ? decF(b.fields).n || 0 : 0;
+  let n = base;
   const writes = [], out = [];
   for (const it of items) {
     n++;
     const d = { uid: it.uid, name: it.name, text: it.text.slice(0, 500), ts: it.ts || new Date(), no: n, up: it.up || 0, down: it.down || 0 };
-    if (it.r && it.r < n) d.r = it.r; if (it.q && it.q < n) d.q = it.q;
-    writes.push({ update: { name: nm("boards/free/posts/" + n), fields: encF(d) } });
+    const r = it.rk != null ? base + 1 + it.rk : it.r, q = it.qk != null ? base + 1 + it.qk : it.q;
+    if (r && r < n) d.r = r; if (q && q < n) d.q = q;
+    writes.push({ update: { name: nm(`boards/${code}/posts/${n}`), fields: encF(d) } });
     out.push(d);
   }
-  writes.push({ update: { name: nm("boards/free"), fields: encF({ n }) } });
+  writes.push({ update: { name: nm("boards/" + code), fields: encF({ n }) } });
   await call(ROOT + ":commit", { writes, transaction: tx });
   return out;
+}
+// 過去 hours 時間に count 件の会話（返信・引用・👍👎つき）を作る
+function thread(count, hours, text, reply) {
+  const items = [], now = Date.now(), start = now - hours * 3600e3;
+  for (let k = 0; k < count; k++) {
+    const i = RI(0, NB - 1), t = new Date(start + (k + Math.random() * 0.8) * (hours * 3600e3 / count));
+    const it = { uid: BOT(i), name: NAMES[i], text: text(), ts: t, up: P(0.6) ? RI(0, 30) : 0, down: P(0.2) ? RI(0, 3) : 0 };
+    if (k > 3 && P(0.4)) { it.rk = RI(Math.max(0, k - 12), k - 1); it.text = reply(); }
+    else if (k > 3 && P(0.1)) it.qk = RI(0, k - 1);
+    items.push(it);
+  }
+  return items;
 }
 const chatId = (a, b) => a < b ? a + "_" + b : b + "_" + a;
 let msgSeq = 0;
 const msgId = t => "tb" + t.getTime().toString(36) + (msgSeq++).toString(36) + crypto.randomBytes(3).toString("hex");
-function sendDm(from, to, text, t, seenBy) {
+function sendDm(from, to, text, t) {
   const id = chatId(from, to);
   put(`chats/${id}/msgs/${msgId(t)}`, { uid: from, text, ts: t });
   return { id, last: text.slice(0, 60), lastTs: t, lastBy: from };
@@ -130,36 +203,24 @@ function sendDm(from, to, text, t, seenBy) {
 
 async function seed() {
   const ME = await me(); console.log("自分:", ME.join(", ") || "（なし）");
-  // プロフィールとニックネーム
-  for (let i = 0; i < NB; i++) {
-    const bio = R(BIOS);
-    put("profiles/" + BOT(i), { name: NAMES[i], ...(bio ? { bio: bio + "（テスト用アカウント）" } : { bio: "（テスト用アカウント）" }), ts: new Date() });
-    put("users/" + BOT(i), { name: NAMES[i], blocked: [], bnames: {} });
-  }
-  // 架空ユーザーどうしのフォロー（1人あたり10〜45人）
+  // プロフィール
+  for (let i = 0; i < NB; i++) { const bio = R(BIOS), icon = makeIcon(i); put("profiles/" + BOT(i), { name: NAMES[i], bio: (bio ? bio : "") + "（テスト用アカウント）", ...(icon ? { icon } : {}), ts: new Date() }); if (i % 100 === 99) await flush(); }
+  await flush(); console.log("プロフィール", NB, "人");
+  // 架空ユーザーどうしのフォロー（1人あたり2〜10人。Firestoreの無料枠に収まるように控えめ）
   const now = Date.now(); let nf = 0;
-  for (const a of BOTS) for (const b of shuffle(BOTS.filter(x => x !== a)).slice(0, RI(10, 45))) { put(`follows/${a}_${b}`, { from: a, to: b, ts: new Date(now - RI(1, 72) * 3600e3) }); nf++; }
-  // 自分をフォローする人（120人）と、自分がフォローしている人（60人、うち40人はお互い）
-  const fans = shuffle(BOTS).slice(0, 120), mutualB = fans.slice(0, 40), iFollow = [...mutualB, ...shuffle(BOTS.filter(x => !fans.includes(x))).slice(0, 20)];
+  for (let i = 0; i < NB; i++) { const a = BOT(i), seen = new Set([i]); for (let k = RI(2, 10); k > 0; k--) { const j = RI(0, NB - 1); if (seen.has(j)) continue; seen.add(j); put(`follows/${a}_${BOT(j)}`, { from: a, to: BOT(j), ts: new Date(now - RI(1, 72) * 3600e3) }); nf++; } }
+  // 自分をフォローする人（800人）と、自分がフォローしている人（200人、うち150人はお互い）
+  const sh = shuffle(BOTS), fans = sh.slice(0, 800), mutualB = fans.slice(0, 150), iFollow = [...mutualB, ...sh.slice(800, 850)];
   for (const m of ME) {
     for (const b of fans) { put(`follows/${b}_${m}`, { from: b, to: m, ts: new Date(now - RI(1, 48) * 3600e3) }); nf++; }
     for (const b of iFollow) { put(`follows/${m}_${b}`, { from: m, to: b, ts: new Date(now - RI(1, 48) * 3600e3) }); nf++; }
   }
-  await flush(); console.log("プロフィール", NB, "人・フォロー", nf, "件");
-  // 広場：過去6時間に150件くらい（スレッド・返信・引用・👍👎つき）
-  const items = [], start = now - 6 * 3600e3, N = 150;
-  for (let k = 0; k < N; k++) {
-    const i = RI(0, NB - 1), t = new Date(start + (k + Math.random() * 0.8) * (6 * 3600e3 / N));
-    items.push({ uid: BOT(i), name: NAMES[i], text: say(), ts: t, up: P(0.6) ? RI(0, 30) : 0, down: P(0.2) ? RI(0, 3) : 0 });
-  }
-  // 返信と引用は、番号が決まってから前の書き込みを指す（同じトランザクション内なので相対で決める）
-  const b0 = await get("boards/free"), base = b0 ? b0.n || 0 : 0;
-  items.forEach((it, k) => {
-    if (k > 3 && P(0.4)) { it.r = base + 1 + RI(Math.max(0, k - 12), k - 1); it.text = R(REPLY) + R(END); }
-    else if (k > 3 && P(0.1)) it.q = base + 1 + RI(0, k - 1);
-  });
-  const ps = await postFree(items);
-  console.log("広場に", ps.length, "件（", ps[0].no, "〜", ps[ps.length - 1].no, "）");
+  await flush(); console.log("フォロー", nf, "件");
+  // 広場：過去6時間に150件
+  const ps = await postBoard("free", thread(150, 6, say, () => R(REPLY) + R(RE)));
+  console.log("広場に", ps.length, "件");
+  // 銘柄の掲示板：1銘柄あたり15〜35件
+  for (const s of STOCKS) { const q = await postBoard(s.code, thread(RI(15, 35), 24, () => sayStock(s), () => R(SREPLY) + R(RE))); console.log(s.code, s.name, "に", q.length, "件"); }
   // お互いフォローの人のうち10人からDM（最後が相手なので未読になる）
   for (const m of ME) for (const b of mutualB.slice(0, 10)) {
     let t = now - RI(10, 180) * 60e3, last;
@@ -168,34 +229,36 @@ async function seed() {
     put("chats/" + last.id, { members: [m, b].sort(), last: last.last, lastTs: last.lastTs, lastBy: b, seen: { [b]: last.lastTs, [m]: new Date(now - 4 * 3600e3) } });
   }
   await flush(); console.log("DM", ME.length * 10, "件の会話");
-  await more(ME, true);
 }
 
 // 少し足す：新しい書き込み、自分の書き込みへの返信と👍、自分のDMへの返事、フォローの追加
-async function more(ME0, quiet) {
-  const ME = ME0 || await me(); const now = Date.now();
-  const recent = await query("boards/free", "posts", null, { orderBy: [{ field: { fieldPath: "no" }, direction: "DESCENDING" }], limit: 120 });
-  const mine = recent.filter(p => ME.includes(p.uid) && now - +p.ts < 7 * 86400e3);
-  const answered = new Set(recent.filter(p => isBot(p.uid) && p.r).map(p => p.r));
-  const items = [];
-  // 自分の書き込みに、まだ架空ユーザーの返信がなければ1〜3人が返信する
-  for (const p of mine) if (!answered.has(p.no)) for (let k = RI(1, 3); k > 0; k--) { const i = RI(0, NB - 1); items.push({ uid: BOT(i), name: NAMES[i], text: R(REPLY) + R(END), r: p.no }); }
-  // 新しい書き込みと、最近の書き込みへの返信
-  for (let k = RI(10, 20); k > 0; k--) {
-    const i = RI(0, NB - 1), tgt = recent.length && P(0.35) ? R(recent.slice(0, 30)) : null;
-    items.push(tgt ? { uid: BOT(i), name: NAMES[i], text: R(REPLY) + R(END), r: tgt.no } : { uid: BOT(i), name: NAMES[i], text: say(), up: P(0.4) ? RI(0, 4) : 0 });
+async function more() {
+  const ME = await me(), now = Date.now(), few = !!process.env.SCHEDULED;  // 定期実行（30分ごと）は少なめ
+  const boards = [{ code: "free", text: say, reply: () => R(REPLY) + R(RE), n: few ? RI(3, 8) : RI(10, 20) },
+    ...shuffle(STOCKS).slice(0, few ? RI(2, 5) : STOCKS.length).map(s => ({ code: s.code, text: () => sayStock(s), reply: () => R(SREPLY) + R(RE), n: few ? RI(1, 3) : RI(3, 8) }))];
+  // 自分が書いた掲示板は、選ばれていなくても見る（返信と👍をつけるため）
+  for (const s of STOCKS) if (!boards.some(b => b.code === s.code)) boards.push({ code: s.code, text: () => sayStock(s), reply: () => R(SREPLY) + R(RE), n: 0 });
+  let np = 0, nv = 0;
+  for (const bd of boards) {
+    const recent = await query("boards/" + bd.code, "posts", null, { orderBy: [{ field: { fieldPath: "no" }, direction: "DESCENDING" }], limit: 100 });
+    const mine = recent.filter(p => ME.includes(p.uid) && now - +p.ts < 7 * 86400e3);
+    if (!bd.n && !mine.length) continue;
+    const answered = new Set(recent.filter(p => isBot(p.uid) && p.r).map(p => p.r)), items = [];
+    // 自分の書き込みに、まだ架空ユーザーの返信がなければ1〜3人が返信する
+    for (const p of mine) if (!answered.has(p.no)) for (let k = RI(1, 3); k > 0; k--) { const i = RI(0, NB - 1); items.push({ uid: BOT(i), name: NAMES[i], text: bd.reply(), r: p.no }); }
+    for (let k = bd.n; k > 0; k--) {
+      const i = RI(0, NB - 1), tgt = recent.length && P(0.35) ? R(recent.slice(0, 30)) : null;
+      items.push(tgt ? { uid: BOT(i), name: NAMES[i], text: bd.reply(), r: tgt.no } : { uid: BOT(i), name: NAMES[i], text: bd.text(), up: P(0.4) ? RI(0, 4) : 0 });
+    }
+    np += (await postBoard(bd.code, items)).length;
+    // 自分の最近の書き込みに架空ユーザーが👍（たまに👎）。票は votes/{botuid} に入れて、数も足す
+    for (const p of mine) {
+      const cand = shuffle(BOTS).slice(0, RI(3, 15)), have = await getMany(cand.map(b => `boards/${bd.code}/posts/${p.id}/votes/${b}`));
+      for (const b of cand) { const vp = `boards/${bd.code}/posts/${p.id}/votes/${b}`; if (have[vp]) continue; const v = P(0.85) ? 1 : -1; put(vp, { v }); inc(`boards/${bd.code}/posts/${p.id}`, v === 1 ? "up" : "down", 1); nv++; }
+    }
   }
-  const ps = await postFree(items);
-  if (!quiet || ps.length) console.log("広場に", ps.length, "件追加");
-  // 自分の最近の書き込みに架空ユーザーが👍（たまに👎）。票は votes/{botuid} に入れて、数も足す
-  let nv = 0;
-  const vpaths = mine.flatMap(p => BOTS.map(b => `boards/free/posts/${p.id}/votes/${b}`)), have = await getMany(vpaths);
-  for (const p of mine) for (const b of shuffle(BOTS).slice(0, RI(3, 15))) {
-    const vp = `boards/free/posts/${p.id}/votes/${b}`; if (have[vp]) continue;
-    const v = P(0.85) ? 1 : -1; put(vp, { v }); inc(`boards/free/posts/${p.id}`, v === 1 ? "up" : "down", 1); nv++;
-  }
-  await flush(); if (nv) console.log("自分の書き込みに👍👎", nv, "件");
-  // 自分が送ったDMに返事する
+  await flush(); console.log("書き込み", np, "件・自分の書き込みに👍👎", nv, "件");
+  // 自分が送ったDMに返事する。フォロワーも少し増やす
   let nr = 0;
   for (const m of ME) {
     const chats = await query(null, "chats", F("members", "ARRAY_CONTAINS", m));
@@ -204,37 +267,88 @@ async function more(ME0, quiet) {
       const t = new Date(), l = sendDm(b, m, R(DM_TALK), t);
       put("chats/" + c.id, { members: c.members, last: l.last, lastTs: t, lastBy: b, seen: { ...(c.seen || {}), [b]: t } }); nr++;
     }
-    // 自分をまだフォローしていない架空ユーザーが3〜8人フォローしてくる
-    const fol = await getMany(BOTS.map(b => `follows/${b}_${m}`));
-    for (const b of shuffle(BOTS.filter(b => !fol[`follows/${b}_${m}`])).slice(0, RI(3, 8))) put(`follows/${b}_${m}`, { from: b, to: m, ts: new Date() });
+    const cand = shuffle(BOTS).slice(0, 20), fol = await getMany(cand.map(b => `follows/${b}_${m}`));
+    for (const b of cand.filter(b => !fol[`follows/${b}_${m}`]).slice(0, few ? RI(0, 2) : RI(3, 8))) put(`follows/${b}_${m}`, { from: b, to: m, ts: new Date() });
   }
   await flush(); if (nr) console.log("DMの返事", nr, "件");
 }
 
 async function clear() {
   const ME = await me();
-  // 広場の架空ユーザーの書き込み（とその票）
-  const bp = await queryBots("boards/free", "posts", "uid");
-  for (const p of bp) { for (const v of await list(`boards/free/posts/${p.id}/votes`)) del(`boards/free/posts/${p.id}/votes/${v.id}`); del("boards/free/posts/" + p.id); }
-  await flush(); console.log("広場の書き込み", bp.length, "件を削除");
-  // ほかの人の書き込みについた架空ユーザーの票を消して、数を戻す
-  const others = (await list("boards/free/posts")).filter(p => !isBot(p.uid));
-  let nv = 0;
-  for (const p of others) for (const v of (await list(`boards/free/posts/${p.id}/votes`)).filter(v => isBot(v.id))) { del(`boards/free/posts/${p.id}/votes/${v.id}`); inc(`boards/free/posts/${p.id}`, v.v === 1 ? "up" : "down", -1); nv++; }
-  await flush(); console.log("架空ユーザーの👍👎", nv, "件を削除");
+  for (const code of ["free", ...STOCKS.map(s => s.code)]) {
+    const all = await list(`boards/${code}/posts`); let np = 0, nv = 0;
+    for (const p of all) {
+      const vs = await list(`boards/${code}/posts/${p.id}/votes`);
+      if (isBot(p.uid)) { for (const v of vs) del(`boards/${code}/posts/${p.id}/votes/${v.id}`); del(`boards/${code}/posts/${p.id}`); np++; }
+      // ほかの人の書き込みについた架空ユーザーの票を消して、数を戻す
+      else for (const v of vs.filter(v => isBot(v.id))) { del(`boards/${code}/posts/${p.id}/votes/${v.id}`); inc(`boards/${code}/posts/${p.id}`, v.v === 1 ? "up" : "down", -1); nv++; }
+    }
+    await flush(); if (np || nv) console.log(code, "書き込み", np, "件・👍👎", nv, "件を削除");
+  }
   // フォロー
-  const fs = [...await queryBots(null, "follows", "from"), ...await queryBots(null, "follows", "to")];
-  for (const f of new Set(fs.map(f => f.id))) del("follows/" + f);
-  // DM
-  const cs = new Map();
-  for (const b of BOTS) for (const c of await query(null, "chats", F("members", "ARRAY_CONTAINS", b))) cs.set(c.id, c);
-  for (const id of cs.keys()) { for (const m of await list(`chats/${id}/msgs`)) del(`chats/${id}/msgs/${m.id}`); del("chats/" + id); }
+  const fs = new Set([...await queryBots(null, "follows", "from"), ...await queryBots(null, "follows", "to")].map(f => f.id));
+  for (const f of fs) del("follows/" + f);
+  await flush();
+  // DM（架空ユーザーは「自分」とだけ話す）
+  let nc = 0;
+  for (const m of ME) for (const c of await query(null, "chats", F("members", "ARRAY_CONTAINS", m))) {
+    if (!(c.members || []).some(isBot)) continue;
+    for (const x of await list(`chats/${c.id}/msgs`)) del(`chats/${c.id}/msgs/${x.id}`); del("chats/" + c.id); nc++;
+  }
   // プロフィール
-  for (const b of BOTS) { del("profiles/" + b); del("users/" + b); }
-  await flush(); console.log("フォロー", new Set(fs.map(f => f.id)).size, "件・DM", cs.size, "件・プロフィール", NB, "人を削除");
-  void ME;
+  for (const b of BOTS) del("profiles/" + b);
+  await flush(); console.log("フォロー", fs.size, "件・DM", nc, "件・プロフィール", NB, "人を削除");
+}
+
+// ずっと動かす：1〜3分ごとに、どこかの掲示板に1〜2件書く。5分ごとに自分の書き込み・DMを見て返事する
+// GitHub Actions の1回の実行は6時間までなので、LIVE_MIN 分（既定350分）で終わり、次の実行が引き継ぐ。Firestoreの読み取りは控えめにする
+async function live() {
+  const ME = await me(), end = Date.now() + (+process.env.LIVE_MIN || 350) * 60e3, done = new Set();
+  const boards = ["free", "free", "free", ...STOCKS.map(s => s.code)];
+  const stockOf = code => STOCKS.find(s => s.code === code);
+  let lastCheck = 0, np = 0, nr = 0;
+  console.log("live 開始。自分:", ME.join(", "));
+  while (Date.now() < end) {
+    try {
+      // 書く（夜中の1〜6時はゆっくり）
+      const code = R(boards), st = stockOf(code), cnt = await get("boards/" + code), n = cnt ? cnt.n || 0 : 0, i = RI(0, NB - 1);
+      const it = n > 3 && P(0.35) ? { uid: BOT(i), name: NAMES[i], text: st ? R(SREPLY) + R(RE) : R(REPLY) + R(RE), r: RI(Math.max(1, n - 15), n) }
+        : { uid: BOT(i), name: NAMES[i], text: st ? sayStock(st) : say() };
+      np += (await postBoard(code, [it])).length;
+      // 自分の書き込みとDMを見る
+      if (Date.now() - lastCheck > (process.env.TICK_MS ? 0 : 5 * 60e3)) {
+        lastCheck = Date.now();
+        for (const c of ["free", ...STOCKS.map(s => s.code)]) {
+          const mine = (await query("boards/" + c, "posts", F("uid", "IN", ME.slice(0, 30)), { limit: 30 })).filter(p => Date.now() - +p.ts < 2 * 86400e3 && !done.has(c + "/" + p.no));
+          for (const p of mine) {
+            done.add(c + "/" + p.no);
+            if ((await query("boards/" + c, "posts", F("r", "EQUAL", p.no), { limit: 1 })).length) continue;  // もう返事がある
+            const s2 = stockOf(c), items = [];
+            for (let k = RI(1, 3); k > 0; k--) { const j = RI(0, NB - 1); items.push({ uid: BOT(j), name: NAMES[j], text: s2 ? R(SREPLY) + R(RE) : R(REPLY) + R(RE), r: p.no }); }
+            nr += (await postBoard(c, items)).length;
+            for (const b of shuffle(BOTS).slice(0, RI(2, 10))) { const v = P(0.85) ? 1 : -1; put(`boards/${c}/posts/${p.id}/votes/${b}`, { v }); inc(`boards/${c}/posts/${p.id}`, v === 1 ? "up" : "down", 1); }
+            await flush();
+          }
+        }
+        for (const m of ME) for (const c of await query(null, "chats", F("members", "ARRAY_CONTAINS", m))) {
+          const b = (c.members || []).find(x => x !== m); if (!isBot(b) || c.lastBy !== m) continue;
+          const t = new Date(), l = sendDm(b, m, R(DM_TALK), t);
+          put("chats/" + c.id, { members: c.members, last: l.last, lastTs: t, lastBy: b, seen: { ...(c.seen || {}), [b]: t } }); nr++;
+        }
+        // たまにフォロワーが増える
+        if (P(0.3)) for (const m of ME) { const b = R(BOTS); if (!await get(`follows/${b}_${m}`)) put(`follows/${b}_${m}`, { from: b, to: m, ts: new Date() }); }
+        await flush();
+        console.log(new Date().toISOString(), "書き込み", np, "件・返事", nr, "件");
+      }
+    } catch (e) { console.log("エラー（続ける）:", e.message); }
+    const h = (new Date().getUTCHours() + 9) % 24, slow = h >= 1 && h < 6 ? 3 : 1;
+    await new Promise(ok => setTimeout(ok, process.env.TICK_MS ? +process.env.TICK_MS : RI(60, 180) * 1000 * slow));
+  }
+  console.log("live 終了。書き込み", np, "件・返事", nr, "件");
 }
 
 if (MODE === "seed") await seed();
 else if (MODE === "clear") await clear();
+else if (!await get("profiles/" + BOT(0))) { console.log("架空ユーザーがまだいないので seed から"); await seed(); if (MODE === "live") await live(); }
+else if (MODE === "live") await live();
 else await more();
