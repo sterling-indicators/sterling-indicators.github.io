@@ -6,6 +6,10 @@ name: テスト用の架空ユーザー（広場・銘柄の掲示板・フォ�
 # 止めるとき：Actions 画面でこのワークフローを開き、右上「…」→「Disable workflow」、動いている実行も「Cancel run」
 # 全部消すとき：止めてから、手で mode=clear を実行
 on:
+  # このファイルかスクリプトが main に入ったら、すぐ動かす
+  push:
+    branches: [main]
+    paths: [".github/workflows/testbots.yml", "scripts/testbots.mjs"]
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
