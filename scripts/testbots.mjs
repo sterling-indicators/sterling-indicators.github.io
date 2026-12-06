@@ -10,7 +10,7 @@ const MODE = process.argv[2] || "more";
 const SA = process.env.FIREBASE_SA;
 if (!SA) { console.log("FIREBASE_SA がないので何もしない"); process.exit(0); }
 const sa = JSON.parse(SA);
-const NB = 40, BOT = i => "testbot" + String(i + 1).padStart(2, "0"), BOTS = Array.from({ length: NB }, (_, i) => BOT(i));
+const NB = 150, BOT = i => "testbot" + String(i + 1).padStart(2, "0"), BOTS = Array.from({ length: NB }, (_, i) => BOT(i));
 const isBot = u => typeof u === "string" && u.startsWith("testbot");
 const R = a => a[Math.floor(Math.random() * a.length)], RI = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), P = p => Math.random() < p;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -63,16 +63,20 @@ async function query(parent, coll, where, extra) {
   const r = await call(`${parent ? nm(parent) : ROOT}:runQuery`, { structuredQuery: sq });
   return r.filter(x => x.document).map(x => ({ id: idOf(x.document.name), ...decF(x.document.fields) }));
 }
-const inBots = (field) => F(field, "IN", BOTS.slice(0, 30));  // IN は30件まで。2回に分ける
-const inBots2 = (field) => F(field, "IN", BOTS.slice(30));
-async function queryBots(parent, coll, field, extraOp) {
-  const a = await query(parent, coll, inBots(field)), b = BOTS.length > 30 ? await query(parent, coll, inBots2(field)) : [];
-  return [...a, ...b];
+// IN は30件までなので分けて聞く
+async function queryBots(parent, coll, field) {
+  const out = [];
+  for (let i = 0; i < BOTS.length; i += 30) out.push(...await query(parent, coll, F(field, "IN", BOTS.slice(i, i + 30))));
+  return out;
 }
 
 // ===== 架空ユーザーと定型文 =====
 const NAMES = ["たけのこ", "朝活トレーダー", "みかん", "ゆるりと投資", "ぽんず", "しろくま", "コツコツ太郎", "まめ", "夜更かし猫", "りんご飴", "のんびり屋", "そら", "ひよこ豆", "ちくわ", "テクニカル初心者", "こたつ", "はなまる", "うどん県民", "しずく", "カフェオレ",
   "さくら餅", "あおい", "ねぎま", "ローソク足好き", "ぴよ", "まったり", "くろねこ", "ほうじ茶", "おにぎり", "みどり", "つばめ", "やまびこ", "こまち", "ちょこ", "ぎんなん", "もみじ", "なぎさ", "とうふ", "ふくろう", "いちご大福"];
+// 足りない分は「前半＋後半」の組み合わせで作る（重ならないように）
+const NA = ["朝の", "夜の", "週末", "のんびり", "コツコツ", "ゆるふわ", "見習い", "まったり", "北の", "南の", "海辺の", "山の", "猫好き", "珈琲", "読書家の", "早起き"];
+const NB2 = ["投資家", "チャート係", "たぬき", "うさぎ", "パンダ", "ペンギン", "ひつじ", "かえる", "らっこ", "こぐま", "トレーダー", "研究生", "見張り番", "旅人", "すずめ", "きつね"];
+for (const c of shuffle(NA.flatMap(a => NB2.map(b => a + b)))) { if (NAMES.length >= NB) break; if (!NAMES.includes(c)) NAMES.push(c); }
 const BIOS = ["チャートを見るのが好きです。", "投資歴3年。のんびりやってます。", "テクニカル指標を勉強中。", "朝の気配値チェックが日課。", "長期でゆっくり。", "最近はじめました。よろしくお願いします。", "猫と株と珈琲。", "週末にまとめてチャートを見てます。", "", ""];
 const TOPIC = ["おはようございます", "こんばんは", "今日もおつかれさまです", "雨ですね", "寒くなってきましたね", "週末ですね", "やっと金曜", "月曜からがんばりましょう"];
 const BODY = [
@@ -132,21 +136,21 @@ async function seed() {
     put("profiles/" + BOT(i), { name: NAMES[i], ...(bio ? { bio: bio + "（テスト用アカウント）" } : { bio: "（テスト用アカウント）" }), ts: new Date() });
     put("users/" + BOT(i), { name: NAMES[i], blocked: [], bnames: {} });
   }
-  // 架空ユーザーどうしのフォロー（1人あたり5〜25人）
+  // 架空ユーザーどうしのフォロー（1人あたり10〜45人）
   const now = Date.now(); let nf = 0;
-  for (const a of BOTS) for (const b of shuffle(BOTS.filter(x => x !== a)).slice(0, RI(5, 25))) { put(`follows/${a}_${b}`, { from: a, to: b, ts: new Date(now - RI(1, 72) * 3600e3) }); nf++; }
-  // 自分をフォローする人（30人）と、自分がフォローしている人（20人、うち12人はお互い）
-  const fans = shuffle(BOTS).slice(0, 30), mutualB = fans.slice(0, 12), iFollow = [...mutualB, ...shuffle(BOTS.filter(x => !fans.includes(x))).slice(0, 8)];
+  for (const a of BOTS) for (const b of shuffle(BOTS.filter(x => x !== a)).slice(0, RI(10, 45))) { put(`follows/${a}_${b}`, { from: a, to: b, ts: new Date(now - RI(1, 72) * 3600e3) }); nf++; }
+  // 自分をフォローする人（120人）と、自分がフォローしている人（60人、うち40人はお互い）
+  const fans = shuffle(BOTS).slice(0, 120), mutualB = fans.slice(0, 40), iFollow = [...mutualB, ...shuffle(BOTS.filter(x => !fans.includes(x))).slice(0, 20)];
   for (const m of ME) {
     for (const b of fans) { put(`follows/${b}_${m}`, { from: b, to: m, ts: new Date(now - RI(1, 48) * 3600e3) }); nf++; }
     for (const b of iFollow) { put(`follows/${m}_${b}`, { from: m, to: b, ts: new Date(now - RI(1, 48) * 3600e3) }); nf++; }
   }
   await flush(); console.log("プロフィール", NB, "人・フォロー", nf, "件");
-  // 広場：過去3時間に60件くらい（スレッド・返信・引用・👍👎つき）
-  const items = [], start = now - 3 * 3600e3, N = 60;
+  // 広場：過去6時間に150件くらい（スレッド・返信・引用・👍👎つき）
+  const items = [], start = now - 6 * 3600e3, N = 150;
   for (let k = 0; k < N; k++) {
-    const i = RI(0, NB - 1), t = new Date(start + (k + Math.random() * 0.8) * (3 * 3600e3 / N));
-    items.push({ uid: BOT(i), name: NAMES[i], text: say(), ts: t, up: P(0.6) ? RI(0, 12) : 0, down: P(0.2) ? RI(0, 3) : 0 });
+    const i = RI(0, NB - 1), t = new Date(start + (k + Math.random() * 0.8) * (6 * 3600e3 / N));
+    items.push({ uid: BOT(i), name: NAMES[i], text: say(), ts: t, up: P(0.6) ? RI(0, 30) : 0, down: P(0.2) ? RI(0, 3) : 0 });
   }
   // 返信と引用は、番号が決まってから前の書き込みを指す（同じトランザクション内なので相対で決める）
   const b0 = await get("boards/free"), base = b0 ? b0.n || 0 : 0;
@@ -156,14 +160,14 @@ async function seed() {
   });
   const ps = await postFree(items);
   console.log("広場に", ps.length, "件（", ps[0].no, "〜", ps[ps.length - 1].no, "）");
-  // お互いフォローの人のうち6人からDM（最後が相手なので未読になる）
-  for (const m of ME) for (const b of mutualB.slice(0, 6)) {
+  // お互いフォローの人のうち10人からDM（最後が相手なので未読になる）
+  for (const m of ME) for (const b of mutualB.slice(0, 10)) {
     let t = now - RI(10, 180) * 60e3, last;
     const n = RI(2, 6);
     for (let k = 0; k < n; k++) { const from = k % 2 === 0 || k === n - 1 ? b : m; last = sendDm(from, from === b ? m : b, k === 0 ? R(DM_OPEN) : R(DM_TALK), new Date(t)); t += RI(1, 15) * 60e3; }
     put("chats/" + last.id, { members: [m, b].sort(), last: last.last, lastTs: last.lastTs, lastBy: b, seen: { [b]: last.lastTs, [m]: new Date(now - 4 * 3600e3) } });
   }
-  await flush(); console.log("DM", ME.length * 6, "件の会話");
+  await flush(); console.log("DM", ME.length * 10, "件の会話");
   await more(ME, true);
 }
 
@@ -177,7 +181,7 @@ async function more(ME0, quiet) {
   // 自分の書き込みに、まだ架空ユーザーの返信がなければ1〜3人が返信する
   for (const p of mine) if (!answered.has(p.no)) for (let k = RI(1, 3); k > 0; k--) { const i = RI(0, NB - 1); items.push({ uid: BOT(i), name: NAMES[i], text: R(REPLY) + R(END), r: p.no }); }
   // 新しい書き込みと、最近の書き込みへの返信
-  for (let k = RI(4, 8); k > 0; k--) {
+  for (let k = RI(10, 20); k > 0; k--) {
     const i = RI(0, NB - 1), tgt = recent.length && P(0.35) ? R(recent.slice(0, 30)) : null;
     items.push(tgt ? { uid: BOT(i), name: NAMES[i], text: R(REPLY) + R(END), r: tgt.no } : { uid: BOT(i), name: NAMES[i], text: say(), up: P(0.4) ? RI(0, 4) : 0 });
   }
@@ -186,7 +190,7 @@ async function more(ME0, quiet) {
   // 自分の最近の書き込みに架空ユーザーが👍（たまに👎）。票は votes/{botuid} に入れて、数も足す
   let nv = 0;
   const vpaths = mine.flatMap(p => BOTS.map(b => `boards/free/posts/${p.id}/votes/${b}`)), have = await getMany(vpaths);
-  for (const p of mine) for (const b of shuffle(BOTS).slice(0, RI(2, 8))) {
+  for (const p of mine) for (const b of shuffle(BOTS).slice(0, RI(3, 15))) {
     const vp = `boards/free/posts/${p.id}/votes/${b}`; if (have[vp]) continue;
     const v = P(0.85) ? 1 : -1; put(vp, { v }); inc(`boards/free/posts/${p.id}`, v === 1 ? "up" : "down", 1); nv++;
   }
@@ -200,9 +204,9 @@ async function more(ME0, quiet) {
       const t = new Date(), l = sendDm(b, m, R(DM_TALK), t);
       put("chats/" + c.id, { members: c.members, last: l.last, lastTs: t, lastBy: b, seen: { ...(c.seen || {}), [b]: t } }); nr++;
     }
-    // 自分をまだフォローしていない架空ユーザーが2〜4人フォローしてくる
+    // 自分をまだフォローしていない架空ユーザーが3〜8人フォローしてくる
     const fol = await getMany(BOTS.map(b => `follows/${b}_${m}`));
-    for (const b of shuffle(BOTS.filter(b => !fol[`follows/${b}_${m}`])).slice(0, RI(2, 4))) put(`follows/${b}_${m}`, { from: b, to: m, ts: new Date() });
+    for (const b of shuffle(BOTS.filter(b => !fol[`follows/${b}_${m}`])).slice(0, RI(3, 8))) put(`follows/${b}_${m}`, { from: b, to: m, ts: new Date() });
   }
   await flush(); if (nr) console.log("DMの返事", nr, "件");
 }
@@ -215,9 +219,9 @@ async function clear() {
   await flush(); console.log("広場の書き込み", bp.length, "件を削除");
   // ほかの人の書き込みについた架空ユーザーの票を消して、数を戻す
   const others = (await list("boards/free/posts")).filter(p => !isBot(p.uid));
-  const vs = await getMany(others.flatMap(p => BOTS.map(b => `boards/free/posts/${p.id}/votes/${b}`)));
-  for (const [vp, v] of Object.entries(vs)) { const pp = vp.split("/votes/")[0]; del(vp); inc(pp, v.v === 1 ? "up" : "down", -1); }
-  await flush(); console.log("架空ユーザーの👍👎", Object.keys(vs).length, "件を削除");
+  let nv = 0;
+  for (const p of others) for (const v of (await list(`boards/free/posts/${p.id}/votes`)).filter(v => isBot(v.id))) { del(`boards/free/posts/${p.id}/votes/${v.id}`); inc(`boards/free/posts/${p.id}`, v.v === 1 ? "up" : "down", -1); nv++; }
+  await flush(); console.log("架空ユーザーの👍👎", nv, "件を削除");
   // フォロー
   const fs = [...await queryBots(null, "follows", "from"), ...await queryBots(null, "follows", "to")];
   for (const f of new Set(fs.map(f => f.id))) del("follows/" + f);
