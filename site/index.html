@@ -1947,7 +1947,7 @@ document.addEventListener("click", async ev => {
 });
 const LP = { t: null, el: null, on: false, just: false };
 const keyOf = el => (el.getAttribute("href") || "").slice(2);
-function lpReset() { clearTimeout(LP.t); LP.el = null; LP.on = false; }
+function lpReset() { clearTimeout(LP.t); LP.el = null; LP.on = false; if (LP.raf) { cancelAnimationFrame(LP.raf); LP.raf = 0; } }
 function lpStart() {
   if (!LP.el) return;
   if (S.sort !== "add") { say("注 : 並び替えは登録順のときのみできます。", true); lpReset(); const m = $("#msg"); if (m) m.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
@@ -1958,6 +1958,9 @@ function lpStart() {
   LP.mids = LP.cards.map(c => { const r = c.getBoundingClientRect(); return r.top + r.height / 2; });
   LP.h = LP.el.getBoundingClientRect().height;
   LP.on = true; S.dragging = true; LP.el.classList.add("drag");
+  const sd = LP.el.closest(".side"); LP.sc = sd && sd.scrollHeight > sd.clientHeight ? sd : null;
+  LP.s0 = lpScroll(); LP.cy = LP.y0;
+  if (!LP.raf) LP.raf = requestAnimationFrame(lpAuto);
   try { navigator.vibrate && navigator.vibrate(15); } catch (e) {}
 }
 document.addEventListener("pointerdown", ev => {
@@ -1977,6 +1980,17 @@ document.addEventListener("pointermove", ev => {
     if (Math.hypot(dx, dy) > 8) lpReset(); return;
   }
   ev.preventDefault();
+  // 指を動かした方向に一覧もスクロールさせる（上へ動かすとほかの銘柄が下へ流れる）。少ない指の動きで遠くまで運べる
+  const step = ev.clientY - LP.cy;
+  LP.cy = ev.clientY;
+  if (step) { if (LP.sc) LP.sc.scrollTop += step * 1.5; else scrollBy(0, step * 1.5); }
+  lpMove();
+}, { passive: false });
+// 並び替え中の位置計算。スクロールした分も足す（端に近づくと一覧が自動でスクロールする）
+const lpScroll = () => LP.sc ? LP.sc.scrollTop : scrollY;
+function lpMove() {
+  if (!LP.on || !LP.el) return;
+  const dy = LP.cy - LP.y0 + lpScroll() - LP.s0;
   LP.el.style.transform = `translateY(${dy}px)`;
   const cur = LP.mids[LP.from] + dy; let to = 0;
   LP.mids.forEach((m, i) => { if (i !== LP.from && m < cur) to++; });
@@ -1986,7 +2000,21 @@ document.addEventListener("pointermove", ev => {
     const s = LP.from < to && i > LP.from && i <= to ? -LP.h : to < LP.from && i >= to && i < LP.from ? LP.h : 0;
     c.style.transform = s ? `translateY(${s}px)` : "";
   });
-}, { passive: false });
+}
+function lpAuto() {
+  if (!LP.on) { LP.raf = 0; return; }
+  const r = LP.sc ? LP.sc.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+  const Z = 90, y = LP.cy;
+  let v = 0;
+  if (y < r.top + Z) v = -Math.min(1, (r.top + Z - y) / Z);
+  else if (y > r.bottom - Z) v = Math.min(1, (y - (r.bottom - Z)) / Z);
+  if (v) {
+    const before = lpScroll();
+    if (LP.sc) LP.sc.scrollTop += v * 14; else scrollBy(0, v * 14);
+    if (lpScroll() !== before) lpMove();
+  }
+  LP.raf = requestAnimationFrame(lpAuto);
+}
 document.addEventListener("touchmove", ev => { if (LP.on) ev.preventDefault(); }, { passive: false });
 document.addEventListener("contextmenu", ev => { if (ev.target.closest(".rows .card")) ev.preventDefault(); });
 const SW = { on: false };
