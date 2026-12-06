@@ -2452,7 +2452,7 @@ function qbox(no, cls) {
 }
 function paint() {
   const hasName = !!(prof && prof.name) || admin;
-  bar.innerHTML = user ? (admin ? `<span class="bme"><button type="button" class="bu" data-uid="${esc(user.uid)}" data-name="運営">${avatar(user.uid, "運")}${tag(user.uid)}</button><button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button><button type="button" class="bme-m">メッセージ${unreadN() ? `<span class="chbadge">${unreadN()}</span>` : ""}</button></span>` : hasName ? `<span class="bme"><button type="button" class="bu" data-uid="${esc(user.uid)}" data-name="${esc(prof.name)}">${avatar(user.uid, prof.name)}<b>${esc(prof.name)}</b></button>${tag(user.uid)}<button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button><button type="button" class="bme-m">メッセージ${unreadN() ? `<span class="chbadge">${unreadN()}</span>` : ""}</button></span>` : `<span></span>`) + `<button type="button" class="bout">ログアウト</button>`
+  bar.innerHTML = user ? (admin ? `<span class="bme"><button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button><button type="button" class="bme-m">メッセージ${unreadN() ? `<span class="chbadge">${unreadN()}</span>` : ""}</button></span>` : hasName ? `<span class="bme"><button type="button" class="bu" data-uid="${esc(user.uid)}" data-name="${esc(prof.name)}">${avatar(user.uid, prof.name)}<b>${esc(prof.name)}</b></button>${tag(user.uid)}<button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button><button type="button" class="bme-m">メッセージ${unreadN() ? `<span class="chbadge">${unreadN()}</span>` : ""}</button></span>` : `<span></span>`) + `<button type="button" class="bout">ログアウト</button>`
     : `<span class="note">掲示板を見る・書き込むには、Googleでログインしてください。</span><button type="button" class="bin">Googleでログイン</button>`;
   nform.hidden = !user || admin || prof === null || (hasName && !editName);
   form.hidden = !user || !hasName || editName;
@@ -2561,7 +2561,7 @@ function getProf(uid) {
 const okIcon = v => typeof v === "string" && /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
 function avatar(uid, name, cls) {
   const p = profC[uid];
-  if (admins.has(uid) && !(p && okIcon(p.icon))) return "";  // 運営はアイコン未設定なら丸い頭文字を出さない（ロゴのバッジだけ）
+  if (admins.has(uid)) return "";  // 運営はアイコンを出さない（ロゴのバッジだけ）
   return p && okIcon(p.icon) ? `<i class="bav ${cls || ""}"><img src="${p.icon}" alt=""></i>` : `<i class="${cls || ""}">${esc(((p && p.name) || name || "?").slice(0, 1))}</i>`;
 }
 const pvEl = document.createElement("div"); pvEl.className = "bpv"; pvEl.hidden = true; document.body.appendChild(pvEl);
@@ -2596,14 +2596,15 @@ function pvPaint() {
   requestAnimationFrame(() => window.goldDots && window.goldDots());
   if (!pv) { pvEl.hidden = true; pvEl.innerHTML = ""; return; }
   const p = profC[pv.uid], me = user && pv.uid === user.uid, nm = (p && p.name) || pv.name || "名無し";
-  const big = p && okIcon(p.icon) ? `<i class="bbig"><img src="${p.icon}" alt=""></i>` : admins.has(pv.uid) ? "" : `<i class="bbig">${esc(nm.slice(0, 1))}</i>`;
+  const big = admins.has(pv.uid) ? "" : p && okIcon(p.icon) ? `<i class="bbig"><img src="${p.icon}" alt=""></i>` : `<i class="bbig">${esc(nm.slice(0, 1))}</i>`;
   let body;
   if (pv.edit) {
     const ic = pv.icon !== undefined ? pv.icon : (p && p.icon) || "";
-    body = `<form class="bpve"><div class="bpvh">${okIcon(ic) ? `<i class="bbig"><img src="${ic}" alt=""></i>` : `<i class="bbig">${esc(nm.slice(0, 1))}</i>`}
+    // 運営は表示がロゴで固定なので、アイコンと名前は編集しない（自己紹介だけ）
+    body = `<form class="bpve">${admins.has(pv.uid) ? "" : `<div class="bpvh">${okIcon(ic) ? `<i class="bbig"><img src="${ic}" alt=""></i>` : `<i class="bbig">${esc(nm.slice(0, 1))}</i>`}
       <div><label class="bsec" style="display:inline-grid;place-items:center;margin:0;color:var(--ink)">画像を選ぶ<input type="file" accept="image/*" hidden class="bpvf"></label>
       ${okIcon(ic) ? `<div><button type="button" class="bsec bpvrm" style="margin-top:6px">アイコンを消す</button></div>` : ""}</div></div>
-      <label>名前（20文字まで）</label><input type="text" class="bpvnm" maxlength="20" value="${esc((p && p.name) || (prof && prof.name) || (admin && me ? "運営" : ""))}">
+      <label>名前（20文字まで）</label><input type="text" class="bpvnm" maxlength="20" value="${esc((p && p.name) || (prof && prof.name) || (admin && me ? "運営" : ""))}">`}
       <label>自己紹介（160文字まで）</label><textarea class="bpvbi" maxlength="160" rows="4">${esc((p && p.bio) || "")}</textarea>
       <div class="note berr">${esc(pv.err || "")}</div>
       <div class="brow"><button type="submit" class="bpvbtn">保存</button><button type="button" class="bsec bpvcan">やめる</button></div></form>`;
@@ -2667,7 +2668,8 @@ pvEl.addEventListener("change", async e => {
 });
 pvEl.addEventListener("submit", async e => {
   e.preventDefault(); if (!pv || !user) return;
-  const nm = pvEl.querySelector(".bpvnm").value.trim().slice(0, 20), bi = pvEl.querySelector(".bpvbi").value.trim().slice(0, 160);
+  const nmEl = pvEl.querySelector(".bpvnm"), p0 = profC[pv.uid];
+  const nm = nmEl ? nmEl.value.trim().slice(0, 20) : ((p0 && p0.name) || "運営"), bi = pvEl.querySelector(".bpvbi").value.trim().slice(0, 160);
   if (!nm) { pv.err = "名前を入れてください"; pvPaint(); return; }
   try {
     const patch = { name: nm, bio: bi || null };
