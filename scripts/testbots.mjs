@@ -151,6 +151,10 @@ const SBODY = ["{n}、今日は出来高多めですね", "{n}の決算発表っ
   "{n}、寄り付きから動いてましたね", "{n}の掲示板はじめて書き込みます", "{n}、52週高値どのへんでしたっけ", "{n}、MACDがシグナルに近づいてる", "{n}の出来高、平均よりだいぶ少ない", "{n}、為替の影響どのくらいあるんでしょう",
   "同業の中で{n}がいちばん気になってる", "{n}の分足、今日はギザギザ", "{n}、指標がバラバラで読めない", "{n}、引けにかけて動いた"];
 const SREPLY = ["たしかに", "自分も見てました", "決算はたしか来月だったはず", "様子見してます", "出来高は増えてましたね", "週足で見ると落ち着いて見えます", "ニュース見ました", "参考になります", "わかります", "ですね〜", "配当月は公式サイトで確認しました", "自分はまだ見てるだけです"];
+// 全銘柄（site/stocks.json：日本株・米国株・ETFなど）。掲示板のIDに使える形のものだけ
+const ALL = JSON.parse(fsys.readFileSync(new URL("../site/stocks.json", import.meta.url), "utf8")).map(x => ({ code: x[0], name: String(x[1] || x[0]).slice(0, 30), mk: x[2] }))
+  .filter(x => /^([0-9][0-9A-Z]{3}|[A-Z][A-Z.]{0,5})$/.test(x.code));
+const stockOf = code => STOCKS.find(s => s.code === code) || ALL.find(s => s.code === code);
 const sayStock = s => R(SBODY).replace("{n}", s.name) + R(END);
 
 // ===== 自分（ME）=====
@@ -275,7 +279,7 @@ async function more() {
 
 async function clear() {
   const ME = await me();
-  for (const code of ["free", ...STOCKS.map(s => s.code)]) {
+  for (const code of (await list("boards")).map(b => b.id)) {
     const all = await list(`boards/${code}/posts`); let np = 0, nv = 0;
     for (const p of all) {
       const vs = await list(`boards/${code}/posts/${p.id}/votes`);
@@ -300,30 +304,52 @@ async function clear() {
   await flush(); console.log("フォロー", fs.size, "件・DM", nc, "件・プロフィール", NB, "人を削除");
 }
 
-// ずっと動かす：1〜3分ごとに、どこかの掲示板に1〜2件書く。5分ごとに自分の書き込み・DMを見て返事する
+// まだ書き込みが少ない銘柄の掲示板に、2〜3件ずつ入れる（1回 max 銘柄まで。Firestoreの無料枠を食いつぶさないよう少しずつ）
+// 順番：プライム → スタンダード → グロース → 米国株 → その他（ETFなど）
+async function backfill(max) {
+  const order = ["P", "S", "G", "U"], grp = k => { const i = order.indexOf(k); return i < 0 ? order.length : i; };
+  const cand = shuffle(ALL).sort((a, b) => grp(a.mk) - grp(b.mk));
+  let filled = 0, posts = 0;
+  for (let i = 0; i < cand.length && filled < max; i += 300) {
+    const chunk = cand.slice(i, i + 300), have = await getMany(chunk.map(s => "boards/" + s.code));
+    for (const s of chunk) {
+      if (filled >= max) break;
+      const c = have["boards/" + s.code]; if (c && c.n >= 2) continue;
+      posts += (await postBoard(s.code, thread(RI(2, 3), 48, () => sayStock(s), () => R(SREPLY) + R(RE)))).length; filled++;
+    }
+  }
+  console.log("書き込みの少ない銘柄", filled, "件に", posts, "件");
+  return filled;
+}
+
+// ずっと動かす：1〜3分ごとに、どこかの掲示板に1〜2件書く。10分ごとに自分の書き込み・DMを見て返事する
 // GitHub Actions の1回の実行は6時間までなので、LIVE_MIN 分（既定350分）で終わり、次の実行が引き継ぐ。Firestoreの読み取りは控えめにする
 async function live() {
   const ME = await me(), end = Date.now() + (+process.env.LIVE_MIN || 350) * 60e3, done = new Set();
-  const boards = ["free", "free", "free", ...STOCKS.map(s => s.code)];
-  const stockOf = code => STOCKS.find(s => s.code === code);
   let lastCheck = 0, np = 0, nr = 0;
   console.log("live 開始。自分:", ME.join(", "));
+  // 自分の登録銘柄（ここに書き込んだら返事が来るように見る）
+  const watch = new Set(); for (const m of ME) { const w = await get("watch/" + m); for (const x of (w && w.items) || []) if (x && x.code) watch.add(x.code); }
+  // Firestoreの読み取りの無料枠（5万回／日）に余裕を残すため、見るのは広場・主要銘柄・登録銘柄の先頭20件まで、10分ごと
+  const checkCodes = [...new Set(["free", ...STOCKS.map(s => s.code), ...[...watch].slice(0, 20)])];
+  await backfill(+process.env.BACKFILL || 500);
+  const pickBoard = () => { const x = Math.random(); return x < 0.3 ? "free" : x < 0.5 ? R(STOCKS).code : x < 0.6 && watch.size ? R([...watch]) : R(ALL).code; };
   while (Date.now() < end) {
     try {
       // 書く（夜中の1〜6時はゆっくり）
-      const code = R(boards), st = stockOf(code), cnt = await get("boards/" + code), n = cnt ? cnt.n || 0 : 0, i = RI(0, NB - 1);
+      const code = pickBoard(), st = code === "free" ? null : stockOf(code), cnt = await get("boards/" + code), n = cnt ? cnt.n || 0 : 0, i = RI(0, NB - 1);
       const it = n > 3 && P(0.35) ? { uid: BOT(i), name: NAMES[i], text: st ? R(SREPLY) + R(RE) : R(REPLY) + R(RE), r: RI(Math.max(1, n - 15), n) }
         : { uid: BOT(i), name: NAMES[i], text: st ? sayStock(st) : say() };
       np += (await postBoard(code, [it])).length;
       // 自分の書き込みとDMを見る
-      if (Date.now() - lastCheck > (process.env.TICK_MS ? 0 : 5 * 60e3)) {
+      if (Date.now() - lastCheck > (process.env.TICK_MS ? 0 : 10 * 60e3)) {
         lastCheck = Date.now();
-        for (const c of ["free", ...STOCKS.map(s => s.code)]) {
+        for (const c of checkCodes) {
           const mine = (await query("boards/" + c, "posts", F("uid", "IN", ME.slice(0, 30)), { limit: 30 })).filter(p => Date.now() - +p.ts < 2 * 86400e3 && !done.has(c + "/" + p.no));
           for (const p of mine) {
             done.add(c + "/" + p.no);
             if ((await query("boards/" + c, "posts", F("r", "EQUAL", p.no), { limit: 1 })).length) continue;  // もう返事がある
-            const s2 = stockOf(c), items = [];
+            const s2 = c === "free" ? null : stockOf(c), items = [];
             for (let k = RI(1, 3); k > 0; k--) { const j = RI(0, NB - 1); items.push({ uid: BOT(j), name: NAMES[j], text: s2 ? R(SREPLY) + R(RE) : R(REPLY) + R(RE), r: p.no }); }
             nr += (await postBoard(c, items)).length;
             for (const b of shuffle(BOTS).slice(0, RI(2, 10))) { const v = P(0.85) ? 1 : -1; put(`boards/${c}/posts/${p.id}/votes/${b}`, { v }); inc(`boards/${c}/posts/${p.id}`, v === 1 ? "up" : "down", 1); }
