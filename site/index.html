@@ -2377,7 +2377,7 @@ function qbox(no, cls) {
 }
 function paint() {
   const hasName = !!(prof && prof.name) || admin;
-  bar.innerHTML = user ? (admin ? `<span class="bme">${tag(user.uid)}</span>` : hasName ? `<span class="bme"><button type="button" class="bu" data-uid="${esc(user.uid)}" data-name="${esc(prof.name)}">${avatar(user.uid, prof.name)}<b>${esc(prof.name)}</b></button>${tag(user.uid)}<button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button></span>` : `<span></span>`) + `<button type="button" class="bout">ログアウト</button>`
+  bar.innerHTML = user ? (admin ? `<span class="bme"><button type="button" class="bu" data-uid="${esc(user.uid)}" data-name="運営">${avatar(user.uid, "運")}${tag(user.uid)}</button><button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button></span>` : hasName ? `<span class="bme"><button type="button" class="bu" data-uid="${esc(user.uid)}" data-name="${esc(prof.name)}">${avatar(user.uid, prof.name)}<b>${esc(prof.name)}</b></button>${tag(user.uid)}<button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button></span>` : `<span></span>`) + `<button type="button" class="bout">ログアウト</button>`
     : `<span class="note">掲示板を見る・書き込むには、Googleでログインしてください。</span><button type="button" class="bin">Googleでログイン</button>`;
   nform.hidden = !user || admin || prof === null || (hasName && !editName);
   form.hidden = !user || !hasName || editName;
@@ -2388,12 +2388,12 @@ function paint() {
   ta.placeholder = reply ? "返信を書く（500文字まで）" : "この銘柄について書き込む（500文字まで）";
   const bl = blocked();
   const vis = posts === null ? null : posts.filter(p => !bl.has(p.uid));
-  if (user) { getProf(user.uid); for (const x of vis || []) if (x.uid && !admins.has(x.uid)) getProf(x.uid); }
+  if (user) { getProf(user.uid); for (const x of vis || []) if (x.uid) getProf(x.uid); }
   const byNo = {}; for (const x of vis || []) if (x.no) byNo[x.no] = x;
   const rootOf = x => { let c = x, g = 0; while (c.r && byNo[c.r] && g++ < 50) c = byNo[c.r]; return c; };
   const kids = {}, roots = [];
   for (const x of vis || []) { const r = x.r ? rootOf(x) : x; if (r !== x) (kids[r.no] = kids[r.no] || []).push(x); else roots.push(x); }
-  const card = (p, sub, rootNo) => `<div class="${sub ? "bpost bsub" : "bpost"}" id="bp${p.no || ""}"><div class="bh">${p.no ? `<span class="bno">${p.no}</span>` : ""}${admins.has(p.uid) ? "" : `<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="${esc(p.name || "")}">${avatar(p.uid, p.name)}<b>${esc(p.name || "名無し")}</b></button>`}${tag(p.uid)}<span class="note bts">${when(p.ts)}</span>${admin ? (delAsk === p.id ? `<button type="button" class="badel on" data-id="${esc(p.id)}">本当に削除</button>` : `<button type="button" class="badel" data-id="${esc(p.id)}">削除</button>`) : ""}${user && p.uid !== user.uid ? (done.has(p.id) ? `<span class="note">通報しました</span>` : `<button type="button" class="brep" data-id="${esc(p.id)}">通報</button>`) + `<button type="button" class="bblock" data-uid="${esc(p.uid)}" data-name="${esc(p.name)}">ブロック</button>` : ""}</div>${p.r && (!sub || p.r !== rootNo) ? `<a class="brl" data-jump="${p.r}">&gt;&gt;${p.r}</a>` : ""}<div class="bt">${esc(p.text)}</div>${p.q ? qbox(p.q) : ""}${user && p.no ? `<div class="bfoot">${voteBtns(p)}<span class="bsp"></span>${prof && prof.name ? `<button type="button" class="breply" data-no="${p.no}">返信</button><button type="button" class="bquote" data-no="${p.no}">引用する</button>` : ""}</div>` : ""}${rep === p.id ? `<div class="brr"><span class="note">通報の理由：</span>${REASONS.map((r, i) => `<button type="button" class="brs" data-id="${esc(p.id)}" data-r="${i}">${r}</button>`).join("")}<button type="button" class="brx">やめる</button></div>` : ""}</div>`;
+  const card = (p, sub, rootNo) => `<div class="${sub ? "bpost bsub" : "bpost"}" id="bp${p.no || ""}"><div class="bh">${p.no ? `<span class="bno">${p.no}</span>` : ""}${admins.has(p.uid) ? `<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="運営">${avatar(p.uid, "運")}${tag(p.uid)}</button>` : `<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="${esc(p.name || "")}">${avatar(p.uid, p.name)}<b>${esc(p.name || "名無し")}</b></button>${tag(p.uid)}`}<span class="note bts">${when(p.ts)}</span>${admin ? (delAsk === p.id ? `<button type="button" class="badel on" data-id="${esc(p.id)}">本当に削除</button>` : `<button type="button" class="badel" data-id="${esc(p.id)}">削除</button>`) : ""}${user && p.uid !== user.uid ? (done.has(p.id) ? `<span class="note">通報しました</span>` : `<button type="button" class="brep" data-id="${esc(p.id)}">通報</button>`) + `<button type="button" class="bblock" data-uid="${esc(p.uid)}" data-name="${esc(p.name)}">ブロック</button>` : ""}</div>${p.r && (!sub || p.r !== rootNo) ? `<a class="brl" data-jump="${p.r}">&gt;&gt;${p.r}</a>` : ""}<div class="bt">${esc(p.text)}</div>${p.q ? qbox(p.q) : ""}${user && p.no ? `<div class="bfoot">${voteBtns(p)}<span class="bsp"></span>${prof && prof.name ? `<button type="button" class="breply" data-no="${p.no}">返信</button><button type="button" class="bquote" data-no="${p.no}">引用する</button>` : ""}</div>` : ""}${rep === p.id ? `<div class="brr"><span class="note">通報の理由：</span>${REASONS.map((r, i) => `<button type="button" class="brs" data-id="${esc(p.id)}" data-r="${i}">${r}</button>`).join("")}<button type="button" class="brx">やめる</button></div>` : ""}</div>`;
   if (!user) { list.innerHTML = ""; blk.innerHTML = ""; return; }
   list.innerHTML = vis === null ? `<p class="note">読み込み中…</p>` : roots.length ? roots.map(p => `<div class="bthread">${card(p, false)}${kids[p.no] ? `<div class="btree">${kids[p.no].slice().sort((a, b) => a.no - b.no).map(x => card(x, true, p.no)).join("")}</div>` : ""}</div>`).join("") : `<p class="note">まだ書き込みはありません。</p>`;
   const bn = (prof && prof.bnames) || {};
@@ -2524,7 +2524,7 @@ function pvPaint() {
     body = `<form class="bpve"><div class="bpvh">${okIcon(ic) ? `<i class="bbig"><img src="${ic}" alt=""></i>` : `<i class="bbig">${esc(nm.slice(0, 1))}</i>`}
       <div><label class="bsec" style="display:inline-grid;place-items:center;margin:0;color:var(--ink)">画像を選ぶ<input type="file" accept="image/*" hidden class="bpvf"></label>
       ${okIcon(ic) ? `<div><button type="button" class="bsec bpvrm" style="margin-top:6px">アイコンを消す</button></div>` : ""}</div></div>
-      <label>名前（20文字まで）</label><input type="text" class="bpvnm" maxlength="20" value="${esc((p && p.name) || (prof && prof.name) || "")}">
+      <label>名前（20文字まで）</label><input type="text" class="bpvnm" maxlength="20" value="${esc((p && p.name) || (prof && prof.name) || (admin && me ? "運営" : ""))}">
       <label>自己紹介（160文字まで）</label><textarea class="bpvbi" maxlength="160" rows="4">${esc((p && p.bio) || "")}</textarea>
       <div class="note berr">${esc(pv.err || "")}</div>
       <div class="brow"><button type="submit" class="bpvbtn">保存</button><button type="button" class="bsec bpvcan">やめる</button></div></form>`;
@@ -2593,7 +2593,7 @@ pvEl.addEventListener("submit", async e => {
     const patch = { name: nm, bio: bi || null };
     if (pv.icon !== undefined) patch.icon = pv.icon || null;
     await saveProfile(patch);
-    if (!prof || prof.name !== nm) await saveProf({ name: nm });
+    if (!admin && (!prof || prof.name !== nm)) await saveProf({ name: nm });
     pv.edit = false; pv.err = ""; pvPaint(); paint();
   } catch (x) { pv.err = "保存できませんでした（" + (x.code || x.message) + "）"; pvPaint(); }
 });
@@ -2629,7 +2629,7 @@ el.addEventListener("click", async e => {
     else if (t.closest(".bcopy")) { try { await navigator.clipboard.writeText(user.uid); t.textContent = "コピーしました"; } catch (x) { } }
     else if (t.closest(".bvote")) { const b = t.closest(".bvote"); if (b.disabled) return; b.disabled = true; await vote(b.dataset.id, +b.dataset.v); }
     else if (t.closest(".bu")) { const b = t.closest(".bu"); await pvOpen(b.dataset.uid, b.dataset.name); }
-    else if (t.closest(".bme-p")) { await pvOpen(user.uid, prof && prof.name); }
+    else if (t.closest(".bme-p")) { await pvOpen(user.uid, admin ? "運営" : prof && prof.name); }
     else if (t.closest(".bren")) { editName = true; nin.value = prof.name || ""; paint(); nin.focus(); }
     else if (t.closest(".bblock")) {
       const b = t.closest(".bblock"), bl = blocked(); bl.add(b.dataset.uid);
