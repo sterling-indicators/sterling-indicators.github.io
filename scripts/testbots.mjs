@@ -322,7 +322,7 @@ async function backfill(max) {
   return filled;
 }
 
-// ずっと動かす：1〜3分ごとに、どこかの掲示板に1〜2件書く。5分ごとに自分の書き込み・DMを見て返事する
+// ずっと動かす：1〜3分ごとに、どこかの掲示板に1〜2件書く。10分ごとに自分の書き込み・DMを見て返事する
 // GitHub Actions の1回の実行は6時間までなので、LIVE_MIN 分（既定350分）で終わり、次の実行が引き継ぐ。Firestoreの読み取りは控えめにする
 async function live() {
   const ME = await me(), end = Date.now() + (+process.env.LIVE_MIN || 350) * 60e3, done = new Set();
@@ -330,7 +330,8 @@ async function live() {
   console.log("live 開始。自分:", ME.join(", "));
   // 自分の登録銘柄（ここに書き込んだら返事が来るように見る）
   const watch = new Set(); for (const m of ME) { const w = await get("watch/" + m); for (const x of (w && w.items) || []) if (x && x.code) watch.add(x.code); }
-  const checkCodes = [...new Set(["free", ...STOCKS.map(s => s.code), ...[...watch].slice(0, 100)])];
+  // Firestoreの読み取りの無料枠（5万回／日）に余裕を残すため、見るのは広場・主要銘柄・登録銘柄の先頭20件まで、10分ごと
+  const checkCodes = [...new Set(["free", ...STOCKS.map(s => s.code), ...[...watch].slice(0, 20)])];
   await backfill(+process.env.BACKFILL || 500);
   const pickBoard = () => { const x = Math.random(); return x < 0.3 ? "free" : x < 0.5 ? R(STOCKS).code : x < 0.6 && watch.size ? R([...watch]) : R(ALL).code; };
   while (Date.now() < end) {
@@ -341,7 +342,7 @@ async function live() {
         : { uid: BOT(i), name: NAMES[i], text: st ? sayStock(st) : say() };
       np += (await postBoard(code, [it])).length;
       // 自分の書き込みとDMを見る
-      if (Date.now() - lastCheck > (process.env.TICK_MS ? 0 : 5 * 60e3)) {
+      if (Date.now() - lastCheck > (process.env.TICK_MS ? 0 : 10 * 60e3)) {
         lastCheck = Date.now();
         for (const c of checkCodes) {
           const mine = (await query("boards/" + c, "posts", F("uid", "IN", ME.slice(0, 30)), { limit: 30 })).filter(p => Date.now() - +p.ts < 2 * 86400e3 && !done.has(c + "/" + p.no));
