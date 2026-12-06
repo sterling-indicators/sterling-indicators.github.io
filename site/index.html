@@ -88,6 +88,13 @@ html[lang=en] .rt{margin-left:.35em}
  box-shadow:0 0 0 1px rgba(20,26,44,.9),0 0 10px rgba(210,225,255,.45);font-family:"ITC Fenice","Didot","Bodoni 72","Bodoni Moda",serif;font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1.6}
 .badmt::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-20deg);animation:badsh 3.6s ease-in-out infinite}
 @keyframes badsh{0%,60%{left:-60%}100%{left:130%}}
+/* 運営バッジは左上のロゴと同じ見た目（書体・メタリック・金のiの点） */
+.badmt{display:inline-block;padding:.05em 0 .15em;border:0;border-radius:0;box-shadow:none;overflow:visible;font-family:"Cormorant Garamond","Didot","Bodoni 72",serif;font-size:15px;font-weight:700;letter-spacing:.01em;line-height:1.1;white-space:nowrap;
+ background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 120% 0/250% 100% no-repeat,linear-gradient(180deg,#ffffff 0%,#eef1f4 30%,#d3d9df 52%,#5d6670 56%,#9aa3ad 64%,#e9edf1 82%,#ffffff 90%,#b8c0c9 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7));animation:t16shine 7s ease-in-out infinite}
+.badmt::after{display:none}
+.badmt .gi{--cut:.3em;background:linear-gradient(180deg,#fff6d0 0%,#f3cf6a 35%,#c8952f 70%,#f7dc84 100%) 0 0/100% var(--cut) no-repeat,linear-gradient(180deg,#ffffff 0%,#eef1f4 30%,#d3d9df 52%,#5d6670 56%,#9aa3ad 64%,#e9edf1 82%,#ffffff 90%,#b8c0c9 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+@media (prefers-reduced-motion:reduce){.badmt{animation:none}}
 @media (prefers-reduced-motion:reduce){.badmt::after{animation:none;display:none}}.brr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.brr button,.bh .brep{min-height:0;padding:3px 10px;font-size:12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.bh .brep{color:#e5484d;border-color:rgba(229,72,77,.5);margin-left:0}.bh .badel{min-height:0;padding:3px 10px;font-size:12px;border-radius:999px;border:1px solid #e5484d;background:none;color:#e5484d;cursor:pointer}.bh .badel.on{background:#e5484d;color:#fff;font-weight:700}.bblk .brow{margin:6px 0}
 .bform textarea{width:100%;box-sizing:border-box;min-height:80px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;resize:vertical}
 .brow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px}
@@ -115,6 +122,7 @@ html[lang=en] .rt{margin-left:.35em}
   const sky = document.getElementById("sky"), cv = sky.querySelector("canvas"), cx = cv.getContext("2d");
   let seed = 16; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   function paint() {
+  requestAnimationFrame(() => window.goldDots && window.goldDots());
     const w = innerWidth, h = innerHeight, d = Math.min(devicePixelRatio || 1, 2);
     cv.width = w * d; cv.height = h * d; cx.setTransform(d, 0, 0, d, 0, 0); seed = 16;
     // 天の川（斜めの淡い帯）
@@ -1864,7 +1872,7 @@ async function saveItems(items) {
 }
 // ロゴの i の点の位置を測って、金色にする範囲を決める（フォントが端末ごとに違うため）
 function goldDots() {
-  for (const g of document.querySelectorAll(".top h1 .gi")) {
+  for (const g of document.querySelectorAll(".top h1 .gi,.badmt .gi")) {
     const m = document.createElement("span"); m.style.cssText = "display:inline-block;width:0;height:0"; g.appendChild(m);
     const x = document.createElement("span"); x.style.cssText = "display:inline-block;width:0;height:1ex;vertical-align:baseline"; g.appendChild(x);
     const top = g.getBoundingClientRect().top, base = m.getBoundingClientRect().bottom, ex = x.getBoundingClientRect().height, em = parseFloat(getComputedStyle(g).fontSize) || 16;
@@ -1880,6 +1888,7 @@ function fitNames() {
   }
 }
 addEventListener("resize", fitNames); if (document.fonts) document.fonts.ready.then(fitNames);
+window.goldDots = goldDots;
 goldDots(); if (document.fonts) document.fonts.ready.then(goldDots); addEventListener("resize", goldDots);
 // アカウントに保存された一覧で置き換える（クラウド→端末。クラウドへは書き戻さない）
 // 旧URLの転送ページから、端末に保存していた登録銘柄・設定を引き継ぐ（#import=…）。この端末にまだ何も無いときだけ
@@ -2344,7 +2353,7 @@ const el = document.getElementById("board");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ADMIN_TAG = "運営";
 let admins = new Set();
-const tag = uid => admins.has(uid) ? `<b class="badmt">${ADMIN_TAG}</b>` : `<span class="note">#${esc(String(uid || "").slice(0, 4))}</span>`;
+const tag = uid => admins.has(uid) ? `<b class="badmt" title="${ADMIN_TAG}" aria-label="${ADMIN_TAG}" data-notr>Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators</b>` : `<span class="note">#${esc(String(uid || "").slice(0, 4))}</span>`;
 let fb = null, cur = null, unsub = null, posts = [], user = null, prof = null, err = "", busy = false, last = 0, editName = false, rep = null, done = new Set(), admin = false, delAsk = null, quote = null, reply = null, openR = new Set(), qcache = {};
 const REASONS = ["誹謗中傷", "個人情報", "根拠のない噂・なりすまし", "宣伝・スパム", "その他"];
 Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Googleでログイン": "Sign in with Google", "ログアウト": "Sign out", "投稿": "Post",
@@ -2515,6 +2524,7 @@ async function pvList(kind) {
   pvPaint();
 }
 function pvPaint() {
+  requestAnimationFrame(() => window.goldDots && window.goldDots());
   if (!pv) { pvEl.hidden = true; pvEl.innerHTML = ""; return; }
   const p = profC[pv.uid], me = user && pv.uid === user.uid, nm = (p && p.name) || pv.name || "名無し";
   const big = p && okIcon(p.icon) ? `<i class="bbig"><img src="${p.icon}" alt=""></i>` : `<i class="bbig">${esc(nm.slice(0, 1))}</i>`;
