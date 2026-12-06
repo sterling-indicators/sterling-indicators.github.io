@@ -2011,7 +2011,7 @@ document.addEventListener("pointermove", ev => {
   // 指を動かした方向に一覧もスクロールさせる（上へ動かすとほかの銘柄が下へ流れる）。少ない指の動きで遠くまで運べる
   const step = ev.clientY - LP.cy;
   LP.cy = ev.clientY;
-  if (step) { if (LP.sc) LP.sc.scrollTop += step * 1.5; else scrollBy(0, step * 1.5); }
+  if (step) { if (LP.sc) LP.sc.scrollTop += step * 0.5; else scrollBy(0, step * 0.5); }
   lpMove();
 }, { passive: false });
 // 並び替え中の位置計算。スクロールした分も足す（端に近づくと一覧が自動でスクロールする）
@@ -2038,7 +2038,7 @@ function lpAuto() {
   else if (y > r.bottom - Z) v = Math.min(1, (y - (r.bottom - Z)) / Z);
   if (v) {
     const before = lpScroll();
-    if (LP.sc) LP.sc.scrollTop += v * 14; else scrollBy(0, v * 14);
+    if (LP.sc) LP.sc.scrollTop += v * 8; else scrollBy(0, v * 8);
     if (lpScroll() !== before) lpMove();
   }
   LP.raf = requestAnimationFrame(lpAuto);
