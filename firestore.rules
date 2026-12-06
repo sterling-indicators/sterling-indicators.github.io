@@ -108,6 +108,52 @@ service cloud.firestore {
       allow delete: if request.auth != null && resource.data.from == request.auth.uid;
       allow update: if false;
     }
+    // チャット。ID は「小さいuid_大きいuid」。読めるのは2人だけ。送れるのはお互いにフォローしているときだけ
+    function fpath(a, b) { return /databases/$(database)/documents/follows/$(a + '_' + b); }
+    function mutual(a, b) { return exists(fpath(a, b)) && exists(fpath(b, a)); }
+    function inChat(cid) { return request.auth != null && request.auth.uid in cid.split('_'); }
+    function peerOf(cid) { return cid.split('_')[0] == request.auth.uid ? cid.split('_')[1] : cid.split('_')[0]; }
+    match /chats/{cid} {
+      allow get: if inChat(cid);
+      allow list: if request.auth != null && request.auth.uid in resource.data.members;
+      allow create: if inChat(cid)
+        && request.resource.data.keys().hasOnly(['members', 'last', 'lastTs', 'lastBy', 'seen'])
+        && request.resource.data.members is list && request.resource.data.members.size() == 2
+        && cid == request.resource.data.members[0] + '_' + request.resource.data.members[1]
+        && request.resource.data.members[0] < request.resource.data.members[1]
+        && request.resource.data.last is string && request.resource.data.last.size() <= 60
+        && request.resource.data.lastTs == request.time
+        && request.resource.data.lastBy == request.auth.uid
+        && request.resource.data.seen is map && request.resource.data.seen.keys().hasOnly([request.auth.uid])
+        && mutual(request.auth.uid, peerOf(cid));
+      // 既読（自分の分だけ）か、自分が送ったときの最後の一言
+      allow update: if inChat(cid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['last', 'lastTs', 'lastBy', 'seen'])
+        && request.resource.data.seen is map
+        && request.resource.data.seen.diff(resource.data.seen).affectedKeys().hasOnly([request.auth.uid])
+        && (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seen'])
+          || (request.resource.data.last is string && request.resource.data.last.size() <= 60
+            && request.resource.data.lastTs == request.time
+            && request.resource.data.lastBy == request.auth.uid
+            && mutual(request.auth.uid, peerOf(cid))));
+      allow delete: if false;
+    }
+    // チャットのメッセージ。文章（1000文字まで）と写真（縮小したJPEG）。直せない。消せるのは送った本人だけ
+    match /chats/{cid}/msgs/{id} {
+      allow read: if inChat(cid);
+      allow create: if inChat(cid)
+        && request.resource.data.keys().hasOnly(['uid', 'text', 'img', 'ts'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.ts == request.time
+        && (!('text' in request.resource.data) || (request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000))
+        && (!('img' in request.resource.data) || (request.resource.data.img is string && request.resource.data.img.size() <= 460000
+            && request.resource.data.img.matches('^data:image/(jpeg|webp);base64,[A-Za-z0-9+/=]+$')))
+        && ('text' in request.resource.data || 'img' in request.resource.data)
+        && existsAfter(/databases/$(database)/documents/chats/$(cid))
+        && mutual(request.auth.uid, peerOf(cid));
+      allow update: if false;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
     // ニックネームとブロック一覧。本人だけが読み書きできる
     match /users/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
