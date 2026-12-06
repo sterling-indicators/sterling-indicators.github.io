@@ -5,7 +5,7 @@
  - 米国株: S&P 500 構成銘柄（Wikipedia）と主要ETF。日本語名は Wikidata から
 Rows: [code, name, P|S|G|T|E|R|H|F|U, sector].
 名証単独の銘柄は株価データ（Yahoo Finance）が無いので入れていない。"""
-import io, json, os, re, urllib.parse, urllib.request
+import io, json, os, re, sys, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "https://www.jpx.co.jp/markets/statistics-equities/misc/01.html"
@@ -178,6 +178,64 @@ def us():
     for t, n in US_EXTRA:
         if t not in have:
             out.append([t, n, "U", "ETF" if "ETF" in n or t in ("GLD", "SLV", "TQQQ", "SPY", "XLK", "XLF", "XLE") else ""])
+    try:
+        more = us_more({x[0] for x in out}, ja)
+        print("US beyond S&P 500:", len(more))
+        out += more
+    except Exception as e:
+        print("US full list failed (S&P 500 only):", e)
+    return out
+
+
+# 米国の全上場銘柄（Nasdaq Trader の公式シンボル一覧）から、S&P 500 以外の大きめの銘柄とよく売買されるETFを足す。
+# サイトの容量（GitHub Pages は 1GB まで）に収めるため、これらは 1分足・5分足を持たない軽い銘柄にする（5列目が 1）。
+US_MIN_CAP = 3e9      # 時価総額 30億ドル以上の株
+US_MIN_ETF_TV = 3e7   # 1日の売買代金 3000万ドル以上のETF
+BAD = re.compile(r"warrant|\bright|\bunits?\b|preferred|depositary shares? representing|% notes|notes due|debentures|acquisition corp", re.I)
+
+
+def us_more(have, ja):
+    syms = {}
+    for url, col in (("https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt", "Symbol"),
+                     ("https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt", "ACT Symbol")):
+        lines = get(url).splitlines()
+        head = lines[0].split("|"); i_s, i_n, i_t = head.index(col), head.index("Security Name"), head.index("Test Issue")
+        i_e = head.index("ETF")
+        for ln in lines[1:]:
+            v = ln.split("|")
+            if len(v) < len(head) or v[i_t] != "N":
+                continue
+            t = v[i_s].strip().upper()
+            if not re.fullmatch(r"[A-Z]{1,5}(\.[A-Z])?", t) or t in have or BAD.search(v[i_n]):
+                continue
+            syms[t] = (v[i_n].strip(), v[i_e] == "Y")
+    print("US listed candidates:", len(syms))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from live import session
+    op, crumb = session()
+    out = []; ts = sorted(syms)
+    for i in range(0, len(ts), 150):
+        part = ts[i:i + 150]
+        q = ",".join(t.replace(".", "-") for t in part)
+        url = (f"https://query1.finance.yahoo.com/v7/finance/quote?fields=marketCap,averageDailyVolume3Month,regularMarketPrice,quoteType,shortName,longName"
+               f"&symbols={q}&crumb={urllib.parse.quote(crumb)}")
+        for attempt in range(3):
+            try:
+                res = json.load(op.open(url, timeout=30))["quoteResponse"]["result"]
+                break
+            except Exception as e:
+                print("  quote retry", i, e); res = []; import time; time.sleep(3 * (attempt + 1))
+        for x in res:
+            t = x["symbol"].replace("-", "."); nm, etf = syms.get(t, ("", False))
+            cap = x.get("marketCap") or 0
+            tv = (x.get("averageDailyVolume3Month") or 0) * (x.get("regularMarketPrice") or 0)
+            qt = x.get("quoteType")
+            if qt == "ETF" or etf:
+                if tv >= US_MIN_ETF_TV:
+                    out.append([t, x.get("longName") or x.get("shortName") or nm, "U", "ETF", 1])
+            elif qt == "EQUITY" and cap >= US_MIN_CAP:
+                out.append([t, ja.get(t) or x.get("longName") or x.get("shortName") or nm, "U", "", 1])
+        import time; time.sleep(0.4)
     return out
 
 

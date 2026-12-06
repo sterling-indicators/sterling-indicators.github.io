@@ -14,6 +14,7 @@ JST = 9 * 3600
 lock = threading.Lock()
 pause = [0.0]
 NAMES = {}
+LITE = set()
 
 
 def r2(x):
@@ -106,7 +107,9 @@ def market_caps(codes):
 
 
 def main():
-    codes = [x[0] for x in json.load(open(os.path.join(ROOT, "site", "stocks.json"), encoding="utf-8"))]
+    rows = json.load(open(os.path.join(ROOT, "site", "stocks.json"), encoding="utf-8"))
+    codes = [x[0] for x in rows]
+    LITE.update(x[0] for x in rows if len(x) > 4 and x[4])
     if len(sys.argv) > 1:
         codes = codes[: int(sys.argv[1])]
     os.makedirs(DIR, exist_ok=True)
@@ -131,6 +134,8 @@ def main():
     def job(code):
         o = {}
         for iv, rg in SETS:
+            if code in LITE and iv in ("1m", "5m"):
+                continue  # 軽い銘柄（米国の追加分）は 1分足・5分足を持たない
             o[iv] = fetch(code, iv, rg) or []
             if iv == "1d" and not o[iv]:
                 miss.append(code); return
