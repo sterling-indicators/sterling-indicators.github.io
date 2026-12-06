@@ -208,6 +208,11 @@ html[lang=en] .rt{margin-left:.35em}
 <section id="board" class="board" hidden></section>
 <footer class="foot"><p>Sterling Indicators は、テクニカル指標で売買シグナルを表示する無料のアプリです。Googleでログインすると、掲示板への書き込み、登録銘柄と設定の同期、通知が使えます。</p><p><a href="privacy.html">プライバシーポリシー</a></p></footer>
 </div>
+<nav class="tabbar" aria-label="メニュー">
+  <a href="#free" class="tab" id="tabfree"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4.5"/></svg><span>広場</span></a>
+  <a href="#" class="tab" id="tabhome"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>検索</span></a>
+  <button type="button" class="tab" id="tabmsg"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>メッセージ</span><b class="chbadge" hidden></b></button>
+</nav>
 <style>
 .card{position:relative;display:block;width:100%;text-align:left;background:var(--card);border-bottom:1px solid var(--line);padding:9px 12px 8px 16px;margin:0;cursor:pointer;text-decoration:none;color:inherit}
 .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--nt)}
@@ -393,6 +398,11 @@ body{background:transparent}
 .ivb{background:#2a3456}.ivg button{background:#151c33}
 .bh i{background:#28304d}
 .top{border-bottom-color:rgba(220,228,245,.85)}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;width:min(440px,calc(100% - 24px));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px;border-radius:999px;background:rgba(22,26,40,.86);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border:0;border-radius:999px;background:none;color:#c9ced8;text-decoration:none;font:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.tab.on{background:rgba(0,0,0,.55);color:#3ecfb2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.tab .chbadge{position:absolute;top:4px;left:calc(50% + 8px);margin:0}.tab .chbadge[hidden]{display:none}
+.wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .foot{margin:40px 0 24px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:12px;line-height:1.7}.foot p{margin:0 0 6px}.foot a{color:var(--mute)}
 .top h1{position:relative;padding:.08em 0 .22em;margin-bottom:-.3em}
 .top h1{animation:t16shine 7s ease-in-out infinite}@keyframes t16shine{0%,70%{background-position:120% 0,0 0}100%{background-position:-20% 0,0 0}}@media (prefers-reduced-motion:reduce){.top h1{animation:none}}
@@ -454,7 +464,7 @@ body{background:transparent}
 .main .back{visibility:hidden}
 .main .fig{height:460px}
 .main .fig2{height:140px}
-.scrbs{display:inline-flex;gap:8px}.narrow{max-width:720px;margin:0 auto}.narrow.scrw{max-width:960px}
+.narrow{max-width:720px;margin:0 auto}.narrow.scrw{max-width:960px}
 }
 </style>
 <script>
@@ -1183,14 +1193,14 @@ function listView() {
   const form = `<form class="add" id="addf"><span class="qw"><input id="q" placeholder="銘柄名・コード" aria-label="追加する銘柄" autocomplete="off" enterkeyhint="done"><button type="button" id="qx" class="qx" aria-label="入力を消す" hidden>×</button><button type="button" id="qmkb" class="qmkb${qmkAll() ? "" : " on"}" aria-label="検索対象市場" title="検索対象市場"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></button></span><button>追加</button></form>`;
   const formW = `<div class="addw">${form}<div class="sug" id="sug">${sugHTML()}</div>${S.qmkOpen ? qmkPanel() : ""}</div>`;
   if (!S.loaded) return formW + `<div class="msg" id="msg"></div><div class="empty"><h2>読み込み中…</h2></div>`;
-  if (!items.length) return formW + `<div class="bar"><span class="scrbs"><a class="scrb" href="#screen">条件検索</a><a class="scrb" href="#free">広場</a></span><span></span></div><div class="msg" id="msg"></div><div class="empty"><h2>まず銘柄を追加しよう</h2>
+  if (!items.length) return formW + `<div class="bar"><a class="scrb" href="#screen">条件検索</a><span></span></div><div class="msg" id="msg"></div><div class="empty"><h2>まず銘柄を追加しよう</h2>
     <div>登録した銘柄ごとに、テクニカル指標を「買い・売り・中立」で判定して、ランプで並べるで。</div>
     <div class="demo" aria-hidden="true">${"bnbnbnnbnsnbnnsbbnb".split("").map(k => `<i style="background:var(${k === "b" ? "--up" : k === "s" ? "--dn" : "--nt"})"></i>`).join("")}</div>
     <div class="note">↑ ランプの見本（左から 移動平均線 … 52週高値・安値）</div>
     <ol><li>上の欄に「8058」や「三菱商事」と入れて追加</li><li>株価は平日の取引時間中と引け後に自動で更新されます</li><li>カードをタップすると、チャートや判定の中身が見られる</li></ol>
     <div class="legend"><span class="b">買い</span><span class="s">売り</span><span>中立</span></div></div>` + foot();
   const ref = `<div class="ref">${updArea("all", "更新", "16指標アプリを更新して")}<span class="note">${progInfo() ? "" : statusNote()}</span></div>${progHTML()}<div class="msg" id="msg"></div>`;
-  return ref + formW + `<div class="bar"><span class="scrbs"><a class="scrb" href="#screen">条件検索</a><a class="scrb" href="#free">広場</a></span><div class="seg">${[["add", "登録順"], ["score", "スコア順"], ["sector", "業種別"]].map(([k, l]) => `<button data-sort="${k}"${S.sort === k ? ' class="on" aria-pressed="true"' : ""}>${l}</button>`).join("")}</div></div>`
+  return ref + formW + `<div class="bar"><a class="scrb" href="#screen">条件検索</a><div class="seg">${[["add", "登録順"], ["score", "スコア順"], ["sector", "業種別"]].map(([k, l]) => `<button data-sort="${k}"${S.sort === k ? ' class="on" aria-pressed="true"' : ""}>${l}</button>`).join("")}</div></div>`
     + `<div class="rows"><div class="lh"><span>銘柄名</span><span>現在値</span><span>前日比</span></div>` + bodyRows(items) + `</div>` + `<div class="legend"><span class="b">買い</span><span class="s">売り</span><span>中立</span></div>` + foot();
 }
 const foot = () => "";
@@ -1868,7 +1878,7 @@ function render() {
   const wide = WIDE.matches;
   // 横長の画面では一覧だけの画面を出さず、先頭の銘柄を右側に開く
   if (wide && !h && S.loaded && S.items.length) { const f = S.items[0]; h = "s" + (f.code || f.id); history.replaceState(null, "", "#" + h); S.lastH = h; }
-  if (h === "free") { const fv = `<a class="back" href="#">← 一覧へ</a><h2 class="scr-h">広場</h2><p class="note frnote">銘柄に関係なく、なんでも自由に書き込めます。</p><div id="boardslot" data-code="free"></div>`; v.innerHTML = wide ? `<div class="narrow">${fv}</div>` : fv; }
+  if (h === "free") { const fv = `<h2 class="scr-h">広場</h2><p class="note frnote">銘柄に関係なく、なんでも自由に書き込めます。</p><div id="boardslot" data-code="free"></div>`; v.innerHTML = wide ? `<div class="narrow">${fv}</div>` : fv; }
   else if (h === "screen") { v.innerHTML = wide ? `<div class="narrow scrw">${screenView()}</div>` : screenView(); }
   else if (h.startsWith("s") && h.length > 1) {
     if (S.paneCode !== h) { S.pane = 0; S.paneCode = h; }
@@ -1883,6 +1893,7 @@ function render() {
   }
   else { v.innerHTML = wide ? `<div class="narrow">${listView()}</div>` : listView(); if ($("#q")) { $("#q").value = qv; if ($("#qx")) $("#qx").hidden = !qv; if (focusQ) $("#q").focus(); } }
   if (bd) { const sl = $("#boardslot"); if (sl) { sl.appendChild(bd); bd.hidden = false; window.T16Board && window.T16Board(sl.dataset.code); } else bd.hidden = true; }
+  const tf = $("#tabfree"), th = $("#tabhome"); if (tf) { tf.classList.toggle("on", h === "free"); th.classList.toggle("on", h !== "free"); if (h === "free") tf.setAttribute("aria-current", "page"); else tf.removeAttribute("aria-current"); }
   paintLed(); fitNames();
 }
 
@@ -2437,7 +2448,7 @@ Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Goog
   "送信": "Send", "送信を取り消す": "Unsend", "写真": "Photo", "📷 写真": "📷 Photo", "写真が大きすぎます": "The photo is too large", "写真を読み込めませんでした": "Couldn't read the photo",
   "送れませんでした。お互いにフォローしているか確かめてください。": "Couldn't send. Check that you both follow each other.",
   "フォローされています。フォローし返すとメッセージを送れます。": "Follows you. Follow back to send messages.",
-  "広場": "Plaza", "みんな": "Everyone", "なんでも自由に書き込む（500文字まで）": "Write about anything (up to 500 characters)", "フォロー中の人の書き込みはまだありません。": "No posts from people you follow yet.", "銘柄に関係なく、なんでも自由に書き込めます。": "Post about anything, not tied to a stock.", "相手からもフォローされるとメッセージを送れます。": "You can message once they follow you back." });
+  "広場": "Plaza", "検索": "Search", "みんな": "Everyone", "なんでも自由に書き込む（500文字まで）": "Write about anything (up to 500 characters)", "フォロー中の人の書き込みはまだありません。": "No posts from people you follow yet.", "銘柄に関係なく、なんでも自由に書き込めます。": "Post about anything, not tied to a stock.", "相手からもフォローされるとメッセージを送れます。": "You can message once they follow you back." });
 el.innerHTML = `<h3>掲示板</h3><div class="bbar"></div><div class="bflt" hidden><button type="button" data-f="all">みんな</button><button type="button" data-f="fol">フォロー中</button></div>
 <form class="bname" hidden><span class="note">ニックネームを決めてください（20文字まで）</span><div class="brow"><input maxlength="20" placeholder="ニックネーム"><button type="submit">保存</button></div></form>
 <form class="bform" hidden><div class="bqprev"></div><textarea maxlength="500" rows="3" placeholder="この銘柄について書き込む（500文字まで）"></textarea>
@@ -2460,6 +2471,7 @@ function qbox(no, cls) {
   return `<div class="bq ${cls || ""}" data-jump="${no}"><div class="bqh">${admins.has(q.uid) ? "" : `<b>${esc(q.name || "名無し")}</b>`}${tag(q.uid)}<span class="note">${no}</span></div><div class="bqt">${esc(q.text)}</div></div>`;
 }
 function paint() {
+  const tb = document.querySelector("#tabmsg .chbadge"); if (tb) { const n = user ? unreadN() : 0; tb.hidden = !n; tb.textContent = n || ""; }
   const hasName = !!(prof && prof.name) || admin;
   bar.innerHTML = user ? (admin ? `<span class="bme"><button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button><button type="button" class="bme-m">メッセージ${unreadN() ? `<span class="chbadge">${unreadN()}</span>` : ""}</button></span>` : hasName ? `<span class="bme"><button type="button" class="bu" data-uid="${esc(user.uid)}" data-name="${esc(prof.name)}">${avatar(user.uid, prof.name)}<b>${esc(prof.name)}</b></button>${tag(user.uid)}<button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button><button type="button" class="bme-m">メッセージ${unreadN() ? `<span class="chbadge">${unreadN()}</span>` : ""}</button></span>` : `<span></span>`) + `<button type="button" class="bout">ログアウト</button>`
     : `<span class="note">掲示板を見る・書き込むには、Googleでログインしてください。</span><button type="button" class="bin">Googleでログイン</button>`;
@@ -2702,6 +2714,8 @@ pvEl.addEventListener("submit", async e => {
   } catch (x) { pv.err = "保存できませんでした（" + (x.code || x.message) + "）"; pvPaint(); }
 });
 addEventListener("keydown", e => { if (e.key === "Escape" && pv) { pv = null; pvPaint(); } });
+// 下のタブの「メッセージ」。ログインしていなければ広場（ログインボタンがある）へ
+document.getElementById("tabmsg").addEventListener("click", async () => { if (user) chatOpen(); else { location.hash = "#free"; try { await init(); } catch (x) {} } });
 window.T16Board = code => { if (code === cur) return; cur = code; err = ""; ta.value = ""; quote = null; reply = null; openR = new Set(); qcache = {}; sub(code); };
 el.addEventListener("click", async e => {
   const t = e.target;
