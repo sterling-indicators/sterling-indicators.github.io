@@ -6,7 +6,7 @@
 <title>Sterling Indicators</title>
 <meta name="google-site-verification" content="nOPhgl2uGXxgU6cnvwJiCYjTMWE6E-JQfjspnMRHlYI">
 <meta name="apple-mobile-web-app-title" content="Sterling Indicators"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><link rel="icon" href="icon-192.png?v=2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#060914"><meta name="application-name" content="Sterling Indicators">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&display=swap&text=16%20Indicators" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap&text=Sterling%20Indicators" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&display=swap&text=16%20Indicators" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap&text=Sterling%20Indicators%20Official" rel="stylesheet">
 <style>
 /* VOICE: 落ち着いた道具。判定と数字がすぐ読める、証券会社の相場表のような実務の画面
    IDEA: 証券アプリの気配板。銘柄ごとに16個のランプが並び、上昇・買いは赤、下落・売りは緑に灯る
@@ -113,7 +113,7 @@ html[lang=en] .rt{margin-left:.35em}
  background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 120% 0/250% 100% no-repeat,linear-gradient(180deg,#ffffff 0%,#eef1f4 30%,#d3d9df 52%,#5d6670 56%,#9aa3ad 64%,#e9edf1 82%,#ffffff 90%,#b8c0c9 100%);
  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7));animation:t16shine 7s ease-in-out infinite}
 .badmt::after{display:none}
-.bpvh .badmt{font-size:24px}
+.bpvh .badmt{font-size:min(24px,5.6vw)}
 .badmt .gi{--cut:.3em;background:linear-gradient(180deg,#fff6d0 0%,#f3cf6a 35%,#c8952f 70%,#f7dc84 100%) 0 0/100% var(--cut) no-repeat,linear-gradient(180deg,#ffffff 0%,#eef1f4 30%,#d3d9df 52%,#5d6670 56%,#9aa3ad 64%,#e9edf1 82%,#ffffff 90%,#b8c0c9 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 @media (prefers-reduced-motion:reduce){.badmt{animation:none}}
 @media (prefers-reduced-motion:reduce){.badmt::after{animation:none;display:none}}.brr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.brr button,.bh .brep{min-height:0;padding:3px 10px;font-size:12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.bh .brep{color:#e5484d;border-color:rgba(229,72,77,.5);margin-left:0}.bh .badel{min-height:0;padding:3px 10px;font-size:12px;border-radius:999px;border:1px solid #e5484d;background:none;color:#e5484d;cursor:pointer}.bh .badel.on{background:#e5484d;color:#fff;font-weight:700}.bblk .brow{margin:6px 0}
@@ -354,6 +354,8 @@ html[lang=en] .sig{width:4.4em}
 .brandmk{height:1.02em;width:auto;flex:none;position:relative;top:.29em}
 /* 運営バッジ：文字ロゴの左に小さくマーク（高さは文字の上端〜下端） */
 .badmk{height:1.02em;width:auto;vertical-align:-.17em;margin-right:.37em;display:inline-block}
+/* 運営バッジの Official：ロゴと同じ書体・サイズ・メタリック。ffi の合字をやめて i を2つとも金の点にする */
+.badof{font-variant-ligatures:none;font-feature-settings:"liga" 0}
 .upd{font-size:12px}
 /* 検索欄の×ボタン */
 .qw{position:relative;flex:1;display:flex}
@@ -2413,7 +2415,7 @@ const el = document.getElementById("board");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ADMIN_TAG = "運営";
 let admins = new Set();
-const tag = uid => admins.has(uid) ? `<b class="badmt" title="${ADMIN_TAG}" aria-label="${ADMIN_TAG}" data-notr><img class="badmk" src="mark.svg" alt="">Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators</b>` : `<span class="note">#${esc(String(uid || "").slice(0, 4))}</span>`;
+const tag = uid => admins.has(uid) ? `<b class="badmt" title="${ADMIN_TAG}" aria-label="${ADMIN_TAG}" data-notr><img class="badmk" src="mark.svg" alt="">Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators <span class="badof">Off<span class="gi">i</span>c<span class="gi">i</span>al</span></b>` : `<span class="note">#${esc(String(uid || "").slice(0, 4))}</span>`;
 let fb = null, cur = null, unsub = null, posts = [], user = null, prof = null, err = "", busy = false, last = 0, editName = false, rep = null, done = new Set(), admin = false, delAsk = null, quote = null, reply = null, openR = new Set(), qcache = {};
 const REASONS = ["誹謗中傷", "個人情報", "根拠のない噂・なりすまし", "宣伝・スパム", "その他"];
 Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Googleでログイン": "Sign in with Google", "ログアウト": "Sign out", "投稿": "Post",
