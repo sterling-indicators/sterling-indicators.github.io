@@ -16,7 +16,7 @@ const sa = JSON.parse(SA);
 const NB = 1500, B62 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 const BOTS = Array.from({ length: NB }, (_, i) => [...crypto.createHash("sha256").update("sterling-testbot:" + i).digest()].slice(0, 28).map(x => B62[x % 62]).join(""));
 const BOT = i => BOTS[i], BOTSET = new Set(BOTS);
-const isBot = u => BOTSET.has(u);
+const isBot = u => BOTSET.has(u) || (typeof u === "string" && /^testbot\d+$/.test(u));  // testbot01〜 は最初の版（150人）の架空ユーザー
 // 番号ごとに決まる乱数（名前・アイコンを毎回同じにするため）
 const rng = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 const R = a => a[Math.floor(Math.random() * a.length)], RI = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), P = p => Math.random() < p;
@@ -31,10 +31,12 @@ async function token() {
   const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${head}.${body}.${sig}` });
   const j = await r.json(); if (!j.access_token) throw new Error("token: " + JSON.stringify(j)); return j.access_token;
 }
-const TK = await token();
+// アクセストークンは1時間で切れるので、50分ごとに取り直す
+let TK = await token(), TKat = Date.now();
+async function tk() { if (Date.now() - TKat > 50 * 60e3) { TK = await token(); TKat = Date.now(); } return TK; }
 const ROOT = `projects/${sa.project_id}/databases/(default)/documents`, API = "https://firestore.googleapis.com/v1/";
 async function call(path, body, method) {
-  const r = await fetch(API + path, { method: method || (body ? "POST" : "GET"), headers: { authorization: "Bearer " + TK, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  const r = await fetch(API + path, { method: method || (body ? "POST" : "GET"), headers: { authorization: "Bearer " + await tk(), "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
   const j = await r.json(); if (j && j.error) { const e = new Error(path + ": " + JSON.stringify(j.error)); e.status = j.error.code; throw e; } return j;
 }
 const enc = v => v === null ? { nullValue: null } : v instanceof Date ? { timestampValue: v.toISOString() } : typeof v === "string" ? { stringValue: v } : typeof v === "boolean" ? { booleanValue: v }
@@ -337,10 +339,12 @@ async function live() {
   while (Date.now() < end) {
     try {
       // 書く（夜中の1〜6時はゆっくり）
+      for (let rep = RI(1, 2); rep > 0; rep--) {
       const code = pickBoard(), st = code === "free" ? null : stockOf(code), cnt = await get("boards/" + code), n = cnt ? cnt.n || 0 : 0, i = RI(0, NB - 1);
       const it = n > 3 && P(0.35) ? { uid: BOT(i), name: NAMES[i], text: st ? R(SREPLY) + R(RE) : R(REPLY) + R(RE), r: RI(Math.max(1, n - 15), n) }
         : { uid: BOT(i), name: NAMES[i], text: st ? sayStock(st) : say() };
       np += (await postBoard(code, [it])).length;
+      }
       // 自分の書き込みとDMを見る
       if (Date.now() - lastCheck > (process.env.TICK_MS ? 0 : 10 * 60e3)) {
         lastCheck = Date.now();
@@ -367,8 +371,8 @@ async function live() {
         console.log(new Date().toISOString(), "書き込み", np, "件・返事", nr, "件");
       }
     } catch (e) { console.log("エラー（続ける）:", e.message); }
-    const h = (new Date().getUTCHours() + 9) % 24, slow = h >= 1 && h < 6 ? 3 : 1;
-    await new Promise(ok => setTimeout(ok, process.env.TICK_MS ? +process.env.TICK_MS : RI(60, 180) * 1000 * slow));
+    const h = (new Date().getUTCHours() + 9) % 24, slow = h >= 2 && h < 6 ? 2 : 1;
+    await new Promise(ok => setTimeout(ok, process.env.TICK_MS ? +process.env.TICK_MS : RI(40, 120) * 1000 * slow));
   }
   console.log("live 終了。書き込み", np, "件・返事", nr, "件");
 }
