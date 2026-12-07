@@ -2934,7 +2934,14 @@ pvEl.addEventListener("submit", async e => {
 });
 addEventListener("keydown", e => { if (e.key === "Escape" && pv) { pv = null; pvPaint(); } });
 // 下のタブの「メッセージ」。ログインしていなければ広場（ログインボタンがある）へ
-document.getElementById("tabmsg").addEventListener("click", async () => { if (user) chatOpen(); else { location.hash = "#free"; try { await init(); } catch (x) {} } });
+// ログイン状態の読み込みが終わる前に押されても空振りしないよう、終わるのを待ってから開く。ログインしていなければ広場のログイン欄へ
+document.getElementById("tabmsg").addEventListener("click", async () => {
+  if (user) return chatOpen();
+  try { const f = await init(); if (f.A.authStateReady) await f.A.authStateReady(); for (let i = 0; i < 20 && f.A.currentUser && !user; i++) await new Promise(r => setTimeout(r, 50)); } catch (x) {}
+  if (user) return chatOpen();
+  if (location.hash !== "#free") location.hash = "#free";
+  else { const sl = document.getElementById("boardslot"); if (sl) sl.scrollIntoView({ behavior: "smooth", block: "start" }); }
+});
 // ===== みんなの予想（銘柄ごとの強気・弱気）。判定の下に並べて出す =====
 // 数は sent/{code} の up / down（誰でも読める）、自分の票は sent/{code}/v/{uid}（ルールで票の変化と数の変化が一致するか確かめる）
 const sentC = {}, sentMy = {};
