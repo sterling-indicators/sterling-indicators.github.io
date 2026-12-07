@@ -974,7 +974,7 @@ function updAt(code) {
   const d = new Date(u); if (isNaN(d)) return "";
   const o = { timeZone: "Asia/Tokyo" }, day = x => x.toLocaleDateString("ja-JP", o);
   const t = d.toLocaleTimeString("ja-JP", { ...o, hour: "2-digit", minute: "2-digit" });
-  return `<span class="updat">更新 ${day(d) === day(new Date()) ? t : d.toLocaleDateString("ja-JP", { ...o, month: "numeric", day: "numeric" }) + " " + t}</span>`;
+  return `<span class="updat">${day(d) === day(new Date()) ? t : d.toLocaleDateString("ja-JP", { ...o, month: "numeric", day: "numeric" }) + " " + t}</span>`;
 }
 const LETTER = { a: "えー", b: "びー", c: "しー", d: "でぃー", e: "いー", f: "えふ", g: "じー", h: "えいち", i: "あい", j: "じぇー", k: "けー", l: "える", m: "えむ", n: "えぬ", o: "おー", p: "ぴー", q: "きゅー", r: "あーる", s: "えす", t: "てぃー", u: "ゆー", v: "ぶい", w: "だぶりゅー", x: "えっくす", y: "わい", z: "ぜっと", "&": "あんど" };
 const SMALL = { "ぁ": "あ", "ぃ": "い", "ぅ": "う", "ぇ": "え", "ぉ": "お", "ゃ": "や", "ゅ": "ゆ", "ょ": "よ", "っ": "つ", "ゎ": "わ", "ゔ": "ぶ" };
