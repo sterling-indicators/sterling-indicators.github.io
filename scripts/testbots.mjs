@@ -2,7 +2,8 @@
 // 文面は下の定型文の組み合わせ（AIは使わない）。架空ユーザーの uid は番号から決まる英数字28文字。自己紹介に「テスト用アカウント」と入れる
 //   node scripts/testbots.mjs seed   … 架空ユーザーを作って、書き込み・フォロー・DMをまとめて入れる
 //   node scripts/testbots.mjs more   … 書き込みを少し足し、自分（ME）の書き込みやDMに架空ユーザーが返事する
-//   node scripts/testbots.mjs live   … ずっと動かす（1〜3分ごとに書き込み、自分の書き込みやDMに返事）。LIVE_MIN 分で終わる
+//   node scripts/testbots.mjs live   … ずっと動かす（3〜5分ごとに1件書き込み、20分ごとに自分の書き込みやDMに返事）。LIVE_MIN 分で終わる
+// Firestoreの無料枠（1日 読み取り5万・書き込み2万）は本物の利用者と共有。架空ユーザーは1日 書き込み約1,500・読み取り約4,000に抑える
 //   node scripts/testbots.mjs clear  … 架空ユーザーに関するものを全部消す（自分の書き込みについた架空ユーザーの👍👎も戻す）
 // 必要なもの：環境変数 FIREBASE_SA（サービスアカウントのJSON）。ME（自分のuid、カンマ区切りで複数可）がなければ admins の全員を「自分」とする
 import crypto from "node:crypto";
@@ -37,7 +38,10 @@ async function tk() { if (Date.now() - TKat > 50 * 60e3) { TK = await token(); T
 const ROOT = `projects/${sa.project_id}/databases/(default)/documents`, API = "https://firestore.googleapis.com/v1/";
 async function call(path, body, method) {
   const r = await fetch(API + path, { method: method || (body ? "POST" : "GET"), headers: { authorization: "Bearer " + await tk(), "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
-  const j = await r.json(); if (j && j.error) { const e = new Error(path + ": " + JSON.stringify(j.error)); e.status = j.error.code; throw e; } return j;
+  const j = await r.json();
+  // Firestoreの1日の上限に当たったら、すぐやめる（印を残して、次の回も起動しない）
+  if (j && j.error && (j.error.code === 429 || j.error.status === "RESOURCE_EXHAUSTED")) { console.log("Firestoreの1日の上限に当たったので止める:", j.error.message); fsys.writeFileSync("/tmp/testbots-quota", "1"); process.exit(0); }
+  if (j && j.error) { const e = new Error(path + ": " + JSON.stringify(j.error)); e.status = j.error.code; throw e; } return j;
 }
 const enc = v => v === null ? { nullValue: null } : v instanceof Date ? { timestampValue: v.toISOString() } : typeof v === "string" ? { stringValue: v } : typeof v === "boolean" ? { booleanValue: v }
   : Number.isInteger(v) ? { integerValue: String(v) } : typeof v === "number" ? { doubleValue: v } : Array.isArray(v) ? { arrayValue: { values: v.map(enc) } } : { mapValue: { fields: encF(v) } };
@@ -333,20 +337,20 @@ async function live() {
   // 自分の登録銘柄（ここに書き込んだら返事が来るように見る）
   const watch = new Set(); for (const m of ME) { const w = await get("watch/" + m); for (const x of (w && w.items) || []) if (x && x.code) watch.add(x.code); }
   // Firestoreの読み取りの無料枠（5万回／日）に余裕を残すため、見るのは広場・主要銘柄・登録銘柄の先頭20件まで、10分ごと
-  const checkCodes = [...new Set(["free", ...STOCKS.map(s => s.code), ...[...watch].slice(0, 20)])];
-  await backfill(+process.env.BACKFILL || 500);
+  const checkCodes = [...new Set(["free", ...STOCKS.map(s => s.code), ...[...watch].slice(0, 10)])];
+  await backfill(+(process.env.BACKFILL ?? 60));
   const pickBoard = () => { const x = Math.random(); return x < 0.3 ? "free" : x < 0.5 ? R(STOCKS).code : x < 0.6 && watch.size ? R([...watch]) : R(ALL).code; };
   while (Date.now() < end) {
     try {
       // 書く（夜中の1〜6時はゆっくり）
-      for (let rep = RI(1, 2); rep > 0; rep--) {
+      for (let rep = 1; rep > 0; rep--) {
       const code = pickBoard(), st = code === "free" ? null : stockOf(code), cnt = await get("boards/" + code), n = cnt ? cnt.n || 0 : 0, i = RI(0, NB - 1);
       const it = n > 3 && P(0.35) ? { uid: BOT(i), name: NAMES[i], text: st ? R(SREPLY) + R(RE) : R(REPLY) + R(RE), r: RI(Math.max(1, n - 15), n) }
         : { uid: BOT(i), name: NAMES[i], text: st ? sayStock(st) : say() };
       np += (await postBoard(code, [it])).length;
       }
       // 自分の書き込みとDMを見る
-      if (Date.now() - lastCheck > (process.env.TICK_MS ? 0 : 10 * 60e3)) {
+      if (Date.now() - lastCheck > (process.env.TICK_MS ? 0 : 20 * 60e3)) {
         lastCheck = Date.now();
         for (const c of checkCodes) {
           const mine = (await query("boards/" + c, "posts", F("uid", "IN", ME.slice(0, 30)), { limit: 30 })).filter(p => Date.now() - +p.ts < 2 * 86400e3 && !done.has(c + "/" + p.no));
@@ -372,7 +376,7 @@ async function live() {
       }
     } catch (e) { console.log("エラー（続ける）:", e.message); }
     const h = (new Date().getUTCHours() + 9) % 24, slow = h >= 2 && h < 6 ? 2 : 1;
-    await new Promise(ok => setTimeout(ok, process.env.TICK_MS ? +process.env.TICK_MS : RI(40, 120) * 1000 * slow));
+    await new Promise(ok => setTimeout(ok, process.env.TICK_MS ? +process.env.TICK_MS : RI(180, 300) * 1000 * slow));
   }
   console.log("live 終了。書き込み", np, "件・返事", nr, "件");
 }
