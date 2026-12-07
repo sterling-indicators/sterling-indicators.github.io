@@ -292,6 +292,14 @@ button.rbtn[disabled]{opacity:.6;cursor:default}
 .dh>div:last-child{text-align:right;flex:none}
 .sum{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
 .sum .lbl{font-size:20px;font-weight:700}
+.snt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:4px 0 10px}
+.snt-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.snt-h b{font-size:14px}.snt-n{margin-left:auto}
+.snt-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;margin:8px 0 4px;background:var(--ntbg)}.snt-bar i{display:block;transition:width .3s}
+.snt-bar i.u{background:var(--up)}.snt-bar i.d{background:var(--dn)}
+.snt-l{display:flex;justify-content:space-between;font-size:13px;font-weight:700;font-family:var(--num)}.snt-l .u{color:var(--up)}.snt-l .d{color:var(--dn)}
+.snt-b{display:flex;gap:8px;margin-top:8px}.snt-b button{flex:1;min-height:36px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.snt-b button.u.on{border-color:var(--up);background:var(--upbg);color:var(--up)}.snt-b button.d.on{border-color:var(--dn);background:var(--dnbg);color:var(--dn)}
+.snt .note:empty{display:none}.snt>.note{margin:6px 0 0}
 .fig{position:relative;height:340px;background:#1d2470;border-radius:6px;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .ivw{display:flex;align-items:center;gap:10px;margin:10px 0 6px}
 .ivb{min-height:40px;padding:0 16px;border:0;border-radius:8px;background:#4a4e55;color:var(--ink);font-weight:700;font-size:16px;cursor:pointer}
@@ -1407,6 +1415,7 @@ function detailView(key) {
   ${holeWarn(code)}${r.bad.length ? `<div class="warn">四本値に不整合がある日があります（${r.bad.map(fd).join("、")}）。</div>` : ""}
   <div class="sum"><span class="lbl">${esc(r.ov.label)}</span><span class="pill ${pcls}">スコア ${r.ov.sc > 0 ? "+" : ""}${r.ov.sc}</span><span class="note">買い${r.ov.b}・売り${r.ov.s}・中立${r.ov.n}</span></div>
   <div class="lamps" role="img" aria-label="指標のランプ">${r.rows.map(z => `<i class="${cls(z[1])}"></i>`).join("")}</div>
+  <div class="snt" id="sent" data-code="${esc(code)}" data-ov="${pcls}"></div>
   <div class="ptabs" role="tablist">${PANES.map((t, i) => `<button type="button" role="tab" data-pane="${i}" class="${i === (S.pane || 0) ? "on" : ""}">${t}</button>`).join("")}</div>
   <div class="panes" id="panes"><section class="pane">
   ${ivHTML()}${drawBar()}
@@ -1956,7 +1965,7 @@ function render() {
       if ($("#q")) { $("#q").value = qv; if ($("#qx")) $("#qx").hidden = !qv; if (focusQ) $("#q").focus(); }
       const sd = v.querySelector(".side"); if (sd) sd.scrollTop = S.sideTop || 0;
     } else v.innerHTML = detailView(key);
-    paneBind(); drawCharts(key);
+    paneBind(); drawCharts(key); if (window.T16Sent) window.T16Sent(key);
   }
   else { v.innerHTML = wide ? `<div class="narrow">${listView()}</div>` : listView(); if ($("#q")) { $("#q").value = qv; if ($("#qx")) $("#qx").hidden = !qv; if (focusQ) $("#q").focus(); } }
   if (bd) { const sl = $("#boardslot"); if (sl) { sl.appendChild(bd); bd.hidden = false; window.T16Board && window.T16Board(sl.dataset.code); } else bd.hidden = true; }
@@ -2587,6 +2596,7 @@ async function init() {
     if (window.T16OnUser) window.T16OnUser(u);
     chatOnUser(u);
     if (cur) sub(cur);
+    sentMine();
     if (u) fs.getDoc(fs.doc(fb.D, "admins", u.uid)).then(d => { admin = d.exists(); paint(); }).catch(x => { console.warn("admin check", x); });
     if (u) pu = fs.onSnapshot(fs.doc(fb.D, "users", u.uid), d => { prof = d.exists() ? d.data() : {}; paint(); }, () => { prof = {}; paint(); });
     paint();
@@ -2788,6 +2798,57 @@ pvEl.addEventListener("submit", async e => {
 addEventListener("keydown", e => { if (e.key === "Escape" && pv) { pv = null; pvPaint(); } });
 // 下のタブの「メッセージ」。ログインしていなければ広場（ログインボタンがある）へ
 document.getElementById("tabmsg").addEventListener("click", async () => { if (user) chatOpen(); else { location.hash = "#free"; try { await init(); } catch (x) {} } });
+// ===== みんなの予想（銘柄ごとの強気・弱気）。判定の下に並べて出す =====
+// 数は sent/{code} の up / down（誰でも読める）、自分の票は sent/{code}/v/{uid}（ルールで票の変化と数の変化が一致するか確かめる）
+const sentC = {}, sentMy = {};
+let sentCur = null, sentUn = null, sentBusy = false, sentErr = "";
+Object.assign(window.T16DYN, { "みんなの予想": "Community outlook", "強気に1票": "Vote bullish", "弱気に1票": "Vote bearish", "まだ票がありません": "No votes yet", "ログインすると投票できます": "Sign in to vote", "もう一度押すと取り消し": "Tap again to undo" });
+function sentPaint() {
+  const el = document.getElementById("sent"); if (!el || el.dataset.code !== sentCur) return;
+  const c = sentC[sentCur] || {}, my = sentMy[sentCur], up = c.up || 0, dn = c.down || 0, n = up + dn, pu = n ? Math.round(up / n * 100) : 50;
+  const ov = el.dataset.ov, mood = n < 3 ? "" : pu >= 55 ? "b" : pu <= 45 ? "s" : "n";
+  const cmp = !mood || ov === "n" || mood === "n" ? "" : mood === ov ? "判定と同じ向き" : "判定と逆の向き";
+  if (cmp) window.T16DYN[cmp] = mood === ov ? "Same direction as the signal" : "Opposite to the signal";
+  el.innerHTML = `<div class="snt-h"><b>みんなの予想</b>${cmp ? `<span class="pill ${mood === ov ? ov : "n"}">${cmp}</span>` : ""}<span class="note snt-n">${n ? n.toLocaleString() + "票" : "まだ票がありません"}</span></div>
+    <div class="snt-bar" role="img" aria-label="強気${n ? pu : 0}%・弱気${n ? 100 - pu : 0}%">${n ? `<i class="u" style="width:${pu}%"></i><i class="d" style="width:${100 - pu}%"></i>` : ""}</div>
+    <div class="snt-l"><span class="u">強気 ${n ? pu + "%" : "−"}</span><span class="d">弱気 ${n ? 100 - pu + "%" : "−"}</span></div>
+    <div class="snt-b"><button type="button" data-sv="1" class="u${my === 1 ? " on" : ""}"${sentBusy ? " disabled" : ""}>強気に1票</button><button type="button" data-sv="-1" class="d${my === -1 ? " on" : ""}"${sentBusy ? " disabled" : ""}>弱気に1票</button></div>
+    <p class="note">${sentErr ? esc(sentErr) : !user ? "ログインすると投票できます" : my ? "もう一度押すと取り消し" : ""}</p>`;
+}
+function sentMine() {
+  const code = sentCur; if (!code || !fb) return;
+  if (!user) { delete sentMy[code]; sentPaint(); return; }
+  const uid = user.uid;
+  fb.fs.getDoc(fb.fs.doc(fb.D, "sent", code, "v", uid)).then(d => { if (user && user.uid === uid) { sentMy[code] = d.exists() ? d.data().v : 0; sentPaint(); } }).catch(() => {});
+}
+window.T16Sent = async code => {
+  if (code === sentCur) { sentPaint(); return; }
+  sentCur = code; sentErr = ""; if (sentUn) { sentUn(); sentUn = null; }
+  sentPaint();
+  try { await init(); } catch (e) { return; }
+  if (sentCur !== code) return;
+  sentUn = fb.fs.onSnapshot(fb.fs.doc(fb.D, "sent", code), d => { sentC[code] = d.exists() ? d.data() : {}; sentPaint(); }, () => {});
+  sentMine();
+};
+async function sentVote(v) {
+  const code = sentCur; if (!code || sentBusy) return;
+  sentErr = "";
+  try {
+    if (!user) { await gLogin(); if (!user) return; }
+    sentBusy = true; sentPaint();
+    const { fs, D } = fb, cref = fs.doc(D, "sent", code), vref = fs.doc(D, "sent", code, "v", user.uid);
+    sentMy[code] = await fs.runTransaction(D, async tx => {
+      const cs = await tx.get(cref), vs = await tx.get(vref);
+      const b = vs.exists() ? vs.data().v : 0, a = b === v ? 0 : v, d = cs.exists() ? cs.data() : {};
+      tx.set(cref, { up: (d.up || 0) + (a === 1) - (b === 1), down: (d.down || 0) + (a === -1) - (b === -1) });
+      if (a) tx.set(vref, { v: a }); else tx.delete(vref);
+      return a;
+    });
+  } catch (e) { console.warn("sent", e); sentErr = "投票できませんでした。時間をおいてもう一度お試しください"; }
+  sentBusy = false; sentPaint();
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#sent [data-sv]"); if (b && !b.disabled) sentVote(+b.dataset.sv); });
+
 window.T16Board = code => { if (code === cur) return; cur = code; err = ""; ta.value = ""; quote = null; reply = null; openR = new Set(); qcache = {}; sub(code); };
 el.addEventListener("click", async e => {
   const t = e.target;

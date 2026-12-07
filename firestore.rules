@@ -65,6 +65,39 @@ service cloud.firestore {
         && postCountsChanged(code, id);
       allow delete: if request.auth != null && request.auth.uid == uid && postCountsChanged(code, id);
     }
+    // みんなの予想（銘柄ごとの強気・弱気）。数は誰でも読める。数は自分の票の変化と同時にしか変えられない
+    function sentPath(code) { return /databases/$(database)/documents/sent/$(code); }
+    function sentVPath(code) { return /databases/$(database)/documents/sent/$(code)/v/$(request.auth.uid); }
+    function sentOk(code, up0, down0) {
+      let b = exists(sentVPath(code)) ? get(sentVPath(code)).data.v : 0;
+      let a = existsAfter(sentVPath(code)) ? getAfter(sentVPath(code)).data.v : 0;
+      return b != a
+        && request.resource.data.keys().hasOnly(['up', 'down'])
+        && request.resource.data.up is int && request.resource.data.down is int
+        && request.resource.data.up == up0 + (a == 1 ? 1 : 0) - (b == 1 ? 1 : 0)
+        && request.resource.data.down == down0 + (a == -1 ? 1 : 0) - (b == -1 ? 1 : 0);
+    }
+    function sentChanged(code) {
+      return exists(sentPath(code))
+        ? (getAfter(sentPath(code)).data.get('up', 0) != get(sentPath(code)).data.get('up', 0)
+          || getAfter(sentPath(code)).data.get('down', 0) != get(sentPath(code)).data.get('down', 0))
+        : existsAfter(sentPath(code));
+    }
+    match /sent/{code} {
+      allow read: if true;
+      allow create: if request.auth != null && code != 'free' && okCode(code) && sentOk(code, 0, 0);
+      allow update: if request.auth != null && sentOk(code, resource.data.get('up', 0), resource.data.get('down', 0));
+      allow delete: if false;
+    }
+    // 自分の強気・弱気の票。読めるのは本人だけ
+    match /sent/{code}/v/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['v'])
+        && request.resource.data.v in [1, -1]
+        && sentChanged(code);
+      allow delete: if request.auth != null && request.auth.uid == uid && sentChanged(code);
+    }
     // 運営者の一覧。誰でも読める（運営バッジ用）。Firebaseの画面からだけ登録できる
     match /admins/{uid} {
       allow read: if true;
