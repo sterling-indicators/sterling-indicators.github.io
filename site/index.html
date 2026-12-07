@@ -96,6 +96,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .chnew{position:fixed;right:max(16px,calc(50% - 284px));bottom:calc(92px + env(safe-area-inset-bottom));z-index:3;width:56px;height:56px;padding:0;border-radius:50%;border:0;background:#3ecfb2;color:#0b1715;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.5);cursor:pointer}
 .chnone{text-align:center;margin:40px 8px}
 .chrow{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.chrow+.chrow{border-top:1px solid rgba(255,255,255,.1)}
 .chrow>i{width:54px;height:54px;font-size:20px;border-radius:50%;flex:none;background:#28304d;display:grid;place-items:center;font-style:normal;font-weight:700;overflow:hidden}
 .chrt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.chrh{display:flex;align-items:center;gap:6px;min-width:0}.chrh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chrh b{font-size:16px}.chrh .chago{margin-left:auto;padding-left:8px;font-size:13px;flex:none}
 .chrl{font-size:14px;color:#9ba6bf;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chrow.un .chrl{color:var(--ink);font-weight:700}.chdot{width:10px;height:10px;border-radius:50%;background:#e5484d;flex:none}
@@ -426,11 +427,16 @@ body{background:transparent}
 .tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border:0;border-radius:999px;background:none;color:#c9ced8;text-decoration:none;font:inherit;font-size:11px;font-weight:600;cursor:pointer}
 .tab.on{background:rgba(0,0,0,.55);color:#3ecfb2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .tab .chbadge{position:absolute;top:4px;left:calc(50% + 8px);margin:0}.tab .chbadge[hidden]{display:none}
-.tab{transition:background .25s,color .25s}
+.tab{transition:color .25s}
+/* 連続で押してもダブルタップの拡大と取り違えないように */
+.tabbar,.tab{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* 選択中の丸い背景は、押したタブへ横に滑って移る */
+.tabbar::before{content:"";position:absolute;top:6px;bottom:6px;left:calc(6px + var(--ti,0) * ((100% - 24px) / 4 + 4px));width:calc((100% - 24px) / 4);border-radius:999px;background:rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:left .32s cubic-bezier(.22,.8,.24,1)}
+.tabbar .tab.on{background:none;box-shadow:none}
 /* タブを切り替えたときに横から滑り込ませる（スワイプ中は指について動く） */
-.slin-l{animation:slinL .3s cubic-bezier(.2,.8,.25,1)}.slin-r{animation:slinR .3s cubic-bezier(.2,.8,.25,1)}
-@keyframes slinL{from{transform:translateX(-38%);opacity:0}to{transform:none;opacity:1}}@keyframes slinR{from{transform:translateX(38%);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.slin-l,.slin-r{animation:none}}
+.slghost{position:fixed;inset:0;z-index:30;overflow:hidden;pointer-events:none}
+/* 動いている途中のページで横幅が広がって、画面が縮んだり引っかかったりしないように */
+.wrap,.bpv.bch:not(.inroom){overflow-x:clip}
 /* 設定タブ */
 .setp .langr{margin-top:0}.setc{margin-top:10px}.setch{display:flex;align-items:center;gap:8px;padding:14px 14px 4px;font-size:15px}
 /* 検索画面の 指標・基準値・期間 ボタン */
@@ -2148,28 +2154,50 @@ function render() {
 
 // 下のタブの「選択中」の印。順番は 検索・広場・メッセージ・設定
 const TABS = ["tabhome", "tabfree", "tabmsg", "tabset"];
-function tabMark(id) { for (const t of TABS) { const el = document.getElementById(t); if (!el) continue; el.classList.toggle("on", t === id); if (t === id) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current"); } }
+function tabMark(id) { const tb = document.querySelector(".tabbar"); if (tb && TABS.includes(id)) tb.style.setProperty("--ti", TABS.indexOf(id)); for (const t of TABS) { const el = document.getElementById(t); if (!el) continue; el.classList.toggle("on", t === id); if (t === id) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current"); } }
 window.T16TabMark = tabMark;
 // いまどのタブか（銘柄ページや条件検索などは「検索」の中とみなす）
 function tabNow() { if (document.querySelector(".bch:not([hidden])")) return 2; const h = location.hash; return h === "#free" ? 1 : h === "#set" ? 3 : 0; }
 window.T16TabNow = tabNow;
-// 次に描くページを、どちら側から滑り込ませるか（+1 = 右から、-1 = 左から）
-S.slide = 0;
-window.T16SlideNext = d => { S.slide = d; S.slideAt = Date.now(); };
+// タブの切り替えの動き。前のページの写しを今の位置から横へ流し出し、同時に新しいページを反対側から滑り込ませる。
+// 動いている途中でまた押しても、その位置から次の切り替えにつながる（止まらない）
+const SLIDE_MS = 320, SLIDE_EASE = "cubic-bezier(.22,.8,.24,1)";
+const pageEl = () => document.querySelector(".bch:not([hidden])") || document.getElementById("view");
+const curX = el => { try { return new DOMMatrixReadOnly(getComputedStyle(el).transform).m41 || 0; } catch (e) { return 0; } };
+const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+let ghost = null, slideT = 0;
+S.slide = null;
+function unhide() { for (const x of [document.getElementById("view"), document.querySelector(".bch")]) if (x) { x.style.visibility = ""; x.style.transform = ""; x.style.transition = ""; } }
+// d: +1 = 右どなりのタブへ、-1 = 左へ。from: 今のページの横のずれ（スワイプ中は指の位置）
+function slideStart(d, from) {
+  const el = pageEl(); if (!el || calm()) return;
+  const W = innerWidth, x0 = from != null ? from : curX(el), r = el.getBoundingClientRect();
+  if (el.getAnimations) el.getAnimations().forEach(a => a.cancel());
+  if (ghost) ghost.remove();
+  const g = document.createElement("div"); g.className = "slghost"; g.setAttribute("aria-hidden", "true");
+  const c = el.cloneNode(true); c.removeAttribute("id"); c.hidden = false; c.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
+  c.style.cssText = `position:absolute;left:${r.left - x0}px;top:${r.top}px;width:${r.width}px;margin:0;opacity:1;visibility:visible`;
+  g.appendChild(c); document.body.appendChild(g); ghost = g;
+  const a = c.animate([{ transform: `translateX(${x0}px)` }, { transform: `translateX(${-d * W}px)` }], { duration: SLIDE_MS, easing: SLIDE_EASE, fill: "forwards" });
+  a.onfinish = () => { g.remove(); if (ghost === g) ghost = null; };
+  S.slide = { d, from: x0 + d * W, at: Date.now() };
+  // 新しいページが描かれるまで元の場所は隠す（描かれなかったときのために少しあとで必ず戻す）
+  el.style.transform = ""; el.style.transition = ""; el.style.visibility = "hidden";
+  clearTimeout(slideT); slideT = setTimeout(() => { S.slide = null; unhide(); }, 600);
+}
+window.T16SlideStart = slideStart;
 function slideRun(el) {
-  const d = S.slide; if (!d || !el) return; S.slide = 0;
-  if (Date.now() - (S.slideAt || 0) > 1500) return;
-  for (const x of [el, document.getElementById("view"), document.querySelector(".bch")]) if (x) { x.style.transform = ""; x.style.opacity = ""; x.style.transition = ""; }
-  el.classList.remove("slin-l", "slin-r"); void el.offsetWidth; el.classList.add(d > 0 ? "slin-r" : "slin-l");
+  const s = S.slide; if (!s || !el) return; S.slide = null; clearTimeout(slideT); unhide();
+  if (Date.now() - s.at > 1500 || calm()) return;
+  if (el.getAnimations) el.getAnimations().forEach(a => a.cancel());
+  el.animate([{ transform: `translateX(${s.from}px)` }, { transform: "translateX(0)" }], { duration: SLIDE_MS, easing: SLIDE_EASE });
 }
 window.T16SlideRun = slideRun;
-document.addEventListener("animationend", e => { if (e.target.classList) e.target.classList.remove("slin-l", "slin-r"); });
-// タブを押したら、押した位置が今より右なら右から、左なら左から滑り込ませる
-document.addEventListener("click", e => { const t = e.target.closest(".tabbar .tab"); if (!t) return; const i = TABS.indexOf(t.id), c = tabNow(); if (i >= 0 && i !== c) window.T16SlideNext(i > c ? 1 : -1); }, true);
+// タブを押したら、押した位置が今より右なら左へ流し、左なら右へ流す
+document.addEventListener("click", e => { const t = e.target.closest(".tabbar .tab"); if (!t) return; const i = TABS.indexOf(t.id), c = tabNow(); if (i >= 0 && i !== c) slideStart(i > c ? 1 : -1); }, true);
 // 4つのタブを左右のスワイプで行き来する。はっきり横に動かしたときだけ反応し、縦スクロール・一覧の並び替えや削除・チャートなどの横の操作とはぶつからないようにする
 {
-  let sx = 0, sy = 0, st = 0, mode = "", el = null, cur = 0, tgt = -1, wd = 1;
-  const pageEl = () => { const c = document.querySelector(".bch:not([hidden])"); return c || document.getElementById("view"); };
+  let sx = 0, sy = 0, st = 0, mode = "", el = null, cur = 0, wd = 1;
   const nextTab = d => { let i = cur + d; if (i === 2 && !(window.T16Acct && window.T16Acct.user())) i += d; return i >= 0 && i < TABS.length ? i : -1; };
   const hScroll = n => { for (; n && n !== document.body; n = n.parentElement) { if (n.scrollWidth > n.clientWidth + 2) { const o = getComputedStyle(n).overflowX; if (o === "auto" || o === "scroll") return true; } } return false; };
   const blocked = t => {
@@ -2177,45 +2205,40 @@ document.addEventListener("click", e => { const t = e.target.closest(".tabbar .t
     if (chat ? chat.classList.contains("inroom") : !(h === "" || h === "#" || h === "#free" || h === "#set")) return true;
     if (S.dragging || (typeof LP !== "undefined" && LP.on) || (typeof SW !== "undefined" && SW.on)) return true;
     if (document.documentElement.classList.contains("noscr") || document.querySelector(".bpv:not(.bch):not([hidden])")) return true;
-    return !!t.closest("input,textarea,select,[contenteditable],.rows,.sug,.qmk,.tabbar") || hScroll(t);
+    return !!t.closest("input,textarea,select,[contenteditable],.rows,.sug,.qmk,.tabbar,.slghost") || hScroll(t);
   };
-  const reset = () => { if (el) { el.style.transition = ""; el.style.transform = ""; el.style.opacity = ""; } el = null; mode = ""; };
   document.addEventListener("touchstart", e => {
     mode = "";
-    if (e.touches.length !== 1 || el) { mode = "skip"; return; }
+    if (e.touches.length !== 1) { mode = "skip"; return; }
     const x = e.touches[0].clientX;
     if (x < 22 || x > innerWidth - 22 || blocked(e.target)) { mode = "skip"; return; }  // 画面の端はブラウザの「戻る」に任せる
     sx = x; sy = e.touches[0].clientY; st = Date.now(); cur = tabNow(); wd = innerWidth;
   }, { passive: true });
   document.addEventListener("touchmove", e => {
-    if (mode === "skip" || mode === "v" || mode === "go") return;
+    if (mode === "skip" || mode === "v") return;
     const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
     if (!mode) {
-      if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
-      if (Math.abs(dx) < Math.abs(dy) * 1.6 || (typeof LP !== "undefined" && (LP.on || SW.on))) { mode = "v"; return; }
-      mode = "h"; el = pageEl(); el.classList.remove("slin-l", "slin-r"); el.style.transition = "none";
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      if (Math.abs(dx) < Math.abs(dy) * 1.4 || (typeof LP !== "undefined" && (LP.on || SW.on))) { mode = "v"; return; }
+      mode = "h"; el = pageEl(); if (el.getAnimations) el.getAnimations().forEach(a => a.finish()); el.style.transition = "none";
+      sx = e.touches[0].clientX; // 判定に使った分で飛ばないよう、ここから指について動かす
     }
     e.preventDefault();
-    tgt = nextTab(dx < 0 ? 1 : -1);
-    const x = tgt < 0 ? dx / 4 : dx;
-    el.style.transform = `translateX(${x}px)`; el.style.opacity = String(1 - Math.min(.5, Math.abs(x) / wd * .6));
+    const d = e.touches[0].clientX - sx, x = nextTab(d < 0 ? 1 : -1) < 0 ? d / 4 : d;
+    el.style.transform = `translateX(${x}px)`;
   }, { passive: false });
   const end = e => {
-    if (mode !== "h" || !el) { if (mode !== "go") mode = ""; return; }
-    const dx = ((e.changedTouches && e.changedTouches[0]) || {}).clientX - sx, fast = Math.abs(dx) / Math.max(1, Date.now() - st) > .45;
-    tgt = nextTab(dx < 0 ? 1 : -1);
-    const go = tgt >= 0 && Number.isFinite(dx) && (Math.abs(dx) > wd * .22 || (fast && Math.abs(dx) > 40));
-    const p = el; mode = "go";
-    if (go) {
-      // 今のページを指の向きにそのまま流してから、次のページを反対側から滑り込ませる
-      p.style.transition = "transform .14s ease-in, opacity .14s ease-in"; p.style.transform = `translateX(${dx < 0 ? -wd * .45 : wd * .45}px)`; p.style.opacity = "0";
-      const t = TABS[tgt];
-      setTimeout(() => { p.style.transition = "none"; p.style.transform = ""; p.style.opacity = "0"; el = null; mode = "";
-        window.T16SlideNext(dx < 0 ? 1 : -1); const b = document.getElementById(t); if (b) b.click();
-        setTimeout(() => { if (p.style.opacity === "0") { p.style.opacity = ""; p.style.transition = ""; } S.slide = 0; }, 450); }, 140);
+    if (mode !== "h" || !el) { mode = ""; return; }
+    const p = el; el = null; mode = "";
+    const dx = ((e.changedTouches && e.changedTouches[0]) || {}).clientX - sx, fast = Math.abs(dx) / Math.max(1, Date.now() - st) > .35;
+    const d = dx < 0 ? 1 : -1, tgt = nextTab(d);
+    if (tgt >= 0 && Number.isFinite(dx) && (Math.abs(dx) > wd * .2 || (fast && Math.abs(dx) > 30))) {
+      // 指を離した位置から、そのまま隣のタブへ流す
+      slideStart(d, curX(p)); const b = document.getElementById(TABS[tgt]);
+      if (b) b.click();
     } else {
-      p.style.transition = "transform .22s cubic-bezier(.2,.8,.25,1), opacity .22s"; p.style.transform = ""; p.style.opacity = "";
-      setTimeout(() => { if (el === p) reset(); else { p.style.transition = ""; } mode = ""; }, 240);
+      const x = curX(p); p.style.transform = ""; p.style.transition = "";
+      p.animate([{ transform: `translateX(${x}px)` }, { transform: "translateX(0)" }], { duration: 220, easing: SLIDE_EASE });
     }
   };
   document.addEventListener("touchend", end, { passive: true }); document.addEventListener("touchcancel", end, { passive: true });
