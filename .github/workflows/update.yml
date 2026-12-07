@@ -43,6 +43,10 @@ jobs:
         id: fetchall
         if: github.event.schedule == '15 7 * * 1-5' || inputs.all || steps.restore.outputs.cache-matched-key == ''
         run: python3 scripts/fetch_all.py
+      - name: 判定の的中率を集計する（全銘柄を取り直した日だけ）
+        if: steps.fetchall.outcome == 'success'
+        continue-on-error: true
+        run: node scripts/track.mjs
       - name: 全銘柄データを保存
         if: steps.fetchall.outcome == 'success'
         uses: actions/cache/save@v4
