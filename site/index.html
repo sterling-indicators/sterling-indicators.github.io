@@ -213,7 +213,7 @@ html[lang=en] .bio-ja,html:not([lang=en]) .bio-en{display:none}
   <div class="brand"><img class="brandmk" src="mark.svg" alt="" aria-hidden="true">
   <h1 aria-label="Sterling Indicators">Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators</h1>
   </div>
-  <div class="trc"><div class="hbtn"><button type="button" id="info" class="infob" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button type="button" id="lang" class="langb" data-notr>English</button></div><div class="upd" id="upd">読み込み中…</div></div>
+  <div class="trc"><div class="hbtn"><button type="button" id="info" class="infob" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div><div class="upd" id="upd">読み込み中…</div></div>
 </header>
 <main id="view"></main>
 <section id="board" class="board" hidden></section>
@@ -368,7 +368,7 @@ details div{padding:4px 0;border-top:1px solid var(--line)}
 
 /* 言語切り替え */
 .trc{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.langb{min-height:34px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.langr{margin-top:8px;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:15px}.langs{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.langs button{min-height:34px;padding:0 14px;border:0;background:transparent;color:var(--mute);font-weight:700;font-size:14px;cursor:pointer}.langs button[aria-pressed=true]{background:var(--card);color:var(--ink)}
 html[lang=en] .ind div{grid-template-columns:7.2em 4.6em 1fr}
 html[lang=en] .sig{width:4.4em}
 /* 見出しと数値の列をそろえる */
@@ -1681,7 +1681,9 @@ function rulesBox() {
   ${PER_UI.map(([i, fs]) => `<div class="thr${off.has(i) ? " off" : ""}"><b>${T16.NAMES[i]}</b><span>${fs.map(([p, k, sfx]) => `<label>${p ? `<span>${p}</span>` : ""}${inp(k)}<span>${sfx}</span></label>`).join("")}</span></div>`).join("")}
   <p class="note">判定に使う日数です。</p></div>
   <button type="button" id="threset" class="thrst"${dirty ? "" : " disabled"}>基準値・期間を初期値に戻す</button>`;
+  const en = document.documentElement.lang === "en";
   return `<h3 class="dlgh">設定</h3>
+  <div class="langr" data-notr><b>言語 / Language</b><span class="langs" role="group" aria-label="言語 / Language"><button type="button" data-setlang="ja" aria-pressed="${!en}">日本語</button><button type="button" data-setlang="en" aria-pressed="${en}">English</button></span></div>
   ${secBox("acct", "アカウント", u ? "ログイン中" : "未ログイン", acctBox())}
   ${secBox("ind", "指標", `${nUse}/${T16.NAMES.length}個`, ind)}
   ${secBox("th", "基準値・期間", thChg ? `${thChg}か所変更` : "初期値", thp)}
@@ -2618,12 +2620,11 @@ function applyIndex(ix) {
   function setLang(l) {
     lang = l; try { localStorage.setItem(KEY, l); } catch (e) {}
     document.documentElement.lang = l;
-    const b = document.getElementById("lang"); if (b) { b.textContent = l === "en" ? "日本語" : "English"; b.setAttribute("aria-label", l === "en" ? "日本語に切り替え" : "Switch to English"); }
+    document.querySelectorAll("[data-setlang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setlang === l)));
     if (l === "en") { walk(document.body); loadEn(); } else location.reload();
   }
-  document.addEventListener("click", e => { if (e.target.closest("#lang")) setLang(lang === "en" ? "ja" : "en"); });
+  document.addEventListener("click", e => { const b = e.target.closest("[data-setlang]"); if (b && b.dataset.setlang !== lang) setLang(b.dataset.setlang); });
   mo.observe(document.body, { subtree: true, childList: true, characterData: true });
-  const b = document.getElementById("lang"); if (b) b.textContent = lang === "en" ? "日本語" : "English";
   if (lang === "en") { document.documentElement.lang = "en"; walk(document.body); loadEn(); }
 })();
 </script>
