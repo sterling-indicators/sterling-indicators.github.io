@@ -388,8 +388,11 @@ html[lang=en] .sig{width:4.4em}
 /* マークも文字と同じ光の帯で光らせる。帯の大きさ・角度・動きは文字（h1）と同じで、マークの位置（文字の左 1.29em、上 0.025em）だけずらす */
 .brandmk::after{content:"";position:absolute;inset:0;-webkit-mask:url(mark.svg) 0 0/100% 100% no-repeat;mask:url(mark.svg) 0 0/100% 100% no-repeat;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat;background-size:19.01em 1.349em;background-position:-12.4em -.025em;animation:t16mkshine 7s ease-in-out infinite}
 @keyframes t16mkshine{0%,70%{background-position:-12.4em -.025em}100%{background-position:3.57em -.025em}}@media (prefers-reduced-motion:reduce){.brandmk::after{animation:none}}
+/* 運営バッジのマークも同じ。バッジの幅 11.32em（マーク＋文字＋Official）、マークは左端・上 0.067em */
+.badmk::after{content:"";position:absolute;inset:0;-webkit-mask:url(mark.svg) 0 0/100% 100% no-repeat;mask:url(mark.svg) 0 0/100% 100% no-repeat;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat;background-size:28.31em 1.3em;background-position:-20.38em -.067em;animation:t16bmshine 7s ease-in-out infinite}
+@keyframes t16bmshine{0%,70%{background-position:-20.38em -.067em}100%{background-position:3.4em -.067em}}@media (prefers-reduced-motion:reduce){.badmk::after{animation:none}}
 /* 運営バッジ：文字ロゴの左に小さくマーク（高さは文字の上端〜下端） */
-.badmk{height:1.02em;width:auto;vertical-align:-.17em;margin-right:.37em;display:inline-block}
+.badmk{height:1.02em;vertical-align:-.17em;margin-right:.37em;display:inline-block;position:relative}.badmk img{display:block;height:100%;width:auto}
 /* 運営バッジの Official：ロゴと同じ書体・サイズ・メタリック。ffi の合字をやめて i を2つとも金の点にする */
 .badof{font-variant-ligatures:none;font-feature-settings:"liga" 0}
 .upd{font-size:12px}
@@ -2783,7 +2786,7 @@ const ADMIN_BIO_EN = "This is the official account of Sterling Indicators. We sh
 let admins = new Set();
 const FREE = "free";  // 銘柄に関係ない「広場」。boards/free/posts に入れる
 let flt = "all", fset = new Set(), fsetUid = null;  // 広場の「みんな／フォロー中」と、自分がフォローしている人
-const tag = uid => admins.has(uid) ? `<b class="badmt" title="${ADMIN_TAG}" aria-label="${ADMIN_TAG}" data-notr><img class="badmk" src="mark.svg" alt="">Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators <span class="badof">Off<span class="gi">i</span>c<span class="gi">i</span>al</span></b>` : `<span class="note">#${esc(String(uid || "").slice(0, 4))}</span>`;
+const tag = uid => admins.has(uid) ? `<b class="badmt" title="${ADMIN_TAG}" aria-label="${ADMIN_TAG}" data-notr><span class="badmk"><img src="mark.svg" alt=""></span>Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators <span class="badof">Off<span class="gi">i</span>c<span class="gi">i</span>al</span></b>` : `<span class="note">#${esc(String(uid || "").slice(0, 4))}</span>`;
 let fb = null, cur = null, unsub = null, posts = [], user = null, prof = null, err = "", busy = false, last = 0, editName = false, rep = null, done = new Set(), admin = false, delAsk = null, quote = null, reply = null, openR = new Set(), qcache = {};
 const REASONS = ["誹謗中傷", "個人情報", "根拠のない噂・なりすまし", "宣伝・スパム", "その他"];
 Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Googleでログイン": "Sign in with Google", "ログアウト": "Sign out", "投稿": "Post",
