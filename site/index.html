@@ -1535,6 +1535,7 @@ document.addEventListener("click", e => { const b = e.target.closest(".ptabs but
 { let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if ($("#panes")) paneSync(S.pane || 0, false); }, 150); }); }
 
 function detailView(key) {
+  S.curOv = "n";
   const it = S.items.find(i => i.code === key || i.id === key);
   if (!it) return `<div class="msg" id="msg"></div><a class="back" href="#">← 一覧へ</a><div class="empty"><h2>この銘柄はリストにありません</h2></div>`;
   const code = it.code, r = code && S.res[code], meta = code && S.meta[code];
@@ -1544,7 +1545,7 @@ function detailView(key) {
     <div class="empty">${r && r.err ? esc(r.err) : `まだ判定に必要な株価がそろっていません。`}</div>
     <div class="ref">${updArea(code || "all", "この銘柄を更新", `16指標アプリの${code || it.q}を更新して`)}<span class="note">${progInfo() ? "" : statusNote()}</span></div>${progHTML()}`;
   const x = r.x, T = x.T, c = x.C[T], pc = x.C[T - 1], ch = c - pc, up = ch >= 0;
-  const pcls = r.ov.sc > 0 ? "b" : r.ov.sc < 0 ? "s" : "n";
+  const pcls = r.ov.sc > 0 ? "b" : r.ov.sc < 0 ? "s" : "n"; S.curOv = pcls;
   const f0 = x.fut[0], f1 = x.fut[24];
   const cloud = f => `${fp(Math.min(f[1], f[2]))}〜${fp(Math.max(f[1], f[2]))}（${f[1] >= f[2] ? "陽雲" : "陰雲"}）`;
   return `<div class="msg" id="msg"></div><div class="dtop"><a class="back" href="#">← 一覧へ</a>${delBox}</div>
@@ -1553,7 +1554,6 @@ function detailView(key) {
   ${holeWarn(code)}${r.bad.length ? `<div class="warn">四本値に不整合がある日があります（${r.bad.map(fd).join("、")}）。</div>` : ""}
   <div class="sum"><span class="lbl">${esc(r.ov.label)}</span><span class="pill ${pcls}">スコア ${r.ov.sc > 0 ? "+" : ""}${r.ov.sc}</span><span class="note">買い${r.ov.b}・売り${r.ov.s}・中立${r.ov.n}</span></div>
   <div class="lamps" role="img" aria-label="指標のランプ">${r.rows.map(z => `<i class="${cls(z[1])}"></i>`).join("")}</div>
-  <div class="snt" id="sent" data-code="${esc(code)}" data-ov="${pcls}"></div>
   <div class="ptabs" role="tablist">${PANES.map((t, i) => `<button type="button" role="tab" data-pane="${i}" class="${i === (S.pane || 0) ? "on" : ""}">${t}</button>`).join("")}</div>
   <div class="panes" id="panes"><section class="pane">
   ${ivHTML()}${drawBar()}
@@ -2107,10 +2107,10 @@ function render() {
       if ($("#q")) { $("#q").value = qv; if ($("#qx")) $("#qx").hidden = !qv; if (focusQ) $("#q").focus(); }
       const sd = v.querySelector(".side"); if (sd) sd.scrollTop = S.sideTop || 0;
     } else v.innerHTML = detailView(key);
-    paneBind(); drawCharts(key); if (window.T16Sent) window.T16Sent(key);
+    paneBind(); drawCharts(key);
   }
   else { v.innerHTML = wide ? `<div class="narrow">${listView()}</div>` : listView(); if ($("#q")) { $("#q").value = qv; if ($("#qx")) $("#qx").hidden = !qv; if (focusQ) $("#q").focus(); } }
-  if (bd) { const sl = $("#boardslot"); if (sl) { sl.appendChild(bd); bd.hidden = false; window.T16Board && window.T16Board(sl.dataset.code); } else bd.hidden = true; }
+  if (bd) { const sl = $("#boardslot"); if (sl) { sl.appendChild(bd); bd.hidden = false; window.T16Board && window.T16Board(sl.dataset.code); if (sl.dataset.code !== "free" && window.T16Sent) window.T16Sent(sl.dataset.code, S.curOv || "n"); } else bd.hidden = true; }
   const tf = $("#tabfree"), th = $("#tabhome"), chOn = !!document.querySelector(".bch:not([hidden])"); if (tf && !chOn) { tf.classList.toggle("on", h === "free"); th.classList.toggle("on", h !== "free"); if (h === "free") tf.setAttribute("aria-current", "page"); else tf.removeAttribute("aria-current"); }
   paintLed(); fitNames();
 }
@@ -2669,7 +2669,7 @@ Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Goog
   "送れませんでした。お互いにフォローしているか確かめてください。": "Couldn't send. Check that you both follow each other.",
   "フォローされています。フォローし返すとメッセージを送れます。": "Follows you. Follow back to send messages.",
   "広場": "Plaza", "検索": "Search", "みんな": "Everyone", "なんでも自由に書き込む（500文字まで）": "Write about anything (up to 500 characters)", "フォロー中の人の書き込みはまだありません。": "No posts from people you follow yet.", "銘柄に関係なく、なんでも自由に書き込めます。": "Post about anything, not tied to a stock.", "相手からもフォローされるとメッセージを送れます。": "You can message once they follow you back." });
-el.innerHTML = `<h3>掲示板</h3><div class="bbar"></div><div class="bflt" hidden><button type="button" data-f="all">みんな</button><button type="button" data-f="fol">フォロー中</button></div>
+el.innerHTML = `<h3>掲示板</h3><div class="snt" id="sent" hidden></div><div class="bbar"></div><div class="bflt" hidden><button type="button" data-f="all">みんな</button><button type="button" data-f="fol">フォロー中</button></div>
 <form class="bname" hidden><span class="note">ニックネームを決めてください（20文字まで）</span><div class="brow"><input maxlength="20" placeholder="ニックネーム"><button type="submit">保存</button></div></form>
 <form class="bform" hidden><div class="bqprev"></div><textarea maxlength="500" rows="3" placeholder="この銘柄について書き込む（500文字まで）"></textarea>
 <div class="brow"><span class="note">書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。</span><button type="submit">投稿</button></div></form>
@@ -2704,6 +2704,7 @@ function paint() {
   ta.placeholder = reply ? "返信を書く（500文字まで）" : cur === FREE ? "なんでも自由に書き込む（500文字まで）" : "この銘柄について書き込む（500文字まで）";
   const isFree = cur === FREE;
   el.querySelector("h3").hidden = isFree;
+  const se = el.querySelector("#sent"); if (se && isFree) se.hidden = true;
   const fe = el.querySelector(".bflt"); fe.hidden = !isFree || !user;
   for (const b of fe.querySelectorAll("button")) { const on = b.dataset.f === flt; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }
   if (isFree && user) needFollows();
@@ -2969,7 +2970,8 @@ function sentMine() {
   const uid = user.uid;
   fb.fs.getDoc(fb.fs.doc(fb.D, "sent", code, "v", uid)).then(d => { if (user && user.uid === uid) { sentMy[code] = d.exists() ? d.data().v : 0; sentPaint(); } }).catch(() => {});
 }
-window.T16Sent = async code => {
+window.T16Sent = async (code, ov) => {
+  const se = document.getElementById("sent"); if (se) { se.dataset.code = code; se.dataset.ov = ov || "n"; se.hidden = false; }
   if (code === sentCur) { sentPaint(); return; }
   sentCur = code; sentErr = ""; if (sentUn) { sentUn(); sentUn = null; }
   sentPaint();
