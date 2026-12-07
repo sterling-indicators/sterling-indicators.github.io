@@ -3,8 +3,11 @@ name: 株価をほぼリアルタイムで更新
 on:
   schedule:
     # 前場 8:55 JST 開始（〜11:35）、後場 12:25 JST 開始（〜15:35）
+    # GitHubの定時実行は遅れたり飛ばされたりするので、予備の時刻も入れておく。
+    # 動いている実行があれば、予備は待ってから終了時刻を過ぎていればすぐ終わる。
     - cron: "55 23 * * 0-4"
-    - cron: "25 3 * * 1-5"
+    - cron: "10,25,40 0 * * 1-5"
+    - cron: "25,40,55 3 * * 1-5"
   workflow_dispatch:
     inputs:
       end:
@@ -16,7 +19,7 @@ permissions:
 
 concurrency:
   group: live
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   live:
@@ -33,4 +36,5 @@ jobs:
           if [ -z "$END" ]; then
             if [ "$(TZ=Asia/Tokyo date +%H)" -lt 12 ]; then END=1135; else END=1535; fi
           fi
+          if [ "$(TZ=Asia/Tokyo date +%H%M)" -ge "$END" ]; then echo "終了時刻を過ぎているので何もしない"; exit 0; fi
           python3 scripts/live.py "$END"
