@@ -4,9 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sterling Indicators</title>
+<meta name="description" content="Sterling Indicators は、株価のテクニカル指標で売買シグナルを表示する無料のウェブアプリです。ログイン不要で銘柄検索や指標の閲覧ができ、Googleログインで登録銘柄・設定の同期、掲示板、通知が利用できます。">
+<link rel="canonical" href="https://sterling-indicators.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sterling Indicators">
+<meta property="og:title" content="Sterling Indicators">
+<meta property="og:description" content="株価のテクニカル指標で売買シグナルを表示する無料のウェブアプリです。">
+<meta property="og:url" content="https://sterling-indicators.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sterling Indicators","url":"https://sterling-indicators.github.io/","applicationCategory":"FinanceApplication","operatingSystem":"All","description":"株価のテクニカル指標で売買シグナルを表示する無料のウェブアプリです。"}</script>
 <meta name="google-site-verification" content="nOPhgl2uGXxgU6cnvwJiCYjTMWE6E-JQfjspnMRHlYI">
 <meta name="apple-mobile-web-app-title" content="Sterling Indicators"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><link rel="icon" href="icon-192.png?v=3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#060914"><meta name="application-name" content="Sterling Indicators">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&display=swap&text=16%20Indicators" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap&text=Sterling%20Indicators%20Official" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap&text=Sterling%20Indicators%20Official" rel="stylesheet">
 <style>
 /* VOICE: 落ち着いた道具。判定と数字がすぐ読める、証券会社の相場表のような実務の画面
    IDEA: 証券アプリの気配板。銘柄ごとに16個のランプが並び、上昇・買いは赤、下落・売りは緑に灯る
@@ -221,7 +229,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 </header>
 <main id="view"></main>
 <section id="board" class="board" hidden></section>
-<footer class="foot"><p>Sterling Indicators は、テクニカル指標で売買シグナルを表示する無料のアプリです。Googleでログインすると、掲示板への書き込み、登録銘柄と設定の同期、通知が使えます。</p><p>© 2026 Sterling Indicators<span aria-hidden="true"> · </span><a href="privacy.html">プライバシーポリシー</a></p></footer>
+<footer class="foot"><p>Sterling Indicators は、株価のテクニカル指標で売買シグナルを表示する無料のウェブアプリです。ログイン不要で銘柄検索や指標の閲覧ができ、Googleログインは登録銘柄・設定の同期、掲示板への書き込み、通知にのみ使用します。</p><p>© 2026 Sterling Indicators<span aria-hidden="true"> · </span><a href="privacy.html">プライバシーポリシー</a></p></footer>
 </div>
 <nav class="tabbar" aria-label="メニュー">
   <a href="#" class="tab" id="tabhome"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>検索</span></a>
@@ -2501,7 +2509,7 @@ function applyIndex(ix) {
   let lang = "ja"; try { lang = localStorage.getItem(KEY) || "ja"; } catch (e) {}
   const EXACT = { "仮想売買": "Paper trading", "仮想ポートフォリオ": "Virtual portfolio", "判定どおり売買": "Following signals", "判定どおり": "Following signals", "ずっと持っていた場合": "Buy and hold", "保有のみ": "Hold only", "いま": "Now", "保有中": "Holding", "様子見": "Waiting", "次の寄りで買い": "Buy at next open", "次の寄りで売り": "Sell at next open", "ランキング": "Rankings", "判定が強い（買い）": "Strongest buy", "判定が強い（売り）": "Strongest sell", "掲示板で話題": "Most discussed", "的中率": "Hit rate", "判定の的中率": "Signal hit rate", "買いシグナル": "Buy signals", "売りシグナル": "Sell signals", "20日後に上がった割合": "rose after 20 days", "20日後に下がった割合": "fell after 20 days", "20日後の平均": "20-day avg", "月ごとの的中率": "Hit rate by month", "20日後で判定": "judged after 20 days", "点灯した月": "Month", "組み合わせシグナルの的中率": "Combined signal hit rate", "20日後": "after 20 days", "最近点灯した銘柄のその後": "Recent signals so far", "登録銘柄だけ": "My list only", "点灯後": "since signal", "該当する銘柄はありません": "No matching stocks", "買": "Buy", "売": "Sell", "中": "Neutral", "上": "above", "下": "below", "日足": "Daily", "週足": "Weekly", "月足": "Monthly", "削除": "Delete", "追加": "Add", "外す": "Remove", "やめる": "Cancel", "なし": "none", "東": "TSE" };
   Object.assign(EXACT, {
-    "Sterling Indicators は、テクニカル指標で売買シグナルを表示する無料のアプリです。Googleでログインすると、掲示板への書き込み、登録銘柄と設定の同期、通知が使えます。": "Sterling Indicators is a free app that shows buy and sell signals from technical indicators. Sign in with Google to post on the boards, sync your watchlist and settings, and get notifications.",
+    "Sterling Indicators は、株価のテクニカル指標で売買シグナルを表示する無料のウェブアプリです。ログイン不要で銘柄検索や指標の閲覧ができ、Googleログインは登録銘柄・設定の同期、掲示板への書き込み、通知にのみ使用します。": "Sterling Indicators is a free web app showing stock technical indicator signals. No sign-in is required to browse stocks and indicators; Google Sign-In is optional and used only for watchlist sync, community board, and notifications.",
     "プライバシーポリシー": "Privacy Policy",
     "プライム": "Prime", "スタンダード": "Standard", "グロース": "Growth", "REIT・インフラ": "REIT / Infra", "札証": "Sapporo", "福証": "Fukuoka", "米国株": "US stocks", "検索対象市場": "Markets to search",
   });
