@@ -145,7 +145,9 @@ def main():
     idx["order"] = [c for c in codes if c in idx["codes"]]
     alld = os.path.join(ROOT, "cache", "all")
     if os.path.exists(os.path.join(alld, "_meta.json")):
-        shutil.copytree(alld, os.path.join(OUT, "data", "d"), ignore=shutil.ignore_patterns("_meta.json", "_en.json"))
+        shutil.copytree(alld, os.path.join(OUT, "data", "d"), ignore=shutil.ignore_patterns("_meta.json", "_en.json", "_track.json"))
+        if os.path.exists(os.path.join(alld, "_track.json")):
+            shutil.copy(os.path.join(alld, "_track.json"), os.path.join(OUT, "data", "track.json"))
         if os.path.exists(os.path.join(alld, "_en.json")):
             shutil.copy(os.path.join(alld, "_en.json"), os.path.join(OUT, "data", "en.json"))
         idx["all"] = json.load(open(os.path.join(alld, "_meta.json")))
