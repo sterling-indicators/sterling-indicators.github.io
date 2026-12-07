@@ -216,7 +216,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
   <div class="brand"><img class="brandmk" src="mark.svg" alt="" aria-hidden="true">
   <h1 aria-label="Sterling Indicators">Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators</h1>
   </div>
-  <div class="trc"><div class="hbtn"><button type="button" id="info" class="infob" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div><div class="upd" id="upd">読み込み中…</div></div>
+  <div class="trc"><div class="upd" id="upd">読み込み中…</div></div>
 </header>
 <main id="view"></main>
 <section id="board" class="board" hidden></section>
@@ -226,6 +226,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
   <a href="#" class="tab" id="tabhome"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>検索</span></a>
   <a href="#free" class="tab" id="tabfree"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4.5"/></svg><span>広場</span></a>
   <button type="button" class="tab" id="tabmsg"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>メッセージ</span><b class="chbadge" hidden></b></button>
+  <a href="#set" class="tab" id="tabset"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>設定</span></a>
 </nav>
 <style>
 .card{position:relative;display:block;width:100%;text-align:left;background:var(--card);border-bottom:1px solid var(--line);padding:9px 12px 8px 16px;margin:0;cursor:pointer;text-decoration:none;color:inherit}
@@ -254,6 +255,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .logo img{width:70%;height:70%;object-fit:contain}
 .cd{font-size:13px;color:var(--mute);font-weight:400;margin-left:6px}
 .card .cd{margin:0;font-size:14px}
+.updat{margin-left:6px;font-size:.86em;opacity:.85;white-space:nowrap}
 .px,.chg,.big,.pp{font-family:var(--num);font-weight:700}
 .px{font-size:28px;white-space:nowrap;line-height:1.1;text-align:right;letter-spacing:-.01em}
 .chg{font-size:15px;white-space:nowrap;text-align:right;line-height:1.25}
@@ -420,10 +422,19 @@ body{background:transparent}
 .ivb{background:#2a3456}.ivg button{background:#151c33}
 .bh i{background:#28304d}
 .top{border-bottom-color:rgba(220,228,245,.85)}
-.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;width:min(440px,calc(100% - 24px));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px;border-radius:999px;background:rgba(22,26,40,.86);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;width:min(440px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border-radius:999px;background:rgba(22,26,40,.86);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border:0;border-radius:999px;background:none;color:#c9ced8;text-decoration:none;font:inherit;font-size:11px;font-weight:600;cursor:pointer}
 .tab.on{background:rgba(0,0,0,.55);color:#3ecfb2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .tab .chbadge{position:absolute;top:4px;left:calc(50% + 8px);margin:0}.tab .chbadge[hidden]{display:none}
+.tab{transition:background .25s,color .25s}
+/* タブを切り替えたときに横から滑り込ませる（スワイプ中は指について動く） */
+.slin-l{animation:slinL .3s cubic-bezier(.2,.8,.25,1)}.slin-r{animation:slinR .3s cubic-bezier(.2,.8,.25,1)}
+@keyframes slinL{from{transform:translateX(-38%);opacity:0}to{transform:none;opacity:1}}@keyframes slinR{from{transform:translateX(38%);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.slin-l,.slin-r{animation:none}}
+/* 設定タブ */
+.setp .langr{margin-top:0}.setc{margin-top:10px}.setch{display:flex;align-items:center;gap:8px;padding:14px 14px 4px;font-size:15px}
+/* 検索画面の 指標・基準値・期間 ボタン */
+.cfgr{display:flex;gap:6px;margin:-2px 2px 10px}.cfgr .scrb{gap:6px;cursor:pointer;font-family:inherit}.cfgr .scrb small{color:var(--mute);font-weight:600;font-size:12px}
 .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .foot{margin:40px 0 24px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:12px;line-height:1.7}.foot p{margin:0 0 6px}.foot a{color:var(--mute)}
 .top h1{position:relative;padding:.08em 0 .22em;margin-bottom:-.3em}
@@ -955,7 +966,15 @@ const nz = s => String(s || "").normalize("NFKC").toLowerCase().replace(/\s+/g, 
 function mkt(code) {
   const m = S.meta[code] && S.meta[code].market;
   const v = /^[PSG]$/.test(m || "") ? m : ((S.lmap && S.lmap.get(code)) || [])[2];
-  return v ? " " + mkLabel(v) : "";
+  return (v ? " " + mkLabel(v) : "") + updAt(code);
+}
+// 銘柄ごとの最終更新時刻（市場名の横に出す）。今日なら時刻だけ、それ以前は日付も付ける
+function updAt(code) {
+  const u = S.meta[code] && S.meta[code].updated; if (!u) return "";
+  const d = new Date(u); if (isNaN(d)) return "";
+  const o = { timeZone: "Asia/Tokyo" }, day = x => x.toLocaleDateString("ja-JP", o);
+  const t = d.toLocaleTimeString("ja-JP", { ...o, hour: "2-digit", minute: "2-digit" });
+  return `<span class="updat">更新 ${day(d) === day(new Date()) ? t : d.toLocaleDateString("ja-JP", { ...o, month: "numeric", day: "numeric" }) + " " + t}</span>`;
 }
 const LETTER = { a: "えー", b: "びー", c: "しー", d: "でぃー", e: "いー", f: "えふ", g: "じー", h: "えいち", i: "あい", j: "じぇー", k: "けー", l: "える", m: "えむ", n: "えぬ", o: "おー", p: "ぴー", q: "きゅー", r: "あーる", s: "えす", t: "てぃー", u: "ゆー", v: "ぶい", w: "だぶりゅー", x: "えっくす", y: "わい", z: "ぜっと", "&": "あんど" };
 const SMALL = { "ぁ": "あ", "ぃ": "い", "ぅ": "う", "ぇ": "え", "ぉ": "お", "ゃ": "や", "ゅ": "ゆ", "ょ": "よ", "っ": "つ", "ゎ": "わ", "ゔ": "ぶ" };
@@ -1405,17 +1424,22 @@ function listView() {
   const form = `<form class="add" id="addf"><span class="qw"><input id="q" placeholder="銘柄名・コード" aria-label="追加する銘柄" autocomplete="off" enterkeyhint="done"><button type="button" id="qx" class="qx" aria-label="入力を消す" hidden>×</button><button type="button" id="qmkb" class="qmkb${qmkAll() ? "" : " on"}" aria-label="検索対象市場" title="検索対象市場"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></button></span><button>追加</button></form>`;
   const formW = `<div class="addw">${form}<div class="sug" id="sug">${sugHTML()}</div>${S.qmkOpen ? qmkPanel() : ""}</div>`;
   if (!S.loaded) return formW + `<div class="msg" id="msg"></div><div class="empty"><h2>読み込み中…</h2></div>`;
-  if (!items.length) return formW + `<div class="bar"><span class="scrbs"><a class="scrb" href="#screen">条件検索</a><a class="scrb" href="#rank">ランキング</a><a class="scrb" href="#track">的中率</a><a class="scrb" href="#pf">仮想売買</a></span><span></span></div><div class="msg" id="msg"></div><div class="empty"><h2>まず銘柄を追加しよう</h2>
+  if (!items.length) return formW + cfgRow() + `<div class="bar"><span class="scrbs"><a class="scrb" href="#screen">条件検索</a><a class="scrb" href="#rank">ランキング</a><a class="scrb" href="#track">的中率</a><a class="scrb" href="#pf">仮想売買</a></span><span></span></div><div class="msg" id="msg"></div><div class="empty"><h2>まず銘柄を追加しよう</h2>
     <div>登録した銘柄ごとに、テクニカル指標を「買い・売り・中立」で判定して、ランプで並べるで。</div>
     <div class="demo" aria-hidden="true">${"bnbnbnnbnsnbnnsbbnb".split("").map(k => `<i style="background:var(${k === "b" ? "--up" : k === "s" ? "--dn" : "--nt"})"></i>`).join("")}</div>
     <div class="note">↑ ランプの見本（左から 移動平均線 … 52週高値・安値）</div>
     <ol><li>上の欄に「8058」や「三菱商事」と入れて追加</li><li>株価は平日の取引時間中と引け後に自動で更新されます</li><li>カードをタップすると、チャートや判定の中身が見られる</li></ol>
     <div class="legend"><span class="b">買い</span><span class="s">売り</span><span>中立</span></div></div>` + foot();
   const ref = `<div class="ref">${updArea("all", "更新", "16指標アプリを更新して")}<span class="note">${progInfo() ? "" : statusNote()}</span></div>${progHTML()}<div class="msg" id="msg"></div>`;
-  return ref + formW + `<div class="bar"><span class="scrbs"><a class="scrb" href="#screen">条件検索</a><a class="scrb" href="#rank">ランキング</a><a class="scrb" href="#track">的中率</a><a class="scrb" href="#pf">仮想売買</a></span><div class="seg">${[["add", "登録順"], ["score", "スコア順"], ["sector", "業種別"]].map(([k, l]) => `<button data-sort="${k}"${S.sort === k ? ' class="on" aria-pressed="true"' : ""}>${l}</button>`).join("")}</div></div>`
+  return ref + formW + cfgRow() + `<div class="bar"><span class="scrbs"><a class="scrb" href="#screen">条件検索</a><a class="scrb" href="#rank">ランキング</a><a class="scrb" href="#track">的中率</a><a class="scrb" href="#pf">仮想売買</a></span><div class="seg">${[["add", "登録順"], ["score", "スコア順"], ["sector", "業種別"]].map(([k, l]) => `<button data-sort="${k}"${S.sort === k ? ' class="on" aria-pressed="true"' : ""}>${l}</button>`).join("")}</div></div>`
     + `<div class="rows"><div class="lh"><span>銘柄名</span><span>現在値</span><span>前日比</span></div>` + bodyRows(items) + `</div>` + `<div class="legend"><span class="b">買い</span><span class="s">売り</span><span>中立</span></div>` + foot();
 }
 const foot = () => "";
+// 指標・基準値・期間は検索画面のボタンから直接切り替える
+function cfgRow() {
+  const th = T16.getTH(), nOff = T16.getOff().length, thChg = Object.keys(T16.DEF).filter(k => th[k] !== T16.DEF[k]).length;
+  return `<div class="cfgr"><button type="button" class="scrb" data-cfg="ind">指標<small>${T16.NAMES.length - nOff}/${T16.NAMES.length}</small></button><button type="button" class="scrb" data-cfg="th">基準値・期間<small>${thChg ? "変更あり" : "初期値"}</small></button></div>`;
+}
 
 S.fund = {};
 async function loadFund(code) {
@@ -1607,11 +1631,11 @@ const TH_UI = [
   [-1, [["±", "ov", "以上で「優勢」"]]]];
 Object.assign(window.T16DYN = window.T16DYN || {}, { "以上で買い（−側で売り）": "or more: Buy (negative side: Sell)", "以上で売り": "or more: Sell", "すべて": "All", "指標が1つも選ばれていません。使う指標にチェックを入れてください。": "No indicators selected. Check the ones you want to use.", "倍以上で判定": "x or more: judge", "基準値・期間を初期値に戻す": "Reset thresholds and periods", "通知": "Notifications", "指標": "Indicators", "アカウント": "Account", "基準値・期間": "Thresholds & periods", "通知をオンにする": "Turn on notifications", "通知をオフにする": "Turn off notifications", "期間": "Periods", "水平線": "H-line", "トレンドライン": "Trendline", "1本消す": "Undo", "全部消す": "Clear", "線を引きたい価格をタップ": "Tap a price", "1点目をタップ": "Tap the 1st point", "2点目をタップ": "Tap the 2nd point", "短期": "Short", "中期": "Mid", "長期": "Long", "シグナル": "Signal", "日": "d", "判定に使う日数です（条件検索は初期値で計算）。": "Days used for judgments (the screener uses the defaults).", "以下で買い": "or less: Buy",
   "以上で買い": "or more: Buy", "以下で売り": "or less: Sell", "%以上で売り": "% or more: Sell", "%以下で買い": "% or less: Buy", "%以上で買い": "% or more: Buy", "%以下で売り": "% or less: Sell",
-  "以上で判定": "or more to judge", "一覧から削除": "Remove from list", "以上で「優勢」": "or more: Strong", "スコア": "Score", "総合": "Overall", "基準値": "Thresholds", "設定": "Settings",
+  "以上で判定": "or more to judge", "一覧から削除": "Remove from list", "以上で「優勢」": "or more: Strong", "スコア": "Score", "総合": "Overall", "基準値": "Thresholds", "設定": "Settings", "変更あり": "Changed", "初期値": "Defaults", "未ログイン": "Signed out", "ログイン中": "Signed in", "オン": "On", "オフ": "Off",
   "初期値に戻す": "Reset to defaults", "（変更あり）": " (customized)", "数字を変えると、すべての銘柄の判定にすぐ反映されます（この端末に保存）。": "Changes apply to every stock right away (saved on this device)." });
 function useNote(n) {
-  const j = `チェックを外した指標は、ランプと総合スコアから外れます（使用中 ${n}/16）。`;
-  window.T16DYN[j] = `Unchecked indicators are left out of the lamps and the overall score (${n}/16 in use).`; return j;
+  const j = `チェックを外した指標は、ランプと総合スコアから外れます（使用中 ${n}/${T16.NAMES.length}）。`;
+  window.T16DYN[j] = `Unchecked indicators are left out of the lamps and the overall score (${n}/${T16.NAMES.length} in use).`; return j;
 }
 function jumpTo(code) {
   setTimeout(() => {
@@ -1675,7 +1699,6 @@ function rulesBox() {
   const th = T16.getTH(), off = new Set(T16.getOff()), dirty = off.size > 0 || Object.keys(T16.DEF).some(k => th[k] !== T16.DEF[k]), rs = T16.rules();
   const inp = k => `<input type="number" inputmode="decimal" step="any" class="thi${th[k] !== T16.DEF[k] ? " chg" : ""}" data-th="${k}" value="${th[k]}">`;
   const nUse = T16.NAMES.length - off.size, thChg = Object.keys(T16.DEF).filter(k => th[k] !== T16.DEF[k]).length;
-  const A = window.T16Acct, u = A && A.user(), P = window.T16Push, pon = P && P.state().on;
   const ind = `<div class="ru useall"><label class="use"><input type="checkbox" data-useall="${off.size ? 1 : 0}"${off.size ? "" : " checked"}${off.size && off.size < T16.NAMES.length ? " data-mixed" : ""}><b>すべて</b></label></div>${off.size >= T16.NAMES.length ? `<p class="usewarn">指標が1つも選ばれていません。使う指標にチェックを入れてください。</p>` : ""}<div class="rl">${T16.NAMES.map((n, i) => `<div class="ru${off.has(i) ? " off" : ""}"><label class="use"><input type="checkbox" data-use="${i}"${off.has(i) ? "" : " checked"}><b>${n}</b></label>（${esc(rs.R[i][0])}）<span class="rt">${esc(rs.R[i][1])}</span></div>`).join("")}
   <div>${rs.ov}</div></div>`;
   const thp = `<p class="note">数字を変えると、すべての銘柄の判定にすぐ反映されます。</p><div class="thbox"><h4>基準値</h4>
@@ -1684,13 +1707,17 @@ function rulesBox() {
   ${PER_UI.map(([i, fs]) => `<div class="thr${off.has(i) ? " off" : ""}"><b>${T16.NAMES[i]}</b><span>${fs.map(([p, k, sfx]) => `<label>${p ? `<span>${p}</span>` : ""}${inp(k)}<span>${sfx}</span></label>`).join("")}</span></div>`).join("")}
   <p class="note">判定に使う日数です。</p></div>
   <button type="button" id="threset" class="thrst"${dirty ? "" : " disabled"}>基準値・期間を初期値に戻す</button>`;
-  const en = document.documentElement.lang === "en";
-  return `<h3 class="dlgh">設定</h3>
+  // 検索画面のボタンから開く小窓。指標か、基準値・期間のどちらかだけを出す
+  return S.cfgKind === "th" ? `<h3 class="dlgh">基準値・期間</h3>${thp}` : `<h3 class="dlgh">指標</h3><p class="note">${useNote(nUse)}</p>${ind}`;
+}
+// 下のタブの「設定」ページ：言語・アカウント・通知
+function setView() {
+  const en = document.documentElement.lang === "en", A = window.T16Acct, u = A && A.user(), P = window.T16Push, pon = P && P.state().on;
+  const card = (t, sub, inner) => `<section class="sec setc"><div class="setch"><b>${t}</b><span class="secs">${sub}</span></div><div class="secb">${inner}</div></section>`;
+  return `<h2 class="scr-h">設定</h2><div class="setp" id="setp">
   <div class="langr" data-notr><b>言語 / Language</b><span class="langs" role="group" aria-label="言語 / Language"><button type="button" data-setlang="ja" aria-pressed="${!en}">日本語</button><button type="button" data-setlang="en" aria-pressed="${en}">English</button></span></div>
-  ${secBox("acct", "アカウント", u ? "ログイン中" : "未ログイン", acctBox())}
-  ${secBox("ind", "指標", `${nUse}/${T16.NAMES.length}個`, ind)}
-  ${secBox("th", "基準値・期間", thChg ? `${thChg}か所変更` : "初期値", thp)}
-  ${secBox("push", "通知", pon ? "オン" : "オフ", pushBox())}`;
+  ${card("アカウント", u ? "ログイン中" : "未ログイン", acctBox())}
+  ${card("通知", pon ? "オン" : "オフ", pushBox())}</div>`;
 }
 function applyTH(o, use, remote) {
   T16.setTH(o); if (use) T16.setOff(use); S.bt = {};
@@ -1701,7 +1728,10 @@ function applyTH(o, use, remote) {
 // 基準値・期間・指標のオンオフ（アカウント同期用）。基準値は初期値から変えたものだけ
 window.T16GetCfg = () => { const th = T16.getTH(), d = {}; for (const k in T16.DEF) if (th[k] !== T16.DEF[k]) d[k] = th[k]; return { th: d, off: T16.getOff().sort((a, b) => a - b) }; };
 window.T16SetCfg = c => applyTH(c.th || {}, c.off || [], true);
-function drawRules() { const b = document.getElementById("dlgb"); if (b && !document.getElementById("dlg").hidden) { b.innerHTML = rulesBox(); mixAll(); } }
+function drawRules() {
+  const b = document.getElementById("dlgb"); if (b && !document.getElementById("dlg").hidden) { b.innerHTML = rulesBox(); mixAll(); }
+  const sp = document.getElementById("setp"); if (sp && location.hash === "#set") { const t = document.createElement("div"); t.innerHTML = setView(); sp.replaceWith(t.querySelector("#setp")); }
+}
 function mixAll() { const c = document.querySelector("input[data-useall][data-mixed]"); if (c) c.indeterminate = true; }
 function openRules(on) {
   let d = document.getElementById("dlg");
@@ -1714,7 +1744,7 @@ function openRules(on) {
   if (on) { document.getElementById("dlgb").innerHTML = rulesBox(); mixAll(); d.scrollTop = 0; }
 }
 document.addEventListener("click", e => {
-  if (e.target.closest("#info")) openRules(true);
+  const cb = e.target.closest("[data-cfg]"); if (cb) { S.cfgKind = cb.dataset.cfg; openRules(true); }
   else if (e.target.closest("#dlgx") || e.target.id === "dlg") openRules(false);
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") openRules(false); });
@@ -2094,6 +2124,7 @@ function render() {
   // 横長の画面では一覧だけの画面を出さず、先頭の銘柄を右側に開く
   if (wide && !h && S.loaded && S.items.length) { const f = S.items[0]; h = "s" + (f.code || f.id); history.replaceState(null, "", "#" + h); S.lastH = h; }
   if (h === "free") { const fv = `<h2 class="scr-h">広場</h2><p class="note frnote">銘柄に関係なく、なんでも自由に書き込めます。</p><div id="boardslot" data-code="free"></div>`; v.innerHTML = wide ? `<div class="narrow">${fv}</div>` : fv; }
+  else if (h === "set") { v.innerHTML = wide ? `<div class="narrow">${setView()}</div>` : setView(); }
   else if (h === "pf") { v.innerHTML = wide ? `<div class="narrow scrw">${pfView()}</div>` : pfView(); }
   else if (h === "rank") { v.innerHTML = wide ? `<div class="narrow scrw">${rankView()}</div>` : rankView(); }
   else if (h === "track") { v.innerHTML = wide ? `<div class="narrow scrw">${trackView()}</div>` : trackView(); }
@@ -2111,10 +2142,84 @@ function render() {
   }
   else { v.innerHTML = wide ? `<div class="narrow">${listView()}</div>` : listView(); if ($("#q")) { $("#q").value = qv; if ($("#qx")) $("#qx").hidden = !qv; if (focusQ) $("#q").focus(); } }
   if (bd) { const sl = $("#boardslot"); if (sl) { sl.appendChild(bd); bd.hidden = false; window.T16Board && window.T16Board(sl.dataset.code); if (sl.dataset.code !== "free" && window.T16Sent) window.T16Sent(sl.dataset.code, S.curOv || "n"); } else bd.hidden = true; }
-  const tf = $("#tabfree"), th = $("#tabhome"), chOn = !!document.querySelector(".bch:not([hidden])"); if (tf && !chOn) { tf.classList.toggle("on", h === "free"); th.classList.toggle("on", h !== "free"); if (h === "free") tf.setAttribute("aria-current", "page"); else tf.removeAttribute("aria-current"); }
-  paintLed(); fitNames();
+  if (!document.querySelector(".bch:not([hidden])")) tabMark(h === "free" ? "tabfree" : h === "set" ? "tabset" : "tabhome");
+  paintLed(); fitNames(); slideRun(v);
 }
 
+// 下のタブの「選択中」の印。順番は 検索・広場・メッセージ・設定
+const TABS = ["tabhome", "tabfree", "tabmsg", "tabset"];
+function tabMark(id) { for (const t of TABS) { const el = document.getElementById(t); if (!el) continue; el.classList.toggle("on", t === id); if (t === id) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current"); } }
+window.T16TabMark = tabMark;
+// いまどのタブか（銘柄ページや条件検索などは「検索」の中とみなす）
+function tabNow() { if (document.querySelector(".bch:not([hidden])")) return 2; const h = location.hash; return h === "#free" ? 1 : h === "#set" ? 3 : 0; }
+window.T16TabNow = tabNow;
+// 次に描くページを、どちら側から滑り込ませるか（+1 = 右から、-1 = 左から）
+S.slide = 0;
+window.T16SlideNext = d => { S.slide = d; S.slideAt = Date.now(); };
+function slideRun(el) {
+  const d = S.slide; if (!d || !el) return; S.slide = 0;
+  if (Date.now() - (S.slideAt || 0) > 1500) return;
+  for (const x of [el, document.getElementById("view"), document.querySelector(".bch")]) if (x) { x.style.transform = ""; x.style.opacity = ""; x.style.transition = ""; }
+  el.classList.remove("slin-l", "slin-r"); void el.offsetWidth; el.classList.add(d > 0 ? "slin-r" : "slin-l");
+}
+window.T16SlideRun = slideRun;
+document.addEventListener("animationend", e => { if (e.target.classList) e.target.classList.remove("slin-l", "slin-r"); });
+// タブを押したら、押した位置が今より右なら右から、左なら左から滑り込ませる
+document.addEventListener("click", e => { const t = e.target.closest(".tabbar .tab"); if (!t) return; const i = TABS.indexOf(t.id), c = tabNow(); if (i >= 0 && i !== c) window.T16SlideNext(i > c ? 1 : -1); }, true);
+// 4つのタブを左右のスワイプで行き来する。はっきり横に動かしたときだけ反応し、縦スクロール・一覧の並び替えや削除・チャートなどの横の操作とはぶつからないようにする
+{
+  let sx = 0, sy = 0, st = 0, mode = "", el = null, cur = 0, tgt = -1, wd = 1;
+  const pageEl = () => { const c = document.querySelector(".bch:not([hidden])"); return c || document.getElementById("view"); };
+  const nextTab = d => { let i = cur + d; if (i === 2 && !(window.T16Acct && window.T16Acct.user())) i += d; return i >= 0 && i < TABS.length ? i : -1; };
+  const hScroll = n => { for (; n && n !== document.body; n = n.parentElement) { if (n.scrollWidth > n.clientWidth + 2) { const o = getComputedStyle(n).overflowX; if (o === "auto" || o === "scroll") return true; } } return false; };
+  const blocked = t => {
+    const h = location.hash, chat = document.querySelector(".bch:not([hidden])");
+    if (chat ? chat.classList.contains("inroom") : !(h === "" || h === "#" || h === "#free" || h === "#set")) return true;
+    if (S.dragging || (typeof LP !== "undefined" && LP.on) || (typeof SW !== "undefined" && SW.on)) return true;
+    if (document.documentElement.classList.contains("noscr") || document.querySelector(".bpv:not(.bch):not([hidden])")) return true;
+    return !!t.closest("input,textarea,select,[contenteditable],.rows,.sug,.qmk,.tabbar") || hScroll(t);
+  };
+  const reset = () => { if (el) { el.style.transition = ""; el.style.transform = ""; el.style.opacity = ""; } el = null; mode = ""; };
+  document.addEventListener("touchstart", e => {
+    mode = "";
+    if (e.touches.length !== 1 || el) { mode = "skip"; return; }
+    const x = e.touches[0].clientX;
+    if (x < 22 || x > innerWidth - 22 || blocked(e.target)) { mode = "skip"; return; }  // 画面の端はブラウザの「戻る」に任せる
+    sx = x; sy = e.touches[0].clientY; st = Date.now(); cur = tabNow(); wd = innerWidth;
+  }, { passive: true });
+  document.addEventListener("touchmove", e => {
+    if (mode === "skip" || mode === "v" || mode === "go") return;
+    const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+    if (!mode) {
+      if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
+      if (Math.abs(dx) < Math.abs(dy) * 1.6 || (typeof LP !== "undefined" && (LP.on || SW.on))) { mode = "v"; return; }
+      mode = "h"; el = pageEl(); el.classList.remove("slin-l", "slin-r"); el.style.transition = "none";
+    }
+    e.preventDefault();
+    tgt = nextTab(dx < 0 ? 1 : -1);
+    const x = tgt < 0 ? dx / 4 : dx;
+    el.style.transform = `translateX(${x}px)`; el.style.opacity = String(1 - Math.min(.5, Math.abs(x) / wd * .6));
+  }, { passive: false });
+  const end = e => {
+    if (mode !== "h" || !el) { if (mode !== "go") mode = ""; return; }
+    const dx = ((e.changedTouches && e.changedTouches[0]) || {}).clientX - sx, fast = Math.abs(dx) / Math.max(1, Date.now() - st) > .45;
+    tgt = nextTab(dx < 0 ? 1 : -1);
+    const go = tgt >= 0 && Number.isFinite(dx) && (Math.abs(dx) > wd * .22 || (fast && Math.abs(dx) > 40));
+    const p = el; mode = "go";
+    if (go) {
+      // 今のページを指の向きにそのまま流してから、次のページを反対側から滑り込ませる
+      p.style.transition = "transform .14s ease-in, opacity .14s ease-in"; p.style.transform = `translateX(${dx < 0 ? -wd * .45 : wd * .45}px)`; p.style.opacity = "0";
+      const t = TABS[tgt];
+      setTimeout(() => { p.style.transition = "none"; p.style.transform = ""; p.style.opacity = "0"; el = null; mode = "";
+        window.T16SlideNext(dx < 0 ? 1 : -1); const b = document.getElementById(t); if (b) b.click();
+        setTimeout(() => { if (p.style.opacity === "0") { p.style.opacity = ""; p.style.transition = ""; } S.slide = 0; }, 450); }, 140);
+    } else {
+      p.style.transition = "transform .22s cubic-bezier(.2,.8,.25,1), opacity .22s"; p.style.transform = ""; p.style.opacity = "";
+      setTimeout(() => { if (el === p) reset(); else { p.style.transition = ""; } mode = ""; }, 240);
+    }
+  };
+  document.addEventListener("touchend", end, { passive: true }); document.addEventListener("touchcancel", end, { passive: true });
+}
 const delMsg = (it, k) => { const nm = (it && (it.name || (it.code && S.meta[it.code] && S.meta[it.code].name) || it.q)) || k, c = (it && it.code) || ""; return `注 : ${nm}${c && c !== nm ? `(${c})` : ""}を削除しました。`; };
 function say(t, err) { t = String(t || "").trim(); if (t && !/[。！？!?]$/.test(t)) t += "。"; S.led = { t, at: Date.now(), dur: Math.max(6, (t.length * 17 + 360) / 90) }; paintLed(); }
 function paintLed() {
@@ -3103,13 +3208,10 @@ async function loadMutual() {
 }
 // 下のタブバーの「選択中」を、メッセージを開いている間はメッセージに付け替える
 function chTabs(on) {
-  const m = document.getElementById("tabmsg"), f = document.getElementById("tabfree"), h = document.getElementById("tabhome"), fr = location.hash === "#free";
-  if (!m) return;
-  m.classList.toggle("on", on); if (on) m.setAttribute("aria-current", "page"); else m.removeAttribute("aria-current");
-  if (f) { f.classList.toggle("on", !on && fr); if (!on && fr) f.setAttribute("aria-current", "page"); else f.removeAttribute("aria-current"); }
-  if (h) h.classList.toggle("on", !on && !fr);
+  const h = location.hash;
+  window.T16TabMark(on ? "tabmsg" : h === "#free" ? "tabfree" : h === "#set" ? "tabset" : "tabhome");
 }
-for (const id of ["tabhome", "tabfree"]) { const a = document.getElementById(id); if (a) a.addEventListener("click", () => { if (ch) chatClose(); }); }
+for (const id of ["tabhome", "tabfree", "tabset"]) { const a = document.getElementById(id); if (a) a.addEventListener("click", () => { if (ch) chatClose(); }); }
 function chatOpen(uid) {
   if (!user) return;
   pv = null; pvPaint();
@@ -3117,10 +3219,10 @@ function chatOpen(uid) {
   if (chEl.hidden) chY = scrollY;
   chEl.hidden = false; document.body.classList.add("chon"); chTabs(true); getProf(user.uid); scrollTo(0, 0);
   if (uid) roomSub(uid); else { loadMutual().catch(x => { if (ch) { ch.err = "読み込めませんでした（" + (x.code || x.message) + "）"; chPaint(); } }); }
-  chPaint();
+  chPaint(); if (!uid) window.T16SlideRun(chEl);
 }
 let chY = 0;
-function chatClose() { if (roomUn) { roomUn(); roomUn = null; } const was = !chEl.hidden; ch = null; chEl.hidden = true; chEl.innerHTML = ""; chEl.classList.remove("inroom"); document.body.classList.remove("chon"); document.documentElement.style.overflow = ""; chTabs(false); if (was) scrollTo(0, chY); }
+function chatClose() { if (roomUn) { roomUn(); roomUn = null; } const was = !chEl.hidden; ch = null; chEl.hidden = true; chEl.innerHTML = ""; chEl.classList.remove("inroom"); document.body.classList.remove("chon"); document.documentElement.style.overflow = ""; chTabs(false); if (was) { scrollTo(0, chY); window.T16SlideRun(document.getElementById("view")); } }
 async function roomSub(uid) {
   if (roomUn) { roomUn(); roomUn = null; }
   getProf(uid);
