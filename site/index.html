@@ -431,7 +431,11 @@ body{background:transparent}
 /* スクリーニング・検証 */
 .scrb{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:13px}
 .scr-h{margin:14px 0 8px;font-size:20px}
-.scrbs{display:inline-flex;gap:6px}
+.scrbs{display:flex;gap:6px;flex:1 1 100%}
+.bar:has(.scrbs){flex-wrap:wrap;gap:8px}.bar .scrbs~.seg{margin-left:auto}
+.rk-r{grid-template-columns:1.6em minmax(0,1fr) auto!important;align-items:center}
+.rk-no{font-family:var(--num);font-weight:700;color:var(--mute);text-align:center}
+.rk-tabs{margin:6px 0 8px}
 .tk-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 8px}
 .tk-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px;border-top:4px solid var(--nt)}
 .tk-c.b{border-top-color:var(--up)}.tk-c.s{border-top-color:var(--dn)}
@@ -1126,7 +1130,7 @@ const SF_COMBO = ["移動平均線＋MACD", "ボリンジャー＋RSI", "一目�
 async function loadScreen() {
   if (S.scr !== undefined) return; S.scr = "loading";
   try { const r = await fetch("data/screen.json", { cache: "no-cache" }); S.scr = r.ok ? await r.json() : null; } catch (e) { S.scr = null; }
-  if (location.hash === "#screen") render();
+  if (location.hash === "#screen" || location.hash === "#rank") render();
 }
 function sfGet() { const o = { ...SF_DEF, ...S.sf, c: { ...(S.sf.c || {}) }, g: { ...(S.sf.g || {}) }, mk: Array.isArray(S.sf.mk) ? [...S.sf.mk] : (S.sf.mkt ? [S.sf.mkt] : []) }; delete o.f; delete o.mkt; return o; }
 function sfSave(o) { S.sf = o; try { localStorage.setItem("t16sf", JSON.stringify(o)); } catch (e) {} }
@@ -1239,6 +1243,54 @@ document.addEventListener("click", e => {
   if (d.dataset.tkd) S.trkDir = d.dataset.tkd; else S.trkMine = !S.trkMine;
   const v = document.getElementById("view"); if (location.hash === "#track" && v) { const y = scrollY; render(); scrollTo(0, y); }
 });
+// ランキング：今日の判定が強い銘柄（data/screen.json）と、掲示板で話題・みんなの予想（data/topic.json、毎営業日の引け後に集計）
+async function loadTopic() {
+  if (S.topic !== undefined) return; S.topic = "loading";
+  try { const r = await fetch("data/topic.json", { cache: "no-cache" }); S.topic = r.ok ? await r.json() : null; } catch (e) { S.topic = null; }
+  if (location.hash === "#rank") render();
+}
+const RK_TABS = [["buy", "判定が強い（買い）"], ["sell", "判定が強い（売り）"], ["talk", "掲示板で話題"], ["mood", "みんなの予想"]];
+function rankView() {
+  const tab = RK_TABS.some(t => t[0] === S.rk) ? S.rk : "buy", have = new Set(S.items.map(i => i.code));
+  const nm = c => { const x = S.lmap && S.lmap.get(c); return x ? String(x[1]).normalize("NFKC") : c; };
+  const row = (c, i, right, sub) => `<button type="button" class="scr-r rk-r" data-open="${esc(c)}"><span class="rk-no">${i + 1}</span><span class="scr-n"><b>${esc(nm(c))}</b><small>${esc(c)} ${esc(mkLabel(((S.lmap && S.lmap.get(c)) || [])[2]))}${have.has(c) ? "・登録済み" : ""}${sub ? "・" + sub : ""}</small></span><span class="scr-p">${right}</span></button>`;
+  let body = "", note = "";
+  if (tab === "buy" || tab === "sell") {
+    if (S.scr === undefined || S.scr === "loading") { loadScreen(); body = `<p class="note">読み込み中…</p>`; }
+    else if (!S.scr || !S.scr.d) body = `<p class="note">データがまだありません（平日16時過ぎの更新後に作られます）。</p>`;
+    else {
+      const off = new Set(T16.getOff()), dir = tab === "buy" ? 1 : -1, ch = dir > 0 ? "b" : "s", out = [];
+      for (const code in S.scr.d) {
+        const [sg, cb, px, chg] = S.scr.d[code]; let b = 0, s = 0;
+        for (let i = 0; i < sg.length; i++) if (!off.has(i)) { if (sg[i] === "b") b++; else if (sg[i] === "s") s++; }
+        const mk = ((S.lmap && S.lmap.get(code)) || [])[2];
+        if (mk === "E" || mk === "R") continue;  // ETF・REIT は外す
+        out.push({ code, sc: (b - s) * dir, cmb: [...cb].filter(x => x === ch).length, b, s, px, chg, cap: sizeOf(code) });
+      }
+      out.sort((p, q) => q.sc - p.sc || q.cmb - p.cmb || q.cap - p.cap);
+      body = `<div class="scr-list">${out.slice(0, 30).map((r, i) => row(r.code, i, `<b class="${dir > 0 ? "up" : "dn"}">${r.sc > 0 ? (dir > 0 ? "+" : "−") : ""}${r.sc}</b><small>買${r.b}・売${r.s}</small>`, r.cmb ? `組み合わせ${r.cmb}つ点灯` : "")).join("")}</div>`;
+      note = `${esc(S.scr.asof ? fd(S.scr.asof) : "")}終値の判定で、スコア（買いの数−売りの数）が${dir > 0 ? "高い" : "低い"}順。同じスコアなら組み合わせシグナルの数、規模の大きい順。ETF・REITは除いています。`;
+    }
+  } else {
+    if (S.topic === undefined || S.topic === "loading") { loadTopic(); body = `<p class="note">読み込み中…</p>`; }
+    else if (!S.topic) body = `<p class="note">データがまだありません（平日16時過ぎの更新後に作られます）。</p>`;
+    else if (tab === "talk") {
+      const a = S.topic.posts || [];
+      body = a.length ? `<div class="scr-list">${a.slice(0, 30).map((r, i) => row(r[0], i, `<b>${r[1].toLocaleString()}件</b><small>合計${r[2].toLocaleString()}件</small>`)).join("")}</div>` : `<p class="note">まだ書き込みがありません。</p>`;
+      note = S.topic.since ? `${fd(S.topic.since)}から今日までの、銘柄ごとの掲示板の書き込み数。` : "銘柄ごとの掲示板の書き込み数（集計を始めたばかりなので合計の数です。7日たつと「最近7日」の数になります）。";
+    } else {
+      const a = (S.topic.votes || []).filter(r => r[1] + r[2] >= 3).map(r => ({ c: r[0], up: r[1], dn: r[2], n: r[1] + r[2], p: Math.round(r[1] / (r[1] + r[2]) * 100) }));
+      a.sort((p, q) => q.n - p.n || q.p - p.p);
+      body = a.length ? `<div class="scr-list">${a.slice(0, 30).map((r, i) => row(r.c, i, `<b class="${r.p >= 50 ? "up" : "dn"}">${r.p >= 50 ? `強気${r.p}` : `弱気${100 - r.p}`}%</b><small>${r.n.toLocaleString()}票</small>`)).join("")}</div>` : `<p class="note">3票以上集まった銘柄はまだありません。銘柄ページの「みんなの予想」から投票できます。</p>`;
+      note = "銘柄ページの「みんなの予想」で票が多い順（3票以上）。";
+    }
+  }
+  return `<a class="back" href="#">← 一覧へ</a><h2 class="scr-h">ランキング</h2>
+  <div class="scr-chips rk-tabs">${RK_TABS.map(([k, l]) => `<button type="button" data-rk="${k}" class="chip${tab === k ? " on b" : ""}">${l}</button>`).join("")}</div>
+  ${note ? `<p class="note">${note}</p>` : ""}${body}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-rk]"); if (!b) return; S.rk = b.dataset.rk; try { localStorage.setItem("t16rk", S.rk); } catch (x) {} render(); });
+try { S.rk = localStorage.getItem("t16rk") || "buy"; } catch (e) { S.rk = "buy"; }
 const scrPaint = () => { const v = document.getElementById("view"); if (location.hash === "#screen" && v) v.innerHTML = screenView(); };
 document.addEventListener("change", e => { const el = e.target.closest && e.target.closest("[data-sf]"); if (!el) return; const f = sfGet(); const k = el.dataset.sf; f[k] = ["buy", "sell"].includes(k) ? +el.value : el.value; sfSave(f); scrPaint(); });
 document.addEventListener("click", async e => {
@@ -1267,14 +1319,14 @@ function listView() {
   const form = `<form class="add" id="addf"><span class="qw"><input id="q" placeholder="銘柄名・コード" aria-label="追加する銘柄" autocomplete="off" enterkeyhint="done"><button type="button" id="qx" class="qx" aria-label="入力を消す" hidden>×</button><button type="button" id="qmkb" class="qmkb${qmkAll() ? "" : " on"}" aria-label="検索対象市場" title="検索対象市場"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></button></span><button>追加</button></form>`;
   const formW = `<div class="addw">${form}<div class="sug" id="sug">${sugHTML()}</div>${S.qmkOpen ? qmkPanel() : ""}</div>`;
   if (!S.loaded) return formW + `<div class="msg" id="msg"></div><div class="empty"><h2>読み込み中…</h2></div>`;
-  if (!items.length) return formW + `<div class="bar"><span class="scrbs"><a class="scrb" href="#screen">条件検索</a><a class="scrb" href="#track">的中率</a></span><span></span></div><div class="msg" id="msg"></div><div class="empty"><h2>まず銘柄を追加しよう</h2>
+  if (!items.length) return formW + `<div class="bar"><span class="scrbs"><a class="scrb" href="#screen">条件検索</a><a class="scrb" href="#rank">ランキング</a><a class="scrb" href="#track">的中率</a></span><span></span></div><div class="msg" id="msg"></div><div class="empty"><h2>まず銘柄を追加しよう</h2>
     <div>登録した銘柄ごとに、テクニカル指標を「買い・売り・中立」で判定して、ランプで並べるで。</div>
     <div class="demo" aria-hidden="true">${"bnbnbnnbnsnbnnsbbnb".split("").map(k => `<i style="background:var(${k === "b" ? "--up" : k === "s" ? "--dn" : "--nt"})"></i>`).join("")}</div>
     <div class="note">↑ ランプの見本（左から 移動平均線 … 52週高値・安値）</div>
     <ol><li>上の欄に「8058」や「三菱商事」と入れて追加</li><li>株価は平日の取引時間中と引け後に自動で更新されます</li><li>カードをタップすると、チャートや判定の中身が見られる</li></ol>
     <div class="legend"><span class="b">買い</span><span class="s">売り</span><span>中立</span></div></div>` + foot();
   const ref = `<div class="ref">${updArea("all", "更新", "16指標アプリを更新して")}<span class="note">${progInfo() ? "" : statusNote()}</span></div>${progHTML()}<div class="msg" id="msg"></div>`;
-  return ref + formW + `<div class="bar"><span class="scrbs"><a class="scrb" href="#screen">条件検索</a><a class="scrb" href="#track">的中率</a></span><div class="seg">${[["add", "登録順"], ["score", "スコア順"], ["sector", "業種別"]].map(([k, l]) => `<button data-sort="${k}"${S.sort === k ? ' class="on" aria-pressed="true"' : ""}>${l}</button>`).join("")}</div></div>`
+  return ref + formW + `<div class="bar"><span class="scrbs"><a class="scrb" href="#screen">条件検索</a><a class="scrb" href="#rank">ランキング</a><a class="scrb" href="#track">的中率</a></span><div class="seg">${[["add", "登録順"], ["score", "スコア順"], ["sector", "業種別"]].map(([k, l]) => `<button data-sort="${k}"${S.sort === k ? ' class="on" aria-pressed="true"' : ""}>${l}</button>`).join("")}</div></div>`
     + `<div class="rows"><div class="lh"><span>銘柄名</span><span>現在値</span><span>前日比</span></div>` + bodyRows(items) + `</div>` + `<div class="legend"><span class="b">買い</span><span class="s">売り</span><span>中立</span></div>` + foot();
 }
 const foot = () => "";
@@ -1954,6 +2006,7 @@ function render() {
   // 横長の画面では一覧だけの画面を出さず、先頭の銘柄を右側に開く
   if (wide && !h && S.loaded && S.items.length) { const f = S.items[0]; h = "s" + (f.code || f.id); history.replaceState(null, "", "#" + h); S.lastH = h; }
   if (h === "free") { const fv = `<h2 class="scr-h">広場</h2><p class="note frnote">銘柄に関係なく、なんでも自由に書き込めます。</p><div id="boardslot" data-code="free"></div>`; v.innerHTML = wide ? `<div class="narrow">${fv}</div>` : fv; }
+  else if (h === "rank") { v.innerHTML = wide ? `<div class="narrow scrw">${rankView()}</div>` : rankView(); }
   else if (h === "track") { v.innerHTML = wide ? `<div class="narrow scrw">${trackView()}</div>` : trackView(); }
   else if (h === "screen") { v.innerHTML = wide ? `<div class="narrow scrw">${screenView()}</div>` : screenView(); }
   else if (h.startsWith("s") && h.length > 1) {
@@ -2223,7 +2276,7 @@ function applyIndex(ix) {
 (() => {
   const KEY = "t16lang";
   let lang = "ja"; try { lang = localStorage.getItem(KEY) || "ja"; } catch (e) {}
-  const EXACT = { "的中率": "Hit rate", "判定の的中率": "Signal hit rate", "買いシグナル": "Buy signals", "売りシグナル": "Sell signals", "20日後に上がった割合": "rose after 20 days", "20日後に下がった割合": "fell after 20 days", "20日後の平均": "20-day avg", "月ごとの的中率": "Hit rate by month", "20日後で判定": "judged after 20 days", "点灯した月": "Month", "組み合わせシグナルの的中率": "Combined signal hit rate", "20日後": "after 20 days", "最近点灯した銘柄のその後": "Recent signals so far", "登録銘柄だけ": "My list only", "点灯後": "since signal", "該当する銘柄はありません": "No matching stocks", "買": "Buy", "売": "Sell", "中": "Neutral", "上": "above", "下": "below", "日足": "Daily", "週足": "Weekly", "月足": "Monthly", "削除": "Delete", "追加": "Add", "外す": "Remove", "やめる": "Cancel", "なし": "none", "東": "TSE" };
+  const EXACT = { "ランキング": "Rankings", "判定が強い（買い）": "Strongest buy", "判定が強い（売り）": "Strongest sell", "掲示板で話題": "Most discussed", "的中率": "Hit rate", "判定の的中率": "Signal hit rate", "買いシグナル": "Buy signals", "売りシグナル": "Sell signals", "20日後に上がった割合": "rose after 20 days", "20日後に下がった割合": "fell after 20 days", "20日後の平均": "20-day avg", "月ごとの的中率": "Hit rate by month", "20日後で判定": "judged after 20 days", "点灯した月": "Month", "組み合わせシグナルの的中率": "Combined signal hit rate", "20日後": "after 20 days", "最近点灯した銘柄のその後": "Recent signals so far", "登録銘柄だけ": "My list only", "点灯後": "since signal", "該当する銘柄はありません": "No matching stocks", "買": "Buy", "売": "Sell", "中": "Neutral", "上": "above", "下": "below", "日足": "Daily", "週足": "Weekly", "月足": "Monthly", "削除": "Delete", "追加": "Add", "外す": "Remove", "やめる": "Cancel", "なし": "none", "東": "TSE" };
   Object.assign(EXACT, {
     "Sterling Indicators は、テクニカル指標で売買シグナルを表示する無料のアプリです。Googleでログインすると、掲示板への書き込み、登録銘柄と設定の同期、通知が使えます。": "Sterling Indicators is a free app that shows buy and sell signals from technical indicators. Sign in with Google to post on the boards, sync your watchlist and settings, and get notifications.",
     "プライバシーポリシー": "Privacy Policy",

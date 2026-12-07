@@ -47,6 +47,12 @@ jobs:
         if: steps.fetchall.outcome == 'success'
         continue-on-error: true
         run: node scripts/track.mjs
+      - name: ランキング用に掲示板の書き込み数と「みんなの予想」を集める
+        if: steps.fetchall.outcome == 'success'
+        continue-on-error: true
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+        run: node scripts/topic.mjs
       - name: 全銘柄データを保存
         if: steps.fetchall.outcome == 'success'
         uses: actions/cache/save@v4
