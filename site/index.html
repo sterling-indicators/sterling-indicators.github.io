@@ -81,13 +81,23 @@ html[lang=en] .bio-ja,html:not([lang=en]) .bio-en{display:none}
 .bpve .brow{display:flex;gap:8px;align-items:center;margin-top:14px}.bpve .bsec{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:36px;padding:0 14px;cursor:pointer}
 .bpvact{display:flex;gap:8px;flex-wrap:wrap}.bpvhint{margin-top:8px;font-size:12px}
 .bme-m{position:relative}.chbadge{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:6px;padding:0 5px;border-radius:9px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;line-height:1;box-sizing:border-box}
-.bch .chc{display:flex;flex-direction:column;padding:14px}.bch .chc.room{height:min(720px,calc(100dvh - 32px));width:min(520px,100%)}.chttl{margin:2px 40px 10px 2px;font-size:18px}
-.chrow{display:flex;align-items:center;gap:10px;width:100%;padding:10px 4px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.chrow>i{width:40px;height:40px;border-radius:50%;flex:none;background:#28304d;display:grid;place-items:center;font-style:normal;font-weight:700;overflow:hidden}
-.chrt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.chrh{display:flex;align-items:center;gap:6px;min-width:0}.chrh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chrh .note:last-child{margin-left:auto;font-size:11px;flex:none}
-.chrl{font-size:13px;color:#aeb6c8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chrow.un .chrl{color:var(--ink);font-weight:700}.chdot{width:10px;height:10px;border-radius:50%;background:#e5484d;flex:none}
+/* メッセージ：ポップアップではなく画面いっぱいのページ。一覧のときは下のタブバーを上に重ねる */
+.bpv.bch{z-index:39;display:block;padding:0;background:linear-gradient(180deg,#070b1a 0%,#060914 55%,#04060d 100%)}.bpv.bch.inroom{z-index:50}
+.bch .chc{display:flex;flex-direction:column;width:min(600px,100%);height:100%;max-height:none;margin:0 auto;padding:0 16px;border:0;border-radius:0;background:none;box-shadow:none;overflow-y:auto;box-sizing:border-box;overscroll-behavior:contain}
+.bch .chc.list,.bch .chc.new{padding-bottom:calc(160px + env(safe-area-inset-bottom))}.bch .chc.room{overflow:hidden;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.chtop{position:sticky;top:0;z-index:2;flex:none;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;margin:0 -16px;padding:calc(10px + env(safe-area-inset-top)) 16px 8px;background:rgba(6,9,20,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.chttl{margin:0;text-align:center;font-size:18px;font-weight:700}
+.chme{width:38px;height:38px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--ink)}.chme>i,.chav{width:38px;height:38px;border-radius:50%;background:#28304d;display:grid;place-items:center;font-style:normal;font-weight:700;overflow:hidden}.chme img,.chav img{width:100%;height:100%;object-fit:cover}.chav.adm img{width:70%;height:70%;object-fit:contain}
+.chtop .chback{justify-self:start}
+.chq{display:flex;align-items:center;gap:8px;flex:none;height:42px;margin:4px 0 6px;padding:0 16px;border-radius:999px;background:#151c33;color:var(--mute)}.chq input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;outline:none;-webkit-appearance:none;appearance:none}
+.chnew{position:fixed;right:max(16px,calc(50% - 284px));bottom:calc(92px + env(safe-area-inset-bottom));z-index:3;width:56px;height:56px;padding:0;border-radius:50%;border:0;background:#3ecfb2;color:#0b1715;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.5);cursor:pointer}
+.chnone{text-align:center;margin:40px 8px}
+.chrow{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.chrow>i{width:54px;height:54px;font-size:20px;border-radius:50%;flex:none;background:#28304d;display:grid;place-items:center;font-style:normal;font-weight:700;overflow:hidden}
+.chrt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.chrh{display:flex;align-items:center;gap:6px;min-width:0}.chrh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chrh b{font-size:16px}.chrh .chago{margin-left:auto;padding-left:8px;font-size:13px;flex:none}
+.chrl{font-size:14px;color:#9ba6bf;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chrow.un .chrl{color:var(--ink);font-weight:700}.chdot{width:10px;height:10px;border-radius:50%;background:#e5484d;flex:none}
 .chsub{margin:14px 0 2px;font-size:12px}.chhint{margin-top:14px;font-size:12px}
-.chhead{display:flex;align-items:center;gap:8px;padding:0 40px 10px 0;border-bottom:1px solid var(--line)}.chhead .bu i{width:32px;height:32px;border-radius:50%;flex:none;background:#28304d;display:grid;place-items:center;font-style:normal;font-weight:700}
+.chhead{display:flex;align-items:center;gap:8px;flex:none;padding:calc(10px + env(safe-area-inset-top)) 0 10px;border-bottom:1px solid var(--line)}.chhead .bu i{width:32px;height:32px;border-radius:50%;flex:none;background:#28304d;display:grid;place-items:center;font-style:normal;font-weight:700}
 .chback{width:32px;height:32px;border-radius:50%;border:0;background:#26304d;color:#fff;font-size:22px;line-height:1;cursor:pointer;flex:none}
 .chmsgs{flex:1;min-height:120px;overflow-y:auto;padding:12px 2px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
 .chm{max-width:78%;align-self:flex-start;display:flex;flex-direction:column;align-items:flex-start;gap:3px}.chm.me{align-self:flex-end;align-items:flex-end;cursor:pointer}
@@ -1894,7 +1904,7 @@ function render() {
   }
   else { v.innerHTML = wide ? `<div class="narrow">${listView()}</div>` : listView(); if ($("#q")) { $("#q").value = qv; if ($("#qx")) $("#qx").hidden = !qv; if (focusQ) $("#q").focus(); } }
   if (bd) { const sl = $("#boardslot"); if (sl) { sl.appendChild(bd); bd.hidden = false; window.T16Board && window.T16Board(sl.dataset.code); } else bd.hidden = true; }
-  const tf = $("#tabfree"), th = $("#tabhome"); if (tf) { tf.classList.toggle("on", h === "free"); th.classList.toggle("on", h !== "free"); if (h === "free") tf.setAttribute("aria-current", "page"); else tf.removeAttribute("aria-current"); }
+  const tf = $("#tabfree"), th = $("#tabhome"), chOn = !!document.querySelector(".bch:not([hidden])"); if (tf && !chOn) { tf.classList.toggle("on", h === "free"); th.classList.toggle("on", h !== "free"); if (h === "free") tf.setAttribute("aria-current", "page"); else tf.removeAttribute("aria-current"); }
   paintLed(); fitNames();
 }
 
@@ -2807,7 +2817,7 @@ function chatOnUser(u) {
   if (!u) return;
   const { fs, D } = fb;
   inboxUn = fs.onSnapshot(fs.query(fs.collection(D, "chats"), fs.where("members", "array-contains", u.uid), fs.limit(200)),
-    s => { inbox = s.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })).sort((a, b) => tsMs(b.lastTs) - tsMs(a.lastTs)); for (const c of inbox) getProf(c.members.find(m => m !== u.uid)); paint(); if (ch && ch.view === "list") chPaint(); },
+    s => { inbox = s.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })).sort((a, b) => tsMs(b.lastTs) - tsMs(a.lastTs)); for (const c of inbox) getProf(c.members.find(m => m !== u.uid)); paint(); if (ch && ch.view !== "room") chPaint(); },
     e => console.warn("chats", e));
 }
 // お互いにフォローしているか（自分→相手 と 相手→自分 の両方）
@@ -2822,17 +2832,26 @@ async function loadMutual() {
   const fg = new Set(a.docs.map(d => d.data().to));
   mutualC = b.docs.map(d => d.data().from).filter(u => fg.has(u));
   for (const u of mutualC) getProf(u);
-  if (ch && ch.view === "list") chPaint();
+  if (ch && ch.view !== "room") chPaint();
 }
+// 下のタブバーの「選択中」を、メッセージを開いている間はメッセージに付け替える
+function chTabs(on) {
+  const m = document.getElementById("tabmsg"), f = document.getElementById("tabfree"), h = document.getElementById("tabhome"), fr = location.hash === "#free";
+  if (!m) return;
+  m.classList.toggle("on", on); if (on) m.setAttribute("aria-current", "page"); else m.removeAttribute("aria-current");
+  if (f) { f.classList.toggle("on", !on && fr); if (!on && fr) f.setAttribute("aria-current", "page"); else f.removeAttribute("aria-current"); }
+  if (h) h.classList.toggle("on", !on && !fr);
+}
+for (const id of ["tabhome", "tabfree"]) { const a = document.getElementById(id); if (a) a.addEventListener("click", () => { if (ch) chatClose(); }); }
 function chatOpen(uid) {
   if (!user) return;
   pv = null; pvPaint();
-  ch = { view: uid ? "room" : "list", with: uid || null, msgs: null, err: "", emo: false, img: null, busy: false, del: null, ok: null };
-  chEl.hidden = false; document.documentElement.style.overflow = "hidden";
+  ch = { view: uid ? "room" : "list", with: uid || null, msgs: null, err: "", emo: false, img: null, busy: false, del: null, ok: null, q: "" };
+  chEl.hidden = false; document.documentElement.style.overflow = "hidden"; chTabs(true); getProf(user.uid);
   if (uid) roomSub(uid); else { loadMutual().catch(x => { if (ch) { ch.err = "読み込めませんでした（" + (x.code || x.message) + "）"; chPaint(); } }); }
   chPaint();
 }
-function chatClose() { if (roomUn) { roomUn(); roomUn = null; } ch = null; chEl.hidden = true; chEl.innerHTML = ""; document.documentElement.style.overflow = ""; }
+function chatClose() { if (roomUn) { roomUn(); roomUn = null; } ch = null; chEl.hidden = true; chEl.innerHTML = ""; chEl.classList.remove("inroom"); document.documentElement.style.overflow = ""; chTabs(false); }
 async function roomSub(uid) {
   if (roomUn) { roomUn(); roomUn = null; }
   getProf(uid);
@@ -2855,18 +2874,29 @@ function seen(uid) {
 }
 const nm = uid => { const p = profC[uid]; return admins.has(uid) && !(p && p.name) ? "運営" : (p && p.name) || "名無し"; };
 const hm = t => { const d = new Date(tsMs(t)), n = new Date(); const o = { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit" }; if (d.toDateString() !== n.toDateString()) Object.assign(o, { month: "numeric", day: "numeric" }); return d.toLocaleString("ja-JP", o); };
+// 「3分」「5時間」「6日」「2週間」のような経過時間
+const ago = t => { const s = Math.max(0, (Date.now() - tsMs(t)) / 1000); return s < 60 ? "今" : s < 3600 ? Math.floor(s / 60) + "分" : s < 86400 ? Math.floor(s / 3600) + "時間" : s < 604800 ? Math.floor(s / 86400) + "日" : Math.floor(s / 604800) + "週間"; };
+const chAv = u => admins.has(u) ? `<i class="chav adm"><img src="mark.svg" alt=""></i>` : avatar(u, nm(u)) || "<i></i>";
+const chHit = u => { const q = (ch.q || "").trim().toLowerCase(); return !q || nm(u).toLowerCase().includes(q); };
 const okImg = v => typeof v === "string" && /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
 function chPaint(toEnd) {
   requestAnimationFrame(() => window.goldDots && window.goldDots());
   if (!ch) return;
   let body;
+  const search = `<label class="chq"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input type="search" class="chqi" placeholder="検索" aria-label="名前で検索" value="${esc(ch.q || "")}"></label>`;
   if (ch.view === "list") {
-    const seenU = new Set(inbox.map(c => c.members.find(m => m !== user.uid)));
-    const rows = inbox.map(c => { const u = c.members.find(m => m !== user.uid), un = unread(c); return `<button type="button" class="chrow${un ? " un" : ""}" data-chat="${esc(u)}">${avatar(u, nm(u)) || "<i></i>"}<span class="chrt"><span class="chrh"><b>${esc(nm(u))}</b>${tag(u)}<span class="note">${hm(c.lastTs)}</span></span><span class="chrl">${c.lastBy === user.uid ? `<span>あなた：</span>` : ""}<span>${esc(c.last || "")}</span></span></span>${un ? `<span class="chdot"></span>` : ""}</button>`; }).join("");
-    const more = (mutualC || []).filter(u => !seenU.has(u));
-    body = `<h3 class="chttl">メッセージ</h3>
-      ${rows || (mutualC && !more.length ? `<p class="note">まだメッセージはありません。</p>` : "")}
-      ${mutualC === null ? `<p class="note">読み込み中…</p>` : more.length ? `<div class="chsub note">お互いにフォローしている人</div>${more.map(u => `<button type="button" class="chrow" data-chat="${esc(u)}">${avatar(u, nm(u)) || "<i></i>"}<span class="chrt"><span class="chrh"><b>${esc(nm(u))}</b>${tag(u)}</span><span class="chrl note">メッセージを送る</span></span></button>`).join("")}` : ""}
+    const list = inbox.filter(c => chHit(c.members.find(m => m !== user.uid)));
+    const rows = list.map(c => { const u = c.members.find(m => m !== user.uid), un = unread(c); return `<button type="button" class="chrow${un ? " un" : ""}" data-chat="${esc(u)}">${chAv(u)}<span class="chrt"><span class="chrh"><b>${esc(nm(u))}</b>${tag(u)}<span class="note chago">${ago(c.lastTs)}</span></span><span class="chrl">${c.lastBy === user.uid ? `<span>あなた：</span>` : ""}<span>${esc(c.last || "")}</span></span></span>${un ? `<span class="chdot"></span>` : ""}</button>`; }).join("");
+    body = `<div class="chtop"><button type="button" class="chme" aria-label="自分のプロフィール">${chAv(user.uid)}</button><h2 class="chttl">メッセージ</h2><span></span></div>
+      ${search}
+      ${rows || (inbox.length ? `<p class="note chnone">見つかりませんでした。</p>` : `<p class="note chnone">まだメッセージはありません。<br>右下のボタンから、お互いにフォローしている人に送れます。</p>`)}
+      <div class="note berr">${esc(ch.err || "")}</div>
+      <button type="button" class="chnew" aria-label="新しいメッセージ" title="新しいメッセージ"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 19.5l1.3-4.6A7.5 7.5 0 1 1 20 11.5z"/><path d="M12 8.5v6M9 11.5h6"/></svg></button>`;
+  } else if (ch.view === "new") {
+    const ppl = (mutualC || []).filter(chHit);
+    body = `<div class="chtop"><button type="button" class="chback" aria-label="戻る">‹</button><h2 class="chttl">新しいメッセージ</h2><span></span></div>
+      ${search}
+      ${mutualC === null ? `<p class="note chnone">読み込み中…</p>` : ppl.length ? ppl.map(u => `<button type="button" class="chrow" data-chat="${esc(u)}">${chAv(u)}<span class="chrt"><span class="chrh"><b>${esc(nm(u))}</b>${tag(u)}</span><span class="chrl note">メッセージを送る</span></span></button>`).join("") : `<p class="note chnone">${mutualC.length ? "見つかりませんでした。" : "お互いにフォローしている人がまだいません。"}</p>`}
       <p class="note chhint">チャットできるのは、お互いにフォローしている人どうしだけです。</p>
       <div class="note berr">${esc(ch.err || "")}</div>`;
   } else {
@@ -2887,7 +2917,12 @@ function chPaint(toEnd) {
   }
   const ta0 = chEl.querySelector(".chform textarea"), keep = ta0 ? [ta0.value, ta0 === document.activeElement, ta0.selectionStart] : null;
   const box0 = chEl.querySelector(".chmsgs"), top0 = box0 ? box0.scrollTop : 0;
-  chEl.innerHTML = `<div class="bpvc chc ${ch.view}" role="dialog" aria-modal="true" aria-label="メッセージ"><button type="button" class="bpvx" aria-label="閉じる">×</button>${body}</div>`;
+  const qi0 = chEl.querySelector(".chqi"), qf = qi0 && qi0 === document.activeElement ? qi0.selectionStart : null;
+  const pg0 = chEl.querySelector(".chc"), pgTop = pg0 && pg0.classList.contains(ch.view) ? pg0.scrollTop : 0;
+  chEl.classList.toggle("inroom", ch.view === "room");
+  chEl.innerHTML = `<div class="bpvc chc ${ch.view}" role="main" aria-label="メッセージ">${body}</div>`;
+  const pg1 = chEl.querySelector(".chc"); if (pgTop) pg1.scrollTop = pgTop;
+  const qi1 = chEl.querySelector(".chqi"); if (qi1 && qf !== null) { qi1.focus(); try { qi1.setSelectionRange(qf, qf); } catch (e) {} }
   const ta1 = chEl.querySelector(".chform textarea");
   if (ta1 && keep) { ta1.value = keep[0]; grow(ta1); if (keep[1]) { ta1.focus(); try { ta1.setSelectionRange(keep[2], keep[2]); } catch (e) {} } }
   const box = chEl.querySelector(".chmsgs");
@@ -2933,8 +2968,9 @@ async function chSend() {
 chEl.addEventListener("click", async e => {
   const t = e.target;
   try {
-    if (t === chEl || t.closest(".bpvx")) chatClose();
-    else if (t.closest(".chback")) { if (roomUn) { roomUn(); roomUn = null; } ch = { view: "list", msgs: null, err: "" }; chPaint(); loadMutual().catch(() => {}); }
+    if (t.closest(".chback")) { if (roomUn) { roomUn(); roomUn = null; } ch = { view: "list", msgs: null, err: "", q: "" }; chPaint(); loadMutual().catch(() => {}); }
+    else if (t.closest(".chnew")) { ch.view = "new"; ch.q = ""; chPaint(); if (mutualC === null) loadMutual().catch(() => {}); }
+    else if (t.closest(".chme")) { chatClose(); pvOpen(user.uid, nm(user.uid)); }
     else if (t.closest("[data-chat]")) { const u = t.closest("[data-chat]").dataset.chat; ch = { view: "room", with: u, msgs: null, err: "", emo: false, img: null, busy: false, del: null, ok: null }; chPaint(); roomSub(u); }
     else if (t.closest(".chhead .bu")) { const u = ch.with; chatClose(); pvOpen(u, nm(u)); }
     else if (t.closest(".chemob")) { ch.emo = !ch.emo; chPaint(); }
@@ -2950,7 +2986,7 @@ chEl.addEventListener("change", async e => {
   try { ch.img = await toPhoto(f.files[0]); ch.err = ""; } catch (x) { ch.err = x.message; }
   chPaint(true);
 });
-chEl.addEventListener("input", e => { if (e.target.matches(".chform textarea")) grow(e.target); });
+chEl.addEventListener("input", e => { if (e.target.matches(".chform textarea")) grow(e.target); else if (e.target.matches(".chqi") && ch) { ch.q = e.target.value; chPaint(); } });
 chEl.addEventListener("keydown", e => { if (e.target.matches(".chform textarea") && e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); chSend(); } });
 chEl.addEventListener("submit", e => { e.preventDefault(); chSend(); });
 addEventListener("keydown", e => { if (e.key === "Escape" && ch) chatClose(); });
