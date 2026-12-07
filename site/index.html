@@ -1477,7 +1477,7 @@ function jumpTo(code) {
 }
 
 /* ===== 通知の設定 ===== */
-const PUSH_CONDS = [["ov", "総合判定が買い／売り優勢に変わった"], ["combo", "組み合わせシグナルが点灯"], ["h52", "52週高値・安値を更新"], ["vol", "出来高急増"]];
+const PUSH_CONDS = [["ov", "総合判定が買い／売り優勢に変わった"], ["step", "総合判定が少しでも変わった（やや買い→中立なども）"], ["combo", "組み合わせシグナルが点灯"], ["h52", "52週高値・安値を更新"], ["vol", "出来高急増"]];
 S.pushMsg = "";
 function pushBox() {
   const P = window.T16Push, st = P ? P.state() : { on: false, conds: PUSH_CONDS.map(c => c[0]) };

@@ -35,6 +35,8 @@ if (!docs.length) process.exit(0);
 // 銘柄ごとのその日の出来事
 const T16 = loadT16(), names = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, "site", "stocks.json"), "utf8")).map(x => [x[0], x[1]]));
 const dir = path.join(ROOT, "cache", "all"), ev = {};
+// 判定の的中率（track.mjs の集計）があれば、通知に20日後の的中率を添える
+let TRK = null; try { const t = JSON.parse(fs.readFileSync(path.join(dir, "_track.json"), "utf8")); TRK = { b: t.st.ov.b[20], s: t.st.ov.s[20] }; } catch (e) {}
 const run = (bars, end) => { const b = bars.slice(0, end), p = b.slice(-251, -1); return T16.analyze(b.slice(-160), { h52: Math.max(...p.map(x => x.h)), l52: Math.min(...p.map(x => x.l)), w52: p.length }); };
 let asof = "";
 for (const code of new Set(docs.flatMap(d => d.codes))) {
@@ -44,7 +46,11 @@ for (const code of new Set(docs.flatMap(d => d.codes))) {
     const a = run(bars, bars.length), y = run(bars, bars.length - 1), th = T16.getTH(), out = [];
     if (bars[bars.length - 1].d > asof) asof = bars[bars.length - 1].d;
     const ovs = r => r.ov.sc >= th.ov ? "買" : r.ov.sc <= -th.ov ? "売" : "";
-    if (ovs(a) && ovs(a) !== ovs(y)) out.push(["ov", `総合判定が「${ovs(a) === "買" ? "買いシグナル優勢" : "売りシグナル優勢"}」に`]);
+    // 総合判定の変化：買い／売り優勢に入ったら "ov"、それ以外の段階の変化（やや買い→中立など）は "step"
+    if (a.ov.label !== y.ov.label) {
+      const strong = ovs(a) && ovs(a) !== ovs(y), hr = strong && TRK ? TRK[ovs(a) === "買" ? "b" : "s"] : null;
+      out.push([strong ? "ov" : "step", `総合判定が「${y.ov.label}」→「${a.ov.label}」に（買い${a.ov.b}・売り${a.ov.s}）${hr && hr.n ? `　過去1年の的中率${Math.round(hr.win)}%` : ""}`]);
+    }
     a.combo.forEach((r, i) => { if (r[1] !== "中" && r[1] !== y.combo[i][1]) out.push(["combo", `${r[0]}が${r[1] === "買" ? "買い" : "売り"}点灯`]); });
     const i52 = a.rows.length - 1, i17 = a.rows.length - 2;
     if (a.rows[i52][1] !== "中" && a.rows[i52][1] !== y.rows[i52][1]) out.push(["h52", a.rows[i52][1] === "買" ? "52週高値を更新" : "52週安値を更新"]);
@@ -56,7 +62,7 @@ console.log("出来事のあった銘柄:", Object.keys(ev).length, asof);
 let sent = 0, gone = 0;
 for (const d of docs) {
   const lines = [], hit = [];
-  for (const c of d.codes) for (const [k, t] of ev[c] || []) if (d.conds.includes(k)) { lines.push(`${names[c] || c}：${t}`); hit.push(c); }
+  for (const c of d.codes) for (const [k, t] of ev[c] || []) if (d.conds.includes(k) || (k === "ov" && d.conds.includes("step"))) { lines.push(`${names[c] || c}：${t}`); hit.push(c); }
   if (!lines.length) continue;
   const one = new Set(hit).size === 1;
   const payload = JSON.stringify({ title: `Sterling Indicators（${asof.slice(5).replace("-", "/")} 終値）`, body: lines.slice(0, 4).join("\n") + (lines.length > 4 ? `\nほか${lines.length - 4}件` : ""), url: SITE + (one ? "#s" + hit[0] : ""), tag: "daily" });
