@@ -118,7 +118,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .chmsgs{flex:1;min-height:120px;overflow-y:auto;padding:12px 2px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
 .chm{max-width:78%;align-self:flex-start;display:flex;flex-direction:column;align-items:flex-start;gap:3px}.chm.me{align-self:flex-end;align-items:flex-end;cursor:pointer}
 .chtx{padding:8px 12px;border-radius:16px 16px 16px 4px;background:#26304d;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}.chm.me .chtx{border-radius:16px 16px 4px 16px;background:#3ecfb2;color:#0b1715}
-.chimg{max-width:100%;max-height:300px;border-radius:12px;display:block;cursor:zoom-in}.chts{font-size:10px}.chdel{margin-left:6px;padding:2px 8px;border-radius:999px;border:1px solid rgba(229,72,77,.6);background:none;color:#e5484d;font-size:11px;cursor:pointer}
+.chimg{max-width:100%;max-height:300px;border-radius:12px;display:block;cursor:zoom-in}.chts{font-size:10px}.chrd{margin-right:5px;color:var(--acc);font-weight:700}.chdel{margin-left:6px;padding:2px 8px;border-radius:999px;border:1px solid rgba(229,72,77,.6);background:none;color:#e5484d;font-size:11px;cursor:pointer}
 .chempty,.chlock{text-align:center;margin:auto 0}.chlock{margin:8px 0}
 .chform{display:flex;align-items:flex-end;gap:6px;padding-top:8px;border-top:1px solid var(--line)}.chform textarea{flex:1;min-width:0;resize:none;max-height:140px;padding:8px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;line-height:1.4;box-sizing:border-box}
 .chic{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:none;font-size:18px;cursor:pointer;padding:0}
@@ -236,11 +236,11 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 <footer class="foot"><p>Sterling Indicators は、株価のテクニカル指標で売買シグナルを表示する無料のウェブアプリです。ログイン不要で銘柄検索や指標の閲覧ができ、Googleログインは登録銘柄・設定の同期、掲示板への書き込み、通知にのみ使用します。</p><p>© 2026 Sterling Indicators<span aria-hidden="true"> · </span><a href="privacy.html">プライバシーポリシー</a></p></footer>
 </div>
 <nav class="tabbar" aria-label="メニュー">
-  <a href="#" class="tab" id="tabhome"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>検索</span></a>
-  <a href="#free" class="tab" id="tabfree"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4.5"/></svg><span>広場</span></a>
+  <button type="button" class="tab" id="tabhome" data-go="#"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>検索</span></button>
+  <button type="button" class="tab" id="tabfree" data-go="#free"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4.5"/></svg><span>広場</span></button>
   <button type="button" class="tab" id="tabmsg"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>メッセージ</span><b class="chbadge" hidden></b></button>
-  <a href="#set" class="tab" id="tabset"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>設定</span></a>
-  <a href="#menu" class="tab" id="tabmenu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span>メニュー</span></a>
+  <button type="button" class="tab" id="tabset" data-go="#set"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>設定</span></button>
+  <button type="button" class="tab" id="tabmenu" data-go="#menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span>メニュー</span></button>
 </nav>
 <style>
 .card{position:relative;display:block;width:100%;text-align:left;background:var(--card);border-bottom:1px solid var(--line);padding:9px 12px 8px 16px;margin:0;cursor:pointer;text-decoration:none;color:inherit}
@@ -448,6 +448,8 @@ body{background:transparent}
 .tab .chbadge{position:absolute;top:4px;left:calc(50% + 8px);margin:0}.tab .chbadge[hidden]{display:none}
 .tab{transition:color .25s}
 .tab span{white-space:nowrap}
+/* 長押しでリンクのプレビューや文字選択が出ないように */
+.tabbar,.tab,.menu-i{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 @media (max-width:370px){.tab{font-size:10px;letter-spacing:-.02em}}
 /* 連続で押してもダブルタップの拡大と取り違えないように */
 .tabbar,.tab{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -459,7 +461,7 @@ body{background:transparent}
 /* 動いている途中のページで横幅が広がって、画面が縮んだり引っかかったりしないように */
 .wrap,.bpv.bch:not(.inroom){overflow-x:clip}
 /* 設定タブ */
-.setp .langr{margin-top:0}.setc{margin-top:10px}.setch{display:flex;align-items:center;gap:8px;padding:14px 14px 4px;font-size:15px}
+.setp{padding-top:14px}#boardslot[data-code="free"]{padding-top:14px}.setp .langr{margin-top:0}.setc{margin-top:10px}.setch{display:flex;align-items:center;gap:8px;padding:14px 14px 4px;font-size:15px}
 /* 検索画面の 指標・基準値・期間 ボタン */
 .cfgr{display:flex;gap:6px;margin:-2px 2px 10px}.cfgr .scrb{gap:6px;cursor:pointer;font-family:inherit}.cfgr .scrb small{color:var(--mute);font-weight:600;font-size:12px}
 .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -487,8 +489,10 @@ body{background:transparent}
 .bt.pf-t .pf-yc{font-size:12px;white-space:nowrap}
 .tk-n.pf-yen{font-size:clamp(18px,5.6vw,26px);overflow-wrap:anywhere}
 .pf-add .add{flex-wrap:wrap}.pf-add .qw{flex:1 1 100%}.pf-add .sug{top:calc(100% + 4px)}.pf-add .sug:empty{display:none}.pf-add .add .sg{height:auto;min-height:46px;padding:8px 14px;border-radius:0;background:none;color:var(--ink);font-weight:inherit}.pf-add .add .sg:active{background:var(--ntbg)}.pf-add .pf-qty{flex:0 0 auto;margin-right:auto}.pf-add .pf-qty input{width:8em;min-height:48px}.pf-add .pf-qty::before{content:"株数";margin-right:4px}
-.menu-g{display:flex;flex-direction:column;gap:8px;margin:4px 0 16px}
-.menu-i{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.menu-g{display:flex;flex-direction:column;gap:8px;margin:14px 0 16px}
+.menu-i{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;width:100%;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-go{display:block;width:100%;min-height:50px;margin:12px 0 0;border:0;border-radius:14px;background:var(--acc);color:#0a0c0f;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.pf-go:disabled{opacity:.4;cursor:default}
+.pf-stale{color:#f5c451}
 .menu-ic{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(62,207,178,.12);color:var(--acc)}
 .menu-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}.menu-t b{font-size:16px}.menu-t small{color:var(--mute);font-size:12px}
 .menu-i>i{font-style:normal;color:var(--mute);font-size:22px}
@@ -1402,8 +1406,11 @@ function pfSim(bars, qty) {
   const last = eq[eq.length - 1];
   return { eq, trades, pl: last[1], hold: last[2], cost: bars[s0].c * qty, px: bars[n - 1].c, inPos, open: inPos ? (bars[n - 1].c - entry) * qty : 0, pend, from: bars[s0].d, to: bars[n - 1].d };
 }
+// 「シミュレーション開始」を押した時点の銘柄・株数で計算する（選び直している間は計算しない）
+function pfStart() { S.pfGo = pfList().map(x => ({ ...x })); S.pf = null; render(); }
+const pfSame = () => !!S.pfGo && JSON.stringify(S.pfGo) === JSON.stringify(pfList());
 function pfRun() {
-  const sel = pfList();
+  const sel = S.pfGo || [];
   // まだ読み込んでいない銘柄（一覧に登録していない銘柄など）はここで読み込む。読み終わると描き直される
   for (const x of sel) if (S.cd[x.code] === undefined) loadCD(x.code);
   const ok = sel.filter(x => S.full && S.full[x.code]);
@@ -1414,7 +1421,8 @@ function pfRun() {
     const pf = S.pf; if (!pf || pf.key !== key) return;
     const x = pf.todo.shift();
     if (x) { let r = null; try { r = pfSim(S.full[x.code], x.qty); } catch (e) {} pf.rows.push({ code: x.code, qty: x.qty, r }); }
-    if (location.hash === "#pf") { const y = scrollY; render(); scrollTo(0, y); }
+    // 結果の欄だけ描き直す（左の銘柄・株数の欄はそのままなので、計算中も×や株数を操作できる）
+    if (location.hash === "#pf") { const el = document.querySelector(".pf-res"); if (el) el.innerHTML = pfResHTML(); else { const y = scrollY; render(); scrollTo(0, y); } }
     if (pf.todo.length) setTimeout(step, 0);
   };
   setTimeout(step, 0);
@@ -1446,10 +1454,15 @@ function pfView() {
   const sel = pfList();
   const form = `<div class="addw pf-add"><form class="add" id="pff"><div class="qw"><input id="pfq" placeholder="銘柄名・コード" aria-label="仮想売買する銘柄" autocomplete="off" enterkeyhint="next" value="${esc(S.pfq || "")}"><div class="sug" id="pfsug">${pfSugHTML()}</div></div><label class="pf-qty"><input id="pfn" type="number" inputmode="numeric" min="1" step="1" value="${esc(S.pfn || 100)}" aria-label="株数"><span>株</span></label><button>追加</button></form></div>`;
   const chips = sel.length ? `<div class="pf-sel">${sel.map(x => `<div class="pf-chip"><span class="pf-cn"><b>${esc(pfName(x.code))}</b><small>${esc(x.code)}</small></span><label class="pf-qty"><input type="number" inputmode="numeric" min="1" step="1" value="${x.qty}" data-pfq="${esc(x.code)}" aria-label="${esc(pfName(x.code))}の株数"><span>株</span></label><button type="button" class="pf-x" data-pfx="${esc(x.code)}" aria-label="${esc(pfName(x.code))}を外す">×</button></div>`).join("")}</div>` : "";
-  const lead = `<p class="note scr-lead">${en("銘柄と株数を選ぶと、過去1年、総合判定が「買いシグナル優勢」になった翌日の始値でその株数を買い、「売りシグナル優勢」になった翌日の始値で売った場合の損益を計算します。判定は設定の基準値・指標で計算します。", "Pick stocks and share counts. Over the past year, this buys that many shares at the next day's open when the overall signal turns Strong buy and sells at the next open when it turns Strong sell. Signals use your settings.")}</p>`;
-  if (!sel.length) return head + lead + form + `<p class="note">${en("上の欄で銘柄を選んで、株数を入れて「追加」を押してください。", "Choose a stock above, enter the number of shares and tap Add.")}</p>`;
+  const go = `<button type="button" class="pf-go" data-pfgo${sel.length ? "" : " disabled"}>シミュレーション開始</button>`;
+  const lead = `<p class="note scr-lead">${en("銘柄と株数を選んで「シミュレーション開始」を押すと、過去1年、総合判定が「買いシグナル優勢」になった翌日の始値でその株数を買い、「売りシグナル優勢」になった翌日の始値で売った場合の損益を計算します。判定は設定の基準値・指標で計算します。", "Pick stocks and share counts, then tap Start simulation. Over the past year, this buys that many shares at the next day's open when the overall signal turns Strong buy and sells at the next open when it turns Strong sell. Signals use your settings.")}</p>`;
+  return head + lead + `<div class="pf-lay"><div class="pf-cfg">` + form + chips + go + `</div><div class="pf-res">` + pfResHTML() + `</div></div>`;
+}
+function pfResHTML() {
+  const sel = pfList();
+  if (!S.pfGo) return `<p class="note">${sel.length ? en("銘柄と株数を選び終わったら「シミュレーション開始」を押してください。", "When you have picked stocks and shares, tap Start simulation.") : en("上の欄で銘柄を選んで、株数を入れて「追加」を押してください。", "Choose a stock above, enter the number of shares and tap Add.")}</p>`;
   pfRun();
-  const pf = S.pf, done = pf.rows.filter(x => x.r), loading = sel.filter(x => S.cd[x.code] === null).length;
+  const run = S.pfGo, pf = S.pf, done = pf.rows.filter(x => x.r), loading = run.filter(x => S.cd[x.code] === null).length;
   const yen = v => `${v > 0 ? "+" : v < 0 ? "−" : "±"}${Math.abs(Math.round(v)).toLocaleString()}円`, cl = v => v > 0 ? "up" : v < 0 ? "dn" : "";
   const pc = (v, b) => b > 0 ? `${v > 0 ? "+" : ""}${(v / b * 100).toFixed(1)}%` : "";
   let body = "";
@@ -1462,11 +1475,13 @@ function pfView() {
       ${pfChart(done)}
       <div class="bt pf-t"><div class="bth"><span>銘柄</span><span class="pf-yc">判定どおり</span><span class="pf-yc">保有のみ</span><span>いま</span></div>${done.slice().sort((p, q) => q.r.pl - p.r.pl).map(x => `<div data-open="${esc(x.code)}" class="pf-r"><span><b>${esc(pfName(x.code))}</b><small>${esc(x.code)}・${en(`${x.qty.toLocaleString()}株・取引${x.r.trades.length}回`, `${x.qty.toLocaleString()} sh · ${x.r.trades.length} trades`)}</small></span><span class="pf-yc ${cl(x.r.pl)}">${yen(x.r.pl)}</span><span class="pf-yc ${cl(x.r.hold)}">${yen(x.r.hold)}</span><span>${x.r.inPos ? `<em class="sig b">保有中</em><small class="${cl(x.r.open)}">${yen(x.r.open)}</small>` : `<em class="sig">様子見</em>`}${x.r.pend ? `<small>${x.r.pend === "buy" ? "次の寄りで買い" : "次の寄りで売り"}</small>` : ""}</span></div>`).join("")}</div>`;
   }
-  const prog = loading || pf.todo.length ? `<p class="note">計算中… ${pf.rows.length}/${sel.length}銘柄</p>` : "";
-  const ng = pf.rows.filter(x => !x.r).length + sel.filter(x => S.cd[x.code] === false).length;
-  return head + lead + `<div class="pf-lay"><div class="pf-cfg">` + form + chips + `</div><div class="pf-res">` + prog + body + `
+  const busy = loading || pf.todo.length;
+  const prog = busy ? `<p class="note">計算中… ${pf.rows.length}/${run.length}銘柄</p>` : "";
+  const stale = !busy && !pfSame() ? `<p class="note pf-stale">${en("銘柄・株数を変えました。「シミュレーション開始」を押すと計算し直します。", "You changed the stocks or shares. Tap Start simulation to recalculate.")}</p>` : "";
+  const ng = pf.rows.filter(x => !x.r).length + run.filter(x => S.cd[x.code] === false).length;
+  return stale + prog + body + `
   ${ng ? `<p class="note">${en(`データが足りない${ng}銘柄は入っていません。`, `${ng} stocks without enough data are not included.`)}</p>` : ""}
-  <p class="note">${en("仮想の成績で、実際の売買ではありません。手数料・税金・配当は含みません。過去の成績は将来の結果を約束するものではありません。", "Virtual results, not real trades. Fees, taxes and dividends are not included. Past results do not guarantee future results.")}</p></div></div>`;
+  <p class="note">${en("仮想の成績で、実際の売買ではありません。手数料・税金・配当は含みません。過去の成績は将来の結果を約束するものではありません。", "Virtual results, not real trades. Fees, taxes and dividends are not included. Past results do not guarantee future results.")}</p>`;
 }
 // 仮想売買の銘柄・株数の操作
 function pfAdd(code) {
@@ -1491,6 +1506,7 @@ document.addEventListener("change", e => {
 document.addEventListener("click", e => {
   const s = e.target.closest && e.target.closest("[data-pfc]"), x = e.target.closest && e.target.closest("[data-pfx]");
   if (s) { pfAdd(s.dataset.pfc); return; }
+  if (e.target.closest && e.target.closest("[data-pfgo]")) { pfStart(); return; }
   if (x) { pfSave(pfList().filter(y => y.code !== x.dataset.pfx)); render(); return; }
   if (S.pfSugOpen && !(e.target.closest && e.target.closest(".pf-add"))) { S.pfSugOpen = false; const el = $("#pfsug"); if (el) el.innerHTML = ""; }
 });
@@ -1505,13 +1521,13 @@ document.addEventListener("submit", e => {
 });
 // メニュー：条件検索・ランキング・的中率・仮想売買の入り口
 const MENU_ITEMS = [
-  ["screen", "条件検索", "判定や指標の条件で、全銘柄から探す", '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6M10.5 7.5v6"/>'],
-  ["rank", "ランキング", "判定が強い銘柄、掲示板で話題の銘柄", '<path d="M8 21V11M12 21V5M16 21v-7M4 21h16"/>'],
-  ["track", "的中率", "判定が過去にどれだけ当たったか", '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'],
-  ["pf", "仮想売買", "銘柄と株数を選んで、判定どおりに売買した損益を見る", '<path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/>'],
+  ["screen", "条件検索", '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6M10.5 7.5v6"/>'],
+  ["rank", "ランキング", '<path d="M8 21V11M12 21V5M16 21v-7M4 21h16"/>'],
+  ["track", "的中率", '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'],
+  ["pf", "仮想売買", '<path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/>'],
 ];
 function menuView() {
-  return `<h2 class="scr-h">メニュー</h2><div class="menu-g">${MENU_ITEMS.map(([h, t, d, ic]) => `<a class="menu-i" href="#${h}"><span class="menu-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="menu-t"><b>${t}</b><small>${en(d, { "判定や指標の条件で、全銘柄から探す": "Find stocks by signals and indicators", "判定が強い銘柄、掲示板で話題の銘柄": "Strongest signals and most-discussed stocks", "判定が過去にどれだけ当たったか": "How often past signals were right", "銘柄と株数を選んで、判定どおりに売買した損益を見る": "Pick stocks and shares, see profit from following signals" }[d])}</small></span><i aria-hidden="true">›</i></a>`).join("")}</div>`;
+  return `<div class="menu-g">${MENU_ITEMS.map(([h, t, ic]) => `<button type="button" class="menu-i" data-go="#${h}"><span class="menu-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="menu-t"><b>${t}</b></span><i aria-hidden="true">›</i></button>`).join("")}</div>`;
 }
 const en = (j, e) => { (window.T16DYN = window.T16DYN || {})[j] = e; return j; };
 const scrPaint = () => { const v = document.getElementById("view"); if (location.hash === "#screen" && v) v.innerHTML = screenView(); };
@@ -1832,7 +1848,7 @@ function rulesBox() {
 function setView() {
   const en = document.documentElement.lang === "en", A = window.T16Acct, u = A && A.user(), P = window.T16Push, pon = P && P.state().on;
   const card = (t, sub, inner) => `<section class="sec setc"><div class="setch"><b>${t}</b><span class="secs">${sub}</span></div><div class="secb">${inner}</div></section>`;
-  return `<h2 class="scr-h">設定</h2><div class="setp" id="setp">
+  return `<div class="setp" id="setp">
   <div class="langr" data-notr><b>言語 / Language</b><span class="langs" role="group" aria-label="言語 / Language"><button type="button" data-setlang="ja" aria-pressed="${!en}">日本語</button><button type="button" data-setlang="en" aria-pressed="${en}">English</button></span></div>
   ${card("アカウント", u ? "ログイン中" : "未ログイン", acctBox())}
   ${card("通知", pon ? "オン" : "オフ", pushBox())}</div>`;
@@ -2241,7 +2257,7 @@ function render() {
   const wide = WIDE.matches;
   // 横長の画面では一覧だけの画面を出さず、先頭の銘柄を右側に開く
   if (wide && !h && S.loaded && S.items.length) { const f = S.items[0]; h = "s" + (f.code || f.id); history.replaceState(null, "", "#" + h); S.lastH = h; }
-  if (h === "free") { const fv = `<h2 class="scr-h">広場</h2><p class="note frnote">銘柄に関係なく、なんでも自由に書き込めます。</p><div id="boardslot" data-code="free"></div>`; v.innerHTML = wide ? `<div class="narrow">${fv}</div>` : fv; }
+  if (h === "free") { const fv = `<div id="boardslot" data-code="free"></div>`; v.innerHTML = wide ? `<div class="narrow">${fv}</div>` : fv; }
   else if (h === "set") { v.innerHTML = wide ? `<div class="narrow">${setView()}</div>` : setView(); }
   else if (h === "menu") { v.innerHTML = wide ? `<div class="narrow scrw">${menuView()}</div>` : menuView(); }
   else if (h === "pf") {
@@ -2276,6 +2292,8 @@ const TABS = ["tabhome", "tabfree", "tabmsg", "tabset", "tabmenu"];
 const MENU_H = ["#menu", "#screen", "#rank", "#track", "#pf"];
 const tabOf = h => h === "#free" ? "tabfree" : h === "#set" ? "tabset" : MENU_H.includes(h) ? "tabmenu" : "tabhome";
 window.T16TabOf = tabOf;
+// 下のタブとメニューの項目はリンクではなくボタン（長押しでプレビューが出ないように）。押したらそのページへ
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-go]"); if (!b) return; const h = b.dataset.go; if (location.hash !== h && !(h === "#" && !location.hash)) location.hash = h; else if (h === "#" || h === "#menu") scrollTo(0, 0); });
 function tabMark(id) { const tb = document.querySelector(".tabbar"); if (tb && TABS.includes(id)) tb.style.setProperty("--ti", TABS.indexOf(id)); for (const t of TABS) { const el = document.getElementById(t); if (!el) continue; el.classList.toggle("on", t === id); if (t === id) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current"); } }
 window.T16TabMark = tabMark;
 // いまどのタブか（銘柄ページは「検索」、条件検索などは「メニュー」の中とみなす）
@@ -2919,7 +2937,7 @@ Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Goog
   "メッセージ": "Messages", "まだメッセージはありません。": "No messages yet.", "お互いにフォローしている人": "People you follow each other with", "メッセージを送る": "Send a message",
   "チャットできるのは、お互いにフォローしている人どうしだけです。": "You can only chat with people who follow you and whom you follow back.", "あなた：": "You: ",
   "最初のメッセージを送ってみましょう。": "Say hello!", "お互いにフォローするとメッセージを送れます。": "You can message each other once you both follow each other.",
-  "送信": "Send", "送信を取り消す": "Unsend", "写真": "Photo", "📷 写真": "📷 Photo", "写真が大きすぎます": "The photo is too large", "写真を読み込めませんでした": "Couldn't read the photo",
+  "送信": "Send", "既読": "Read", "送信を取り消す": "Unsend", "写真": "Photo", "📷 写真": "📷 Photo", "写真が大きすぎます": "The photo is too large", "写真を読み込めませんでした": "Couldn't read the photo",
   "送れませんでした。お互いにフォローしているか確かめてください。": "Couldn't send. Check that you both follow each other.",
   "フォローされています。フォローし返すとメッセージを送れます。": "Follows you. Follow back to send messages.",
   "広場": "Plaza", "検索": "Search", "メニュー": "Menu", "株": "sh", "仮想売買する銘柄": "Stock to paper-trade", "株数": "Shares", "みんな": "Everyone", "なんでも自由に書き込む（500文字まで）": "Write about anything (up to 500 characters)", "フォロー中の人の書き込みはまだありません。": "No posts from people you follow yet.", "銘柄に関係なく、なんでも自由に書き込めます。": "Post about anything, not tied to a stock.", "相手からもフォローされるとメッセージを送れます。": "You can message once they follow you back." });
@@ -3338,7 +3356,7 @@ function chatOnUser(u) {
   if (!u) return;
   const { fs, D } = fb;
   inboxUn = fs.onSnapshot(fs.query(fs.collection(D, "chats"), fs.where("members", "array-contains", u.uid), fs.limit(200)),
-    s => { inbox = s.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })).sort((a, b) => tsMs(b.lastTs) - tsMs(a.lastTs)); for (const c of inbox) getProf(c.members.find(m => m !== u.uid)); paint(); if (ch && ch.view !== "room") chPaint(); },
+    s => { inbox = s.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })).sort((a, b) => tsMs(b.lastTs) - tsMs(a.lastTs)); for (const c of inbox) getProf(c.members.find(m => m !== u.uid)); paint(); if (ch && ch.view !== "room") chPaint(); else if (ch && ch.with) { seen(ch.with); const r = peerSeen(ch.with); if (r !== ch.rd) chPaint(); } },
     e => console.warn("chats", e));
 }
 // お互いにフォローしているか（自分→相手 と 相手→自分 の両方）
@@ -3387,7 +3405,12 @@ async function roomSub(uid) {
     seen(uid);
   }, e => { if (ch) { ch.msgs = []; ch.err = e.code === "permission-denied" ? "" : "読み込めませんでした（" + e.code + "）"; chPaint(); } });
 }
+// 相手がこのチャットを最後に開いた時刻（ミリ秒）。まだ開いていなければ 0
+function peerSeen(uid) { const c = inbox.find(x => x.id === chatId(user.uid, uid)); const t = c && (c.seen || {})[uid]; return t ? tsMs(t) : 0; }
+// 画面が裏に回っている間は既読にしない。戻ってきたら既読にする
+document.addEventListener("visibilitychange", () => { if (!document.hidden && user && ch && ch.view === "room" && ch.with) seen(ch.with); });
 function seen(uid) {
+  if (document.hidden) return;
   const c = inbox.find(x => x.id === chatId(user.uid, uid));
   if (!c || !unread(c)) return;
   fb.fs.updateDoc(fb.fs.doc(fb.D, "chats", c.id), { ["seen." + user.uid]: fb.fs.serverTimestamp() }).catch(x => console.warn("seen", x));
@@ -3407,7 +3430,7 @@ function chPaint(toEnd) {
   if (ch.view === "list") {
     const list = inbox.filter(c => chHit(c.members.find(m => m !== user.uid)));
     const rows = list.map(c => { const u = c.members.find(m => m !== user.uid), un = unread(c); return `<button type="button" class="chrow${un ? " un" : ""}" data-chat="${esc(u)}">${chAv(u)}<span class="chrt"><span class="chrh"><b>${esc(nm(u))}</b>${tag(u)}<span class="note chago">${ago(c.lastTs)}</span></span><span class="chrl">${c.lastBy === user.uid ? `<span>あなた：</span>` : ""}<span>${esc(c.last || "")}</span></span></span>${un ? `<span class="chdot"></span>` : ""}</button>`; }).join("");
-    body = `<div class="chtop"><button type="button" class="chme" aria-label="自分のプロフィール">${chAv(user.uid)}</button><h2 class="chttl">メッセージ</h2><span></span></div>
+    body = `<div class="chtop"><button type="button" class="chme" aria-label="自分のプロフィール">${chAv(user.uid)}</button><span class="chttl"></span><span></span></div>
       ${search}
       ${rows || (inbox.length ? `<p class="note chnone">見つかりませんでした。</p>` : `<p class="note chnone">まだメッセージはありません。<br>右下のボタンから、お互いにフォローしている人に送れます。</p>`)}
       <div class="note berr">${esc(ch.err || "")}</div>
@@ -3421,9 +3444,11 @@ function chPaint(toEnd) {
       <div class="note berr">${esc(ch.err || "")}</div>`;
   } else {
     const u = ch.with;
+    // 既読：相手がこのチャットを最後に開いた時刻より前に送った自分のメッセージに「既読」を付ける
+    const rd = ch.rd = peerSeen(u);
     const msgs = ch.msgs === null ? `<p class="note">読み込み中…</p>` : ch.msgs.length ? ch.msgs.map(m => {
       const me = m.uid === user.uid;
-      return `<div class="chm${me ? " me" : ""}" data-mid="${esc(m.id)}">${okImg(m.img) ? `<img class="chimg" src="${m.img}" alt="写真">` : ""}${m.text ? `<div class="chtx">${esc(m.text)}</div>` : ""}<span class="chts note">${hm(m.ts)}${me && ch.del === m.id ? ` <button type="button" class="chdel on" data-mid="${esc(m.id)}">送信を取り消す</button>` : ""}</span></div>`;
+      return `<div class="chm${me ? " me" : ""}" data-mid="${esc(m.id)}">${okImg(m.img) ? `<img class="chimg" src="${m.img}" alt="写真">` : ""}${m.text ? `<div class="chtx">${esc(m.text)}</div>` : ""}<span class="chts note">${me && rd && tsMs(m.ts) <= rd ? `<b class="chrd">既読</b>` : ""}${hm(m.ts)}${me && ch.del === m.id ? ` <button type="button" class="chdel on" data-mid="${esc(m.id)}">送信を取り消す</button>` : ""}</span></div>`;
     }).join("") : `<p class="note chempty">${ch.ok === false ? "" : "最初のメッセージを送ってみましょう。"}</p>`;
     const can = ch.ok === true;
     body = `<div class="chhead"><button type="button" class="chback" aria-label="戻る">‹</button><button type="button" class="bu" data-uid="${esc(u)}">${avatar(u, nm(u))}<b>${esc(nm(u))}</b>${tag(u)}</button></div>
