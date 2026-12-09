@@ -69,7 +69,7 @@ html[lang=en] .rt{margin-left:.35em}
 .bflt button.on{color:var(--ink);font-weight:800}
 .bflt button.on span::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-1px;height:4px;border-radius:999px;background:var(--acc)}
 @media (hover:hover){.bflt button:hover{background:rgba(255,255,255,.04)}}.frnote{margin:0 2px 12px}
-.bbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.bbar[hidden]{display:none}.bbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .bbar button,.bform button{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
 .bform button{background:#3ecfb2;border-color:#3ecfb2;color:#0b1715;border-radius:10px;flex:none;white-space:nowrap;min-width:84px;padding:0 18px}
 .bme{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.bme button,.bh button{min-height:0;padding:2px 10px;font-size:12px;font-weight:400}
@@ -226,6 +226,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 </style>
 <div class="wrap">
 <header class="top">
+  <button type="button" class="tme" id="tme" aria-label="マイプロフィール" hidden></button>
   <div class="brand"><span class="brandmk" aria-hidden="true"><img src="mark.svg" alt=""></span>
   <h1 aria-label="Sterling Indicators">Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators</h1>
   </div>
@@ -397,6 +398,15 @@ html[lang=en] .sig{width:4.4em}
 .top h1{font-size:clamp(15px,calc(8.5vw - 11px),32px);white-space:nowrap}
 .brand{display:flex;align-items:baseline;gap:.4em;flex:none;font-size:clamp(15px,calc(9.4vw - 14px),40px)}.brand h1{font-size:inherit!important;top:.12em}
 /* マークの高さ＝文字の上端（lの頭）から下端（gの足）まで。下端を g の足にそろえる */
+/* 検索以外のページ：左上に自分のアイコン、ロゴとアプリ名は真ん中、最終更新は出さない */
+.tme{display:none;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.tme>i{width:38px;height:38px;border-radius:50%;background:#28304d;display:grid;place-items:center;font-style:normal;font-weight:700;overflow:hidden}.tme>i img{width:100%;height:100%;object-fit:cover}
+html.hcen .top{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}
+html.hcen .top .brand{grid-column:2;justify-self:center}
+html.hcen .top .trc{display:none}
+html.hcen .tme:not([hidden]){display:block;grid-column:1;justify-self:start}
+/* メッセージのページの上のロゴとアプリ名 */
+.chtop .top.chbrand{display:flex;justify-content:center;padding:0;border:0;min-width:0}
 .brandmk{display:inline-block;height:1.02em;flex:none;position:relative;top:.29em}.brandmk img{display:block;height:100%;width:auto}
 /* マークも文字と同じ光の帯で光らせる。帯の大きさ・角度・動きは文字（h1）と同じで、マークの位置（文字の左 1.29em、上 0.025em）だけずらす */
 .brandmk::after{content:"";position:absolute;inset:0;-webkit-mask:url(mark.svg) 0 0/100% 100% no-repeat;mask:url(mark.svg) 0 0/100% 100% no-repeat;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat;background-size:19.01em 1.349em;background-position:-12.4em -.025em;animation:t16mkshine 7s ease-in-out infinite}
@@ -2283,6 +2293,7 @@ function render() {
   else { v.innerHTML = wide ? `<div class="narrow">${listView()}</div>` : listView(); if ($("#q")) { $("#q").value = qv; if ($("#qx")) $("#qx").hidden = !qv; if (focusQ) $("#q").focus(); } }
   if (bd) { const sl = $("#boardslot"); if (sl) { sl.appendChild(bd); bd.hidden = false; window.T16Board && window.T16Board(sl.dataset.code); if (sl.dataset.code !== "free" && window.T16Sent) window.T16Sent(sl.dataset.code, S.curOv || "n"); } else bd.hidden = true; }
   if (!document.querySelector(".bch:not([hidden])")) tabMark(tabOf("#" + h));
+  document.documentElement.classList.toggle("hcen", tabOf("#" + h) !== "tabhome");
   paintLed(); fitNames(); slideRun(v);
 }
 
@@ -2967,6 +2978,8 @@ function paint() {
   const hasName = !!(prof && prof.name) || admin;
   bar.innerHTML = user ? (admin ? `<span class="bme"><button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button></span>` : hasName ? `<span class="bme"><button type="button" class="bu" data-uid="${esc(user.uid)}" data-name="${esc(prof.name)}">${avatar(user.uid, prof.name)}<b>${esc(prof.name)}</b></button>${tag(user.uid)}<button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button></span>` : `<span></span>`) + `<button type="button" class="bout">ログアウト</button>`
     : `<span class="note">掲示板を見る・書き込むには、Googleでログインしてください。</span><button type="button" class="bin">Googleでログイン</button>`;
+  bar.hidden = !!user && cur === FREE;  // 広場ではログアウト・プロフィールのボタンを出さない（左上のアイコンから見られる）
+  if (window.T16HdrMe) window.T16HdrMe();
   nform.hidden = !user || admin || prof === null || (hasName && !editName);
   form.hidden = !user || !hasName || editName;
   errEl.textContent = err;
@@ -3420,6 +3433,10 @@ const hm = t => { const d = new Date(tsMs(t)), n = new Date(); const o = { timeZ
 // 「3分」「5時間」「6日」「2週間」のような経過時間
 const ago = t => { const s = Math.max(0, (Date.now() - tsMs(t)) / 1000); return s < 60 ? "今" : s < 3600 ? Math.floor(s / 60) + "分" : s < 86400 ? Math.floor(s / 3600) + "時間" : s < 604800 ? Math.floor(s / 86400) + "日" : Math.floor(s / 604800) + "週間"; };
 const chAv = u => admins.has(u) ? `<i class="chav adm"><img src="mark.svg" alt=""></i>` : avatar(u, nm(u)) || "<i></i>";
+// 上のヘッダー左の自分のアイコン（検索以外のページ）。押すとマイプロフィール
+const hdrMe = () => { const b = document.getElementById("tme"); if (!b) return; b.hidden = !user; if (user) { const h = chAv(user.uid); if (b.innerHTML !== h) b.innerHTML = h; } };
+window.T16HdrMe = hdrMe; hdrMe();
+document.getElementById("tme").addEventListener("click", () => { if (user) pvOpen(user.uid, admin ? "運営" : prof && prof.name); });
 const chHit = u => { const q = (ch.q || "").trim().toLowerCase(); return !q || nm(u).toLowerCase().includes(q); };
 const okImg = v => typeof v === "string" && /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
 function chPaint(toEnd) {
@@ -3430,7 +3447,7 @@ function chPaint(toEnd) {
   if (ch.view === "list") {
     const list = inbox.filter(c => chHit(c.members.find(m => m !== user.uid)));
     const rows = list.map(c => { const u = c.members.find(m => m !== user.uid), un = unread(c); return `<button type="button" class="chrow${un ? " un" : ""}" data-chat="${esc(u)}">${chAv(u)}<span class="chrt"><span class="chrh"><b>${esc(nm(u))}</b>${tag(u)}<span class="note chago">${ago(c.lastTs)}</span></span><span class="chrl">${c.lastBy === user.uid ? `<span>あなた：</span>` : ""}<span>${esc(c.last || "")}</span></span></span>${un ? `<span class="chdot"></span>` : ""}</button>`; }).join("");
-    body = `<div class="chtop"><button type="button" class="chme" aria-label="自分のプロフィール">${chAv(user.uid)}</button><span class="chttl"></span><span></span></div>
+    body = `<div class="chtop"><button type="button" class="chme" aria-label="自分のプロフィール">${chAv(user.uid)}</button><div class="top chbrand">${(document.querySelector("header.top .brand") || {}).outerHTML || ""}</div><span></span></div>
       ${search}
       ${rows || (inbox.length ? `<p class="note chnone">見つかりませんでした。</p>` : `<p class="note chnone">まだメッセージはありません。<br>右下のボタンから、お互いにフォローしている人に送れます。</p>`)}
       <div class="note berr">${esc(ch.err || "")}</div>
