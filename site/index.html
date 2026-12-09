@@ -76,7 +76,10 @@ html[lang=en] .rt{margin-left:.35em}
 .bh i{width:26px;height:26px;border-radius:50%;flex:none;background:#3a3f46;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
 .bh .bts{margin-left:auto}.bname input{flex:1;min-width:0;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
 .bblk{margin-top:12px}
-.bvote{min-height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;margin-right:6px;font-variant-numeric:tabular-nums}.bvote.on{border-color:#3ecfb2;background:rgba(62,207,178,.15)}
+.bvote{min-height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;margin-right:6px;font-variant-numeric:tabular-nums}.bvote{display:inline-flex;align-items:center;gap:5px}.bvote svg{display:block;flex:none}
+.bvote[data-v="1"] svg{color:#3ad14a}.bvote[data-v="-1"] svg{color:#ff3b2f;transform:scaleY(-1)}
+.bvote[data-v="1"].on{border-color:#3ad14a;background:rgba(58,209,74,.15)}.bvote[data-v="-1"].on{border-color:#ff3b2f;background:rgba(255,59,47,.15)}
+.bvote.on svg{fill:currentColor;fill-opacity:.35}
 .bu{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left}.bu b{font-size:13px}
 .bav{overflow:hidden}.bav img{width:100%;height:100%;object-fit:cover;display:block}
 .bpv{position:fixed;inset:0;z-index:50;background:rgba(3,6,16,.72);display:grid;place-items:center;padding:16px}.bpv[hidden]{display:none}
@@ -1575,7 +1578,7 @@ const NEWS = [
   ] },
   { v: "1.2.0", d: "2026/12/06", t: [
     "銘柄に関係なく自由に書き込める「広場」と、下のタブを追加しました",
-    "プロフィール・フォロー・書き込みへの👍👎を追加しました",
+    "プロフィール・フォロー・書き込みへの評価を追加しました",
     "お互いにフォローしている人どうしで、メッセージ（文字・写真・絵文字）を送れるようになりました",
     "米国株（時価総額の大きい銘柄とETF）に対応しました",
     "アプリのロゴを新しくしました",
@@ -3136,7 +3139,8 @@ function needFollows() {
   fs.getDocs(fs.query(fs.collection(D, "follows"), fs.where("from", "==", uid), fs.limit(500)))
     .then(s => { if (!user || user.uid !== uid) return; fset = new Set(s.docs.map(d => d.data().to)); paint(); }).catch(x => console.warn("follows", x));
 }
-// ===== 👍・👎 =====
+// ===== いいね（緑の親指）・よくないね（赤の下向きの親指）=====
+function thumb() { return `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3z"/><path d="M7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg>`; }
 // 自分の票は boards/{code}/posts/{id}/votes/{uid}、数は書き込み本体の up / down（ルールで票の変化と一致するか確かめる）
 const myVote = {};  // "code/id" -> 1 | -1 | 0 | "loading"
 function needVote(p) {
@@ -3147,7 +3151,7 @@ function needVote(p) {
 function voteBtns(p) {
   needVote(p);
   const v = myVote[cur + "/" + p.id];
-  return `<button type="button" class="bvote${v === 1 ? " on" : ""}" data-id="${esc(p.id)}" data-v="1" aria-label="いいね">👍 ${p.up || 0}</button><button type="button" class="bvote${v === -1 ? " on" : ""}" data-id="${esc(p.id)}" data-v="-1" aria-label="よくないね">👎 ${p.down || 0}</button>`;
+  return `<button type="button" class="bvote${v === 1 ? " on" : ""}" data-id="${esc(p.id)}" data-v="1" aria-label="いいね">${thumb()}<span>${p.up || 0}</span></button><button type="button" class="bvote${v === -1 ? " on" : ""}" data-id="${esc(p.id)}" data-v="-1" aria-label="よくないね">${thumb()}<span>${p.down || 0}</span></button>`;
 }
 async function vote(id, v) {
   const { fs, D } = fb, code = cur, k = code + "/" + id;
