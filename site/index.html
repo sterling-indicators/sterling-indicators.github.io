@@ -398,6 +398,8 @@ html[lang=en] .sig{width:4.4em}
 .top h1{font-size:clamp(15px,calc(8.5vw - 11px),32px);white-space:nowrap}
 .brand{display:flex;align-items:baseline;gap:.4em;flex:none;font-size:clamp(15px,calc(9.4vw - 14px),40px)}.brand h1{font-size:inherit!important;top:.12em}
 /* マークの高さ＝文字の上端（lの頭）から下端（gの足）まで。下端を g の足にそろえる */
+/* アプリ名の下の線は出さない */
+header.top{border-bottom:0}
 /* 検索以外のページ：ロゴとアプリ名は真ん中、最終更新は出さない。広場だけ左上に自分のアイコン */
 .tme{display:none;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent}
 .tme>i{width:38px;height:38px;border-radius:50%;background:#28304d;display:grid;place-items:center;font-style:normal;font-weight:700;overflow:hidden}.tme>i img{width:100%;height:100%;object-fit:cover}
