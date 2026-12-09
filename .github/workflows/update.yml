@@ -1,11 +1,10 @@
 name: 株価を更新して公開
 
+# 引け後の更新は live.yml（株価の見張り番）が起動する：16:15 JST に kind=引け後（全銘柄の日足・分足と通知）、18:00 JST に kind=18時。
+# 以前は定時実行で起動していたが、GitHub の定時実行は何時間も遅れるのでやめた。
+run-name: ${{ inputs.kind && format('株価を更新して公開（{0}）', inputs.kind) || github.event.head_commit.message || '株価を更新して公開' }}
+
 on:
-  schedule:
-    # 取引時間中の更新は live.yml（1分ごと）が担当。ここは引け後 18:00 JST にも念のため実行
-    # 全銘柄の日足・分足は 16:15 JST に1日1回
-    - cron: "15 7 * * 1-5"
-    - cron: "0 9 * * 1-5"
   push:
     branches: [main]
   workflow_dispatch:
@@ -14,6 +13,10 @@ on:
         description: "全銘柄の日足も取り直す"
         type: boolean
         default: false
+      kind:
+        description: "引け後＝全銘柄の日足と通知（見張り番が使う）"
+        type: string
+        required: false
 
 permissions:
   contents: write
@@ -41,7 +44,7 @@ jobs:
           restore-keys: all-
       - name: 全銘柄の日足・分足を取得
         id: fetchall
-        if: github.event.schedule == '15 7 * * 1-5' || inputs.all || steps.restore.outputs.cache-matched-key == ''
+        if: inputs.kind == '引け後' || inputs.all || steps.restore.outputs.cache-matched-key == ''
         run: python3 scripts/fetch_all.py
       - name: 判定の的中率を集計する（全銘柄を取り直した日だけ）
         if: steps.fetchall.outcome == 'success'
@@ -68,7 +71,7 @@ jobs:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
         run: if [ -n "$FIREBASE_SA" ]; then node scripts/vapid.mjs > _site/vapid.json; fi
       - name: 引け後の通知を送る
-        if: steps.fetchall.outcome == 'success' && github.event.schedule == '15 7 * * 1-5'
+        if: steps.fetchall.outcome == 'success' && inputs.kind == '引け後'
         continue-on-error: true
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
@@ -97,7 +100,7 @@ jobs:
           path: _site
       # 60日間動きがないと定期実行が止まるため、月に1回だけ記録を残す
       - name: keepalive
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'workflow_dispatch'
         run: |
           d=$(date -u +%Y-%m)
           if [ "$(cat .keepalive 2>/dev/null)" != "$d" ]; then
