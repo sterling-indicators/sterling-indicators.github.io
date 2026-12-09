@@ -2486,7 +2486,7 @@ setInterval(pollLive, 60e3);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) pollLive(); });
 function applyIndex(ix) {
   S.ixu = ix.u; S.ix = ix; S.meta = {}; S.detail = new Set(Object.keys(ix.codes || {}));
-  if (ix.all && S.list) { const miss = new Set(ix.all.miss || []); const mc = ix.all.mcap || {}, tv = ix.all.tv || {}; for (const x of S.list) if (!miss.has(x[0])) S.meta[x[0]] = { name: x[1], market: x[2], sector: x[3], asof: ix.all.asof, mcap: mc[x[0]] || 0, tv: tv[x[0]] || 0 }; }
+  if (ix.all && S.list) { const miss = new Set(ix.all.miss || []); const mc = ix.all.mcap || {}, tv = ix.all.tv || {}; for (const x of S.list) if (!miss.has(x[0])) S.meta[x[0]] = { name: x[1], market: x[2], sector: x[3], asof: ix.all.asof, updated: ix.all.u, mcap: mc[x[0]] || 0, tv: tv[x[0]] || 0 }; }
   S.hasMcap = !!(ix.all && ix.all.mcap && Object.keys(ix.all.mcap).length > 100);
   for (const [c, m] of Object.entries(ix.codes || {})) S.meta[c] = { ...(S.meta[c] || {}), ...m, updated: ix.u };
   S.loaded = true;
