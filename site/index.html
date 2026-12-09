@@ -566,6 +566,21 @@ body{background:transparent}
 .main .fig{height:460px}
 .main .fig2{height:140px}
 .narrow{max-width:720px;margin:0 auto}.narrow.scrw{max-width:960px}
+/* メニュー：2列のカード */
+.menu-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu-i{padding:20px 18px;border-radius:16px;transition:background .15s,border-color .15s}
+.menu-i:hover{border-color:rgba(62,207,178,.55);background:rgba(62,207,178,.08)}
+.menu-ic{width:52px;height:52px}.menu-t b{font-size:17px}.menu-t small{font-size:13px}
+/* 仮想売買：左に銘柄・株数、右に成績 */
+.narrow.scrw:has(.pf-lay){max-width:1180px}
+.pf-lay{display:grid;grid-template-columns:360px minmax(0,1fr);gap:24px;align-items:start}
+.pf-cfg{position:sticky;top:12px;max-height:calc(100vh - 120px);overflow-y:auto;padding:2px;scrollbar-width:thin;scrollbar-color:#26304d transparent}
+.pf-cfg .pf-add{margin-top:0}.pf-cfg .pf-sel{margin-bottom:0}
+.pf-res .tk-g{margin-top:0}
+.pf-res .pf-ch svg{height:220px}
+.tk-n.pf-yen{font-size:28px}
+/* 広場の「みんな／フォロー中」：マウスを乗せたら薄く色を付ける */
+.bflt button{min-height:52px}
 }
 </style>
 <script>
@@ -1449,9 +1464,9 @@ function pfView() {
   }
   const prog = loading || pf.todo.length ? `<p class="note">計算中… ${pf.rows.length}/${sel.length}銘柄</p>` : "";
   const ng = pf.rows.filter(x => !x.r).length + sel.filter(x => S.cd[x.code] === false).length;
-  return head + lead + form + chips + prog + body + `
+  return head + lead + `<div class="pf-lay"><div class="pf-cfg">` + form + chips + `</div><div class="pf-res">` + prog + body + `
   ${ng ? `<p class="note">${en(`データが足りない${ng}銘柄は入っていません。`, `${ng} stocks without enough data are not included.`)}</p>` : ""}
-  <p class="note">${en("仮想の成績で、実際の売買ではありません。手数料・税金・配当は含みません。過去の成績は将来の結果を約束するものではありません。", "Virtual results, not real trades. Fees, taxes and dividends are not included. Past results do not guarantee future results.")}</p>`;
+  <p class="note">${en("仮想の成績で、実際の売買ではありません。手数料・税金・配当は含みません。過去の成績は将来の結果を約束するものではありません。", "Virtual results, not real trades. Fees, taxes and dividends are not included. Past results do not guarantee future results.")}</p></div></div>`;
 }
 // 仮想売買の銘柄・株数の操作
 function pfAdd(code) {
@@ -2228,7 +2243,7 @@ function render() {
   if (wide && !h && S.loaded && S.items.length) { const f = S.items[0]; h = "s" + (f.code || f.id); history.replaceState(null, "", "#" + h); S.lastH = h; }
   if (h === "free") { const fv = `<h2 class="scr-h">広場</h2><p class="note frnote">銘柄に関係なく、なんでも自由に書き込めます。</p><div id="boardslot" data-code="free"></div>`; v.innerHTML = wide ? `<div class="narrow">${fv}</div>` : fv; }
   else if (h === "set") { v.innerHTML = wide ? `<div class="narrow">${setView()}</div>` : setView(); }
-  else if (h === "menu") { v.innerHTML = wide ? `<div class="narrow">${menuView()}</div>` : menuView(); }
+  else if (h === "menu") { v.innerHTML = wide ? `<div class="narrow scrw">${menuView()}</div>` : menuView(); }
   else if (h === "pf") {
     // 計算の途中で描き直しても、入力中の欄から指が離れないようにする
     const fid = document.activeElement && document.activeElement.id;
