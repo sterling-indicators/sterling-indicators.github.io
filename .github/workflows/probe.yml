@@ -1,0 +1,24 @@
+name: probe
+on:
+  push:
+    branches: [claude/pts-probe]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          for u in "https://kabutan.jp/warning/pts_night_volume_ranking" "https://kabutan.jp/warning/pts_night_volume_ranking?page=2" "https://kabutan.jp/warning/?mode=2_1" "https://kabutan.jp/warning/pts_day_volume_ranking" "https://kabutan.jp/stock/?code=7203" "https://kabutan.jp/robots.txt"; do
+            echo "=== $u"; curl -sL -A "$UA" -w "\nHTTP %{http_code} %{size_download}\n" "$u" -o /tmp/p.html; tail -c 200 /tmp/p.html | head -c 0
+            python3 - <<'PY'
+          import re
+          t=open('/tmp/p.html',encoding='utf-8',errors='replace').read()
+          print(len(t)); print(re.findall(r'<title>(.*?)</title>',t,re.S)[:1])
+          print(sorted(set(re.findall(r'href="(/warning/[^"]*pts[^"]*)"',t)))[:40])
+          print(sorted(set(re.findall(r'href="([^"]*page=\d+[^"]*)"',t)))[:10])
+          i=t.find('<table class="stock_table')
+          if i<0: i=t.find('PTS')
+          print(t[i:i+5000])
+          if 'robots' in t[:50] or len(t)<3000: print(t[:2000])
+          PY
+          done
