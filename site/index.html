@@ -398,6 +398,8 @@ html[lang=en] .sig{width:4.4em}
 .top h1{font-size:clamp(15px,calc(8.5vw - 11px),32px);white-space:nowrap}
 .brand{display:flex;align-items:baseline;gap:.4em;flex:none;font-size:clamp(15px,calc(9.4vw - 14px),40px)}.brand h1{font-size:inherit!important;top:.12em}
 /* マークの高さ＝文字の上端（lの頭）から下端（gの足）まで。下端を g の足にそろえる */
+/* アプリ名の下の線は出さない */
+header.top{border-bottom:0;padding-bottom:2px}
 /* 検索以外のページ：ロゴとアプリ名は真ん中、最終更新は出さない。広場だけ左上に自分のアイコン */
 .tme{display:none;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent}
 .tme>i{width:38px;height:38px;border-radius:50%;background:#28304d;display:grid;place-items:center;font-style:normal;font-weight:700;overflow:hidden}.tme>i img{width:100%;height:100%;object-fit:cover}
@@ -471,7 +473,7 @@ body{background:transparent}
 /* 動いている途中のページで横幅が広がって、画面が縮んだり引っかかったりしないように */
 .wrap,.bpv.bch:not(.inroom){overflow-x:clip}
 /* 設定タブ */
-.setp{padding-top:14px}#boardslot[data-code="free"]{padding-top:14px}.setp .langr{margin-top:0}.setc{margin-top:10px}.setch{display:flex;align-items:center;gap:8px;padding:14px 14px 4px;font-size:15px}
+.setp{padding-top:8px}#boardslot[data-code="free"]{padding-top:8px}.setp .langr{margin-top:0}.setc{margin-top:10px}.setch{display:flex;align-items:center;gap:8px;padding:14px 14px 4px;font-size:15px}
 /* 検索画面の 指標・基準値・期間 ボタン */
 .cfgr{display:flex;gap:6px;margin:-2px 2px 10px}.cfgr .scrb{gap:6px;cursor:pointer;font-family:inherit}.cfgr .scrb small{color:var(--mute);font-weight:600;font-size:12px}
 .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -499,8 +501,16 @@ body{background:transparent}
 .bt.pf-t .pf-yc{font-size:12px;white-space:nowrap}
 .tk-n.pf-yen{font-size:clamp(18px,5.6vw,26px);overflow-wrap:anywhere}
 .pf-add .add{flex-wrap:wrap}.pf-add .qw{flex:1 1 100%}.pf-add .sug{top:calc(100% + 4px)}.pf-add .sug:empty{display:none}.pf-add .add .sg{height:auto;min-height:46px;padding:8px 14px;border-radius:0;background:none;color:var(--ink);font-weight:inherit}.pf-add .add .sg:active{background:var(--ntbg)}.pf-add .pf-qty{flex:0 0 auto;margin-right:auto}.pf-add .pf-qty input{width:8em;min-height:48px}.pf-add .pf-qty::before{content:"株数";margin-right:4px}
-.menu-g{display:flex;flex-direction:column;gap:8px;margin:14px 0 16px}
+.menu-g{display:flex;flex-direction:column;gap:8px;margin:8px 0 16px}
 .menu-i{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;width:100%;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.info-l{display:flex;flex-direction:column;gap:10px;margin:6px 0 16px}
+.info-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.info-h{display:flex;align-items:center;gap:8px}.info-h b{font-size:17px;font-family:var(--num)}.info-h .note{margin-left:auto}
+.info-new{padding:1px 8px;border-radius:999px;background:var(--acc);color:#0a0c0f;font-size:11px;font-weight:800}
+.info-c ul{margin:8px 0 0;padding-left:1.2em;font-size:14px;line-height:1.7}.info-c li+li{margin-top:2px}
+.menu-g .menu-t{flex-direction:row;align-items:center;gap:8px}.info-dot{padding:1px 8px;border-radius:999px;background:#e5484d;color:#fff;font-style:normal;font-size:11px;font-weight:700}
+/* 続けて押したときにダブルタップで画面が拡大されないように */
+html,body,button,a,input,label,select{touch-action:manipulation}
 .pf-go{display:block;width:100%;min-height:50px;margin:12px 0 0;border:0;border-radius:14px;background:var(--acc);color:#0a0c0f;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.pf-go:disabled{opacity:.4;cursor:default}
 .pf-stale{color:#f5c451}
 .menu-ic{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(62,207,178,.12);color:var(--acc)}
@@ -1535,9 +1545,70 @@ const MENU_ITEMS = [
   ["rank", "ランキング", '<path d="M8 21V11M12 21V5M16 21v-7M4 21h16"/>'],
   ["track", "的中率", '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'],
   ["pf", "仮想売買", '<path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/>'],
+  ["info", "お知らせ", '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'],
 ];
+// ===== お知らせ（アプリの更新内容）=====
+// アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
+const NEWS = [
+  { v: "1.4.0", d: "2026/12/10", t: [
+    "下のタブに「メニュー」を追加し、条件検索・ランキング・的中率・仮想売買・お知らせをまとめました",
+    "仮想売買で銘柄と株数を選べるようになりました。選び終わったら「シミュレーション開始」で計算します",
+    "広場の「みんな／フォロー中」の切り替えを見やすくしました",
+    "メッセージに既読が付くようになりました",
+    "検索以外のページの上を、ロゴとアプリ名が真ん中の表示にしました。広場では左上の自分のアイコンからプロフィールを開けます",
+    "PCの横長画面で、メニューと仮想売買を2列で表示するようにしました",
+    "タブやメニューを長押ししてもプレビューが出ないようにしました",
+    "ボタンを続けて押しても画面が拡大されないようにしました",
+  ] },
+  { v: "1.3.1", d: "2026/12/09", t: [
+    "1000円以上の株価も小数1桁まで表示するようにしました",
+    "最終更新の時刻を、アプリを開いてデータを読み直した時刻にしました",
+    "主要銘柄以外にも最終更新の時刻を表示するようにしました",
+  ] },
+  { v: "1.3.0", d: "2026/12/07", t: [
+    "下のタブに「設定」を追加し、左右のスワイプでタブを切り替えられるようにしました",
+    "判定の的中率、ランキング、仮想ポートフォリオのページを追加しました",
+    "銘柄ごとに強気・弱気を投票できる「みんなの予想」を追加しました",
+    "メッセージを画面いっぱいのページにしました",
+    "言語の切り替えを設定の中に移しました",
+    "通知で、総合判定の細かい変化も選べるようにしました",
+  ] },
+  { v: "1.2.0", d: "2026/12/06", t: [
+    "銘柄に関係なく自由に書き込める「広場」と、下のタブを追加しました",
+    "プロフィール・フォロー・書き込みへの👍👎を追加しました",
+    "お互いにフォローしている人どうしで、メッセージ（文字・写真・絵文字）を送れるようになりました",
+    "米国株（時価総額の大きい銘柄とETF）に対応しました",
+    "アプリのロゴを新しくしました",
+  ] },
+  { v: "1.1.0", d: "2026/12/06", t: [
+    "アプリ名を「Sterling Indicators」にし、星空のデザインにしました",
+    "全銘柄から条件で探せる「条件検索」と、銘柄ごとのシグナルの検証を追加しました",
+    "組み合わせシグナル・OBV・出来高急増・52週高値／安値を足して、指標を19個にしました",
+    "Googleログインで、登録銘柄と設定（基準値・期間・指標）をほかの端末と同期できるようにしました",
+    "判定が変わったときのプッシュ通知を追加しました",
+    "チャートに水平線とトレンドラインを引けるようにしました",
+    "銘柄ページにニュースと適時開示（EDINET）の一覧を追加しました",
+    "銘柄の掲示板に、返信・引用・書き込み番号を追加しました",
+    "PCの横長画面で、左に一覧・右に銘柄ページを並べて表示するようにしました",
+    "プライバシーポリシーを追加しました",
+  ] },
+  { v: "1.0.0", d: "2026/12/05", t: [
+    "公開しました。東証の全上場銘柄を16のテクニカル指標で判定します",
+    "株価を取引時間中1分ごとに更新し、1分足・5分足・60分足も見られます",
+    "銘柄名の左に会社ロゴを表示します",
+    "銘柄ページをチャート・テクニカル・ファンダメンタル・掲示板の4ページに分けました",
+    "判定に使う指標と、基準値・期間を自分で変えられます",
+    "日本語と英語を切り替えられます",
+    "銘柄ごとの掲示板（Googleログイン）を用意しました",
+  ] },
+];
+const infoSeen = () => { try { return localStorage.getItem("t16info") === NEWS[0].v; } catch (e) { return true; } };
+function infoView() {
+  try { localStorage.setItem("t16info", NEWS[0].v); } catch (e) {}
+  return `<a class="back" href="#menu">← メニューへ</a><h2 class="scr-h">お知らせ</h2><div class="info-l">${NEWS.map((n, i) => `<section class="info-c"><div class="info-h"><b>ver.${esc(n.v)}</b>${i === 0 ? `<span class="info-new">最新</span>` : ""}<span class="note">${esc(n.d)}</span></div><ul>${n.t.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>`).join("")}</div>`;
+}
 function menuView() {
-  return `<div class="menu-g">${MENU_ITEMS.map(([h, t, ic]) => `<button type="button" class="menu-i" data-go="#${h}"><span class="menu-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="menu-t"><b>${t}</b></span><i aria-hidden="true">›</i></button>`).join("")}</div>`;
+  return `<div class="menu-g">${MENU_ITEMS.map(([h, t, ic]) => `<button type="button" class="menu-i" data-go="#${h}"><span class="menu-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="menu-t"><b>${t}</b>${h === "info" && !infoSeen() ? `<em class="info-dot">ver.${esc(NEWS[0].v)}</em>` : ""}</span><i aria-hidden="true">›</i></button>`).join("")}</div>`;
 }
 const en = (j, e) => { (window.T16DYN = window.T16DYN || {})[j] = e; return j; };
 const scrPaint = () => { const v = document.getElementById("view"); if (location.hash === "#screen" && v) v.innerHTML = screenView(); };
@@ -2270,6 +2341,7 @@ function render() {
   if (h === "free") { const fv = `<div id="boardslot" data-code="free"></div>`; v.innerHTML = wide ? `<div class="narrow">${fv}</div>` : fv; }
   else if (h === "set") { v.innerHTML = wide ? `<div class="narrow">${setView()}</div>` : setView(); }
   else if (h === "menu") { v.innerHTML = wide ? `<div class="narrow scrw">${menuView()}</div>` : menuView(); }
+  else if (h === "info") { v.innerHTML = wide ? `<div class="narrow">${infoView()}</div>` : infoView(); }
   else if (h === "pf") {
     // 計算の途中で描き直しても、入力中の欄から指が離れないようにする
     const fid = document.activeElement && document.activeElement.id;
@@ -2301,7 +2373,7 @@ function render() {
 // 下のタブの「選択中」の印。順番は 検索・広場・メッセージ・設定・メニュー
 const TABS = ["tabhome", "tabfree", "tabmsg", "tabset", "tabmenu"];
 // メニューの中のページ（下のタブは「メニュー」を選択中にする）
-const MENU_H = ["#menu", "#screen", "#rank", "#track", "#pf"];
+const MENU_H = ["#menu", "#screen", "#rank", "#track", "#pf", "#info"];
 const tabOf = h => h === "#free" ? "tabfree" : h === "#set" ? "tabset" : MENU_H.includes(h) ? "tabmenu" : "tabhome";
 window.T16TabOf = tabOf;
 // 下のタブとメニューの項目はリンクではなくボタン（長押しでプレビューが出ないように）。押したらそのページへ
@@ -2952,7 +3024,7 @@ Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Goog
   "送信": "Send", "既読": "Read", "送信を取り消す": "Unsend", "写真": "Photo", "📷 写真": "📷 Photo", "写真が大きすぎます": "The photo is too large", "写真を読み込めませんでした": "Couldn't read the photo",
   "送れませんでした。お互いにフォローしているか確かめてください。": "Couldn't send. Check that you both follow each other.",
   "フォローされています。フォローし返すとメッセージを送れます。": "Follows you. Follow back to send messages.",
-  "広場": "Plaza", "検索": "Search", "メニュー": "Menu", "株": "sh", "仮想売買する銘柄": "Stock to paper-trade", "株数": "Shares", "みんな": "Everyone", "なんでも自由に書き込む（500文字まで）": "Write about anything (up to 500 characters)", "フォロー中の人の書き込みはまだありません。": "No posts from people you follow yet.", "銘柄に関係なく、なんでも自由に書き込めます。": "Post about anything, not tied to a stock.", "相手からもフォローされるとメッセージを送れます。": "You can message once they follow you back." });
+  "広場": "Plaza", "検索": "Search", "メニュー": "Menu", "株": "sh", "仮想売買する銘柄": "Stock to paper-trade", "株数": "Shares", "お知らせ": "News", "最新": "Latest", "みんな": "Everyone", "なんでも自由に書き込む（500文字まで）": "Write about anything (up to 500 characters)", "フォロー中の人の書き込みはまだありません。": "No posts from people you follow yet.", "銘柄に関係なく、なんでも自由に書き込めます。": "Post about anything, not tied to a stock.", "相手からもフォローされるとメッセージを送れます。": "You can message once they follow you back." });
 el.innerHTML = `<h3>掲示板</h3><div class="snt" id="sent" hidden></div><div class="bbar"></div><div class="bflt" hidden><button type="button" data-f="all"><span>みんな</span></button><button type="button" data-f="fol"><span>フォロー中</span></button></div>
 <form class="bname" hidden><span class="note">ニックネームを決めてください（20文字まで）</span><div class="brow"><input maxlength="20" placeholder="ニックネーム"><button type="submit">保存</button></div></form>
 <form class="bform" hidden><div class="bqprev"></div><textarea maxlength="500" rows="3" placeholder="この銘柄について書き込む（500文字まで）"></textarea>
