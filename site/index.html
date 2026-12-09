@@ -598,11 +598,8 @@ const T16 = (() => {
   const fd = iso => `${+iso.slice(5, 7)}/${+iso.slice(8, 10)}`;
   // セント単位の価格（米国株）だけ小数2桁。移動平均などの計算値は従来どおり1桁
   const cents = v => Math.abs(v * 10 - Math.round(v * 10)) > 1e-6 && Math.abs(v * 100 - Math.round(v * 100)) < 1e-6;
-  // 1000円以上は整数で出すが、2,345.5円のような0.1円刻みの株価（呼値0.5円・0.1円）は小数1桁まで出す
-  const tenth = v => Math.abs(v - Math.round(v)) > 1e-6 && Math.abs(v * 10 - Math.round(v * 10)) < 1e-6;
-  const fp = v => !isN(v) ? "-" : Math.abs(v) < 1000
-    ? v.toLocaleString("en-US", { minimumFractionDigits: cents(v) ? 2 : 1, maximumFractionDigits: cents(v) ? 2 : 1 })
-    : v.toLocaleString("en-US", { maximumFractionDigits: tenth(v) ? 1 : 0 });
+  // 株価はいつも小数1桁まで出す（2,345.0・2,345.5）。米国株のセントは2桁
+  const fp = v => !isN(v) ? "-" : v.toLocaleString("en-US", { minimumFractionDigits: cents(v) ? 2 : 1, maximumFractionDigits: cents(v) ? 2 : 1 });
 
   // ---- 配列の道具
   const rolling = (x, p, f) => x.map((_, i) => i < p - 1 ? NaN_ : f(x.slice(i - p + 1, i + 1)));
