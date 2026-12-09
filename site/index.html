@@ -398,13 +398,13 @@ html[lang=en] .sig{width:4.4em}
 .top h1{font-size:clamp(15px,calc(8.5vw - 11px),32px);white-space:nowrap}
 .brand{display:flex;align-items:baseline;gap:.4em;flex:none;font-size:clamp(15px,calc(9.4vw - 14px),40px)}.brand h1{font-size:inherit!important;top:.12em}
 /* マークの高さ＝文字の上端（lの頭）から下端（gの足）まで。下端を g の足にそろえる */
-/* 検索以外のページ：左上に自分のアイコン、ロゴとアプリ名は真ん中、最終更新は出さない */
+/* 検索以外のページ：ロゴとアプリ名は真ん中、最終更新は出さない。広場だけ左上に自分のアイコン */
 .tme{display:none;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent}
 .tme>i{width:38px;height:38px;border-radius:50%;background:#28304d;display:grid;place-items:center;font-style:normal;font-weight:700;overflow:hidden}.tme>i img{width:100%;height:100%;object-fit:cover}
 html.hcen .top{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}
 html.hcen .top .brand{grid-column:2;justify-self:center}
 html.hcen .top .trc{display:none}
-html.hcen .tme:not([hidden]){display:block;grid-column:1;justify-self:start}
+html.hcen.hme .tme:not([hidden]){display:block;grid-column:1;justify-self:start}
 /* メッセージのページの上のロゴとアプリ名 */
 .chtop .top.chbrand{display:flex;justify-content:center;padding:0;border:0;min-width:0}
 .brandmk{display:inline-block;height:1.02em;flex:none;position:relative;top:.29em}.brandmk img{display:block;height:100%;width:auto}
@@ -2294,6 +2294,7 @@ function render() {
   if (bd) { const sl = $("#boardslot"); if (sl) { sl.appendChild(bd); bd.hidden = false; window.T16Board && window.T16Board(sl.dataset.code); if (sl.dataset.code !== "free" && window.T16Sent) window.T16Sent(sl.dataset.code, S.curOv || "n"); } else bd.hidden = true; }
   if (!document.querySelector(".bch:not([hidden])")) tabMark(tabOf("#" + h));
   document.documentElement.classList.toggle("hcen", tabOf("#" + h) !== "tabhome");
+  document.documentElement.classList.toggle("hme", h === "free");  // 左上の自分のアイコンは広場だけ
   paintLed(); fitNames(); slideRun(v);
 }
 
