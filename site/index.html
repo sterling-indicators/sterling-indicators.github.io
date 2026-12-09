@@ -990,9 +990,9 @@ function mkt(code) {
   const v = /^[PSG]$/.test(m || "") ? m : ((S.lmap && S.lmap.get(code)) || [])[2];
   return (v ? " " + mkLabel(v) : "") + updAt(code);
 }
-// 銘柄ごとの最終更新時刻（市場名の横に出す）。今日なら時刻だけ、それ以前は日付も付ける
+// 最終更新時刻（市場名の横に出す）。アプリを開いた（データを読み直した）時刻を出す。今日なら時刻だけ、それ以前は日付も付ける
 function updAt(code) {
-  const u = S.meta[code] && S.meta[code].updated; if (!u) return "";
+  const u = S.meta[code] && S.meta[code].updated && (S.seenAt || S.meta[code].updated); if (!u) return "";
   const d = new Date(u); if (isNaN(d)) return "";
   const o = { timeZone: "Asia/Tokyo" }, day = x => x.toLocaleDateString("ja-JP", o);
   const t = d.toLocaleTimeString("ja-JP", { ...o, hour: "2-digit", minute: "2-digit" });
@@ -2136,7 +2136,7 @@ function render() {
   let h = location.hash.replace(/^#/, "");
   const v = $("#view");
   const ups = Object.values(S.meta).filter(Boolean).map(m => m.updated).filter(Boolean).sort();
-  $("#upd").textContent = ups.length ? "最終更新 " + new Date(ups[ups.length - 1]).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Tokyo" }) : (S.loaded ? "" : "読み込み中…");
+  $("#upd").textContent = ups.length ? "最終更新 " + new Date(S.seenAt || ups[ups.length - 1]).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Tokyo" }) : (S.loaded ? "" : "読み込み中…");
   const focusQ = document.activeElement && document.activeElement.id === "q", qv = $("#q") ? $("#q").value : "";
   const bd = $("#board");
   if (bd && bd.contains(document.activeElement) && v.contains(bd) && S.lastH === h) { paintLed(); return; }
@@ -2477,7 +2477,7 @@ async function pollLive() {
     if (!r.ok) return;
     const j = await r.json(); if (!j || !j.q) return;
     if (S.live && S.live.t >= j.t) return;
-    S.live = j; S.liveSha = sha;
+    S.live = j; S.liveSha = sha; S.seenAt = new Date().toISOString();
     for (const [c, q] of Object.entries(j.q)) if (S.snap[c]) addSnap(c, [[q[0], q[4], q[5]]]);
     for (const c of Object.keys(S.cd)) if (S.cd[c]) analyze(c);
     render();
@@ -2485,8 +2485,10 @@ async function pollLive() {
   } catch (e) {}
 }
 setInterval(pollLive, 60e3);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) pollLive(); });
+// アプリに戻ってきたら、最終更新を開いた時刻にする
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { S.seenAt = new Date().toISOString(); render(); pollLive(); } });
 function applyIndex(ix) {
+  S.seenAt = new Date().toISOString();
   S.ixu = ix.u; S.ix = ix; S.meta = {}; S.detail = new Set(Object.keys(ix.codes || {}));
   if (ix.all && S.list) { const miss = new Set(ix.all.miss || []); const mc = ix.all.mcap || {}, tv = ix.all.tv || {}; for (const x of S.list) if (!miss.has(x[0])) S.meta[x[0]] = { name: x[1], market: x[2], sector: x[3], asof: ix.all.asof, updated: ix.all.u, mcap: mc[x[0]] || 0, tv: tv[x[0]] || 0 }; }
   S.hasMcap = !!(ix.all && ix.all.mcap && Object.keys(ix.all.mcap).length > 100);
