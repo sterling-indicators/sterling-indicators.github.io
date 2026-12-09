@@ -77,8 +77,8 @@ html[lang=en] .rt{margin-left:.35em}
 .bh .bts{margin-left:auto}.bname input{flex:1;min-width:0;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
 .bblk{margin-top:12px}
 .bvote{min-height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;margin-right:6px;font-variant-numeric:tabular-nums}.bvote{display:inline-flex;align-items:center;gap:5px}.bvote svg{display:block;flex:none}
-.bvote[data-v="1"] svg{color:#3ad14a}.bvote[data-v="-1"] svg{color:#ff3b2f;transform:scaleY(-1)}
-.bvote[data-v="1"].on{border-color:#3ad14a;background:rgba(58,209,74,.15)}.bvote[data-v="-1"].on{border-color:#ff3b2f;background:rgba(255,59,47,.15)}
+.bvote[data-v="1"] svg{color:#ff3b2f}.bvote[data-v="-1"] svg{color:#3ad14a;transform:scaleY(-1)}
+.bvote[data-v="1"].on{border-color:#ff3b2f;background:rgba(255,59,47,.15)}.bvote[data-v="-1"].on{border-color:#3ad14a;background:rgba(58,209,74,.15)}
 .bvote.on svg{fill:currentColor;fill-opacity:.35}
 .bu{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left}.bu b{font-size:13px}
 .bav{overflow:hidden}.bav img{width:100%;height:100%;object-fit:cover;display:block}
@@ -107,7 +107,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .chttl{margin:0;text-align:center;font-size:18px;font-weight:700}
 .chme{width:38px;height:38px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--ink)}.chme>i,.chav{width:38px;height:38px;border-radius:50%;background:#28304d;display:grid;place-items:center;font-style:normal;font-weight:700;overflow:hidden}.chme img,.chav img{width:100%;height:100%;object-fit:cover}.chav.adm img{width:70%;height:70%;object-fit:contain}
 .chtop .chback{justify-self:start}
-.chq{display:flex;align-items:center;gap:8px;flex:none;height:42px;margin:4px 0 6px;padding:0 16px;border-radius:999px;background:#151c33;color:var(--mute)}.chq input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;outline:none;-webkit-appearance:none;appearance:none}
+.chq{display:flex;align-items:center;gap:8px;flex:none;height:42px;margin:4px 0 6px;padding:0 16px;border-radius:999px;background:#151c33;color:var(--mute)}.chq input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
 .chnew{position:fixed;right:max(16px,calc(50% - 284px));bottom:calc(92px + env(safe-area-inset-bottom));z-index:3;width:56px;height:56px;padding:0;border-radius:50%;border:0;background:#3ecfb2;color:#0b1715;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.5);cursor:pointer}
 .chnone{text-align:center;margin:40px 8px}
 .chrow{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
@@ -401,6 +401,8 @@ html[lang=en] .sig{width:4.4em}
 .top h1{font-size:clamp(15px,calc(8.5vw - 11px),32px);white-space:nowrap}
 .brand{display:flex;align-items:baseline;gap:.4em;flex:none;font-size:clamp(15px,calc(9.4vw - 14px),40px)}.brand h1{font-size:inherit!important;top:.12em}
 /* マークの高さ＝文字の上端（lの頭）から下端（gの足）まで。下端を g の足にそろえる */
+/* スマホで入力欄を押したときに、iOSが画面を拡大して横にずれないように（16px未満だと拡大される） */
+@media (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{font-size:16px!important}}
 /* アプリ名の下の線は出さない */
 header.top{border-bottom:0;padding-bottom:2px}
 /* 検索以外のページ：ロゴとアプリ名は真ん中、最終更新は出さない。広場だけ左上に自分のアイコン */
@@ -476,7 +478,7 @@ body{background:transparent}
 /* 動いている途中のページで横幅が広がって、画面が縮んだり引っかかったりしないように */
 .wrap,.bpv.bch:not(.inroom){overflow-x:clip}
 /* 設定タブ */
-.setp{padding-top:8px}#boardslot[data-code="free"]{padding-top:8px}.setp .langr{margin-top:0}.setc{margin-top:10px}.setch{display:flex;align-items:center;gap:8px;padding:14px 14px 4px;font-size:15px}
+.setp{padding-top:16px}#boardslot[data-code="free"]{padding-top:8px}.setp .langr{margin-top:0}.setc{margin-top:10px}.setch{display:flex;align-items:center;gap:8px;padding:14px 14px 4px;font-size:15px}
 /* 検索画面の 指標・基準値・期間 ボタン */
 .cfgr{display:flex;gap:6px;margin:-2px 2px 10px}.cfgr .scrb{gap:6px;cursor:pointer;font-family:inherit}.cfgr .scrb small{color:var(--mute);font-weight:600;font-size:12px}
 .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -504,7 +506,7 @@ body{background:transparent}
 .bt.pf-t .pf-yc{font-size:12px;white-space:nowrap}
 .tk-n.pf-yen{font-size:clamp(18px,5.6vw,26px);overflow-wrap:anywhere}
 .pf-add .add{flex-wrap:wrap}.pf-add .qw{flex:1 1 100%}.pf-add .sug{top:calc(100% + 4px)}.pf-add .sug:empty{display:none}.pf-add .add .sg{height:auto;min-height:46px;padding:8px 14px;border-radius:0;background:none;color:var(--ink);font-weight:inherit}.pf-add .add .sg:active{background:var(--ntbg)}.pf-add .pf-qty{flex:0 0 auto;margin-right:auto}.pf-add .pf-qty input{width:8em;min-height:48px}.pf-add .pf-qty::before{content:"株数";margin-right:4px}
-.menu-g{display:flex;flex-direction:column;gap:8px;margin:8px 0 16px}
+.menu-g{display:flex;flex-direction:column;gap:8px;margin:16px 0 16px}
 .menu-i{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;width:100%;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .info-l{display:flex;flex-direction:column;gap:10px;margin:6px 0 16px}
 .info-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
@@ -3139,7 +3141,7 @@ function needFollows() {
   fs.getDocs(fs.query(fs.collection(D, "follows"), fs.where("from", "==", uid), fs.limit(500)))
     .then(s => { if (!user || user.uid !== uid) return; fset = new Set(s.docs.map(d => d.data().to)); paint(); }).catch(x => console.warn("follows", x));
 }
-// ===== いいね（緑の親指）・よくないね（赤の下向きの親指）=====
+// ===== いいね（赤の親指）・よくないね（緑の下向きの親指）。株価の上げ・下げの色に合わせる =====
 function thumb() { return `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3z"/><path d="M7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg>`; }
 // 自分の票は boards/{code}/posts/{id}/votes/{uid}、数は書き込み本体の up / down（ルールで票の変化と一致するか確かめる）
 const myVote = {};  // "code/id" -> 1 | -1 | 0 | "loading"
@@ -3519,6 +3521,10 @@ const okImg = v => typeof v === "string" && /^data:image\/(jpeg|webp);base64,[A-
 function chPaint(toEnd) {
   requestAnimationFrame(() => window.goldDots && window.goldDots());
   if (!ch) return;
+  const body = chBody();
+  chPut(body, toEnd);
+}
+function chBody() {
   let body;
   const search = `<label class="chq"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input type="search" class="chqi" placeholder="検索" aria-label="名前で検索" value="${esc(ch.q || "")}"></label>`;
   if (ch.view === "list") {
@@ -3526,14 +3532,14 @@ function chPaint(toEnd) {
     const rows = list.map(c => { const u = c.members.find(m => m !== user.uid), un = unread(c); return `<button type="button" class="chrow${un ? " un" : ""}" data-chat="${esc(u)}">${chAv(u)}<span class="chrt"><span class="chrh"><b>${esc(nm(u))}</b>${tag(u)}<span class="note chago">${ago(c.lastTs)}</span></span><span class="chrl">${c.lastBy === user.uid ? `<span>あなた：</span>` : ""}<span>${esc(c.last || "")}</span></span></span>${un ? `<span class="chdot"></span>` : ""}</button>`; }).join("");
     body = `<div class="chtop"><button type="button" class="chme" aria-label="自分のプロフィール">${chAv(user.uid)}</button><div class="top chbrand">${(document.querySelector("header.top .brand") || {}).outerHTML || ""}</div><span></span></div>
       ${search}
-      ${rows || (inbox.length ? `<p class="note chnone">見つかりませんでした。</p>` : `<p class="note chnone">まだメッセージはありません。<br>右下のボタンから、お互いにフォローしている人に送れます。</p>`)}
+      <div class="chres">${rows || (inbox.length ? `<p class="note chnone">見つかりませんでした。</p>` : `<p class="note chnone">まだメッセージはありません。<br>右下のボタンから、お互いにフォローしている人に送れます。</p>`)}</div>
       <div class="note berr">${esc(ch.err || "")}</div>
       <button type="button" class="chnew" aria-label="新しいメッセージ" title="新しいメッセージ"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 19.5l1.3-4.6A7.5 7.5 0 1 1 20 11.5z"/><path d="M12 8.5v6M9 11.5h6"/></svg></button>`;
   } else if (ch.view === "new") {
     const ppl = (mutualC || []).filter(chHit);
     body = `<div class="chtop"><button type="button" class="chback" aria-label="戻る">‹</button><h2 class="chttl">新しいメッセージ</h2><span></span></div>
       ${search}
-      ${mutualC === null ? `<p class="note chnone">読み込み中…</p>` : ppl.length ? ppl.map(u => `<button type="button" class="chrow" data-chat="${esc(u)}">${chAv(u)}<span class="chrt"><span class="chrh"><b>${esc(nm(u))}</b>${tag(u)}</span><span class="chrl note">メッセージを送る</span></span></button>`).join("") : `<p class="note chnone">${mutualC.length ? "見つかりませんでした。" : "お互いにフォローしている人がまだいません。"}</p>`}
+      <div class="chres">${mutualC === null ? `<p class="note chnone">読み込み中…</p>` : ppl.length ? ppl.map(u => `<button type="button" class="chrow" data-chat="${esc(u)}">${chAv(u)}<span class="chrt"><span class="chrh"><b>${esc(nm(u))}</b>${tag(u)}</span><span class="chrl note">メッセージを送る</span></span></button>`).join("") : `<p class="note chnone">${mutualC.length ? "見つかりませんでした。" : "お互いにフォローしている人がまだいません。"}</p>`}</div>
       <p class="note chhint">チャットできるのは、お互いにフォローしている人どうしだけです。</p>
       <div class="note berr">${esc(ch.err || "")}</div>`;
   } else {
@@ -3554,6 +3560,9 @@ function chPaint(toEnd) {
       <form class="chform"><label class="chic" aria-label="写真">📷<input type="file" accept="image/*" hidden class="chf"></label><button type="button" class="chic chemob" aria-label="絵文字">😊</button>
       <textarea rows="1" maxlength="1000" placeholder="メッセージ"></textarea><button type="submit" class="chsend"${ch.busy ? " disabled" : ""}>送信</button></form>` : ""}`;
   }
+  return body;
+}
+function chPut(body, toEnd) {
   const ta0 = chEl.querySelector(".chform textarea"), keep = ta0 ? [ta0.value, ta0 === document.activeElement, ta0.selectionStart] : null;
   const box0 = chEl.querySelector(".chmsgs"), top0 = box0 ? box0.scrollTop : 0;
   const qi0 = chEl.querySelector(".chqi"), qf = qi0 && qi0 === document.activeElement ? qi0.selectionStart : null;
@@ -3625,7 +3634,12 @@ chEl.addEventListener("change", async e => {
   try { ch.img = await toPhoto(f.files[0]); ch.err = ""; } catch (x) { ch.err = x.message; }
   chPaint(true);
 });
-chEl.addEventListener("input", e => { if (e.target.matches(".chform textarea")) grow(e.target); else if (e.target.matches(".chqi") && ch) { ch.q = e.target.value; chPaint(); } });
+chEl.addEventListener("input", e => { if (e.target.matches(".chform textarea")) grow(e.target); else if (e.target.matches(".chqi") && ch) {
+  // 検索欄そのものは作り直さない（作り直すと日本語の変換が壊れて文字が重なる）。結果の欄だけ入れ替える
+  ch.q = e.target.value;
+  const r = chEl.querySelector(".chres"); if (!r) return chPaint();
+  const t = document.createElement("div"); t.innerHTML = chBody(); const n = t.querySelector(".chres"); if (n) r.innerHTML = n.innerHTML;
+} });
 chEl.addEventListener("keydown", e => { if (e.target.matches(".chform textarea") && e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); chSend(); } });
 chEl.addEventListener("submit", e => { e.preventDefault(); chSend(); });
 addEventListener("keydown", e => { if (e.key === "Escape" && ch) chatClose(); });
