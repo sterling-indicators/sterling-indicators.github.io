@@ -511,7 +511,7 @@ body{background:transparent}
 .pf-x{flex:0 0 auto;width:34px;height:34px;border:0;border-radius:8px;background:none;color:var(--mute);font-size:18px;cursor:pointer}
 .bt.pf-t .pf-yc{font-size:12px;white-space:nowrap}
 .tk-n.pf-yen{font-size:clamp(18px,5.6vw,26px);overflow-wrap:anywhere}
-.pf-add .add{flex-wrap:wrap}.pf-add .qw{flex:1 1 100%}.pf-add .sug{top:calc(100% + 4px)}.pf-add .sug:empty{display:none}.pf-add .add .sg{height:auto;min-height:46px;padding:8px 14px;border-radius:0;background:none;color:var(--ink);font-weight:inherit}.pf-add .add .sg:active{background:var(--ntbg)}.pf-add .pf-qty{flex:0 0 auto;margin-right:auto}.pf-add .pf-qty input{width:8em;min-height:48px}.pf-add .pf-qty::before{content:"株数";margin-right:4px}
+.pf-add .add{flex-wrap:wrap}.pf-add .qw{flex:1 1 100%}.pf-add .sug{top:calc(100% + 4px);z-index:45;max-height:min(330px,45vh);overflow-y:auto}.pf-add .sug:empty{display:none}.pf-add .add .sg{height:auto;min-height:46px;padding:8px 14px;border-radius:0;background:none;color:var(--ink);font-weight:inherit}.pf-add .add .sg:active{background:var(--ntbg)}.pf-add .pf-qty{flex:0 0 auto;margin-right:auto}.pf-add .pf-qty input{width:8em;min-height:48px}.pf-add .pf-qty::before{content:"株数";margin-right:4px}
 .menu-g{display:flex;flex-direction:column;gap:8px;margin:16px 0 16px}
 .menu-i{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;width:100%;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .info-l{display:flex;flex-direction:column;gap:10px;margin:6px 0 16px}
@@ -1562,6 +1562,13 @@ document.addEventListener("input", e => {
   if (e.target.id === "pfq") { S.pfq = e.target.value; S.pfSugOpen = true; const el = $("#pfsug"); if (el) el.innerHTML = pfSugHTML(); }
   else if (e.target.id === "pfn") S.pfn = e.target.value;
 });
+// 仮想売買の検索欄を押したら、検索ページと同じく欄を画面の上の方へ寄せて、候補がキーボードや下のタブに隠れないようにする
+document.addEventListener("focusin", e => {
+  if (e.target.id !== "pfq") return;
+  const top = e.target.getBoundingClientRect().top + scrollY - 12;
+  if (Math.abs(scrollY - top) > 4) setTimeout(() => scrollTo({ top, behavior: calm() ? "auto" : "smooth" }), 60);
+  if (S.pfq) { S.pfSugOpen = true; const el = $("#pfsug"); if (el) el.innerHTML = pfSugHTML(); }
+});
 document.addEventListener("change", e => {
   const q = e.target.closest && e.target.closest("[data-pfq]"); if (!q) return;
   const n = Math.floor(+q.value); if (!(n > 0)) { render(); return; }
@@ -1594,6 +1601,9 @@ const MENU_ITEMS = [
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.5.4", d: "2026/12/10", t: [
+    "仮想売買で銘柄を探すとき、検索ページと同じように候補が見えるようにしました（入力欄を画面の上に寄せ、キーボードや下のタブに隠れないように）",
+  ] },
   { v: "1.5.3", d: "2026/12/10", t: [
     "初めて開いたとき、銘柄の行を押すと詳しく見られることを、光る手で案内するようにしました",
   ] },
@@ -2392,6 +2402,7 @@ function render() {
   const ups = Object.values(S.meta).filter(Boolean).map(m => m.updated).filter(Boolean).sort();
   $("#upd").textContent = ups.length ? "最終更新 " + new Date(S.seenAt || ups[ups.length - 1]).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Tokyo" }) : (S.loaded ? "" : "読み込み中…");
   const focusQ = document.activeElement && document.activeElement.id === "q", qv = $("#q") ? $("#q").value : "";
+  const pfF = document.activeElement && ["pfq", "pfn"].includes(document.activeElement.id) ? [document.activeElement.id, document.activeElement.selectionStart] : null;  // 株価の更新で描き直しても、仮想売買の入力欄からフォーカスが外れないように
   const bd = $("#board");
   if (bd && bd.contains(document.activeElement) && v.contains(bd) && S.lastH === h) { paintLed(); return; }
   if (bd && v.contains(bd)) v.after(bd);
@@ -2428,6 +2439,7 @@ function render() {
   if (!document.querySelector(".bch:not([hidden])")) tabMark(tabOf("#" + h));
   document.documentElement.classList.toggle("hcen", tabOf("#" + h) !== "tabhome");
   document.documentElement.classList.toggle("hme", h === "free");  // 左上の自分のアイコンは広場だけ
+  if (pfF) { const el = document.getElementById(pfF[0]); if (el) { el.focus({ preventScroll: true }); try { if (pfF[1] != null) el.setSelectionRange(pfF[1], pfF[1]); } catch (e) {} } }
   paintLed(); fitNames(); slideRun(v); tapHint(h);
 }
 // 初めて開いたとき、一覧のいちばん上の銘柄に「ここを押して」の光る手を出す。一度銘柄を開いたら二度と出さない
