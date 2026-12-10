@@ -80,13 +80,19 @@ def main():
         if end:
             end = clip(end, JST, deadline)
             log("日本株", end, "まで")
-            subprocess.run([sys.executable, os.path.join(HERE, "live.py"), end])
+            r = subprocess.run([sys.executable, os.path.join(HERE, "live.py"), end])
+            if r.returncode:
+                log("live.py が失敗したので1分待つ", r.returncode)
+                time.sleep(60)
             continue
         end = us_session(us)
         if end:
             end = clip(end, NY, deadline)
             log("米国株", end, "(NY) まで")
-            subprocess.run([sys.executable, os.path.join(HERE, "live.py"), end, "us", "0-24"])
+            r = subprocess.run([sys.executable, os.path.join(HERE, "live.py"), end, "us", "0-24"])
+            if r.returncode:
+                log("live.py が失敗したので1分待つ", r.returncode)
+                time.sleep(60)
             continue
         if REPO and jp.weekday() < 5:
             hm, day = jp.strftime("%H%M"), jp.strftime("%Y-%m-%d")

@@ -5,7 +5,7 @@ usage: python3 scripts/live.py END_HHMM [us H0-H1]
   日本株: END_HHMM は日本時間。米国株 (us): END_HHMM はニューヨーク時間で、H0〜H1時の間に始まった実行だけ動く
   （夏時間と冬時間の両方の時刻に起動しておき、合わない方はすぐ終わる）。
 live.json は日本株と米国株の両方の最新値を持つ（相手側の値は前回の live.json から引き継ぐ）。"""
-import json, os, subprocess, sys, time, datetime
+import json, os, shutil, subprocess, sys, time, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fetch_all import ROOT
 from sym import sym, code_of, is_us, rnd
@@ -67,6 +67,8 @@ def main():
     codes = [c for c in allc if is_us(c) == us]
     other = set(allc) - set(codes)
     wt = os.path.join(ROOT, "_live")
+    # 同じ実行の中で2回目以降に呼ばれたとき（米国株→日本株など）、前回の作業場所が残っていると git remote add で落ちるので作り直す
+    shutil.rmtree(wt, ignore_errors=True)
     os.makedirs(wt, exist_ok=True)
     git("init", "-q", "-b", "live", cwd=wt)
     git("config", "user.name", "github-actions[bot]", cwd=wt)
