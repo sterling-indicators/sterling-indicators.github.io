@@ -3184,7 +3184,7 @@ async function sub(code) {
   try {
     const { fs, D, A } = await init(); if (code !== cur) return;
     if (!A.currentUser) { posts = []; paint(); return; }  // 掲示板はログインした人だけが見られる
-    const q = fs.query(fs.collection(D, "boards", code, "posts"), fs.orderBy("ts", "desc"), fs.limit(code === FREE ? 200 : 100));
+    const q = fs.query(fs.collection(D, "boards", code, "posts"), fs.orderBy("ts", "desc"), fs.limit(100));
     unsub = fs.onSnapshot(q, s => { posts = s.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })); paint(); }, e => { err = "読み込めませんでした（" + e.code + "）"; posts = []; paint(); });
   } catch (e) { err = "掲示板を読み込めませんでした"; posts = []; paint(); }
 }
@@ -3202,19 +3202,19 @@ function needFollows() {
 // ===== いいね（赤の親指）・よくないね（緑の下向きの親指）。株価の上げ・下げの色に合わせる =====
 function thumb() { return `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3z"/><path d="M7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg>`; }
 // 自分の票は boards/{code}/posts/{id}/votes/{uid}、数は書き込み本体の up / down（ルールで票の変化と一致するか確かめる）
-const myVote = {};  // "code/id" -> 1 | -1 | 0 | "loading"
-function needVote(p) {
-  const k = cur + "/" + p.id; if (myVote[k] !== undefined || !fb || !user) return;
-  myVote[k] = "loading";
-  fb.fs.getDoc(fb.fs.doc(fb.D, "boards", cur, "posts", p.id, "votes", user.uid)).then(d => { myVote[k] = d.exists() ? d.data().v : 0; paint(); }).catch(() => { myVote[k] = 0; });
-}
+// 自分の票は端末に覚えておき、書き込みごとにFirestoreを読みにいかない（1回開くたびに書き込みの数だけ読み取りを使っていたため）。
+// 押したときはトランザクションで本当の票を読み直すので、別の端末で押した票でも数はずれない
+const myVote = (() => { try { return JSON.parse(localStorage.getItem("t16votes") || "{}") || {}; } catch (e) { return {}; } })();  // "uid/code/id" -> 1 | -1
+function needVote() {}
+const voteKey = id => (user ? user.uid : "") + "/" + cur + "/" + id;
+function saveVotes() { try { const e = Object.entries(myVote).filter(([, v]) => v); localStorage.setItem("t16votes", JSON.stringify(Object.fromEntries(e.slice(-3000)))); } catch (e) {} }
 function voteBtns(p) {
   needVote(p);
-  const v = myVote[cur + "/" + p.id];
+  const v = myVote[voteKey(p.id)];
   return `<button type="button" class="bvote${v === 1 ? " on" : ""}" data-id="${esc(p.id)}" data-v="1" aria-label="いいね">${thumb()}<span>${p.up || 0}</span></button><button type="button" class="bvote${v === -1 ? " on" : ""}" data-id="${esc(p.id)}" data-v="-1" aria-label="よくないね">${thumb()}<span>${p.down || 0}</span></button>`;
 }
 async function vote(id, v) {
-  const { fs, D } = fb, code = cur, k = code + "/" + id;
+  const { fs, D } = fb, code = cur, k = voteKey(id);
   const pref = fs.doc(D, "boards", code, "posts", id), vref = fs.doc(D, "boards", code, "posts", id, "votes", user.uid);
   const nv = await fs.runTransaction(D, async tx => {
     const ps = await tx.get(pref), vs = await tx.get(vref);
@@ -3224,15 +3224,29 @@ async function vote(id, v) {
     if (a) tx.set(vref, { v: a }); else tx.delete(vref);
     return a;
   });
-  myVote[k] = nv; paint();
+  if (nv) myVote[k] = nv; else delete myVote[k];
+  saveVotes(); paint();
 }
 
 // ===== プロフィール（アイコン・名前・自己紹介）とフォロー =====
 const profC = {};  // uid -> {name, bio, icon} | null（未作成） | "loading"
+// プロフィールは端末に1日覚えておく（掲示板を開くたびに書いた人の数だけ読み取りを使っていたため）。新しい順に600人まで
+const PROF_KEY = "t16prof", PROF_TTL = 24 * 3600e3, profAt = {};
+try { const o = JSON.parse(localStorage.getItem(PROF_KEY) || "{}") || {}; for (const [u, [t, d]] of Object.entries(o)) if (Date.now() - t < PROF_TTL) { profC[u] = d; profAt[u] = t; } } catch (e) {}
+let profSaveT = 0;
+function saveProfCache() {
+  clearTimeout(profSaveT);
+  profSaveT = setTimeout(() => {
+    const e = Object.keys(profAt).filter(u => profC[u] !== "loading" && profC[u] !== undefined).sort((a, b) => profAt[b] - profAt[a]);
+    for (let n = 600; n > 0; n = Math.floor(n * 0.7)) {
+      try { localStorage.setItem(PROF_KEY, JSON.stringify(Object.fromEntries(e.slice(0, n).map(u => [u, [profAt[u], profC[u]]])))); return; } catch (x) {}
+    }
+  }, 2000);
+}
 function getProf(uid) {
   if (!uid || profC[uid] !== undefined || !fb || !user) return profC[uid];
   profC[uid] = "loading";
-  fb.fs.getDoc(fb.fs.doc(fb.D, "profiles", uid)).then(d => { profC[uid] = d.exists() ? d.data() : null; paint(); if (pv && pv.uid === uid) pvPaint(); if (ch) chPaint(); }).catch(() => { profC[uid] = null; });
+  fb.fs.getDoc(fb.fs.doc(fb.D, "profiles", uid)).then(d => { profC[uid] = d.exists() ? d.data() : null; profAt[uid] = Date.now(); saveProfCache(); paint(); if (pv && pv.uid === uid) pvPaint(); if (ch) chPaint(); }).catch(() => { profC[uid] = null; });
   return "loading";
 }
 const okIcon = v => typeof v === "string" && /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
@@ -3245,6 +3259,8 @@ const pvEl = document.createElement("div"); pvEl.className = "bpv"; pvEl.hidden 
 let pv = null;  // {uid, name, fr, fg, isF, list, rows, edit, icon}
 async function pvOpen(uid, name) {
   pv = { uid, name: name || "", fr: null, fg: null, isF: false, list: null, rows: null, edit: false };
+  // プロフィールを開いたときは、端末に覚えた分が1時間より古ければ読み直す
+  if (profC[uid] !== "loading" && profAt[uid] && Date.now() - profAt[uid] > 3600e3) delete profC[uid];
   getProf(uid); pvEl.hidden = false; pvPaint();
   try {
     const { fs, D } = fb, c = fs.collection(D, "follows");
@@ -3318,7 +3334,7 @@ async function saveProfile(patch) {
   const d = { name: (prof && prof.name) || cur0.name || "", ...(cur0.bio ? { bio: cur0.bio } : {}), ...(cur0.bioEn ? { bioEn: cur0.bioEn } : {}), ...(okIcon(cur0.icon) ? { icon: cur0.icon } : {}), ...patch, ts: fb.fs.serverTimestamp() };
   for (const k of Object.keys(d)) if (d[k] === null) delete d[k];
   await fb.fs.setDoc(fb.fs.doc(fb.D, "profiles", user.uid), d);
-  const { ts, ...rest } = d; profC[user.uid] = rest;
+  const { ts, ...rest } = d; profC[user.uid] = rest; profAt[user.uid] = Date.now(); saveProfCache();
 }
 pvEl.addEventListener("click", async e => {
   const t = e.target;
