@@ -3571,7 +3571,7 @@ function chTextLoad() {
     const k = tsMs(c.lastTs), have = chText[c.id];
     if (have && (have.k === k || have.busy)) continue;
     chText[c.id] = { k, busy: true, msgs: have ? have.msgs : [] };
-    fb.fs.getDocs(fb.fs.query(fb.fs.collection(fb.D, "chats", c.id, "msgs"), fb.fs.orderBy("ts", "desc"), fb.fs.limit(300)))
+    fb.fs.getDocs(fb.fs.query(fb.fs.collection(fb.D, "chats", c.id, "msgs"), fb.fs.orderBy("ts", "desc"), fb.fs.limit(150)))
       .then(s => { chText[c.id] = { k, busy: false, msgs: s.docs.map(d => d.data({ serverTimestamps: "estimate" })).filter(m => m.text).reverse() }; chResPaint(); })
       .catch(x => { chText[c.id] = { k, busy: false, msgs: [] }; console.warn("chtext", x); });
   }
