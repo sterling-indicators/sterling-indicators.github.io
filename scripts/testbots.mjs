@@ -316,7 +316,8 @@ async function backfill(max) {
   const order = ["P", "S", "G", "U"], grp = k => { const i = order.indexOf(k); return i < 0 ? order.length : i; };
   const cand = shuffle(ALL).sort((a, b) => grp(a.mk) - grp(b.mk));
   let filled = 0, posts = 0;
-  for (let i = 0; i < cand.length && filled < max; i += 300) {
+  // 1回に見るのは600銘柄まで（全部見ると1回で6,000件以上読むため）
+  for (let i = 0; i < Math.min(cand.length, 600) && filled < max; i += 300) {
     const chunk = cand.slice(i, i + 300), have = await getMany(chunk.map(s => "boards/" + s.code));
     for (const s of chunk) {
       if (filled >= max) break;
@@ -349,8 +350,8 @@ async function live() {
         : { uid: BOT(i), name: NAMES[i], text: st ? sayStock(st) : say() };
       np += (await postBoard(code, [it])).length;
       }
-      // 自分の書き込みとDMを見る
-      if (Date.now() - lastCheck > (process.env.TICK_MS ? 0 : 20 * 60e3)) {
+      // 自分の書き込みとDMを見る（1時間ごと。1回で20件以上のクエリを使うので、20分ごとだと1日1,500件以上読んでいた）
+      if (Date.now() - lastCheck > (process.env.TICK_MS ? 0 : 60 * 60e3)) {
         lastCheck = Date.now();
         for (const c of checkCodes) {
           const mine = (await query("boards/" + c, "posts", F("uid", "IN", ME.slice(0, 30)), { limit: 30 })).filter(p => Date.now() - +p.ts < 2 * 86400e3 && !done.has(c + "/" + p.no));
