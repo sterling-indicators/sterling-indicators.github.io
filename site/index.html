@@ -1596,7 +1596,7 @@ const NEWS = [
     "メッセージの検索で、日本語を入力すると文字が重なる不具合を直しました",
     "書き込みの評価ボタンを、いいねは赤、よくないねは緑の親指のアイコンにしました",
     "書き込みの注意は最初の1回だけ表示し、「了解」を押したら出ないようにしました",
-    "指標の説明で、総合の判定の説明を分けて表示するようにしました",
+    "指標の画面から、総合の説明と、チェックを外した指標の説明の文を消しました",
     "ログイン前は、通知の条件5つすべてにチェックが入った状態で表示します",
   ] },
   { v: "1.4.0", d: "2026/12/10", t: [
@@ -1964,7 +1964,7 @@ function rulesBox() {
   const inp = k => `<input type="number" inputmode="decimal" step="any" class="thi${th[k] !== T16.DEF[k] ? " chg" : ""}" data-th="${k}" value="${th[k]}">`;
   const nUse = T16.NAMES.length - off.size, thChg = Object.keys(T16.DEF).filter(k => th[k] !== T16.DEF[k]).length;
   const ind = `<div class="ru useall"><label class="use"><input type="checkbox" data-useall="${off.size ? 1 : 0}"${off.size ? "" : " checked"}${off.size && off.size < T16.NAMES.length ? " data-mixed" : ""}><b>すべて</b></label></div>${off.size >= T16.NAMES.length ? `<p class="usewarn">指標が1つも選ばれていません。使う指標にチェックを入れてください。</p>` : ""}<div class="rl">${T16.NAMES.map((n, i) => `<div class="ru${off.has(i) ? " off" : ""}"><label class="use"><input type="checkbox" data-use="${i}"${off.has(i) ? "" : " checked"}><b>${n}</b></label>（${esc(rs.R[i][0])}）<span class="rt">${esc(rs.R[i][1])}</span></div>`).join("")}
-  <div class="ovnote"><b>総合の判定</b><p>${rs.ov}</p><p>上昇が続くと、RSIなどの指標は「売り（過熱）」になりやすい点に注意。</p></div></div>`;
+  </div>`;
   const thp = `<p class="note">数字を変えると、すべての銘柄の判定にすぐ反映されます。</p><div class="thbox"><h4>基準値</h4>
   ${TH_UI.map(([i, fs]) => `<div class="thr${off.has(i) ? " off" : ""}"><b>${i < 0 ? "総合" : T16.NAMES[i]}</b><span>${fs.map(([p, k, sfx]) => `<label>${p ? `<span>${p}</span>` : ""}${inp(k)}<span>${sfx}</span></label>`).join("")}</span></div>`).join("")}
   </div><div class="thbox"><h4>期間</h4>
@@ -1972,7 +1972,7 @@ function rulesBox() {
   <p class="note">判定に使う日数です。</p></div>
   <button type="button" id="threset" class="thrst"${dirty ? "" : " disabled"}>基準値・期間を初期値に戻す</button>`;
   // 検索画面のボタンから開く小窓。指標か、基準値・期間のどちらかだけを出す
-  return S.cfgKind === "th" ? `<h3 class="dlgh">基準値・期間</h3>${thp}` : `<h3 class="dlgh">指標</h3><p class="note usenote">${useNote(nUse)}</p>${ind}`;
+  return S.cfgKind === "th" ? `<h3 class="dlgh">基準値・期間</h3>${thp}` : `<h3 class="dlgh">指標</h3>${ind}`;
 }
 // 下のタブの「設定」ページ：言語・アカウント・通知
 function setView() {
@@ -3563,7 +3563,7 @@ const chAv = u => admins.has(u) ? `<i class="chav adm"><img src="mark.svg" alt="
 const hdrMe = () => { const b = document.getElementById("tme"); if (!b) return; b.hidden = !user; if (user) { const h = chAv(user.uid); if (b.innerHTML !== h) b.innerHTML = h; } };
 window.T16HdrMe = hdrMe; hdrMe();
 document.getElementById("tme").addEventListener("click", () => { if (user) pvOpen(user.uid, admin ? "運営" : prof && prof.name); });
-// メッセージの文章の検索用に、各チャットの最近のメッセージを読んでおく（検索欄に文字を入れたときに一度だけ。新しいメッセージが来たら読み直す）
+// メッセージの文章の検索用に、各チャットの全部のメッセージを読んでおく（検索欄に文字を入れたときに一度だけ。新しいメッセージが来たら読み直す）
 const chText = {};
 function chTextLoad() {
   if (!fb || !user) return;
@@ -3571,7 +3571,7 @@ function chTextLoad() {
     const k = tsMs(c.lastTs), have = chText[c.id];
     if (have && (have.k === k || have.busy)) continue;
     chText[c.id] = { k, busy: true, msgs: have ? have.msgs : [] };
-    fb.fs.getDocs(fb.fs.query(fb.fs.collection(fb.D, "chats", c.id, "msgs"), fb.fs.orderBy("ts", "desc"), fb.fs.limit(150)))
+    fb.fs.getDocs(fb.fs.query(fb.fs.collection(fb.D, "chats", c.id, "msgs"), fb.fs.orderBy("ts", "desc")))
       .then(s => { chText[c.id] = { k, busy: false, msgs: s.docs.map(d => d.data({ serverTimestamps: "estimate" })).filter(m => m.text).reverse() }; chResPaint(); })
       .catch(x => { chText[c.id] = { k, busy: false, msgs: [] }; console.warn("chtext", x); });
   }
