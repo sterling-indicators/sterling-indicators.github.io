@@ -149,6 +149,59 @@ const REPLY = ["わかります", "それな", "参考になります！", "た�
 const DM_OPEN = ["フォローありがとうございます！", "はじめまして、よろしくお願いします", "広場の書き込み見ました", "いつも参考にしてます", "こんばんは〜"];
 const DM_TALK = ["最近どの指標をよく見てますか？", "このアプリいつから使ってます？", "通知の設定どうしてます？", "週末はチャート見ないようにしてます笑", "またお話ししましょう", "なるほどです！", "ありがとうございます😊", "了解です！", "たしかにそうですね", "自分もそう思います"];
 const RE = ["", "", "", "！", "笑", "🙏", "👍"];
+// ===== 噛み合う返信（AIは使わない）=====
+// 返信先の書き込みを読んで、話題（キーワード）と「質問かどうか」で返し文を選ぶ。どれにも当たらなければ今までの相づち
+// 並びは上から優先。q＝質問への答え、c＝感想・報告へのコメント。{n} は銘柄名
+const TOPICS = [
+  { k: /RSI/, q: ["今は50くらいで真ん中あたりでしたよ", "70は超えてなかったと思います", "30近くまで下がってました", "日足だと60前後でした", "このアプリの指標の欄に出てますよ"], c: ["RSIは70・30より、50を上か下かで見てます", "RSIだけだとだましが多いのでMACDと合わせて見てます", "RSI、自分は期間を9にしてます", "週足のRSIも見ると落ち着きますよ"] },
+  { k: /MACD|シグナル/, q: ["まだ交差してなかったと思います", "ヒストグラムは縮んできてました", "0の線の下での交差でした"], c: ["MACDは0の線より上か下かも大事ですよね", "交差の前にヒストグラムが縮むのを見てます", "だましを減らすなら週足のMACDも見るといいですよ", "MACDは遅れて出るので、確認用に使ってます"] },
+  { k: /ボリンジャー|σ|バンド/, q: ["自分は+2σにタッチで利確の目安にしてます", "バンドが広がり始めたら動く合図と見てます", "±2σの中に9割くらい収まると言われてますね"], c: ["バンドウォークになると上で張り付きますよね", "スクイーズのあとは大きく動くことが多い気がします", "上のほう歩いてるときは逆張りしないようにしてます"] },
+  { k: /移動平均|25日線|5日|75日|ゴールデン|デッド/, q: ["自分も5日と25日です", "25日と75日も見てます", "長期なら200日線も見ますね"], c: ["25日線が上向きかどうかでだいぶ印象変わりますね", "25日線で跳ね返されること多いですね", "ゴールデンクロスのあと、押し目を待ってます", "移動平均線の向きのほうを重視してます"] },
+  { k: /一目|雲|転換線|基準線/, q: ["雲の上か下かだけまず見てます", "転換線と基準線の交差から見ると分かりやすいですよ", "遅行スパンは後回しでいいと思います"], c: ["雲が薄いところは抜けやすいって言いますね", "三役好転なんてめったに出ないですよね", "一目は週足で見ると分かりやすいです"] },
+  { k: /ストキャス/, q: ["自分はデフォルトのままです", "スローの方を見てます"], c: ["ストキャスは動きが速いので目安くらいにしてます", "ストキャスは横ばいの相場で効きますね"] },
+  { k: /出来高.*(少な|減)/, c: ["今日は閑散としてましたね", "出来高少ないと動きにくいですよね", "みんな様子見なんですかね"] },
+  { k: /出来高/, q: ["平均の倍くらい出てました", "ニュースが出てから増えてましたね"], c: ["出来高をともなって上がると本物っぽいですよね", "出来高が少ないと値動きも信用しにくいですね", "出来高増えてましたね、何かあったのかな", "急に出来高増えると気になりますよね"] },
+  { k: /決算/, q: ["来月の中旬だったと思います", "会社のIRページに予定が出てますよ", "このアプリの決算の欄に日付出てますよ", "たしか月末あたりです"], c: ["決算前はポジション軽くしてます", "決算またぎは怖いですよね", "決算の数字より、来期の見通しで動きますよね", "決算シーズンはほんとそわそわします"] },
+  { k: /配当|優待/, q: ["3月と9月だったはずです", "年1回だったと思います", "権利付き最終日は公式サイトで確認しました"], c: ["配当目当てで長く持ってます", "権利落ちの日は下がりやすいですよね", "配当は利回りより、続けて出してるかを見てます"] },
+  { k: /52週|高値|安値/, q: ["このアプリの52週の欄に出てますよ", "去年の夏ごろが高値だったはず"], c: ["高値更新すると上に重しがないので軽いですよね", "安値圏はなかなか手が出せないです", "高値圏はつい慎重になります"] },
+  { k: /為替|円安|円高|ドル/, q: ["輸出が多いので円安はプラスだと思います", "決算資料に為替の想定レートが載ってますよ"], c: ["為替で動く日は個別の材料が効かないですね", "円安のときは強いですよね", "夜はドル円も気にしてます"] },
+  { k: /ニュース|材料|IR/, q: ["IRのページに出てましたよ", "開示の欄に今日の分出てます"], c: ["ニュース見ました、反応うすかったですね", "材料出たあとの値動きが気になります", "IRは毎日チェックしてます"] },
+  { k: /週足|日足|分足/, c: ["週足で見ると落ち着きますよね", "分足ばかり見てると疲れますね笑", "日足と週足で向きが違うと迷います", "自分は週足で方向を決めて日足でタイミング見てます"] },
+  { k: /損切り|ルール/, c: ["自分は-5%で機械的に切ってます", "損切りできるようになってから成績安定しました", "ルール決めても守るのが一番むずかしいですよね", "わかります、ずるずる持っちゃうんですよね"] },
+  { k: /初心者|本|はじめ|勉強/, q: ["最初は移動平均線とRSIだけで十分だと思います", "チャートの本は1冊読めば十分でした", "少額で実際にやってみるのが一番でした"], c: ["最初はみんなそうですよ", "自分もまだ勉強中です", "ゆっくりいきましょう"] },
+  { k: /バラバラ|読めない|わからな|迷/, c: ["指標がそろうまで待つのもありですよね", "そういうときは様子見してます", "わかります、迷う日はおとなしくしてます", "週足で見ると方向が分かりやすいかもです"] },
+  { k: /眠れ|寝る|夜ふかし/, c: ["わかります、つい見ちゃいますよね", "寝る前はスマホ置くようにしてます笑", "夜ふかしになりがちです"] },
+  { k: /英語/, c: ["設定から切り替えられるんですね", "英語表示、知らなかったです"] },
+  { k: /通知/, c: ["通知、便利ですよね", "自分は52週高値の通知だけオンにしてます", "通知多すぎると疲れるので絞ってます"] },
+  { k: /スクリーニング/, c: ["スクリーニングで知らない銘柄見つかるの楽しいです", "買い優勢で絞って見てます", "スクリーニングいいですよね"] },
+  { k: /アメリカ|米国|NY|夜/, c: ["夜はナスダック見てから寝ます", "米国株の動きで翌朝が読めたりしますね", "夜ふかしになりがちです笑"] },
+  { k: /おはよう/, c: ["おはようございます！", "おはようございます、今日もよろしくです", "おはようございます☕"] },
+  { k: /こんばんは|おつかれ|金曜|月曜|週末/, c: ["おつかれさまです！", "こんばんは〜", "今週もおつかれさまでした", "週末はゆっくりしましょう"] },
+  { k: /寒|雨/, c: ["寒いですね、あったかくしてください", "こっちも雨です", "風邪ひかないようにしてください"] },
+  { k: /引け/, c: ["引けにかけて動きましたね", "大引け前にまとまった注文入ってましたね", "最後にちょっと戻しましたね"] },
+  { k: /寄り/, c: ["寄りから動いてましたね", "寄り天っぽかったですね", "朝いちばんは見てられなかったです"] },
+  { k: /静か/, c: ["今日はほんとに静かでしたね", "嵐の前の静けさだったりして", "動かない日もありますよね"] },
+  { k: /ギザギザ|動いて|上がって|下がって/, c: ["今日は上下に振られましたね", "地合いに引っぱられてる感じですね", "分足だと忙しかったですね"] },
+];
+// 質問っぽいか
+const isQ = t => /[？?]|ますか|でしたっけ|ですか|人いますか|どう使って/.test(t || "");
+// 返信先が「質問への答え」や返信なら、お礼や相づちで返す
+const THANKS = ["ありがとうございます！", "なるほど、ありがとうございます", "助かります🙏", "参考にします！", "そうなんですね、ありがとうございます"];
+function answer(text, s) {
+  const t = String(text || ""), nm = s ? s.name : "";
+  if (!t) return (s ? R(SREPLY) : R(REPLY)) + R(RE);
+  const hit = TOPICS.filter(x => x.k.test(t));
+  if (hit.length) {
+    const x = hit[0], q = isQ(t);
+    const pool = q && x.q ? x.q : x.c;
+    return R(pool).replace("{n}", nm) + R(RE);
+  }
+  if (isQ(t)) return R(["自分も気になってました", "自分もわからないです…", "詳しい人いないかな", "公式サイトに出てたと思います"]) + R(RE);
+  return R(s ? ["たしかに", "自分も見てました", "わかります", "ですね〜", "様子見してます", "自分はまだ見てるだけです", "同じこと思ってました"]
+    : ["わかります", "それな", "たしかに", "なるほど", "同じくです", "わかる、つい見ちゃう", "いいですね👍", "ほんとそれです"]) + R(RE);
+}
+// 自分の書き込みへの返信に、さらに元の人（架空ユーザー）が返す
+const thanksFor = () => R(THANKS);
 const say = () => (P(0.3) ? R(TOPIC) + "。" : "") + R(BODY) + R(END);
 // 銘柄の掲示板。codes.txt の主要銘柄に書く。売買をすすめる言い方はしない（様子・感想・質問だけ）
 const STOCKS = fsys.readFileSync(new URL("../codes.txt", import.meta.url), "utf8").split("\n").map(l => l.match(/^\s*([0-9][0-9A-Z]{3})\s*#\s*(.+?)\s*$/)).filter(Boolean).map(m => ({ code: m[1], name: m[2] }));
@@ -196,7 +249,11 @@ function thread(count, hours, text, reply) {
   for (let k = 0; k < count; k++) {
     const i = RI(0, NB - 1), t = new Date(start + (k + Math.random() * 0.8) * (hours * 3600e3 / count));
     const it = { uid: BOT(i), name: NAMES[i], text: text(), ts: t, up: P(0.6) ? RI(0, 30) : 0, down: P(0.2) ? RI(0, 3) : 0 };
-    if (k > 3 && P(0.4)) { it.rk = RI(Math.max(0, k - 12), k - 1); it.text = reply(); }
+    if (k > 3 && P(0.4)) {
+      it.rk = RI(Math.max(0, k - 12), k - 1); const tg = items[it.rk];
+      // 返信へは、元の書き込みの人がお礼を言うことがある
+      if (tg.rk != null && P(0.5)) { const o = items[tg.rk]; it.uid = o.uid; it.name = o.name; it.text = thanksFor(); } else it.text = reply(tg.text);
+    }
     else if (k > 3 && P(0.1)) it.qk = RI(0, k - 1);
     items.push(it);
   }
@@ -227,10 +284,10 @@ async function seed() {
   }
   await flush(); console.log("フォロー", nf, "件");
   // 広場：過去6時間に150件
-  const ps = await postBoard("free", thread(150, 6, say, () => R(REPLY) + R(RE)));
+  const ps = await postBoard("free", thread(150, 6, say, t => answer(t, null)));
   console.log("広場に", ps.length, "件");
   // 銘柄の掲示板：1銘柄あたり15〜35件
-  for (const s of STOCKS) { const q = await postBoard(s.code, thread(RI(15, 35), 24, () => sayStock(s), () => R(SREPLY) + R(RE))); console.log(s.code, s.name, "に", q.length, "件"); }
+  for (const s of STOCKS) { const q = await postBoard(s.code, thread(RI(15, 35), 24, () => sayStock(s), t => answer(t, s))); console.log(s.code, s.name, "に", q.length, "件"); }
   // お互いフォローの人のうち10人からDM（最後が相手なので未読になる）
   for (const m of ME) for (const b of mutualB.slice(0, 10)) {
     let t = now - RI(10, 180) * 60e3, last;
@@ -244,10 +301,10 @@ async function seed() {
 // 少し足す：新しい書き込み、自分の書き込みへの返信と👍、自分のDMへの返事、フォローの追加
 async function more() {
   const ME = await me(), now = Date.now(), few = !!process.env.SCHEDULED;  // 定期実行（30分ごと）は少なめ
-  const boards = [{ code: "free", text: say, reply: () => R(REPLY) + R(RE), n: few ? RI(3, 8) : RI(10, 20) },
-    ...shuffle(STOCKS).slice(0, few ? RI(2, 5) : STOCKS.length).map(s => ({ code: s.code, text: () => sayStock(s), reply: () => R(SREPLY) + R(RE), n: few ? RI(1, 3) : RI(3, 8) }))];
+  const boards = [{ code: "free", text: say, reply: t => answer(t, null), n: few ? RI(3, 8) : RI(10, 20) },
+    ...shuffle(STOCKS).slice(0, few ? RI(2, 5) : STOCKS.length).map(s => ({ code: s.code, text: () => sayStock(s), reply: t => answer(t, s), n: few ? RI(1, 3) : RI(3, 8) }))];
   // 自分が書いた掲示板は、選ばれていなくても見る（返信と👍をつけるため）
-  for (const s of STOCKS) if (!boards.some(b => b.code === s.code)) boards.push({ code: s.code, text: () => sayStock(s), reply: () => R(SREPLY) + R(RE), n: 0 });
+  for (const s of STOCKS) if (!boards.some(b => b.code === s.code)) boards.push({ code: s.code, text: () => sayStock(s), reply: t => answer(t, s), n: 0 });
   let np = 0, nv = 0;
   for (const bd of boards) {
     const recent = await query("boards/" + bd.code, "posts", null, { orderBy: [{ field: { fieldPath: "no" }, direction: "DESCENDING" }], limit: 100 });
@@ -255,10 +312,10 @@ async function more() {
     if (!bd.n && !mine.length) continue;
     const answered = new Set(recent.filter(p => isBot(p.uid) && p.r).map(p => p.r)), items = [];
     // 自分の書き込みに、まだ架空ユーザーの返信がなければ1〜3人が返信する
-    for (const p of mine) if (!answered.has(p.no)) for (let k = RI(1, 3); k > 0; k--) { const i = RI(0, NB - 1); items.push({ uid: BOT(i), name: NAMES[i], text: bd.reply(), r: p.no }); }
+    for (const p of mine) if (!answered.has(p.no)) for (let k = RI(1, 3); k > 0; k--) { const i = RI(0, NB - 1); items.push({ uid: BOT(i), name: NAMES[i], text: bd.reply(p.text), r: p.no }); }
     for (let k = bd.n; k > 0; k--) {
       const i = RI(0, NB - 1), tgt = recent.length && P(0.35) ? R(recent.slice(0, 30)) : null;
-      items.push(tgt ? { uid: BOT(i), name: NAMES[i], text: bd.reply(), r: tgt.no } : { uid: BOT(i), name: NAMES[i], text: bd.text(), up: P(0.4) ? RI(0, 4) : 0 });
+      items.push(tgt ? { uid: BOT(i), name: NAMES[i], text: bd.reply(tgt.text), r: tgt.no } : { uid: BOT(i), name: NAMES[i], text: bd.text(), up: P(0.4) ? RI(0, 4) : 0 });
     }
     np += (await postBoard(bd.code, items)).length;
     // 自分の最近の書き込みに架空ユーザーが👍（たまに👎）。票は votes/{botuid} に入れて、数も足す
@@ -321,7 +378,7 @@ async function backfill(max) {
     for (const s of chunk) {
       if (filled >= max) break;
       const c = have["boards/" + s.code]; if (c && c.n >= 2) continue;
-      posts += (await postBoard(s.code, thread(RI(2, 3), 48, () => sayStock(s), () => R(SREPLY) + R(RE)))).length; filled++;
+      posts += (await postBoard(s.code, thread(RI(2, 3), 48, () => sayStock(s), t => answer(t, s)))).length; filled++;
     }
   }
   console.log("書き込みの少ない銘柄", filled, "件に", posts, "件");
@@ -345,8 +402,12 @@ async function live() {
       // 書く（夜中の1〜6時はゆっくり）
       for (let rep = 1; rep > 0; rep--) {
       const code = pickBoard(), st = code === "free" ? null : stockOf(code), cnt = await get("boards/" + code), n = cnt ? cnt.n || 0 : 0, i = RI(0, NB - 1);
-      const it = n > 3 && P(0.35) ? { uid: BOT(i), name: NAMES[i], text: st ? R(SREPLY) + R(RE) : R(REPLY) + R(RE), r: RI(Math.max(1, n - 15), n) }
-        : { uid: BOT(i), name: NAMES[i], text: st ? sayStock(st) : say() };
+      // 返信するときは返信先を1件だけ読んで、内容に合う返し文を選ぶ（読み取り +1）
+      let it;
+      if (n > 3 && P(0.35)) {
+        const r = RI(Math.max(1, n - 15), n), tg = await get(`boards/${code}/posts/${r}`);
+        it = { uid: BOT(i), name: NAMES[i], text: answer(tg && tg.text, st), r };
+      } else it = { uid: BOT(i), name: NAMES[i], text: st ? sayStock(st) : say() };
       np += (await postBoard(code, [it])).length;
       }
       // 自分の書き込みとDMを見る
@@ -358,7 +419,7 @@ async function live() {
             done.add(c + "/" + p.no);
             if ((await query("boards/" + c, "posts", F("r", "EQUAL", p.no), { limit: 1 })).length) continue;  // もう返事がある
             const s2 = c === "free" ? null : stockOf(c), items = [];
-            for (let k = RI(1, 3); k > 0; k--) { const j = RI(0, NB - 1); items.push({ uid: BOT(j), name: NAMES[j], text: s2 ? R(SREPLY) + R(RE) : R(REPLY) + R(RE), r: p.no }); }
+            for (let k = RI(1, 3); k > 0; k--) { const j = RI(0, NB - 1); items.push({ uid: BOT(j), name: NAMES[j], text: answer(p.text, s2), r: p.no }); }
             nr += (await postBoard(c, items)).length;
             for (const b of shuffle(BOTS).slice(0, RI(2, 10))) { const v = P(0.85) ? 1 : -1; put(`boards/${c}/posts/${p.id}/votes/${b}`, { v }); inc(`boards/${c}/posts/${p.id}`, v === 1 ? "up" : "down", 1); }
             await flush();
