@@ -1590,6 +1590,9 @@ const MENU_ITEMS = [
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.5.2", d: "2026/12/10", t: [
+    "書き込みの注意のボタンを「了解」から「確認しました」に変えました",
+  ] },
   { v: "1.5.1", d: "2026/12/10", t: [
     "長い社名が株価に重なったり、途中で切れたりしないように。小さめの文字で折り返して全部出します",
     "プライバシーポリシーの、書き込みへの評価（👍・👎）について説明する文を分かりやすく書き直しました",
@@ -3069,7 +3072,7 @@ let flt = "all", fset = new Set(), fsetUid = null;  // 広場の「みんな／�
 const tag = uid => admins.has(uid) ? `<b class="badmt" title="${ADMIN_TAG}" aria-label="${ADMIN_TAG}" data-notr><span class="badmk"><img src="mark.svg" alt=""></span>Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators <span class="badof">Off<span class="gi">i</span>c<span class="gi">i</span>al</span></b>` : `<span class="note">#${esc(String(uid || "").slice(0, 4))}</span>`;
 let fb = null, cur = null, unsub = null, posts = [], user = null, prof = null, err = "", busy = false, last = 0, editName = false, rep = null, done = new Set(), admin = false, delAsk = null, quote = null, reply = null, openR = new Set(), qcache = {};
 const REASONS = ["誹謗中傷", "個人情報", "根拠のない噂・なりすまし", "宣伝・スパム", "その他"];
-Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Googleでログイン": "Sign in with Google", "ログアウト": "Sign out", "投稿": "Post", "了解": "OK", "総合の判定": "Overall judgment",
+Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Googleでログイン": "Sign in with Google", "ログアウト": "Sign out", "投稿": "Post", "確認しました": "Got it", "総合の判定": "Overall judgment",
   "まだ書き込みはありません。": "No posts yet.", "書き込むにはGoogleでログインしてください。": "Sign in with Google to post.", "読み込み中…": "Loading…",
   "ブロック": "Block", "引用する": "Quote", "返信": "Reply", "返信を書く（500文字まで）": "Write a reply (up to 500 characters)", " さんへの返信": " — replying", "への返信": " — replying", "運営への返信": "Replying to the team", "この書き込みは削除されました": "This post was deleted", "運営": "Admin", "自分のID：": "Your ID: ", "コピー": "Copy", "コピーしました": "Copied", "運営者": "Owner", "削除": "Delete", "本当に削除": "Really delete", "運営者として削除できます": "You can delete posts as the owner", "通報": "Report", "通報しました": "Reported", "通報の理由：": "Reason: ", "やめる": "Cancel", "誹謗中傷": "Abuse", "個人情報": "Personal info", "根拠のない噂・なりすまし": "False rumour / impersonation", "宣伝・スパム": "Ad / spam", "その他": "Other", "解除": "Unblock", "変更": "Change", "保存": "Save", "名前：": "Name: ", "ニックネームを決めてください（20文字まで）": "Choose a nickname (up to 20 characters)",
   "書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。": "Posts can't be deleted or edited later. No abuse or personal information, please.",
@@ -3086,10 +3089,10 @@ Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Goog
 el.innerHTML = `<h3>掲示板</h3><div class="snt" id="sent" hidden></div><div class="bbar"></div><div class="bflt" hidden><button type="button" data-f="all"><span>みんな</span></button><button type="button" data-f="fol"><span>フォロー中</span></button></div>
 <form class="bname" hidden><span class="note">ニックネームを決めてください（20文字まで）</span><div class="brow"><input maxlength="20" placeholder="ニックネーム"><button type="submit">保存</button></div></form>
 <form class="bform" hidden><div class="bqprev"></div><textarea maxlength="500" rows="3" placeholder="この銘柄について書き込む（500文字まで）"></textarea>
-<div class="bwarn" hidden><span class="note">書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。</span><button type="button" class="bwok">了解</button></div><div class="brow"><span></span><button type="submit">投稿</button></div></form>
+<div class="bwarn" hidden><span class="note">書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。</span><button type="button" class="bwok">確認しました</button></div><div class="brow"><span></span><button type="submit">投稿</button></div></form>
 <div class="berr note"></div><div class="blist"></div><div class="bblk"></div>`;
 const $ = s => el.querySelector(s);
-// 書き込みの注意は最初の1回だけ。「了解」を押したらこの端末では二度と出さない
+// 書き込みの注意は最初の1回だけ。「確認しました」を押したらこの端末では二度と出さない
 { const w = el.querySelector(".bwarn"); let ok = false; try { ok = localStorage.getItem("t16postok") === "1"; } catch (x) {}
   w.hidden = ok; w.querySelector(".bwok").addEventListener("click", () => { try { localStorage.setItem("t16postok", "1"); } catch (x) {} w.hidden = true; }); }
 const qprev = $(".bqprev"), bar = $(".bbar"), nform = $(".bname"), nin = nform.querySelector("input"), form = $(".bform"), ta = form.querySelector("textarea"), list = $(".blist"), errEl = $(".berr"), blk = $(".bblk");
