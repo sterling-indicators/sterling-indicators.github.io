@@ -107,6 +107,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .chttl{margin:0;text-align:center;font-size:18px;font-weight:700}
 .chme{width:38px;height:38px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--ink)}.chme>i,.chav{width:38px;height:38px;border-radius:50%;background:#28304d;display:grid;place-items:center;font-style:normal;font-weight:700;overflow:hidden}.chme img,.chav img{width:100%;height:100%;object-fit:cover}.chav.adm img{width:70%;height:70%;object-fit:contain}
 .chtop .chback{justify-self:start}
+.chrl mark{background:rgba(63,208,201,.28);color:var(--ink);border-radius:3px;padding:0 1px}
 .chq{display:flex;align-items:center;gap:8px;flex:none;height:42px;margin:4px 0 6px;padding:0 16px;border-radius:999px;background:#151c33;color:var(--mute)}.chq input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
 .chnew{position:fixed;right:max(16px,calc(50% - 284px));bottom:calc(92px + env(safe-area-inset-bottom));z-index:3;width:56px;height:56px;padding:0;border-radius:50%;border:0;background:#3ecfb2;color:#0b1715;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.5);cursor:pointer}
 .chnone{text-align:center;margin:40px 8px}
@@ -151,6 +152,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 @media (prefers-reduced-motion:reduce){.badmt{animation:none}}
 @media (prefers-reduced-motion:reduce){.badmt::after{animation:none;display:none}}.brr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.brr button,.bh .brep{min-height:0;padding:3px 10px;font-size:12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.bh .brep{color:#e5484d;border-color:rgba(229,72,77,.5);margin-left:0}.bh .badel{min-height:0;padding:3px 10px;font-size:12px;border-radius:999px;border:1px solid #e5484d;background:none;color:#e5484d;cursor:pointer}.bh .badel.on{background:#e5484d;color:#fff;font-weight:700}.bblk .brow{margin:6px 0}
 .bform textarea{width:100%;box-sizing:border-box;min-height:80px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;resize:vertical}
+.bwarn{display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04)}.bwarn[hidden]{display:none}.bwarn .note{flex:1;margin:0}.bwarn .bwok{flex:none;min-height:36px;padding:0 16px;border-radius:999px;border:0;background:var(--acc);color:#0a0c0f;font-weight:800;cursor:pointer}
 .brow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px}
 .blist{display:flex;flex-direction:column;gap:8px}
 .bpost{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
@@ -516,6 +518,8 @@ body{background:transparent}
 .menu-g .menu-t{flex-direction:row;align-items:center;gap:8px}.info-dot{padding:1px 8px;border-radius:999px;background:#e5484d;color:#fff;font-style:normal;font-size:11px;font-weight:700}
 /* 続けて押したときにダブルタップで画面が拡大されないように */
 html,body,button,a,input,label,select{touch-action:manipulation}
+.ovnote{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);font-size:13px;line-height:1.6;color:var(--mute)}.ovnote b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}.ovnote p{margin:0}.ovnote p+p{margin-top:6px}
+.pf-now{margin:0 0 6px}.pf-now b{font-family:var(--num);color:var(--ink)}
 .pf-go{display:block;width:100%;min-height:50px;margin:12px 0 0;border:0;border-radius:14px;background:var(--acc);color:#0a0c0f;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.pf-go:disabled{opacity:.4;cursor:default}
 .pf-stale{color:#f5c451}
 .menu-ic{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(62,207,178,.12);color:var(--acc)}
@@ -846,8 +850,9 @@ const T16 = (() => {
       ["20日平均比", `出来高が20日平均の${t.volX}倍以上で上げた=買い、下げた=売り`, `Volume ${t.volX}x the 20-day average or more on an up day = Buy, on a down day = Sell`],
       ["過去52週", "終値が過去52週の高値を上抜け=買い、安値を下抜け=売り", "Close above the prior 52-week high = Buy, below the prior 52-week low = Sell"]];
     const mid = o > 1 ? [`、+1〜+${o - 1}=やや買い、0=中立、−1〜−${o - 1}=やや売り、`, `, +1 to +${o - 1} = Mild buy, 0 = Neutral, −1 to −${o - 1} = Mild sell, `] : ["、0=中立、", ", 0 = Neutral, "];
-    const ovj = `総合は「買いの数−売りの数」で、+${o}以上=買いシグナル優勢${mid[0]}−${o}以下=売りシグナル優勢。上昇が続くと、RSIなどの指標は「売り（過熱）」になりやすい点に注意。`;
-    const ove = `Overall score = buys − sells: +${o} or more = Strong buy${mid[1]}−${o} or less = Strong sell. In a long rally, indicators such as RSI tend to show Sell (overbought).`;
+    const ovj = `総合は「買いの数−売りの数」で、+${o}以上=買いシグナル優勢${mid[0]}−${o}以下=売りシグナル優勢。`;
+    const ove = `Overall score = buys − sells: +${o} or more = Strong buy${mid[1]}−${o} or less = Strong sell.`;
+    window.T16DYN["上昇が続くと、RSIなどの指標は「売り（過熱）」になりやすい点に注意。"] = "In a long rally, indicators such as RSI tend to show Sell (overbought).";
     for (const r of R) if (r[2]) window.T16DYN[r[1]] = r[2];
     window.T16DYN[ovj] = ove;
     return { R, ov: ovj };
@@ -1432,8 +1437,25 @@ function pfSim(bars, qty) {
   return { eq, trades, pl: last[1], hold: last[2], cost: bars[s0].c * qty, px: bars[n - 1].c, inPos, open: inPos ? (bars[n - 1].c - entry) * qty : 0, pend, from: bars[s0].d, to: bars[n - 1].d };
 }
 // 「シミュレーション開始」を押した時点の銘柄・株数で計算する（選び直している間は計算しない）
-function pfStart() { S.pfGo = pfList().map(x => ({ ...x })); S.pf = null; render(); }
+function pfStart() { S.pfGo = pfList().map(x => ({ ...x })); S.pf = null; S.pfAnim = null; S.pfAnimKey = null; render(); }
 const pfSame = () => !!S.pfGo && JSON.stringify(S.pfGo) === JSON.stringify(pfList());
+// 結果の再生。約3秒で最初の日から最後の日まで進める
+function pfAnimStart(key, n) {
+  S.pfAnimKey = key;
+  if (n < 2 || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const t0 = performance.now(), MS = 3000;
+  S.pfAnim = { key, i: 0 };
+  const tick = now => {
+    const a = S.pfAnim; if (!a || a.key !== key) return;
+    const el = location.hash === "#pf" && document.querySelector(".pf-res");
+    const f = Math.min(1, (now - t0) / MS);
+    a.i = Math.round((1 - Math.pow(1 - f, 1.6)) * (n - 1));
+    if (f >= 1 || !el) { S.pfAnim = null; if (el) el.innerHTML = pfResHTML(); return; }
+    el.innerHTML = pfResHTML();
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
 function pfRun() {
   const sel = S.pfGo || [];
   // まだ読み込んでいない銘柄（一覧に登録していない銘柄など）はここで読み込む。読み終わると描き直される
@@ -1452,17 +1474,22 @@ function pfRun() {
   };
   setTimeout(step, 0);
 }
-function pfChart(rows) {
+function pfPts(rows) {
   // 日付ごとに全銘柄の損益（円）を足す（まだ始まっていない銘柄は0円）
   const ds = [...new Set(rows.flatMap(x => x.r.eq.map(e => e[0])))].sort(), last = rows.map(() => [0, 0]), idx = rows.map(() => 0), pts = [];
   for (const d of ds) {
     rows.forEach((x, i) => { const e = x.r.eq; while (idx[i] < e.length && e[idx[i]][0] <= d) { last[i] = [e[idx[i]][1], e[idx[i]][2]]; idx[i]++; } });
     pts.push([d, last.reduce((s, v) => s + v[0], 0), last.reduce((s, v) => s + v[1], 0)]);
   }
+  return pts;
+}
+// upto: 再生中はその日までの線だけ引く（目盛りは最後まで含めて決めておき、途中で縮尺が変わらないように）
+function pfChart(pts, upto) {
   if (pts.length < 2) return "";
+  const end = upto == null ? pts.length - 1 : upto;
   const W = 340, H = 150, P = 4, vs = pts.flatMap(p => [p[1], p[2]]), lo = Math.min(...vs, 0), hi = Math.max(...vs, 0), sp = hi - lo || 1;
   const X = i => P + i / (pts.length - 1) * (W - 2 * P), Y = v => P + (hi - v) / sp * (H - 2 * P);
-  const line = k => pts.map((p, i) => `${X(i).toFixed(1)},${Y(p[k]).toFixed(1)}`).join(" ");
+  const line = k => pts.slice(0, end + 1).map((p, i) => `${X(i).toFixed(1)},${Y(p[k]).toFixed(1)}`).join(" ");
   return `<div class="pf-ch"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="損益の推移"><line x1="0" x2="${W}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" class="pf-z"/><polyline points="${line(2)}" class="pf-h"/><polyline points="${line(1)}" class="pf-s"/></svg>
     <div class="pf-ax"><span>${pts[0][0].replace(/-/g, "/")}</span><span>${pts[pts.length - 1][0].replace(/-/g, "/")}</span></div>
     <div class="lg"><span><b style="background:var(--acc)"></b>判定どおり</span><span><b style="background:var(--mute)"></b>ずっと持っていた場合</span></div></div>`;
@@ -1491,16 +1518,24 @@ function pfResHTML() {
   const yen = v => `${v > 0 ? "+" : v < 0 ? "−" : "±"}${Math.abs(Math.round(v)).toLocaleString()}円`, cl = v => v > 0 ? "up" : v < 0 ? "dn" : "";
   const pc = (v, b) => b > 0 ? `${v > 0 ? "+" : ""}${(v / b * 100).toFixed(1)}%` : "";
   let body = "";
+  const busy = loading || pf.todo.length;
+  // 計算が終わったら、1日目から順に日付を進めて、数字とグラフを動かしながら最後の結果まで見せる
+  if (!busy && done.length && S.pfAnimKey !== pf.key) pfAnimStart(pf.key, pfPts(done).length);
+  const an = S.pfAnim && S.pfAnim.key === pf.key ? S.pfAnim : null;
+  if (an && done.length) {
+    const pts = pfPts(done), i = Math.min(an.i, pts.length - 1), p = pts[i], cost = done.reduce((s, x) => s + x.r.cost, 0);
+    return `<p class="note pf-now">${en("シミュレーション中…", "Simulating…")} <b>${p[0].replace(/-/g, "/")}</b></p><div class="tk-g"><div class="tk-c ${p[1] >= 0 ? "b" : "s"}"><div class="tk-l">判定どおり売買</div><div class="tk-n pf-yen ${cl(p[1])}">${yen(p[1])}</div><div class="tk-s">${pc(p[1], cost)}</div></div>
+      <div class="tk-c"><div class="tk-l">ずっと持っていた場合</div><div class="tk-n pf-yen ${cl(p[2])}">${yen(p[2])}</div><div class="tk-s">${pc(p[2], cost)}</div></div></div>${pfChart(pts, i)}`;
+  }
   if (done.length) {
     const pl = done.reduce((s, x) => s + x.r.pl, 0), hold = done.reduce((s, x) => s + x.r.hold, 0), cost = done.reduce((s, x) => s + x.r.cost, 0);
     const tr = done.flatMap(x => x.r.trades), win = tr.filter(r => r > 0).length;
     body = `<div class="tk-g"><div class="tk-c ${pl >= 0 ? "b" : "s"}"><div class="tk-l">判定どおり売買</div><div class="tk-n pf-yen ${cl(pl)}">${yen(pl)}</div><div class="tk-s">${pc(pl, cost)}（${en(`はじめの株価で約${Math.round(cost).toLocaleString()}円分`, `about ¥${Math.round(cost).toLocaleString()} at the starting price`)}）</div></div>
       <div class="tk-c"><div class="tk-l">ずっと持っていた場合</div><div class="tk-n pf-yen ${cl(hold)}">${yen(hold)}</div><div class="tk-s">${pc(hold, cost)}</div></div></div>
       <p class="note">${en(`売り終わった取引 ${tr.length}回のうち、利益が出たのは${win}回${tr.length ? `（${Math.round(win / tr.length * 100)}%）` : ""}。`, `${win} of ${tr.length} closed trades made a profit${tr.length ? ` (${Math.round(win / tr.length * 100)}%)` : ""}.`)}</p>
-      ${pfChart(done)}
+      ${pfChart(pfPts(done))}
       <div class="bt pf-t"><div class="bth"><span>銘柄</span><span class="pf-yc">判定どおり</span><span class="pf-yc">保有のみ</span><span>いま</span></div>${done.slice().sort((p, q) => q.r.pl - p.r.pl).map(x => `<div data-open="${esc(x.code)}" class="pf-r"><span><b>${esc(pfName(x.code))}</b><small>${esc(x.code)}・${en(`${x.qty.toLocaleString()}株・取引${x.r.trades.length}回`, `${x.qty.toLocaleString()} sh · ${x.r.trades.length} trades`)}</small></span><span class="pf-yc ${cl(x.r.pl)}">${yen(x.r.pl)}</span><span class="pf-yc ${cl(x.r.hold)}">${yen(x.r.hold)}</span><span>${x.r.inPos ? `<em class="sig b">保有中</em><small class="${cl(x.r.open)}">${yen(x.r.open)}</small>` : `<em class="sig">様子見</em>`}${x.r.pend ? `<small>${x.r.pend === "buy" ? "次の寄りで買い" : "次の寄りで売り"}</small>` : ""}</span></div>`).join("")}</div>`;
   }
-  const busy = loading || pf.todo.length;
   const prog = busy ? `<p class="note">計算中… ${pf.rows.length}/${run.length}銘柄</p>` : "";
   const stale = !busy && !pfSame() ? `<p class="note pf-stale">${en("銘柄・株数を変えました。「シミュレーション開始」を押すと計算し直します。", "You changed the stocks or shares. Tap Start simulation to recalculate.")}</p>` : "";
   const ng = pf.rows.filter(x => !x.r).length + run.filter(x => S.cd[x.code] === false).length;
@@ -1555,6 +1590,15 @@ const MENU_ITEMS = [
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.5.0", d: "2026/12/10", t: [
+    "仮想売買の結果を、1日目から日付を追って数字とグラフが動きながら表示するようにしました",
+    "メッセージの検索で、名前だけでなくやり取りした文章も探せるようになりました",
+    "メッセージの検索で、日本語を入力すると文字が重なる不具合を直しました",
+    "書き込みの評価ボタンを、いいねは赤、よくないねは緑の親指のアイコンにしました",
+    "書き込みの注意は最初の1回だけ表示し、「了解」を押したら出ないようにしました",
+    "指標の説明で、総合の判定の説明を分けて表示するようにしました",
+    "ログイン前は、通知の条件5つすべてにチェックが入った状態で表示します",
+  ] },
   { v: "1.4.0", d: "2026/12/10", t: [
     "下のタブに「メニュー」を追加し、条件検索・ランキング・的中率・仮想売買・お知らせをまとめました",
     "仮想売買で銘柄と株数を選べるようになりました。選び終わったら「シミュレーション開始」で計算します",
@@ -1920,7 +1964,7 @@ function rulesBox() {
   const inp = k => `<input type="number" inputmode="decimal" step="any" class="thi${th[k] !== T16.DEF[k] ? " chg" : ""}" data-th="${k}" value="${th[k]}">`;
   const nUse = T16.NAMES.length - off.size, thChg = Object.keys(T16.DEF).filter(k => th[k] !== T16.DEF[k]).length;
   const ind = `<div class="ru useall"><label class="use"><input type="checkbox" data-useall="${off.size ? 1 : 0}"${off.size ? "" : " checked"}${off.size && off.size < T16.NAMES.length ? " data-mixed" : ""}><b>すべて</b></label></div>${off.size >= T16.NAMES.length ? `<p class="usewarn">指標が1つも選ばれていません。使う指標にチェックを入れてください。</p>` : ""}<div class="rl">${T16.NAMES.map((n, i) => `<div class="ru${off.has(i) ? " off" : ""}"><label class="use"><input type="checkbox" data-use="${i}"${off.has(i) ? "" : " checked"}><b>${n}</b></label>（${esc(rs.R[i][0])}）<span class="rt">${esc(rs.R[i][1])}</span></div>`).join("")}
-  <div>${rs.ov}</div></div>`;
+  <div class="ovnote"><b>総合の判定</b><p>${rs.ov}</p><p>上昇が続くと、RSIなどの指標は「売り（過熱）」になりやすい点に注意。</p></div></div>`;
   const thp = `<p class="note">数字を変えると、すべての銘柄の判定にすぐ反映されます。</p><div class="thbox"><h4>基準値</h4>
   ${TH_UI.map(([i, fs]) => `<div class="thr${off.has(i) ? " off" : ""}"><b>${i < 0 ? "総合" : T16.NAMES[i]}</b><span>${fs.map(([p, k, sfx]) => `<label>${p ? `<span>${p}</span>` : ""}${inp(k)}<span>${sfx}</span></label>`).join("")}</span></div>`).join("")}
   </div><div class="thbox"><h4>期間</h4>
@@ -1928,7 +1972,7 @@ function rulesBox() {
   <p class="note">判定に使う日数です。</p></div>
   <button type="button" id="threset" class="thrst"${dirty ? "" : " disabled"}>基準値・期間を初期値に戻す</button>`;
   // 検索画面のボタンから開く小窓。指標か、基準値・期間のどちらかだけを出す
-  return S.cfgKind === "th" ? `<h3 class="dlgh">基準値・期間</h3>${thp}` : `<h3 class="dlgh">指標</h3><p class="note">${useNote(nUse)}</p>${ind}`;
+  return S.cfgKind === "th" ? `<h3 class="dlgh">基準値・期間</h3>${thp}` : `<h3 class="dlgh">指標</h3><p class="note usenote">${useNote(nUse)}</p>${ind}`;
 }
 // 下のタブの「設定」ページ：言語・アカウント・通知
 function setView() {
@@ -3016,7 +3060,7 @@ let flt = "all", fset = new Set(), fsetUid = null;  // 広場の「みんな／�
 const tag = uid => admins.has(uid) ? `<b class="badmt" title="${ADMIN_TAG}" aria-label="${ADMIN_TAG}" data-notr><span class="badmk"><img src="mark.svg" alt=""></span>Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators <span class="badof">Off<span class="gi">i</span>c<span class="gi">i</span>al</span></b>` : `<span class="note">#${esc(String(uid || "").slice(0, 4))}</span>`;
 let fb = null, cur = null, unsub = null, posts = [], user = null, prof = null, err = "", busy = false, last = 0, editName = false, rep = null, done = new Set(), admin = false, delAsk = null, quote = null, reply = null, openR = new Set(), qcache = {};
 const REASONS = ["誹謗中傷", "個人情報", "根拠のない噂・なりすまし", "宣伝・スパム", "その他"];
-Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Googleでログイン": "Sign in with Google", "ログアウト": "Sign out", "投稿": "Post",
+Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Googleでログイン": "Sign in with Google", "ログアウト": "Sign out", "投稿": "Post", "了解": "OK", "総合の判定": "Overall judgment",
   "まだ書き込みはありません。": "No posts yet.", "書き込むにはGoogleでログインしてください。": "Sign in with Google to post.", "読み込み中…": "Loading…",
   "ブロック": "Block", "引用する": "Quote", "返信": "Reply", "返信を書く（500文字まで）": "Write a reply (up to 500 characters)", " さんへの返信": " — replying", "への返信": " — replying", "運営への返信": "Replying to the team", "この書き込みは削除されました": "This post was deleted", "運営": "Admin", "自分のID：": "Your ID: ", "コピー": "Copy", "コピーしました": "Copied", "運営者": "Owner", "削除": "Delete", "本当に削除": "Really delete", "運営者として削除できます": "You can delete posts as the owner", "通報": "Report", "通報しました": "Reported", "通報の理由：": "Reason: ", "やめる": "Cancel", "誹謗中傷": "Abuse", "個人情報": "Personal info", "根拠のない噂・なりすまし": "False rumour / impersonation", "宣伝・スパム": "Ad / spam", "その他": "Other", "解除": "Unblock", "変更": "Change", "保存": "Save", "名前：": "Name: ", "ニックネームを決めてください（20文字まで）": "Choose a nickname (up to 20 characters)",
   "書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。": "Posts can't be deleted or edited later. No abuse or personal information, please.",
@@ -3033,9 +3077,12 @@ Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Goog
 el.innerHTML = `<h3>掲示板</h3><div class="snt" id="sent" hidden></div><div class="bbar"></div><div class="bflt" hidden><button type="button" data-f="all"><span>みんな</span></button><button type="button" data-f="fol"><span>フォロー中</span></button></div>
 <form class="bname" hidden><span class="note">ニックネームを決めてください（20文字まで）</span><div class="brow"><input maxlength="20" placeholder="ニックネーム"><button type="submit">保存</button></div></form>
 <form class="bform" hidden><div class="bqprev"></div><textarea maxlength="500" rows="3" placeholder="この銘柄について書き込む（500文字まで）"></textarea>
-<div class="brow"><span class="note">書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。</span><button type="submit">投稿</button></div></form>
+<div class="bwarn" hidden><span class="note">書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。</span><button type="button" class="bwok">了解</button></div><div class="brow"><span></span><button type="submit">投稿</button></div></form>
 <div class="berr note"></div><div class="blist"></div><div class="bblk"></div>`;
 const $ = s => el.querySelector(s);
+// 書き込みの注意は最初の1回だけ。「了解」を押したらこの端末では二度と出さない
+{ const w = el.querySelector(".bwarn"); let ok = false; try { ok = localStorage.getItem("t16postok") === "1"; } catch (x) {}
+  w.hidden = ok; w.querySelector(".bwok").addEventListener("click", () => { try { localStorage.setItem("t16postok", "1"); } catch (x) {} w.hidden = true; }); }
 const qprev = $(".bqprev"), bar = $(".bbar"), nform = $(".bname"), nin = nform.querySelector("input"), form = $(".bform"), ta = form.querySelector("textarea"), list = $(".blist"), errEl = $(".berr"), blk = $(".bblk");
 const when = t => { if (!t) return "たった今"; const d = t.toDate ? t.toDate() : new Date(t); return d.toLocaleString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }); };
 const blocked = () => new Set((prof && prof.blocked) || []);
@@ -3516,6 +3563,31 @@ const chAv = u => admins.has(u) ? `<i class="chav adm"><img src="mark.svg" alt="
 const hdrMe = () => { const b = document.getElementById("tme"); if (!b) return; b.hidden = !user; if (user) { const h = chAv(user.uid); if (b.innerHTML !== h) b.innerHTML = h; } };
 window.T16HdrMe = hdrMe; hdrMe();
 document.getElementById("tme").addEventListener("click", () => { if (user) pvOpen(user.uid, admin ? "運営" : prof && prof.name); });
+// メッセージの文章の検索用に、各チャットの最近のメッセージを読んでおく（検索欄に文字を入れたときに一度だけ。新しいメッセージが来たら読み直す）
+const chText = {};
+function chTextLoad() {
+  if (!fb || !user) return;
+  for (const c of inbox) {
+    const k = tsMs(c.lastTs), have = chText[c.id];
+    if (have && (have.k === k || have.busy)) continue;
+    chText[c.id] = { k, busy: true, msgs: have ? have.msgs : [] };
+    fb.fs.getDocs(fb.fs.query(fb.fs.collection(fb.D, "chats", c.id, "msgs"), fb.fs.orderBy("ts", "desc"), fb.fs.limit(300)))
+      .then(s => { chText[c.id] = { k, busy: false, msgs: s.docs.map(d => d.data({ serverTimestamps: "estimate" })).filter(m => m.text).reverse() }; chResPaint(); })
+      .catch(x => { chText[c.id] = { k, busy: false, msgs: [] }; console.warn("chtext", x); });
+  }
+}
+// 当たった文の前後を短く切り出し、当たった所を強調する
+function chMark(t, q) {
+  t = String(t || ""); const i = t.toLowerCase().indexOf(q); if (i < 0) return esc(t);
+  const a = Math.max(0, i - 12), pre = (a ? "…" : "") + t.slice(a, i);
+  return `${esc(pre)}<mark>${esc(t.slice(i, i + q.length))}</mark>${esc(t.slice(i + q.length, i + q.length + 40))}`;
+}
+// 結果の欄だけ描き直す（検索欄はそのまま）
+function chResPaint() {
+  if (!ch || ch.view === "room") return;
+  const r = chEl.querySelector(".chres"); if (!r) return chPaint();
+  const t = document.createElement("div"); t.innerHTML = chBody(); const n = t.querySelector(".chres"); if (n) r.innerHTML = n.innerHTML;
+}
 const chHit = u => { const q = (ch.q || "").trim().toLowerCase(); return !q || nm(u).toLowerCase().includes(q); };
 const okImg = v => typeof v === "string" && /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
 function chPaint(toEnd) {
@@ -3526,10 +3598,16 @@ function chPaint(toEnd) {
 }
 function chBody() {
   let body;
-  const search = `<label class="chq"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input type="search" class="chqi" placeholder="検索" aria-label="名前で検索" value="${esc(ch.q || "")}"></label>`;
+  const search = `<label class="chq"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input type="search" class="chqi" placeholder="名前・メッセージを検索" aria-label="名前やメッセージの文章で検索" value="${esc(ch.q || "")}"></label>`;
   if (ch.view === "list") {
-    const list = inbox.filter(c => chHit(c.members.find(m => m !== user.uid)));
-    const rows = list.map(c => { const u = c.members.find(m => m !== user.uid), un = unread(c); return `<button type="button" class="chrow${un ? " un" : ""}" data-chat="${esc(u)}">${chAv(u)}<span class="chrt"><span class="chrh"><b>${esc(nm(u))}</b>${tag(u)}<span class="note chago">${ago(c.lastTs)}</span></span><span class="chrl">${c.lastBy === user.uid ? `<span>あなた：</span>` : ""}<span>${esc(c.last || "")}</span></span></span>${un ? `<span class="chdot"></span>` : ""}</button>`; }).join("");
+    // 名前に加えて、やり取りした文章でも探す。文章で当たったときは、当たった文を行の下に出す
+    const q = (ch.q || "").trim().toLowerCase();
+    if (q) chTextLoad();
+    const hitMsg = c => { if (!q) return null; const a = chText[c.id]; const m = a && a.msgs.slice().reverse().find(x => (x.text || "").toLowerCase().includes(q)); return m || null; };
+    const list = inbox.filter(c => chHit(c.members.find(m => m !== user.uid)) || hitMsg(c));
+    const rows = list.map(c => { const u = c.members.find(m => m !== user.uid), un = unread(c), hm0 = !chHit(u) && hitMsg(c);
+      if (hm0) return `<button type="button" class="chrow" data-chat="${esc(u)}">${chAv(u)}<span class="chrt"><span class="chrh"><b>${esc(nm(u))}</b>${tag(u)}<span class="note chago">${ago(hm0.ts)}</span></span><span class="chrl">${hm0.uid === user.uid ? `<span>あなた：</span>` : ""}<span>${chMark(hm0.text, q)}</span></span></span></button>`;
+      return `<button type="button" class="chrow${un ? " un" : ""}" data-chat="${esc(u)}">${chAv(u)}<span class="chrt"><span class="chrh"><b>${esc(nm(u))}</b>${tag(u)}<span class="note chago">${ago(c.lastTs)}</span></span><span class="chrl">${c.lastBy === user.uid ? `<span>あなた：</span>` : ""}<span>${esc(c.last || "")}</span></span></span>${un ? `<span class="chdot"></span>` : ""}</button>`; }).join("");
     body = `<div class="chtop"><button type="button" class="chme" aria-label="自分のプロフィール">${chAv(user.uid)}</button><div class="top chbrand">${(document.querySelector("header.top .brand") || {}).outerHTML || ""}</div><span></span></div>
       ${search}
       <div class="chres">${rows || (inbox.length ? `<p class="note chnone">見つかりませんでした。</p>` : `<p class="note chnone">まだメッセージはありません。<br>右下のボタンから、お互いにフォローしている人に送れます。</p>`)}</div>
@@ -3636,9 +3714,7 @@ chEl.addEventListener("change", async e => {
 });
 chEl.addEventListener("input", e => { if (e.target.matches(".chform textarea")) grow(e.target); else if (e.target.matches(".chqi") && ch) {
   // 検索欄そのものは作り直さない（作り直すと日本語の変換が壊れて文字が重なる）。結果の欄だけ入れ替える
-  ch.q = e.target.value;
-  const r = chEl.querySelector(".chres"); if (!r) return chPaint();
-  const t = document.createElement("div"); t.innerHTML = chBody(); const n = t.querySelector(".chres"); if (n) r.innerHTML = n.innerHTML;
+  ch.q = e.target.value; chResPaint();
 } });
 chEl.addEventListener("keydown", e => { if (e.target.matches(".chform textarea") && e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); chSend(); } });
 chEl.addEventListener("submit", e => { e.preventDefault(); chSend(); });
@@ -3700,7 +3776,8 @@ paint();
 // ===== プッシュ通知の登録 =====
 {
   const LS = "t16push";
-  const st = () => { try { return JSON.parse(localStorage.getItem(LS) || "null") || { on: false, conds: ["ov", "combo", "h52", "vol"] }; } catch (e) { return { on: false, conds: ["ov", "combo", "h52", "vol"] }; } };
+  const ALL = ["ov", "step", "combo", "h52", "vol"];  // まだ一度も選んでいなければ（ログイン前など）5つ全部にチェック
+  const st = () => { try { return JSON.parse(localStorage.getItem(LS) || "null") || { on: false, conds: ALL.slice() }; } catch (e) { return { on: false, conds: ALL.slice() }; } };
   const save = o => { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} };
   const u8 = b64 => { const p = "=".repeat((4 - b64.length % 4) % 4), r = atob((b64 + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from([...r].map(c => c.charCodeAt(0))); };
   async function login() {
