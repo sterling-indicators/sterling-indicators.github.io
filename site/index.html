@@ -367,6 +367,7 @@ details div{padding:4px 0;border-top:1px solid var(--line)}
 .del span{flex-basis:100%;font-size:13px}
 .del button{min-height:40px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 16px;cursor:pointer}
 .del button.danger{border-color:#e5484d;background:#e5484d;color:#fff;font-weight:700}
+.del button.peekadd{background:var(--acc);color:#0a0c0f;border:0;border-radius:10px;font-size:14px;font-weight:700;min-height:36px;padding:0 14px;cursor:pointer}
 #delb{background:transparent;color:#ff6b6f;border-color:rgba(229,72,77,.7);font-size:13px;min-height:36px;padding:0 12px}
 
 /* iOS設定ふうの角丸 */
@@ -1601,6 +1602,9 @@ const MENU_ITEMS = [
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.5.5", d: "2026/12/10", t: [
+    "条件検索・ランキング・的中率で銘柄を押しても、登録銘柄に勝手に追加されないようにしました。詳細を見て「＋ 登録する」を押したときだけ追加します",
+  ] },
   { v: "1.5.4", d: "2026/12/10", t: [
     "仮想売買で銘柄を探すとき、検索ページと同じように候補が見えるようにしました（入力欄を画面の上に寄せ、キーボードや下のタブに隠れないように）",
   ] },
@@ -1694,12 +1698,9 @@ document.addEventListener("click", async e => {
   else if (fl) { const f = sfGet(), k = fl.dataset.sfg; f.g[k] = !f.g[k] ? "b" : f.g[k] === "b" ? "s" : ""; sfSave(f); scrPaint(); }
   else if (rs) { sfSave({}); scrPaint(); }
   else if (op) {
+    // 押しただけでは登録しない。登録していない銘柄は「見るだけ」で詳細を開き、詳細の「登録する」で初めて登録する
     const code = op.dataset.open;
-    if (!S.items.some(i => i.code === code)) {
-      const x = S.lmap && S.lmap.get(code);
-      const items = [...S.items, { id: "i" + Date.now().toString(36), q: code, code, name: x ? x[1] : code, added: new Date().toISOString() }];
-      if (!(await saveItems(items))) return;
-    }
+    S.peekFrom = location.hash || "#";
     location.hash = "#s" + code;
   }
 });
@@ -1846,19 +1847,24 @@ document.addEventListener("click", e => { const b = e.target.closest(".ptabs but
 
 function detailView(key) {
   S.curOv = "n";
-  const it = S.items.find(i => i.code === key || i.id === key);
+  let it = S.items.find(i => i.code === key || i.id === key);
+  const lx = !it && S.lmap && S.lmap.get(key);
+  if (!it && lx && S.meta[key]) { it = { id: key, q: key, code: key, name: lx[1], peek: true }; watchCode(key); }  // 登録していない銘柄も見るだけならできる
   if (!it) return `<div class="msg" id="msg"></div><a class="back" href="#">← 一覧へ</a><div class="empty"><h2>この銘柄はリストにありません</h2></div>`;
   const code = it.code, r = code && S.res[code], meta = code && S.meta[code];
   const name = esc(it.name || (meta && meta.name) || it.q);
-  const delBox = `<div class="del">${S.confirmDel ? `<span>${name}を一覧から削除しますか？</span><button class="danger" id="delok">削除</button><button id="delno">やめる</button>` : `<button id="delb" class="danger">一覧から削除</button>`}</div>`;
-  if (!r || r.short !== undefined || r.err) return `<div class="msg" id="msg"></div><div class="dtop"><a class="back" href="#">← 一覧へ</a>${delBox}</div><div class="dh"><h2>${name}</h2></div>
+  const delBox = it.peek ? `<div class="del"><button type="button" id="peekadd" class="peekadd">＋ 登録する</button></div>`
+    : `<div class="del">${S.confirmDel ? `<span>${name}を一覧から削除しますか？</span><button class="danger" id="delok">削除</button><button id="delno">やめる</button>` : `<button id="delb" class="danger">一覧から削除</button>`}</div>`;
+  const backH = it.peek && S.peekFrom && S.peekFrom !== "#s" + code ? S.peekFrom : "#";
+  const backA = `<a class="back" href="${esc(backH)}">← ${backH === "#" ? "一覧へ" : "戻る"}</a>`;
+  if (!r || r.short !== undefined || r.err) return `<div class="msg" id="msg"></div><div class="dtop">${backA}${delBox}</div><div class="dh"><h2>${name}</h2></div>
     <div class="empty">${r && r.err ? esc(r.err) : `まだ判定に必要な株価がそろっていません。`}</div>
     <div class="ref">${updArea(code || "all", "この銘柄を更新", `16指標アプリの${code || it.q}を更新して`)}<span class="note">${progInfo() ? "" : statusNote()}</span></div>${progHTML()}`;
   const x = r.x, T = x.T, c = x.C[T], pc = x.C[T - 1], ch = c - pc, up = ch >= 0;
   const pcls = r.ov.sc > 0 ? "b" : r.ov.sc < 0 ? "s" : "n"; S.curOv = pcls;
   const f0 = x.fut[0], f1 = x.fut[24];
   const cloud = f => `${fp(Math.min(f[1], f[2]))}〜${fp(Math.max(f[1], f[2]))}（${f[1] >= f[2] ? "陽雲" : "陰雲"}）`;
-  return `<div class="msg" id="msg"></div><div class="dtop"><a class="back" href="#">← 一覧へ</a>${delBox}</div>
+  return `<div class="msg" id="msg"></div><div class="dtop">${backA}${delBox}</div>
   <div class="dh"><h2><span class="dn ${nmCls(name)}">${nmHTML(name)}</span><span class="cd">${esc(code)}${mkt(code)}</span></h2><div><div class="big ${up ? "u" : "d"}">${fp(c)}</div><div class="chg ${up ? "u" : "d"}">${sgn(ch)}（${(ch / pc * 100).toFixed(2)}%）</div></div></div>
   <div class="ref"><span class="note">${r.live ? "途中経過・" : ""}${esc((meta && meta.asof) || fd(x.D[T]) + " 終値")}</span>${updArea(code, "この銘柄を更新", `16指標アプリの${code}を更新して`)}</div>${progInfo() ? progHTML() : `<div class="note">${statusNote()}</div>`}
   ${holeWarn(code)}${r.bad.length ? `<div class="warn">四本値に不整合がある日があります（${r.bad.map(fd).join("、")}）。</div>` : ""}
@@ -2637,6 +2643,14 @@ document.addEventListener("click", async ev => {
   }
   if (t.dataset.sort) { S.sort = t.dataset.sort; try { localStorage.setItem("t16sort", S.sort); } catch (e) {} render(); }
   if (t.id === "delb") { S.confirmDel = true; render(); }
+  if (t.id === "peekadd") {
+    const code = location.hash.slice(2), x = S.lmap && S.lmap.get(code);
+    if (code && !S.items.some(i => i.code === code)) {
+      const items = [...S.items, { id: "i" + Date.now().toString(36), q: code, code, name: x ? x[1] : code, added: new Date().toISOString() }];
+      if (await saveItems(items)) { render(); say(`注 : ${x ? x[1] : code}(${code})を追加しました。`); }
+    }
+    return;
+  }
   if (t.id === "delno") { S.confirmDel = false; render(); }
   if (t.id === "delok") {
     const key = location.hash.slice(2);
