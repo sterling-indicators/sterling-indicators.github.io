@@ -70,7 +70,8 @@ html[lang=en] .rt{margin-left:.35em}
 .bflt button.on span::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-1px;height:4px;border-radius:999px;background:var(--acc)}
 @media (hover:hover){.bflt button:hover{background:rgba(255,255,255,.04)}}.frnote{margin:0 2px 12px}
 .bbar[hidden]{display:none}.bbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.bbar button,.bform button{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.bbar button,.bform button,.chlogin button{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.chlogin{padding:14px 0}.chlogin .note{margin:0 0 12px}
 .bform button{background:#3ecfb2;border-color:#3ecfb2;color:#0b1715;border-radius:10px;flex:none;white-space:nowrap;min-width:84px;padding:0 18px}
 .bme{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.bme button,.bh button{min-height:0;padding:2px 10px;font-size:12px;font-weight:400}
 .bh i{width:26px;height:26px;border-radius:50%;flex:none;background:#3a3f46;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
@@ -1591,11 +1592,10 @@ const MENU_ITEMS = [
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
   { v: "1.5.2", d: "2026/12/10", t: [
-    "書き込みの注意のボタンを「了解」から「確認しました」に変えました",
+    "ログインしていないときにメッセージを開くと、広場が表示されてしまう不具合を直しました",
   ] },
   { v: "1.5.1", d: "2026/12/10", t: [
     "長い社名が株価に重なったり、途中で切れたりしないように。小さめの文字で折り返して全部出します",
-    "プライバシーポリシーの、書き込みへの評価（👍・👎）について説明する文を分かりやすく書き直しました",
   ] },
   { v: "1.5.0", d: "2026/12/10", t: [
     "仮想売買の結果を、1日目から日付を追って数字とグラフが動きながら表示するようにしました",
@@ -3072,7 +3072,7 @@ const tag = uid => admins.has(uid) ? `<b class="badmt" title="${ADMIN_TAG}" aria
 let fb = null, cur = null, unsub = null, posts = [], user = null, prof = null, err = "", busy = false, last = 0, editName = false, rep = null, done = new Set(), admin = false, delAsk = null, quote = null, reply = null, openR = new Set(), qcache = {};
 const REASONS = ["誹謗中傷", "個人情報", "根拠のない噂・なりすまし", "宣伝・スパム", "その他"];
 Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Googleでログイン": "Sign in with Google", "ログアウト": "Sign out", "投稿": "Post", "確認しました": "Got it", "総合の判定": "Overall judgment",
-  "まだ書き込みはありません。": "No posts yet.", "書き込むにはGoogleでログインしてください。": "Sign in with Google to post.", "読み込み中…": "Loading…",
+  "まだ書き込みはありません。": "No posts yet.", "書き込むにはGoogleでログインしてください。": "Sign in with Google to post.", "メッセージを使うには、Googleでログインしてください。": "Sign in with Google to use messages.", "読み込み中…": "Loading…",
   "ブロック": "Block", "引用する": "Quote", "返信": "Reply", "返信を書く（500文字まで）": "Write a reply (up to 500 characters)", " さんへの返信": " — replying", "への返信": " — replying", "運営への返信": "Replying to the team", "この書き込みは削除されました": "This post was deleted", "運営": "Admin", "自分のID：": "Your ID: ", "コピー": "Copy", "コピーしました": "Copied", "運営者": "Owner", "削除": "Delete", "本当に削除": "Really delete", "運営者として削除できます": "You can delete posts as the owner", "通報": "Report", "通報しました": "Reported", "通報の理由：": "Reason: ", "やめる": "Cancel", "誹謗中傷": "Abuse", "個人情報": "Personal info", "根拠のない噂・なりすまし": "False rumour / impersonation", "宣伝・スパム": "Ad / spam", "その他": "Other", "解除": "Unblock", "変更": "Change", "保存": "Save", "名前：": "Name: ", "ニックネームを決めてください（20文字まで）": "Choose a nickname (up to 20 characters)",
   "書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。": "Posts can't be deleted or edited later. No abuse or personal information, please.",
   "プロフィール": "Profile", "フォローする": "Follow", "フォロー中": "Following", "フォロー": "Following", "フォロワー": "Followers", "プロフィールを編集": "Edit profile",
@@ -3360,14 +3360,12 @@ pvEl.addEventListener("submit", async e => {
   } catch (x) { pv.err = "保存できませんでした（" + (x.code || x.message) + "）"; pvPaint(); }
 });
 addEventListener("keydown", e => { if (e.key === "Escape" && pv) { pv = null; pvPaint(); } });
-// 下のタブの「メッセージ」。ログインしていなければ広場（ログインボタンがある）へ
-// ログイン状態の読み込みが終わる前に押されても空振りしないよう、終わるのを待ってから開く。ログインしていなければ広場のログイン欄へ
+// 下のタブの「メッセージ」。ログインしていなければ、メッセージの画面にログインボタンを出す
+// ログイン状態の読み込みが終わる前に押されても空振りしないよう、終わるのを待ってから開く
 document.getElementById("tabmsg").addEventListener("click", async () => {
   if (user) return chatOpen();
   try { const f = await init(); if (f.A.authStateReady) await f.A.authStateReady(); for (let i = 0; i < 20 && f.A.currentUser && !user; i++) await new Promise(r => setTimeout(r, 50)); } catch (x) {}
-  if (user) return chatOpen();
-  if (location.hash !== "#free") location.hash = "#free";
-  else { const sl = document.getElementById("boardslot"); if (sl) sl.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  chatOpen();
 });
 // ===== みんなの予想（銘柄ごとの強気・弱気）。判定の下に並べて出す =====
 // 数は sent/{code} の up / down（誰でも読める）、自分の票は sent/{code}/v/{uid}（ルールで票の変化と数の変化が一致するか確かめる）
@@ -3502,8 +3500,10 @@ const unread = c => { const t = (c.seen || {})[user.uid]; return !!c.lastBy && c
 const unreadN = () => user ? inbox.filter(unread).length : 0;
 function chatOnUser(u) {
   if (inboxUn) { inboxUn(); inboxUn = null; }
+  const wasLogin = ch && ch.view === "login";
   inbox = []; mutualC = null; if (ch) chatClose();
   if (!u) return;
+  if (wasLogin) setTimeout(() => chatOpen(), 0);  // メッセージの画面からログインしたら、そのまま一覧を開く
   const { fs, D } = fb;
   inboxUn = fs.onSnapshot(fs.query(fs.collection(D, "chats"), fs.where("members", "array-contains", u.uid), fs.limit(200)),
     s => { inbox = s.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })).sort((a, b) => tsMs(b.lastTs) - tsMs(a.lastTs)); for (const c of inbox) getProf(c.members.find(m => m !== u.uid)); paint(); if (ch && ch.view !== "room") chPaint(); else if (ch && ch.with) { seen(ch.with); const r = peerSeen(ch.with); if (r !== ch.rd) chPaint(); } },
@@ -3530,8 +3530,13 @@ function chTabs(on) {
 }
 for (const id of ["tabhome", "tabfree", "tabset", "tabmenu"]) { const a = document.getElementById(id); if (a) a.addEventListener("click", () => { if (ch) chatClose(); }); }
 function chatOpen(uid) {
-  if (!user) return;
   pv = null; pvPaint();
+  if (!user) {  // ログインしていないときも広場へは飛ばさず、メッセージの画面でログインを案内する
+    ch = { view: "login", err: "" };
+    if (chEl.hidden) chY = scrollY;
+    chEl.hidden = false; document.body.classList.add("chon"); chTabs(true); scrollTo(0, 0);
+    chPaint(); window.T16SlideRun(chEl); return;
+  }
   ch = { view: uid ? "room" : "list", with: uid || null, msgs: null, err: "", emo: false, img: null, busy: false, del: null, ok: null, q: "" };
   if (chEl.hidden) chY = scrollY;
   chEl.hidden = false; document.body.classList.add("chon"); chTabs(true); getProf(user.uid); scrollTo(0, 0);
@@ -3610,7 +3615,11 @@ function chPaint(toEnd) {
 function chBody() {
   let body;
   const search = `<label class="chq"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input type="search" class="chqi" placeholder="名前・メッセージを検索" aria-label="名前やメッセージの文章で検索" value="${esc(ch.q || "")}"></label>`;
-  if (ch.view === "list") {
+  if (ch.view === "login") {
+    body = `<div class="chtop"><span></span><div class="top chbrand">${(document.querySelector("header.top .brand") || {}).outerHTML || ""}</div><span></span></div>
+      <div class="chlogin"><p class="note">メッセージを使うには、Googleでログインしてください。</p><button type="button" class="bin chin">Googleでログイン</button></div>
+      <div class="note berr">${esc(ch.err || "")}</div>`;
+  } else if (ch.view === "list") {
     // 名前に加えて、やり取りした文章でも探す。文章で当たったときは、当たった文を行の下に出す
     const q = (ch.q || "").trim().toLowerCase();
     if (q) chTextLoad();
@@ -3705,7 +3714,8 @@ async function chSend() {
 chEl.addEventListener("click", async e => {
   const t = e.target;
   try {
-    if (t.closest(".chback")) { if (roomUn) { roomUn(); roomUn = null; } ch = { view: "list", msgs: null, err: "", q: "" }; chPaint(); loadMutual().catch(() => {}); }
+    if (t.closest(".chin")) { await gLogin(); }
+    else if (t.closest(".chback")) { if (roomUn) { roomUn(); roomUn = null; } ch = { view: "list", msgs: null, err: "", q: "" }; chPaint(); loadMutual().catch(() => {}); }
     else if (t.closest(".chnew")) { ch.view = "new"; ch.q = ""; chPaint(); if (mutualC === null) loadMutual().catch(() => {}); }
     else if (t.closest(".chme")) { chatClose(); pvOpen(user.uid, nm(user.uid)); }
     else if (t.closest("[data-chat]")) { const u = t.closest("[data-chat]").dataset.chat; ch = { view: "room", with: u, msgs: null, err: "", emo: false, img: null, busy: false, del: null, ok: null }; chPaint(); roomSub(u); }
