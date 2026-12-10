@@ -265,6 +265,9 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .gh span:last-child{color:var(--mute);font-weight:400}
 .rows{border-top:1px solid var(--line);margin-bottom:10px}
 .rows .card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-y;transition:transform .2s}
+.taphint{position:absolute;left:46%;top:18px;width:46px;height:46px;pointer-events:none;z-index:3;color:#fff;filter:drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(120,220,255,.7));animation:taphint 1.1s ease-in-out infinite}
+@keyframes taphint{0%,100%{opacity:.25;transform:translate(0,6px) scale(1)}45%{opacity:.85;transform:translate(0,0) scale(.92)}60%{opacity:.35}75%{opacity:.8}}
+@media (prefers-reduced-motion:reduce){.taphint{animation:none;opacity:.6}}
 .sw{position:relative;overflow:hidden;transition:transform .15s;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .swdel{position:absolute;right:0;top:0;bottom:0;width:88px;border:0;background:var(--up);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
 .sw.open .card{transform:translateX(-88px)}
@@ -1591,6 +1594,9 @@ const MENU_ITEMS = [
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.5.3", d: "2026/12/10", t: [
+    "初めて開いたとき、銘柄の行を押すと詳しく見られることを、光る手で案内するようにしました",
+  ] },
   { v: "1.5.2", d: "2026/12/10", t: [
     "ログインしていないときにメッセージを開くと、広場が表示されてしまう不具合を直しました",
   ] },
@@ -2422,7 +2428,15 @@ function render() {
   if (!document.querySelector(".bch:not([hidden])")) tabMark(tabOf("#" + h));
   document.documentElement.classList.toggle("hcen", tabOf("#" + h) !== "tabhome");
   document.documentElement.classList.toggle("hme", h === "free");  // 左上の自分のアイコンは広場だけ
-  paintLed(); fitNames(); slideRun(v);
+  paintLed(); fitNames(); slideRun(v); tapHint(h);
+}
+// 初めて開いたとき、一覧のいちばん上の銘柄に「ここを押して」の光る手を出す。一度銘柄を開いたら二度と出さない
+function tapHint(h) {
+  let seen = true; try { seen = !!localStorage.getItem("t16tap"); } catch (e) {}
+  if (h.startsWith("s") && h.length > 1) { if (!seen) try { localStorage.setItem("t16tap", "1"); } catch (e) {} return; }
+  if (seen || h) return;
+  const c = document.querySelector(".rows .card[data-h]"); if (!c || c.querySelector(".taphint")) return;
+  c.insertAdjacentHTML("beforeend", `<span class="taphint" aria-hidden="true"><svg viewBox="0 0 24 24" width="46" height="46" fill="currentColor"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg></span>`);
 }
 
 // 下のタブの「選択中」の印。順番は 検索・広場・メッセージ・設定・メニュー
