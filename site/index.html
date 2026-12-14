@@ -3140,7 +3140,7 @@ Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Goog
   "送れませんでした。お互いにフォローしているか確かめてください。": "Couldn't send. Check that you both follow each other.",
   "フォローされています。フォローし返すとメッセージを送れます。": "Follows you. Follow back to send messages.",
   "広場": "Plaza", "検索": "Search", "メニュー": "Menu", "株": "sh", "仮想売買する銘柄": "Stock to paper-trade", "株数": "Shares", "お知らせ": "News", "最新": "Latest", "みんな": "Everyone", "なんでも自由に書き込む（500文字まで）": "Write about anything (up to 500 characters)", "フォロー中の人の書き込みはまだありません。": "No posts from people you follow yet.", "銘柄に関係なく、なんでも自由に書き込めます。": "Post about anything, not tied to a stock.", "相手からもフォローされるとメッセージを送れます。": "You can message once they follow you back." });
-el.innerHTML = `<h3>掲示板</h3><div class="snt" id="sent" hidden></div><div class="bbar"></div><div class="bflt" hidden><button type="button" data-f="all"><span>みんな</span></button><button type="button" data-f="fol"><span>フォロー中</span></button></div>
+el.innerHTML = `<h3>掲示板</h3><div class="snt" id="sent" hidden></div><div class="bbar"></div><div class="bflt" hidden><button type="button" data-f="all"><span>最新</span></button><button type="button" data-f="fol"><span>フォロー中</span></button></div>
 <form class="bname" hidden><span class="note">ニックネームを決めてください（20文字まで）</span><div class="brow"><input maxlength="20" placeholder="ニックネーム"><button type="submit">保存</button></div></form>
 <form class="bform" hidden><div class="bqprev"></div><textarea maxlength="500" rows="3" placeholder="この銘柄について書き込む（500文字まで）"></textarea>
 <div class="bwarn" hidden><span class="note">書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。</span><button type="button" class="bwok">確認しました</button></div><div class="brow"><span></span><button type="submit">投稿</button></div></form>
