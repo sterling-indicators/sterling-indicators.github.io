@@ -466,7 +466,7 @@ body{background:transparent}
 .ivb{background:#2a3456}.ivg button{background:#151c33}
 .bh i{background:#28304d}
 .top{border-bottom-color:rgba(220,228,245,.85)}
-.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;width:min(440px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px;border-radius:999px;background:rgba(22,26,40,.86);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;width:min(calc(var(--tn,5) * 88px),calc(100% - 24px));display:grid;grid-template-columns:repeat(var(--tn,5),1fr);gap:4px;padding:6px;border-radius:999px;background:rgba(22,26,40,.86);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border:0;border-radius:999px;background:none;color:#c9ced8;text-decoration:none;font:inherit;font-size:11px;font-weight:600;cursor:pointer}
 .tab.on{background:rgba(0,0,0,.55);color:#3ecfb2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .tab .chbadge{position:absolute;top:4px;left:calc(50% + 8px);margin:0}.tab .chbadge[hidden]{display:none}
@@ -478,8 +478,27 @@ body{background:transparent}
 /* 連続で押してもダブルタップの拡大と取り違えないように */
 .tabbar,.tab{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 /* 選択中の丸い背景は、押したタブへ横に滑って移る */
-.tabbar::before{content:"";position:absolute;top:6px;bottom:6px;left:calc(6px + var(--ti,0) * ((100% - 28px) / 5 + 4px));width:calc((100% - 28px) / 5);border-radius:999px;background:rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:left .32s cubic-bezier(.22,.8,.24,1)}
+.tabbar::before{content:"";position:absolute;top:6px;bottom:6px;left:calc(6px + var(--ti,0) * ((100% - 8px - var(--tn,5) * 4px) / var(--tn,5) + 4px));width:calc((100% - 8px - var(--tn,5) * 4px) / var(--tn,5));border-radius:999px;background:rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:left .32s cubic-bezier(.22,.8,.24,1)}
 .tabbar .tab.on{background:none;box-shadow:none}
+.tabbar .tab[hidden]{display:none}
+/* 選択中のページのタブを非表示にしているときは、丸い背景を出さない */
+.tabbar.noti::before{opacity:0}
+/* 設定の「下のタブ」：上から順に左から並ぶ。矢印で並び替え、スイッチで表示・非表示 */
+.tbl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tbr{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 6px 4px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);transition:opacity .2s}
+.tbr.off .tbi,.tbr.off b{opacity:.4}
+.tbr .tbi{display:flex;color:#c9ced8}.tbr .tbi svg{width:22px;height:22px}
+.tbr b{flex:1;min-width:0;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbr b small{margin-left:6px;font-size:11px;font-weight:600;color:var(--mute)}
+.tbmv{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.tbmv:disabled{opacity:.3;cursor:default}
+.tbsw{flex:none;position:relative;width:52px;height:32px;margin-left:4px;cursor:pointer}
+.tbsw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.tbsw i{position:absolute;inset:0;border-radius:999px;background:#3a3d44;transition:background .2s;pointer-events:none}
+.tbsw i::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.tbsw input:checked+i{background:var(--acc)}.tbsw input:checked+i::after{transform:translateX(20px)}
+.tbsw input:disabled+i{opacity:.45}.tbsw input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
+.tbreset{margin-top:10px;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
 /* タブを切り替えたときに横から滑り込ませる（スワイプ中は指について動く） */
 .slghost{position:fixed;inset:0;z-index:30;overflow:hidden;pointer-events:none}
 /* 動いている途中のページで横幅が広がって、画面が縮んだり引っかかったりしないように */
@@ -2014,7 +2033,8 @@ function setView() {
   return `<div class="setp" id="setp">
   <div class="langr" data-notr><b>言語 / Language</b><span class="langs" role="group" aria-label="言語 / Language"><button type="button" data-setlang="ja" aria-pressed="${!en}">日本語</button><button type="button" data-setlang="en" aria-pressed="${en}">English</button></span></div>
   ${card("アカウント", u ? "ログイン中" : "未ログイン", acctBox())}
-  ${card("通知", pon ? "オン" : "オフ", pushBox())}</div>`;
+  ${card("通知", pon ? "オン" : "オフ", pushBox())}
+  ${card("下のタブ", tabSub(), tabsBox())}</div>`;
 }
 function applyTH(o, use, remote) {
   T16.setTH(o); if (use) T16.setOff(use); S.bt = {};
@@ -2462,18 +2482,83 @@ function tapHint(h) {
   c.insertAdjacentHTML("beforeend", `<span class="taphint" aria-hidden="true"><svg viewBox="0 0 24 24" width="46" height="46" fill="currentColor"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg></span>`);
 }
 
-// 下のタブの「選択中」の印。順番は 検索・広場・メッセージ・設定・メニュー
-const TABS = ["tabhome", "tabfree", "tabmsg", "tabset", "tabmenu"];
+// 下のタブの「選択中」の印。TABS は今画面に出ているタブの左からの順番（初期は 検索・広場・メッセージ・設定・メニュー）
+const TAB_ALL = ["tabhome", "tabfree", "tabmsg", "tabset", "tabmenu"];
+const TABS = TAB_ALL.slice();
+// 並び順と表示・非表示は設定で変えられる。設定タブを消すと戻れなくなるので、設定タブだけは常に表示
+const TAB_LOCK = "tabset";
+const TAB_NAME = { tabhome: "検索", tabfree: "広場", tabmsg: "メッセージ", tabset: "設定", tabmenu: "メニュー" };
+const tabCfgOf = c => {
+  c = c && typeof c === "object" ? c : {};
+  const order = (Array.isArray(c.order) ? c.order : []).filter((t, i, a) => TAB_ALL.includes(t) && a.indexOf(t) === i);
+  for (const t of TAB_ALL) if (!order.includes(t)) order.splice(Math.min(TAB_ALL.indexOf(t), order.length), 0, t);
+  const hide = (Array.isArray(c.hide) ? c.hide : []).filter((t, i, a) => TAB_ALL.includes(t) && t !== TAB_LOCK && a.indexOf(t) === i);
+  return { order, hide: TAB_ALL.filter(t => hide.includes(t)) };
+};
+const tabKey = c => JSON.stringify(tabCfgOf(c));
+S.tabs = tabCfgOf((() => { try { return JSON.parse(localStorage.getItem("t16tabs") || "{}"); } catch (e) { return {}; } })());
+// いま選ばれているページのタブ（メッセージを開いているときはメッセージ）
+const tabCur = () => document.querySelector(".bch:not([hidden])") ? "tabmsg" : tabOf(location.hash);
+function applyTabs() {
+  const tb = document.querySelector(".tabbar"); if (!tb) return;
+  const { order, hide } = S.tabs;
+  for (const t of order) { const el = document.getElementById(t); if (el) { tb.appendChild(el); el.hidden = hide.includes(t); } }
+  TABS.length = 0; TABS.push(...order.filter(t => !hide.includes(t)));
+  tb.style.setProperty("--tn", TABS.length);
+  tb.style.setProperty("--ti", Math.max(0, TABS.indexOf(tabCur())));
+  tb.classList.toggle("noti", !TABS.includes(tabCur()));
+}
+// remote: アカウントから届いた設定（送り返さない）
+function setTabs(c, remote) {
+  c = tabCfgOf(c); if (tabKey(c) === tabKey(S.tabs)) return;
+  S.tabs = c;
+  try { if (tabKey(c) === tabKey({})) localStorage.removeItem("t16tabs"); else localStorage.setItem("t16tabs", JSON.stringify(c)); } catch (e) {}
+  applyTabs(); tabMark(tabCur());
+  const sp = document.getElementById("setp"); if (sp && location.hash === "#set") { const t = document.createElement("div"); t.innerHTML = setView(); sp.replaceWith(t.querySelector("#setp")); }
+  if (!remote && window.T16Cloud) window.T16Cloud.saveTabs(c).catch(x => console.warn("cloud tabs", x));
+}
+window.T16GetTabs = () => tabCfgOf(S.tabs);
+window.T16SetTabs = c => setTabs(c, true);
+window.T16TabKey = tabKey;
+function tabSub() { const n = S.tabs.hide.length; return n ? `${n}個を非表示` : "すべて表示"; }
+function tabsBox() {
+  const { order, hide } = S.tabs, ic = t => { const s = document.querySelector(`#${t} svg`); return s ? s.outerHTML : ""; };
+  return `<p class="note">上にあるタブほど左に並びます。矢印で順番を、スイッチで表示・非表示を変えられます。設定タブは常に表示されます。</p>
+  <ol class="tbl">${order.map((t, i) => { const lock = t === TAB_LOCK, on = !hide.includes(t), nm = TAB_NAME[t];
+    return `<li class="tbr${on ? "" : " off"}" data-tbrow="${t}"><span class="tbi" aria-hidden="true">${ic(t)}</span><b>${nm}${lock ? "<small>常に表示</small>" : ""}</b>
+    <button type="button" class="tbmv" data-tbmv="-1" aria-label="${nm}を上へ"${i ? "" : " disabled"}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+    <button type="button" class="tbmv" data-tbmv="1" aria-label="${nm}を下へ"${i < order.length - 1 ? "" : " disabled"}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <label class="tbsw"><input type="checkbox" data-tbshow role="switch" aria-label="${nm}を表示"${on ? " checked" : ""}${lock ? " disabled" : ""}><i></i></label></li>`; }).join("")}</ol>
+  ${tabKey(S.tabs) !== tabKey({}) ? `<button type="button" class="tbreset" data-tbreset>初期の並びに戻す</button>` : ""}`;
+}
+document.addEventListener("click", e => {
+  const mv = e.target.closest && e.target.closest("[data-tbmv]");
+  if (mv) {
+    const t = mv.closest("[data-tbrow]").dataset.tbrow, o = S.tabs.order.slice(), i = o.indexOf(t), j = i + +mv.dataset.tbmv;
+    if (i < 0 || j < 0 || j >= o.length) return;
+    o.splice(i, 1); o.splice(j, 0, t); setTabs({ order: o, hide: S.tabs.hide });
+    // 押したボタンにそのまま指を置いて続けて動かせるよう、動いた先の同じボタンを選んでおく
+    const nb = document.querySelector(`[data-tbrow="${t}"] [data-tbmv="${mv.dataset.tbmv}"]`);
+    (nb && !nb.disabled ? nb : document.querySelector(`[data-tbrow="${t}"] [data-tbmv="${-mv.dataset.tbmv}"]`))?.focus({ preventScroll: true });
+  } else if (e.target.closest && e.target.closest("[data-tbreset]")) setTabs({});
+});
+document.addEventListener("change", e => {
+  const c = e.target.closest && e.target.closest("input[data-tbshow]"); if (!c) return;
+  const t = c.closest("[data-tbrow]").dataset.tbrow, hide = S.tabs.hide.filter(x => x !== t);
+  if (!c.checked && t !== TAB_LOCK) hide.push(t);
+  setTabs({ order: S.tabs.order, hide });
+});
 // メニューの中のページ（下のタブは「メニュー」を選択中にする）
 const MENU_H = ["#menu", "#screen", "#rank", "#track", "#pf", "#info"];
 const tabOf = h => h === "#free" ? "tabfree" : h === "#set" ? "tabset" : MENU_H.includes(h) ? "tabmenu" : "tabhome";
 window.T16TabOf = tabOf;
 // 下のタブとメニューの項目はリンクではなくボタン（長押しでプレビューが出ないように）。押したらそのページへ
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-go]"); if (!b) return; const h = b.dataset.go; if (location.hash !== h && !(h === "#" && !location.hash)) location.hash = h; else if (h === "#" || h === "#menu") scrollTo(0, 0); });
-function tabMark(id) { const tb = document.querySelector(".tabbar"); if (tb && TABS.includes(id)) tb.style.setProperty("--ti", TABS.indexOf(id)); for (const t of TABS) { const el = document.getElementById(t); if (!el) continue; el.classList.toggle("on", t === id); if (t === id) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current"); } }
+function tabMark(id) { const tb = document.querySelector(".tabbar"); if (tb) tb.classList.toggle("noti", !TABS.includes(id)); if (tb && TABS.includes(id)) tb.style.setProperty("--ti", TABS.indexOf(id)); for (const t of TABS) { const el = document.getElementById(t); if (!el) continue; el.classList.toggle("on", t === id); if (t === id) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current"); } }
 window.T16TabMark = tabMark;
+applyTabs();
 // いまどのタブか（銘柄ページは「検索」、条件検索などは「メニュー」の中とみなす）
-function tabNow() { if (document.querySelector(".bch:not([hidden])")) return 2; return TABS.indexOf(tabOf(location.hash)); }
+function tabNow() { return TABS.indexOf(tabCur()); }
 window.T16TabNow = tabNow;
 // タブの切り替えの動き。前のページの写しを今の位置から横へ流し出し、同時に新しいページを反対側から滑り込ませる。
 // 動いている途中でまた押しても、その位置から次の切り替えにつながる（止まらない）
@@ -2514,7 +2599,7 @@ document.addEventListener("click", e => { const t = e.target.closest(".tabbar .t
 // 4つのタブを左右のスワイプで行き来する。はっきり横に動かしたときだけ反応し、縦スクロール・一覧の並び替えや削除・チャートなどの横の操作とはぶつからないようにする
 {
   let sx = 0, sy = 0, st = 0, mode = "", el = null, cur = 0, wd = 1;
-  const nextTab = d => { let i = cur + d; if (i === 2 && !(window.T16Acct && window.T16Acct.user())) i += d; return i >= 0 && i < TABS.length ? i : -1; };
+  const nextTab = d => { if (cur < 0) return -1; let i = cur + d; if (TABS[i] === "tabmsg" && !(window.T16Acct && window.T16Acct.user())) i += d; return i >= 0 && i < TABS.length ? i : -1; };
   const hScroll = n => { for (; n && n !== document.body; n = n.parentElement) { if (n.scrollWidth > n.clientWidth + 2) { const o = getComputedStyle(n).overflowX; if (o === "auto" || o === "scroll") return true; } } return false; };
   const blocked = t => {
     const h = location.hash, chat = document.querySelector(".bch:not([hidden])");
@@ -3832,6 +3917,9 @@ paint();
         const dd = d.data();
         if (dd.th || dd.off) { const c = cfgOf(dd); if (ckey(c) !== ckey(window.T16GetCfg())) window.T16SetCfg(c); }
         else await fs.setDoc(ref, { ...window.T16GetCfg(), ts: fs.serverTimestamp() }, { merge: true });
+        // 下のタブの並び順・表示も同じ考え方（保存に失敗しても銘柄や基準値の同期は止めない）
+        if (dd.tabs) window.T16SetTabs(dd.tabs);
+        else if (window.T16TabKey(window.T16GetTabs()) !== window.T16TabKey({})) window.T16Cloud.saveTabs(window.T16GetTabs()).catch(x => console.warn("cloud tabs", x));
         const c = clean(d.data().items);
         // この端末で初めてログインしたときは、端末の銘柄をアカウントの一覧に足す（消さない）
         const have = new Set(c.map(i => i.code)), m = first ? [...c, ...local.filter(i => !have.has(i.code))].slice(0, 300) : c;
@@ -3844,12 +3932,14 @@ paint();
         if (!s.exists() || s.metadata.hasPendingWrites) return; const dd = s.data(), c = clean(dd.items);
         if (key(c) !== key(window.T16GetItems())) window.T16SetItems(toItems(c));
         if (dd.th || dd.off) { const g = cfgOf(dd); if (ckey(g) !== ckey(window.T16GetCfg())) window.T16SetCfg(g); }
+        if (dd.tabs) window.T16SetTabs(dd.tabs);
       }, x => console.warn("watch", x));
     } catch (x) { console.warn("watch sync", x); }
   };
   window.T16Cloud = {
     async save(items) { if (!wuid || !fb) return; const { fs, D } = fb; await fs.setDoc(fs.doc(D, "watch", wuid), { items: clean(items), ts: fs.serverTimestamp() }, { merge: true }); },
-    async saveCfg(c) { if (!wuid || !fb) return; const { fs, D } = fb; await fs.setDoc(fs.doc(D, "watch", wuid), { th: c.th, off: c.off, ts: fs.serverTimestamp() }, { mergeFields: ["th", "off", "ts"] }); }
+    async saveCfg(c) { if (!wuid || !fb) return; const { fs, D } = fb; await fs.setDoc(fs.doc(D, "watch", wuid), { th: c.th, off: c.off, ts: fs.serverTimestamp() }, { mergeFields: ["th", "off", "ts"] }); },
+    async saveTabs(c) { if (!wuid || !fb) return; const { fs, D } = fb; await fs.setDoc(fs.doc(D, "watch", wuid), { tabs: { order: c.order, hide: c.hide }, ts: fs.serverTimestamp() }, { mergeFields: ["tabs", "ts"] }); }
   };
   window.T16Acct = {
     user: () => { const u = fb && fb.A.currentUser; return u ? { email: u.email, name: u.displayName } : null; },

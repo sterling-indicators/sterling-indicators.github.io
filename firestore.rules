@@ -205,10 +205,15 @@ service cloud.firestore {
     match /watch/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['items', 'th', 'off', 'ts'])
+        && request.resource.data.keys().hasOnly(['items', 'th', 'off', 'tabs', 'ts'])
         && (!('items' in request.resource.data) || (request.resource.data.items is list && request.resource.data.items.size() <= 300))
         && (!('th' in request.resource.data) || (request.resource.data.th is map && request.resource.data.th.size() <= 60))
-        && (!('off' in request.resource.data) || (request.resource.data.off is list && request.resource.data.off.size() <= 30));
+        && (!('off' in request.resource.data) || (request.resource.data.off is list && request.resource.data.off.size() <= 30))
+        // 下のタブの並び順（order）と非表示にしたタブ（hide）
+        && (!('tabs' in request.resource.data) || (request.resource.data.tabs is map
+          && request.resource.data.tabs.keys().hasOnly(['order', 'hide'])
+          && request.resource.data.tabs.get('order', []) is list && request.resource.data.tabs.get('order', []).size() <= 10
+          && request.resource.data.tabs.get('hide', []) is list && request.resource.data.tabs.get('hide', []).size() <= 10));
     }
     // 通知の登録（端末の受け取り先・見る銘柄・条件）。本人だけが読み書きできる。送信は GitHub Actions がサービスアカウントで読む
     match /push/{uid} {
