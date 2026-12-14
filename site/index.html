@@ -2660,12 +2660,14 @@ document.addEventListener("click", async ev => {
     if (await saveItems(items)) { location.hash = ""; say(delMsg(it, key)); }
   }
 });
-const LP = { t: null, el: null, on: false, just: false };
+const LP = { t: null, el: null, on: false, just: false, hold: false };
 const keyOf = el => (el.getAttribute("href") || "").slice(2);
-function lpReset() { clearTimeout(LP.t); LP.el = null; LP.on = false; if (LP.raf) { cancelAnimationFrame(LP.raf); LP.raf = 0; } }
+function lpReset() { clearTimeout(LP.t); LP.el = null; LP.on = false; LP.hold = false; if (LP.raf) { cancelAnimationFrame(LP.raf); LP.raf = 0; } }
+function sortWarn() { say("注 : 並び替えは登録順のときのみできます。", true); const m = $("#msg"); if (m) m.scrollIntoView({ behavior: "smooth", block: "center" }); }
 function lpStart() {
   if (!LP.el) return;
-  if (S.sort !== "add") { say("注 : 並び替えは登録順のときのみできます。", true); lpReset(); const m = $("#msg"); if (m) m.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  // スコア順・業種別では並び替えはできないが、長押しのあと横にスワイプすれば削除できるように、ここでは指を離さない
+  if (S.sort !== "add") { LP.hold = true; return; }
   document.querySelectorAll(".sw.open").forEach(e => e.classList.remove("open")); S.openK = null;
   LP.cards = [...document.querySelectorAll(".rows .sw")];
   LP.from = LP.to = LP.cards.indexOf(LP.el);
@@ -2692,7 +2694,7 @@ document.addEventListener("pointermove", ev => {
       clearTimeout(LP.t); SW.on = true; S.dragging = true; SW.wrap = LP.el; SW.card = LP.el.querySelector(".card"); SW.del = LP.el.querySelector(".swdel");
       SW.base = SW.x = LP.el.classList.contains("open") ? -88 : 0; SW.card.style.transition = "none"; SW.del.style.transition = "none"; return;
     }
-    if (Math.hypot(dx, dy) > 8) lpReset(); return;
+    if (Math.hypot(dx, dy) > 8) { if (LP.hold) sortWarn(); lpReset(); } return;
   }
   ev.preventDefault();
   // 指を動かした方向に一覧もスクロールさせる（上へ動かすとほかの銘柄が下へ流れる）。少ない指の動きで遠くまで運べる
@@ -2743,7 +2745,10 @@ async function lpEnd() {
     if (S.pend) { S.pend = false; render(); }
     return;
   }
-  if (!LP.on) { lpReset(); return; }
+  if (!LP.on) {
+    if (LP.hold) { sortWarn(); LP.just = true; setTimeout(() => { LP.just = false; }, 400); }
+    lpReset(); return;
+  }
   const from = LP.from, to = LP.to;
   LP.cards.forEach(c => { c.style.transform = ""; c.classList.remove("drag"); });
   lpReset(); S.dragging = false; LP.just = true; setTimeout(() => { LP.just = false; }, 400);
