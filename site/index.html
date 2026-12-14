@@ -56,6 +56,10 @@ html[lang=en] .rt{margin-left:.35em}
 .fg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .fg div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .fg span{font-size:12px;color:var(--mut,#9aa0a6)}.fg b{font-size:17px;white-space:nowrap}
+.olk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0 4px}
+.olk h4{margin:0 0 8px}.olk dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 10px}
+.olk dt{font-size:12px;font-weight:800;color:var(--acc);white-space:nowrap;padding-top:2px}.olk dd{margin:0;font-size:14px;line-height:1.65}
+.olk .note{margin:10px 0 0;font-size:11.5px}.olk .note a{color:inherit}
 .ftw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
 .ft{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 .ft th,.ft td{padding:8px 8px;text-align:right;white-space:nowrap;border-top:1px solid var(--line)}
@@ -1790,12 +1794,30 @@ function fundTable(t, kind) {
   const rows = t.d.map((d, i) => `<tr><th>${fper(d)}${kind === "a" ? "期" : ""}</th><td>${oku(t.rev[i])}</td><td class="${t.oi[i] < 0 ? "neg" : ""}">${oku(t.oi[i])}</td><td class="${t.ni[i] < 0 ? "neg" : ""}">${oku(t.ni[i])}</td><td>${pct(t.oi[i], t.rev[i])}</td></tr>`).reverse().join("");
   return `<h4>${ttl}</h4><div class="ftw"><table class="ft"><thead><tr><th>決算期</th><th>売上高</th><th>営業利益</th><th>純利益</th><th>利益率</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
+S.outlook = {};
+async function loadOutlook(code) {
+  if (S.outlook[code] !== undefined) return; S.outlook[code] = "loading";
+  try { const r = await fetch(`outlook/${code}.json`); S.outlook[code] = r.ok ? await r.json() : null; } catch (e) { S.outlook[code] = null; }
+  if (S.outlook[code] && location.hash === "#s" + code) render();
+}
+// 会社の方針と見通し（有報・半期報告書の記載をAIが要約したもの）。データが無い銘柄では何も出さない
+function outlookHTML(code) {
+  if (!code || isUS(code)) return "";
+  const o = S.outlook[code];
+  if (o === undefined) { loadOutlook(code); return ""; }
+  if (!o || o === "loading" || !o.p) return "";
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const md = d => { const [y, m, dd] = (d || "").split("-"); return y ? `${y}/${+m}/${+dd}` : ""; };
+  const src = (o.src || []).map(x => `<a href="https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?${encodeURIComponent(x.id)},," target="_blank" rel="noopener">${esc(x.k)}（${md(x.t)}提出）</a>`).join("・");
+  return `<div class="olk"><h4>会社の方針と見通し</h4><dl><dt>方針</dt><dd>${esc(o.p)}</dd><dt>見通し</dt><dd>${esc(o.o)}</dd></dl>
+  <p class="note">出典：${src}（EDINET）。<span>会社の開示書類の記載をAIが要約したもので、誤りを含むことがあります。投資の助言ではありません。</span></p></div>`;
+}
 function fundHTML(code, price) {
   if (!code) return "";
   const f = S.fund[code];
   if (f === undefined) { loadFund(code); return `<h3>ファンダメンタル</h3><p class="note">読み込み中…</p>`; }
   if (f === "loading") return `<h3>ファンダメンタル</h3><p class="note">読み込み中…</p>`;
-  if (!f) return `<h3>ファンダメンタル</h3><p class="note">決算データはまだありません。</p>`;
+  if (!f) return `<h3>ファンダメンタル</h3>${outlookHTML(code)}<p class="note">決算データはまだありません。</p>`;
   FUS = isUS(code); const yen = v => FUS ? "$" + v.toLocaleString() : v.toLocaleString() + "円";
   const q = f.q || {}, a = f.a, L = k => a && a[k] ? a[k][a[k].length - 1] : null;
   const per = e => e == null ? "−" : e <= 0 ? "赤字" : (price / e).toFixed(1) + "倍";
@@ -1806,12 +1828,14 @@ function fundHTML(code, price) {
     ["EPS（実績）", q.eps != null ? yen(q.eps) : "−"], ["1株配当", dps != null ? yen(dps) : "−"],
     ["時価総額", cap ? (cap >= 1e12 ? (cap / 1e12).toFixed(2) + "兆円" : Math.round(cap / 1e8).toLocaleString() + "億円") : "−"]];
   return `<h3>ファンダメンタル</h3><div class="fg">${tiles.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>
-  ${fundTable(a, "a")}${fundTable(f.k, "k")}<p class="note">出典：Yahoo!ファイナンスの決算データ（毎週更新）。PER・PBR・配当利回りは現在値から計算しています。</p>`;
+  ${outlookHTML(code)}${fundTable(a, "a")}${fundTable(f.k, "k")}<p class="note">出典：Yahoo!ファイナンスの決算データ（毎週更新）。PER・PBR・配当利回りは現在値から計算しています。</p>`;
 }
 Object.assign(window.T16DYN = window.T16DYN || {}, { "ファンダメンタル": "Fundamentals", "業績（通期・億円）": "Annual results (¥100M)", "四半期（3か月ごと・億円）": "Quarterly results (¥100M)", "業績（通期・百万ドル）": "Annual results ($M)", "四半期（3か月ごと・百万ドル）": "Quarterly results ($M)",
   "決算期": "Period", "売上高": "Revenue", "営業利益": "Op. income", "純利益": "Net income", "利益率": "Op. margin", "PER（実績）": "P/E (actual)", "PER（予想）": "P/E (forecast)",
   "PBR": "P/B", "配当利回り": "Div. yield", "自己資本比率": "Equity ratio", "EPS（実績）": "EPS (actual)", "1株配当": "Dividend/share", "時価総額": "Market cap", "赤字": "Loss",
   "読み込み中…": "Loading…", "ニュース": "News", "開示書類": "Filings", "直近の開示書類はありません。": "No recent filings.", "出典：EDINET（金融庁）。大量保有報告書・臨時報告書・有価証券報告書など。毎日更新。": "Source: EDINET (FSA Japan). Large-holding, extraordinary and annual reports. Updated daily.", "株探": "Kabutan", "日経": "Nikkei", "みんかぶ": "Minkabu", "決算データはまだありません。": "No financial data yet.",
+  "会社の方針と見通し": "Company policy & outlook", "方針": "Policy", "見通し": "Outlook",
+  "会社の開示書類の記載をAIが要約したもので、誤りを含むことがあります。投資の助言ではありません。": "AI summary of the company's own filings (in Japanese). It may contain errors and is not investment advice.",
   "出典：Yahoo!ファイナンスの決算データ（毎週更新）。PER・PBR・配当利回りは現在値から計算しています。": "Source: Yahoo! Finance financial data (updated weekly). P/E, P/B and yield are computed from the current price." });
 
 S.news = {};
