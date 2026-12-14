@@ -484,20 +484,23 @@ body{background:transparent}
 /* 選択中のページのタブを非表示にしているときは、丸い背景を出さない */
 .tabbar.noti::before{opacity:0}
 /* 設定の「下のタブ」：上から順に左から並ぶ。矢印で並び替え、スイッチで表示・非表示 */
-.tbl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.tbr{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 6px 4px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);transition:opacity .2s}
-.tbr.off .tbi,.tbr.off b{opacity:.4}
-.tbr .tbi{display:flex;color:#c9ced8}.tbr .tbi svg{width:22px;height:22px}
-.tbr b{flex:1;min-width:0;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tbr b small{margin-left:6px;font-size:11px;font-weight:600;color:var(--mute)}
-.tbmv{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
-.tbmv:disabled{opacity:.3;cursor:default}
-.tbsw{flex:none;position:relative;width:52px;height:32px;margin-left:4px;cursor:pointer}
-.tbsw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
-.tbsw i{position:absolute;inset:0;border-radius:999px;background:#3a3d44;transition:background .2s;pointer-events:none}
-.tbsw i::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.4)}
-.tbsw input:checked+i{background:var(--acc)}.tbsw input:checked+i::after{transform:translateX(20px)}
-.tbsw input:disabled+i{opacity:.45}.tbsw input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
+.tbl{list-style:none;margin:8px -14px 0;padding:0;background:rgba(0,0,0,.22);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.tbr{position:relative;display:flex;align-items:center;min-height:60px;background:#1b1d22;-webkit-user-select:none;user-select:none}
+.tbr+.tbr::before{content:"";position:absolute;top:0;left:58px;right:14px;border-top:1px solid rgba(255,255,255,.1)}
+.tbr.tbdrag{z-index:2;background:#262931;box-shadow:0 8px 24px rgba(0,0,0,.55);border-radius:8px}.tbr.tbdrag::before,.tbr.tbdrag+.tbr::before{border-top-color:transparent}
+.tbck{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:60px;padding:0 0 0 16px;cursor:pointer;position:relative}
+.tbck input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.tbck i{flex:none;position:relative;width:28px;height:28px;border-radius:50%;background:#9a9a9a;transition:background .15s}
+.tbck input:checked+i{background:#7cc9c7}
+.tbck input:checked+i::after{content:"";position:absolute;left:8px;top:6px;width:7px;height:12px;border:solid #12161c;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.tbck input:disabled+i{opacity:.55}.tbck:has(input:disabled){cursor:default}
+.tbck input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
+.tbck b{flex:1;min-width:0;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbck b small{margin-left:8px;font-size:12px;font-weight:600;color:var(--mute)}
+.tbh{flex:none;width:60px;align-self:stretch;display:flex;align-items:center;justify-content:center;border:0;background:none;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.tbh i{display:block;width:26px;height:10px;border-top:2px solid #8a8d93;border-bottom:2px solid #8a8d93;position:relative}
+.tbh i::after{content:"";position:absolute;left:0;right:0;top:2px;border-top:2px solid #8a8d93}
+.tbr.tbdrag .tbh{cursor:grabbing}.tbh:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border-radius:12px}
 .tbreset{margin-top:10px;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
 /* タブを切り替えたときに横から滑り込ませる（スワイプ中は指について動く） */
 .slghost{position:fixed;inset:0;z-index:30;overflow:hidden;pointer-events:none}
@@ -1945,7 +1948,7 @@ const TH_UI = [
   [14, [["", "wrS", "以上で売り"], ["", "wrB", "以下で買い"]]],
   [17, [["", "volX", "倍以上で判定"]]],
   [-1, [["±", "ov", "以上で「優勢」"]]]];
-Object.assign(window.T16DYN = window.T16DYN || {}, { "以上で買い（−側で売り）": "or more: Buy (negative side: Sell)", "以上で売り": "or more: Sell", "すべて": "All", "指標が1つも選ばれていません。使う指標にチェックを入れてください。": "No indicators selected. Check the ones you want to use.", "倍以上で判定": "x or more: judge", "基準値・期間を初期値に戻す": "Reset thresholds and periods", "通知": "Notifications", "指標": "Indicators", "アカウント": "Account", "基準値・期間": "Thresholds & periods", "通知をオンにする": "Turn on notifications", "通知をオフにする": "Turn off notifications", "期間": "Periods", "水平線": "H-line", "トレンドライン": "Trendline", "1本消す": "Undo", "全部消す": "Clear", "線を引きたい価格をタップ": "Tap a price", "1点目をタップ": "Tap the 1st point", "2点目をタップ": "Tap the 2nd point", "短期": "Short", "中期": "Mid", "長期": "Long", "シグナル": "Signal", "日": "d", "判定に使う日数です（条件検索は初期値で計算）。": "Days used for judgments (the screener uses the defaults).", "以下で買い": "or less: Buy",
+Object.assign(window.T16DYN = window.T16DYN || {}, { "下のタブ": "Tab bar", "すべて表示": "All shown", "1個を非表示": "1 hidden", "2個を非表示": "2 hidden", "3個を非表示": "3 hidden", "4個を非表示": "4 hidden", "常に表示": "Always shown", "初期の並びに戻す": "Reset to default", "下のタブに表示するものを選びます。右の ≡ をつかんで上下に動かすと並び順を変えられます（上にあるほど左）。設定タブは常に表示されます。": "Choose which tabs to show. Drag ≡ up or down to reorder (higher = further left). The Settings tab is always shown.", "以上で買い（−側で売り）": "or more: Buy (negative side: Sell)", "以上で売り": "or more: Sell", "すべて": "All", "指標が1つも選ばれていません。使う指標にチェックを入れてください。": "No indicators selected. Check the ones you want to use.", "倍以上で判定": "x or more: judge", "基準値・期間を初期値に戻す": "Reset thresholds and periods", "通知": "Notifications", "指標": "Indicators", "アカウント": "Account", "基準値・期間": "Thresholds & periods", "通知をオンにする": "Turn on notifications", "通知をオフにする": "Turn off notifications", "期間": "Periods", "水平線": "H-line", "トレンドライン": "Trendline", "1本消す": "Undo", "全部消す": "Clear", "線を引きたい価格をタップ": "Tap a price", "1点目をタップ": "Tap the 1st point", "2点目をタップ": "Tap the 2nd point", "短期": "Short", "中期": "Mid", "長期": "Long", "シグナル": "Signal", "日": "d", "判定に使う日数です（条件検索は初期値で計算）。": "Days used for judgments (the screener uses the defaults).", "以下で買い": "or less: Buy",
   "以上で買い": "or more: Buy", "以下で売り": "or less: Sell", "%以上で売り": "% or more: Sell", "%以下で買い": "% or less: Buy", "%以上で買い": "% or more: Buy", "%以下で売り": "% or less: Sell",
   "以上で判定": "or more to judge", "一覧から削除": "Remove from list", "以上で「優勢」": "or more: Strong", "スコア": "Score", "総合": "Overall", "基準値": "Thresholds", "設定": "Settings", "変更あり": "Changed", "初期値": "Defaults", "未ログイン": "Signed out", "ログイン中": "Signed in", "オン": "On", "オフ": "Off",
   "初期値に戻す": "Reset to defaults", "（変更あり）": " (customized)", "数字を変えると、すべての銘柄の判定にすぐ反映されます（この端末に保存）。": "Changes apply to every stock right away (saved on this device)." });
@@ -2522,26 +2525,52 @@ window.T16SetTabs = c => setTabs(c, true);
 window.T16TabKey = tabKey;
 function tabSub() { const n = S.tabs.hide.length; return n ? `${n}個を非表示` : "すべて表示"; }
 function tabsBox() {
-  const { order, hide } = S.tabs, ic = t => { const s = document.querySelector(`#${t} svg`); return s ? s.outerHTML : ""; };
-  return `<p class="note">上にあるタブほど左に並びます。矢印で順番を、スイッチで表示・非表示を変えられます。設定タブは常に表示されます。</p>
-  <ol class="tbl">${order.map((t, i) => { const lock = t === TAB_LOCK, on = !hide.includes(t), nm = TAB_NAME[t];
-    return `<li class="tbr${on ? "" : " off"}" data-tbrow="${t}"><span class="tbi" aria-hidden="true">${ic(t)}</span><b>${nm}${lock ? "<small>常に表示</small>" : ""}</b>
-    <button type="button" class="tbmv" data-tbmv="-1" aria-label="${nm}を上へ"${i ? "" : " disabled"}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
-    <button type="button" class="tbmv" data-tbmv="1" aria-label="${nm}を下へ"${i < order.length - 1 ? "" : " disabled"}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-    <label class="tbsw"><input type="checkbox" data-tbshow role="switch" aria-label="${nm}を表示"${on ? " checked" : ""}${lock ? " disabled" : ""}><i></i></label></li>`; }).join("")}</ol>
+  const { order, hide } = S.tabs;
+  return `<p class="note">下のタブに表示するものを選びます。右の ≡ をつかんで上下に動かすと並び順を変えられます（上にあるほど左）。設定タブは常に表示されます。</p>
+  <ol class="tbl">${order.map(t => { const lock = t === TAB_LOCK, on = !hide.includes(t), nm = TAB_NAME[t];
+    return `<li class="tbr${on ? "" : " off"}" data-tbrow="${t}"><label class="tbck"><input type="checkbox" data-tbshow aria-label="${nm}を表示"${on ? " checked" : ""}${lock ? " disabled" : ""}><i aria-hidden="true"></i><b>${nm}${lock ? "<small>常に表示</small>" : ""}</b></label>
+    <button type="button" class="tbh" data-tbh aria-label="${nm}の並び順（上下の矢印キーでも動かせます）"><i aria-hidden="true"></i></button></li>`; }).join("")}</ol>
   ${tabKey(S.tabs) !== tabKey({}) ? `<button type="button" class="tbreset" data-tbreset>初期の並びに戻す</button>` : ""}`;
 }
-document.addEventListener("click", e => {
-  const mv = e.target.closest && e.target.closest("[data-tbmv]");
-  if (mv) {
-    const t = mv.closest("[data-tbrow]").dataset.tbrow, o = S.tabs.order.slice(), i = o.indexOf(t), j = i + +mv.dataset.tbmv;
-    if (i < 0 || j < 0 || j >= o.length) return;
-    o.splice(i, 1); o.splice(j, 0, t); setTabs({ order: o, hide: S.tabs.hide });
-    // 押したボタンにそのまま指を置いて続けて動かせるよう、動いた先の同じボタンを選んでおく
-    const nb = document.querySelector(`[data-tbrow="${t}"] [data-tbmv="${mv.dataset.tbmv}"]`);
-    (nb && !nb.disabled ? nb : document.querySelector(`[data-tbrow="${t}"] [data-tbmv="${-mv.dataset.tbmv}"]`))?.focus({ preventScroll: true });
-  } else if (e.target.closest && e.target.closest("[data-tbreset]")) setTabs({});
+const tbFocus = t => { const h = document.querySelector(`[data-tbrow="${t}"] [data-tbh]`); if (h) h.focus({ preventScroll: true }); };
+document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-tbreset]")) setTabs({}); });
+// ≡ にキーボードで触れているときは上下の矢印キーで1つずつ動かす
+document.addEventListener("keydown", e => {
+  const h = e.target.closest && e.target.closest("[data-tbh]"); if (!h || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
+  e.preventDefault();
+  const t = h.closest("[data-tbrow]").dataset.tbrow, o = S.tabs.order.slice(), i = o.indexOf(t), j = i + (e.key === "ArrowUp" ? -1 : 1);
+  if (j < 0 || j >= o.length) return;
+  o.splice(i, 1); o.splice(j, 0, t); setTabs({ order: o, hide: S.tabs.hide }); tbFocus(t);
 });
+// ≡ をつかんで上下にドラッグして並び替える。つかんだ行は指について動き、ほかの行はよけるように詰める
+{
+  let D = null;
+  const stop = () => { if (!D) return; for (const r of D.rows) { r.style.transform = ""; r.style.transition = ""; } D.row.classList.remove("tbdrag"); S.dragging = false; D = null; };
+  document.addEventListener("pointerdown", e => {
+    const h = e.target.closest && e.target.closest("[data-tbh]"); if (!h || D || (e.pointerType === "mouse" && e.button !== 0)) return;
+    e.preventDefault();
+    const row = h.closest("[data-tbrow]"), rows = [...row.parentElement.children], i = rows.indexOf(row), r = row.getBoundingClientRect();
+    const step = rows.length > 1 ? Math.abs(rows[1].getBoundingClientRect().top - rows[0].getBoundingClientRect().top) : r.height;
+    D = { id: e.pointerId, h, row, rows, i, j: i, y0: e.clientY, step };
+    try { h.setPointerCapture(e.pointerId); } catch (x) {}
+    row.classList.add("tbdrag"); S.dragging = true;
+    for (const x of rows) if (x !== row) x.style.transition = "transform .18s ease";
+  });
+  document.addEventListener("pointermove", e => {
+    if (!D || e.pointerId !== D.id) return;
+    e.preventDefault();
+    const n = D.rows.length, dy = Math.max(-D.i * D.step, Math.min((n - 1 - D.i) * D.step, e.clientY - D.y0));
+    D.row.style.transform = `translateY(${dy}px)`;
+    D.j = Math.max(0, Math.min(n - 1, D.i + Math.round(dy / D.step)));
+    D.rows.forEach((x, k) => { if (x === D.row) return; x.style.transform = k > D.i && k <= D.j ? `translateY(${-D.step}px)` : k < D.i && k >= D.j ? `translateY(${D.step}px)` : ""; });
+  }, { passive: false });
+  const end = e => {
+    if (!D || e.pointerId !== D.id) return;
+    const t = D.row.dataset.tbrow, i = D.i, j = D.j; stop();
+    if (i !== j) { const o = S.tabs.order.slice(); o.splice(o.indexOf(t), 1); o.splice(j, 0, t); setTabs({ order: o, hide: S.tabs.hide }); }
+  };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+}
 document.addEventListener("change", e => {
   const c = e.target.closest && e.target.closest("input[data-tbshow]"); if (!c) return;
   const t = c.closest("[data-tbrow]").dataset.tbrow, hide = S.tabs.hide.filter(x => x !== t);
