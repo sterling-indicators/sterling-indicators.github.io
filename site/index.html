@@ -1622,11 +1622,13 @@ const MENU_ITEMS = [
   ["rank", "ランキング", '<path d="M8 21V11M12 21V5M16 21v-7M4 21h16"/>'],
   ["track", "的中率", '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'],
   ["pf", "仮想売買", '<path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/>'],
-  ["info", "お知らせ", '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'],
 ];
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.5.11", d: "2026/12/15", t: [
+    "「お知らせ」をメニューから設定に移しました",
+  ] },
   { v: "1.5.10", d: "2026/12/15", t: [
     "フォロー一覧やメッセージで、プロフィールを読み込めなかった人まで「名無し」と出ていたのを直しました（少し待つと読み直します）",
   ] },
@@ -1724,7 +1726,7 @@ const NEWS = [
 const infoSeen = () => { try { return localStorage.getItem("t16info") === NEWS[0].v; } catch (e) { return true; } };
 function infoView() {
   try { localStorage.setItem("t16info", NEWS[0].v); } catch (e) {}
-  return `<a class="back" href="#menu">← メニューへ</a><h2 class="scr-h">お知らせ</h2><div class="info-l">${NEWS.map((n, i) => `<section class="info-c"><div class="info-h"><b>ver.${esc(n.v)}</b>${i === 0 ? `<span class="info-new">最新</span>` : ""}<span class="note">${esc(n.d)}</span></div><ul>${n.t.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>`).join("")}</div>`;
+  return `<a class="back" href="#set">← 設定へ</a><h2 class="scr-h">お知らせ</h2><div class="info-l">${NEWS.map((n, i) => `<section class="info-c"><div class="info-h"><b>ver.${esc(n.v)}</b>${i === 0 ? `<span class="info-new">最新</span>` : ""}<span class="note">${esc(n.d)}</span></div><ul>${n.t.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>`).join("")}</div>`;
 }
 function menuView() {
   return `<div class="menu-g">${MENU_ITEMS.map(([h, t, ic]) => `<button type="button" class="menu-i" data-go="#${h}"><span class="menu-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="menu-t"><b>${t}</b>${h === "info" && !infoSeen() ? `<em class="info-dot">ver.${esc(NEWS[0].v)}</em>` : ""}</span><i aria-hidden="true">›</i></button>`).join("")}</div>`;
@@ -2056,7 +2058,8 @@ function setView() {
   <div class="langr" data-notr><b>言語 / Language</b><span class="langs" role="group" aria-label="言語 / Language"><button type="button" data-setlang="ja" aria-pressed="${!en}">日本語</button><button type="button" data-setlang="en" aria-pressed="${en}">English</button></span></div>
   ${card("acct", "アカウント", u ? "ログイン中" : "未ログイン", '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>', acctBox())}
   ${card("push", "通知", pon ? "オン" : "オフ", '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>', pushBox())}
-  ${card("tabs", "タブ", tabSub(), '<rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7.5 17.5h.01M12 17.5h.01M16.5 17.5h.01M3 4h18M3 9h18"/>', tabsBox())}</div>`;
+  ${card("tabs", "タブ", tabSub(), '<rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7.5 17.5h.01M12 17.5h.01M16.5 17.5h.01M3 4h18M3 9h18"/>', tabsBox())}
+  <section class="setc"><button type="button" class="menu-i seti" data-go="#info">${ic('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>')}<span class="menu-t"><b>お知らせ</b><small>ver.${esc(NEWS[0].v)}${infoSeen() ? "" : ` <em class="info-dot">NEW</em>`}</small></span><i aria-hidden="true">›</i></button></section></div>`;
 }
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("[data-seti]"); if (!b) return;
@@ -2601,8 +2604,8 @@ document.addEventListener("change", e => {
   setTabs({ order: S.tabs.order, hide });
 });
 // メニューの中のページ（下のタブは「メニュー」を選択中にする）
-const MENU_H = ["#menu", "#screen", "#rank", "#track", "#pf", "#info"];
-const tabOf = h => h === "#free" ? "tabfree" : h === "#set" ? "tabset" : MENU_H.includes(h) ? "tabmenu" : "tabhome";
+const MENU_H = ["#menu", "#screen", "#rank", "#track", "#pf"];
+const tabOf = h => h === "#free" ? "tabfree" : h === "#set" || h === "#info" ? "tabset" : MENU_H.includes(h) ? "tabmenu" : "tabhome";
 window.T16TabOf = tabOf;
 // 下のタブとメニューの項目はリンクではなくボタン（長押しでプレビューが出ないように）。押したらそのページへ
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-go]"); if (!b) return; const h = b.dataset.go; if (location.hash !== h && !(h === "#" && !location.hash)) location.hash = h; else if (h === "#" || h === "#menu") scrollTo(0, 0); });
