@@ -1105,7 +1105,7 @@ document.addEventListener("click", e => {
   if (b) { S.qmkOpen = !S.qmkOpen; const p = $("#qmkp"); if (S.qmkOpen && !p) b.closest(".addw").insertAdjacentHTML("beforeend", qmkPanel()); else if (!S.qmkOpen && p) p.remove(); return; }
   if (S.qmkOpen && !e.target.closest("#qmkp")) { S.qmkOpen = false; const p = $("#qmkp"); if (p) p.remove(); }
 });
-function sugs(q) {
+function sugs(q, max = 8) {
   q = nz(q); if (!q || !S.list) return [];
   const qk = kn(q), kana = /^[ぁ-んー]+$/.test(qk);
   const a = [], b = [], c = [], d = [];
@@ -1120,7 +1120,7 @@ function sugs(q) {
     else if (subseq(q, n) || (kana && qk.length > 2 && kanaKeys(x).some(k => subseq(qk, k)))) d.push(x);
   }
   const bySize = arr => arr.map((x, i) => [x, sizeOf(x[0]), i]).sort((p, q) => q[1] - p[1] || p[2] - q[2]).map(v => v[0]);
-  return [...bySize([...a, ...b, ...c]), ...bySize(d)].slice(0, 8);
+  return [...bySize([...a, ...b, ...c]), ...bySize(d)].slice(0, max);
 }
 function sugHTML() {
   if (!S.sugOpen) return "";
@@ -1499,11 +1499,12 @@ function pfChart(pts, upto) {
     <div class="pf-ax"><span>${pts[0][0].replace(/-/g, "/")}</span><span>${pts[pts.length - 1][0].replace(/-/g, "/")}</span></div>
     <div class="lg"><span><b style="background:var(--acc)"></b>判定どおり</span><span><b style="background:var(--mute)"></b>ずっと持っていた場合</span></div></div>`;
 }
-// 銘柄を選ぶ欄の候補（対応している日本株だけ）
+// 銘柄を選ぶ欄の候補（対応している日本株だけ）。米国株などを外した後で6件になるよう、多めに探してから絞る
+const pfSugs = q => sugs(q, 200).filter(x => x[2] !== "U" && S.meta[x[0]]);
 function pfSugHTML() {
   if (!S.pfSugOpen) return "";
   const have = new Set(pfList().map(x => x.code));
-  return sugs(S.pfq || "").filter(x => x[2] !== "U" && S.meta[x[0]]).slice(0, 6).map(x => `<button type="button" class="sg" data-pfc="${esc(x[0])}">${esc(x[1])}<span>${have.has(x[0]) ? "選択済み・" : ""}${esc(x[0])} ${esc(mkLabel(x[2]))}</span></button>`).join("");
+  return pfSugs(S.pfq || "").slice(0, 6).map(x => `<button type="button" class="sg" data-pfc="${esc(x[0])}">${esc(x[1])}<span>${have.has(x[0]) ? "選択済み・" : ""}${esc(x[0])} ${esc(mkLabel(x[2]))}</span></button>`).join("");
 }
 function pfView() {
   const head = `<a class="back" href="#menu">← メニューへ</a><h2 class="scr-h">仮想売買</h2>`;
@@ -1587,7 +1588,7 @@ document.addEventListener("submit", e => {
   e.preventDefault();
   const q = (($("#pfq") || {}).value || "").normalize("NFKC").trim();
   if (!q) { say("銘柄名か証券コードを入れてください", true); return; }
-  const hit = (S.lmap && S.lmap.get(q.toUpperCase())) || sugs(q).filter(x => x[2] !== "U" && S.meta[x[0]])[0];
+  const hit = (S.lmap && S.lmap.get(q.toUpperCase())) || pfSugs(q)[0];
   if (!hit) { say("候補から選んでください", true); return; }
   pfAdd(hit[0]);
 });
@@ -1602,6 +1603,10 @@ const MENU_ITEMS = [
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.5.7", d: "2026/12/15", t: [
+    "銘柄を探すとき、漢字に変換する前のひらがな（「みつい」など）でも、三井物産のような漢字の社名が候補に出るようにしました。仮想売買の銘柄欄も同じです",
+    "仮想売買の銘柄欄で、米国株を除いたせいで候補が少なくなることがないようにしました",
+  ] },
   { v: "1.5.6", d: "2026/12/15", t: [
     "スコア順・業種別で並べているときも、銘柄を長押ししたまま横にスワイプすると削除できるようにしました",
     "朝、日本株の株価の更新が始まらないことがある不具合を直しました",
