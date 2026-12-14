@@ -507,7 +507,7 @@ body{background:transparent}
 /* 動いている途中のページで横幅が広がって、画面が縮んだり引っかかったりしないように */
 .wrap,.bpv.bch:not(.inroom){overflow-x:clip}
 /* 設定タブ */
-.setp{padding-top:16px}#boardslot[data-code="free"]{padding-top:8px}.setp .langr{margin-top:0}.setc{margin-top:10px}.setch{display:flex;align-items:center;gap:8px;padding:14px 14px 4px;font-size:15px}
+.setp{padding-top:16px}#boardslot[data-code="free"]{padding-top:8px}.setp .langr{margin-top:0}.setc{margin-top:10px;border-radius:14px}.setc.open{background:var(--card);border:1px solid var(--line)}.setc.open>.seti{border-color:transparent;background:none}.seti>i{transition:transform .15s}.setc.open>.seti>i{transform:rotate(90deg)}.setc>.secb{padding:0 14px 14px}
 /* 検索画面の 指標・基準値・期間 ボタン */
 .cfgr{display:flex;gap:6px;margin:-2px 2px 10px}.cfgr .scrb{gap:6px;cursor:pointer;font-family:inherit}.cfgr .scrb small{color:var(--mute);font-weight:600;font-size:12px}
 .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -1627,6 +1627,10 @@ const MENU_ITEMS = [
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.5.9", d: "2026/12/15", t: [
+    "設定のアカウント・通知・タブを、メニューと同じ一行の項目にまとめました。押すと中身が開きます",
+    "「下のタブ」の名前を「タブ」に変えました",
+  ] },
   { v: "1.5.8", d: "2026/12/15", t: [
     "英字の入った社名（ＪＸ金属など）を、小文字や「jxきんぞく」のような英字とひらがなの混ざった入力でも候補に出るようにしました",
   ] },
@@ -1958,7 +1962,7 @@ const TH_UI = [
   [14, [["", "wrS", "以上で売り"], ["", "wrB", "以下で買い"]]],
   [17, [["", "volX", "倍以上で判定"]]],
   [-1, [["±", "ov", "以上で「優勢」"]]]];
-Object.assign(window.T16DYN = window.T16DYN || {}, { "下のタブ": "Tab bar", "すべて表示": "All shown", "1個を非表示": "1 hidden", "2個を非表示": "2 hidden", "3個を非表示": "3 hidden", "4個を非表示": "4 hidden", "常に表示": "Always shown", "初期の並びに戻す": "Reset to default", "下のタブに表示するものを選びます。右の ≡ をつかんで上下に動かすと並び順を変えられます（上にあるほど左）。設定タブは常に表示されます。": "Choose which tabs to show. Drag ≡ up or down to reorder (higher = further left). The Settings tab is always shown.", "以上で買い（−側で売り）": "or more: Buy (negative side: Sell)", "以上で売り": "or more: Sell", "すべて": "All", "指標が1つも選ばれていません。使う指標にチェックを入れてください。": "No indicators selected. Check the ones you want to use.", "倍以上で判定": "x or more: judge", "基準値・期間を初期値に戻す": "Reset thresholds and periods", "通知": "Notifications", "指標": "Indicators", "アカウント": "Account", "基準値・期間": "Thresholds & periods", "通知をオンにする": "Turn on notifications", "通知をオフにする": "Turn off notifications", "期間": "Periods", "水平線": "H-line", "トレンドライン": "Trendline", "1本消す": "Undo", "全部消す": "Clear", "線を引きたい価格をタップ": "Tap a price", "1点目をタップ": "Tap the 1st point", "2点目をタップ": "Tap the 2nd point", "短期": "Short", "中期": "Mid", "長期": "Long", "シグナル": "Signal", "日": "d", "判定に使う日数です（条件検索は初期値で計算）。": "Days used for judgments (the screener uses the defaults).", "以下で買い": "or less: Buy",
+Object.assign(window.T16DYN = window.T16DYN || {}, { "タブ": "Tabs", "すべて表示": "All shown", "1個を非表示": "1 hidden", "2個を非表示": "2 hidden", "3個を非表示": "3 hidden", "4個を非表示": "4 hidden", "常に表示": "Always shown", "初期の並びに戻す": "Reset to default", "以上で買い（−側で売り）": "or more: Buy (negative side: Sell)", "以上で売り": "or more: Sell", "すべて": "All", "指標が1つも選ばれていません。使う指標にチェックを入れてください。": "No indicators selected. Check the ones you want to use.", "倍以上で判定": "x or more: judge", "基準値・期間を初期値に戻す": "Reset thresholds and periods", "通知": "Notifications", "指標": "Indicators", "アカウント": "Account", "基準値・期間": "Thresholds & periods", "通知をオンにする": "Turn on notifications", "通知をオフにする": "Turn off notifications", "期間": "Periods", "水平線": "H-line", "トレンドライン": "Trendline", "1本消す": "Undo", "全部消す": "Clear", "線を引きたい価格をタップ": "Tap a price", "1点目をタップ": "Tap the 1st point", "2点目をタップ": "Tap the 2nd point", "短期": "Short", "中期": "Mid", "長期": "Long", "シグナル": "Signal", "日": "d", "判定に使う日数です（条件検索は初期値で計算）。": "Days used for judgments (the screener uses the defaults).", "以下で買い": "or less: Buy",
   "以上で買い": "or more: Buy", "以下で売り": "or less: Sell", "%以上で売り": "% or more: Sell", "%以下で買い": "% or less: Buy", "%以上で買い": "% or more: Buy", "%以下で売り": "% or less: Sell",
   "以上で判定": "or more to judge", "一覧から削除": "Remove from list", "以上で「優勢」": "or more: Strong", "スコア": "Score", "総合": "Overall", "基準値": "Thresholds", "設定": "Settings", "変更あり": "Changed", "初期値": "Defaults", "未ログイン": "Signed out", "ログイン中": "Signed in", "オン": "On", "オフ": "Off",
   "初期値に戻す": "Reset to defaults", "（変更あり）": " (customized)", "数字を変えると、すべての銘柄の判定にすぐ反映されます（この端末に保存）。": "Changes apply to every stock right away (saved on this device)." });
@@ -2042,13 +2046,20 @@ function rulesBox() {
 // 下のタブの「設定」ページ：言語・アカウント・通知
 function setView() {
   const en = document.documentElement.lang === "en", A = window.T16Acct, u = A && A.user(), P = window.T16Push, pon = P && P.state().on;
-  const card = (t, sub, inner) => `<section class="sec setc"><div class="setch"><b>${t}</b><span class="secs">${sub}</span></div><div class="secb">${inner}</div></section>`;
+  // メニューと同じ一行の項目。押すとその下に中身を開く（もう一度押すと閉じる）
+  const ic = d => `<span class="menu-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></span>`;
+  const card = (id, t, sub, svg, inner) => { const o = S.setOpen === id; return `<section class="setc${o ? " open" : ""}"><button type="button" class="menu-i seti" data-seti="${id}" aria-expanded="${o}">${ic(svg)}<span class="menu-t"><b>${t}</b><small>${sub}</small></span><i aria-hidden="true">›</i></button>${o ? `<div class="secb">${inner}</div>` : ""}</section>`; };
   return `<div class="setp" id="setp">
   <div class="langr" data-notr><b>言語 / Language</b><span class="langs" role="group" aria-label="言語 / Language"><button type="button" data-setlang="ja" aria-pressed="${!en}">日本語</button><button type="button" data-setlang="en" aria-pressed="${en}">English</button></span></div>
-  ${card("アカウント", u ? "ログイン中" : "未ログイン", acctBox())}
-  ${card("通知", pon ? "オン" : "オフ", pushBox())}
-  ${card("下のタブ", tabSub(), tabsBox())}</div>`;
+  ${card("acct", "アカウント", u ? "ログイン中" : "未ログイン", '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>', acctBox())}
+  ${card("push", "通知", pon ? "オン" : "オフ", '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>', pushBox())}
+  ${card("tabs", "タブ", tabSub(), '<rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7.5 17.5h.01M12 17.5h.01M16.5 17.5h.01M3 4h18M3 9h18"/>', tabsBox())}</div>`;
 }
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-seti]"); if (!b) return;
+  S.setOpen = S.setOpen === b.dataset.seti ? null : b.dataset.seti;
+  const sp = document.getElementById("setp"); if (sp) { const t = document.createElement("div"); t.innerHTML = setView(); sp.replaceWith(t.querySelector("#setp")); }
+});
 function applyTH(o, use, remote) {
   T16.setTH(o); if (use) T16.setOff(use); S.bt = {};
   for (const c of Object.keys(S.res)) analyze(c);
@@ -2536,8 +2547,7 @@ window.T16TabKey = tabKey;
 function tabSub() { const n = S.tabs.hide.length; return n ? `${n}個を非表示` : "すべて表示"; }
 function tabsBox() {
   const { order, hide } = S.tabs;
-  return `<p class="note">下のタブに表示するものを選びます。右の ≡ をつかんで上下に動かすと並び順を変えられます（上にあるほど左）。設定タブは常に表示されます。</p>
-  <ol class="tbl">${order.map(t => { const lock = t === TAB_LOCK, on = !hide.includes(t), nm = TAB_NAME[t];
+  return `<ol class="tbl">${order.map(t => { const lock = t === TAB_LOCK, on = !hide.includes(t), nm = TAB_NAME[t];
     return `<li class="tbr${on ? "" : " off"}" data-tbrow="${t}"><label class="tbck"><input type="checkbox" data-tbshow aria-label="${nm}を表示"${on ? " checked" : ""}${lock ? " disabled" : ""}><i aria-hidden="true"></i><b>${nm}${lock ? "<small>常に表示</small>" : ""}</b></label>
     <button type="button" class="tbh" data-tbh aria-label="${nm}の並び順（上下の矢印キーでも動かせます）"><i aria-hidden="true"></i></button></li>`; }).join("")}</ol>
   ${tabKey(S.tabs) !== tabKey({}) ? `<button type="button" class="tbreset" data-tbreset>初期の並びに戻す</button>` : ""}`;
