@@ -1,0 +1,48 @@
+name: 会社の方針と見通し（有報のAI要約）を更新
+
+on:
+  schedule:
+    - cron: "0 11 * * *"   # 毎日 20:00 JST（新しく出た有報・半期報告書の会社だけ作り直す）
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "1回に要約する会社の数の上限"
+        type: string
+        default: "300"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: outlook
+  cancel-in-progress: false
+
+jobs:
+  outlook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q anthropic
+      - run: python3 scripts/outlook.py
+        timeout-minutes: 120
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OUTLOOK_MODEL: ${{ vars.OUTLOOK_MODEL }}
+          OUTLOOK_MAX: ${{ inputs.max || '300' }}
+      - name: 変更を保存して公開し直す
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p site/outlook
+          git add site/outlook
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "会社の方針と見通しを更新"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push && break; sleep 10; done
+          gh workflow run update.yml --ref main
