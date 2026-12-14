@@ -112,10 +112,10 @@ function makeName(i) {
   return [...n].slice(0, 20).join("");
 }
 const NAMES = []; { const seen = new Set(); for (let i = 0; NAMES.length < NB; i++) { let n = makeName(i); while (seen.has(n)) n = [...(n + (i % 10))].slice(-20).join(""); seen.add(n); NAMES.push(n); } }
-// アイコン：番号ごとにランダムな模様（ドット絵・顔・景色・水玉・しま模様）を 96px の JPEG にする。3割はアイコンなし（頭文字）
+// アイコン：番号ごとにランダムな模様（ドット絵・顔・景色・水玉・しま模様）を 96px の JPEG にする。全員に付ける
 let jpeg = null; try { jpeg = (await import("jpeg-js")).default; } catch (e) { console.log("jpeg-js がないのでアイコンなし"); }
 function makeIcon(i) {
-  const r = rng(i * 104729 + 3); if (!jpeg || r() < 0.3) return null;
+  const r = rng(i * 104729 + 3); r(); if (!jpeg) return null;  // 最初の1回は前の版の「3割はアイコンなし」の名残。模様を前と同じにするため読み捨てる
   const S = 96, px = Buffer.alloc(S * S * 4), hsl = (h, s2, l) => { const k = n => (n + h / 30) % 12, a = s2 * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)); return [f(0) * 255, f(8) * 255, f(4) * 255]; };
   const h0 = r() * 360, bg = hsl(h0, 0.3 + r() * 0.5, 0.75 + r() * 0.15), fg = hsl((h0 + 120 + r() * 120) % 360, 0.5 + r() * 0.4, 0.35 + r() * 0.25), ac = hsl(r() * 360, 0.7, 0.55);
   const set = (x, y, c) => { const o = (y * S + x) * 4; px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; px[o + 3] = 255; };
@@ -268,11 +268,23 @@ function sendDm(from, to, text, t) {
   return { id, last: text.slice(0, 60), lastTs: t, lastBy: from };
 }
 
+// 架空ユーザー全員のプロフィール（名前・自己紹介・アイコン）を書く
+async function putProfiles() {
+  for (let i = 0; i < NB; i++) { const bio = R(BIOS), icon = makeIcon(i); put("profiles/" + BOT(i), { name: NAMES[i], bio: (bio ? bio : "") + "（テスト用アカウント）", ...(icon ? { icon } : {}), ts: new Date() }); if (i % 100 === 99) await flush(); }
+  await flush(); console.log("プロフィール", NB, "人");
+}
+// 前の版で作ったプロフィールに、アイコンなしの人や消えた人がいたら全員分を書き直す（1回だけ。以後は見本の数人を読むだけ）
+async function fixProfiles() {
+  if (!jpeg) return;
+  const probe = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19].map(BOT), got = await Promise.all(probe.map(b => get("profiles/" + b)));
+  if (got.every(p => p && p.name && p.icon)) return;
+  console.log("名前かアイコンのない架空ユーザーがいるので、プロフィールを全員分書き直す"); await putProfiles();
+}
+
 async function seed() {
   const ME = await me(); console.log("自分:", ME.join(", ") || "（なし）");
   // プロフィール
-  for (let i = 0; i < NB; i++) { const bio = R(BIOS), icon = makeIcon(i); put("profiles/" + BOT(i), { name: NAMES[i], bio: (bio ? bio : "") + "（テスト用アカウント）", ...(icon ? { icon } : {}), ts: new Date() }); if (i % 100 === 99) await flush(); }
-  await flush(); console.log("プロフィール", NB, "人");
+  await putProfiles();
   // 架空ユーザーどうしのフォロー（1人あたり2〜10人。Firestoreの無料枠に収まるように控えめ）
   const now = Date.now(); let nf = 0;
   for (let i = 0; i < NB; i++) { const a = BOT(i), seen = new Set([i]); for (let k = RI(2, 10); k > 0; k--) { const j = RI(0, NB - 1); if (seen.has(j)) continue; seen.add(j); put(`follows/${a}_${BOT(j)}`, { from: a, to: BOT(j), ts: new Date(now - RI(1, 72) * 3600e3) }); nf++; } }
@@ -446,5 +458,5 @@ async function live() {
 if (MODE === "seed") await seed();
 else if (MODE === "clear") await clear();
 else if (!await get("profiles/" + BOT(0))) { console.log("架空ユーザーがまだいないので seed から"); await seed(); if (MODE === "live") await live(); }
-else if (MODE === "live") await live();
-else await more();
+else if (MODE === "live") { await fixProfiles(); await live(); }
+else { await fixProfiles(); await more(); }
