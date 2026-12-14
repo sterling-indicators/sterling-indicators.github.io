@@ -1627,6 +1627,9 @@ const MENU_ITEMS = [
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.5.10", d: "2026/12/15", t: [
+    "フォロー一覧やメッセージで、プロフィールを読み込めなかった人まで「名無し」と出ていたのを直しました（少し待つと読み直します）",
+  ] },
   { v: "1.5.9", d: "2026/12/15", t: [
     "設定のアカウント・通知・タブを、メニューと同じ一行の項目にまとめました。押すと中身が開きます",
     "「下のタブ」の名前を「タブ」に変えました",
@@ -3427,12 +3430,16 @@ function saveProfCache() {
     }
   }, 2000);
 }
+// 読み込みに失敗したとき（通信やFirestoreの上限）は「プロフィールなし（名無し）」と決めつけず、1分たったら読み直す
+const profErr = {};
 function getProf(uid) {
-  if (!uid || profC[uid] !== undefined || !fb || !user) return profC[uid];
+  if (!uid || profC[uid] !== undefined || !fb || !user || Date.now() - (profErr[uid] || 0) < 60e3) return profC[uid];
   profC[uid] = "loading";
-  fb.fs.getDoc(fb.fs.doc(fb.D, "profiles", uid)).then(d => { profC[uid] = d.exists() ? d.data() : null; profAt[uid] = Date.now(); saveProfCache(); paint(); if (pv && pv.uid === uid) pvPaint(); if (ch) chPaint(); }).catch(() => { profC[uid] = null; });
+  fb.fs.getDoc(fb.fs.doc(fb.D, "profiles", uid)).then(d => { profC[uid] = d.exists() ? d.data() : null; profAt[uid] = Date.now(); saveProfCache(); paint(); if (pv && pv.uid === uid) pvPaint(); if (ch) chPaint(); }).catch(() => { delete profC[uid]; profErr[uid] = Date.now(); });
   return "loading";
 }
+// 名前の表示。プロフィールが無いと分かった人だけ「名無し」、まだ読めていない人は「…」
+const profName = (uid, fallback) => { const p = getProf(uid); return (p && p.name) || fallback || (p === null ? "名無し" : "…"); };
 const okIcon = v => typeof v === "string" && /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
 function avatar(uid, name, cls) {
   const p = profC[uid];
@@ -3488,7 +3495,7 @@ function pvPaint() {
       <div class="brow"><button type="submit" class="bpvbtn">保存</button><button type="button" class="bsec bpvcan">やめる</button></div></form>`;
   } else {
     const n = v => v == null ? "…" : v.toLocaleString();
-    const rows = pv.list ? (pv.rows === null ? `<p class="note">読み込み中…</p>` : pv.rows.length ? pv.rows.map(u => { const q = profC[u]; return `<button type="button" class="bu" data-uid="${esc(u)}" data-name="${esc((q && q.name) || "")}">${avatar(u, (q && q.name) || "?")}<b>${esc((q && q.name) || "名無し")}</b>${tag(u)}</button>`; }).join("") : `<p class="note">まだいません。</p>`) : "";
+    const rows = pv.list ? (pv.rows === null ? `<p class="note">読み込み中…</p>` : pv.rows.length ? pv.rows.map(u => { const q = profC[u]; return `<button type="button" class="bu" data-uid="${esc(u)}" data-name="${esc((q && q.name) || "")}">${avatar(u, (q && q.name) || "?")}<b>${esc(profName(u))}</b>${tag(u)}</button>`; }).join("") : `<p class="note">まだいません。</p>`) : "";
     body = `<div class="bpvh">${big}<div>${admins.has(pv.uid) ? "" : `<div class="bpvn">${esc(nm)}</div>`}${tag(pv.uid)}</div></div>
       ${p && p.bio && p.bioEn ? `<div class="bpvbio bio-ja" data-notr>${esc(p.bio)}</div><div class="bpvbio bio-en" data-notr>${esc(p.bioEn)}</div>` : p && p.bio ? `<div class="bpvbio">${esc(p.bio)}</div>` : ""}
       <div class="bpvcnt"><button type="button" class="bpvfg"><b>${n(pv.fg)}</b>フォロー</button><button type="button" class="bpvfr"><b>${n(pv.fr)}</b>フォロワー</button></div>
@@ -3770,7 +3777,7 @@ function seen(uid) {
   if (!c || !unread(c)) return;
   fb.fs.updateDoc(fb.fs.doc(fb.D, "chats", c.id), { ["seen." + user.uid]: fb.fs.serverTimestamp() }).catch(x => console.warn("seen", x));
 }
-const nm = uid => { const p = profC[uid]; return admins.has(uid) && !(p && p.name) ? "運営" : (p && p.name) || "名無し"; };
+const nm = uid => { const p = profC[uid]; return admins.has(uid) && !(p && p.name) ? "運営" : profName(uid); };
 const hm = t => { const d = new Date(tsMs(t)), n = new Date(); const o = { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit" }; if (d.toDateString() !== n.toDateString()) Object.assign(o, { month: "numeric", day: "numeric" }); return d.toLocaleString("ja-JP", o); };
 // 「3分」「5時間」「6日」「2週間」のような経過時間
 const ago = t => { const s = Math.max(0, (Date.now() - tsMs(t)) / 1000); return s < 60 ? "今" : s < 3600 ? Math.floor(s / 60) + "分" : s < 86400 ? Math.floor(s / 3600) + "時間" : s < 604800 ? Math.floor(s / 86400) + "日" : Math.floor(s / 604800) + "週間"; };
