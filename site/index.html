@@ -1630,6 +1630,9 @@ const MENU_ITEMS = [
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.5.12", d: "2026/12/15", t: [
+    "同じものが二か所に出ていたところを整理しました（銘柄の掲示板のログアウトとプロフィールのボタン、タブ名と同じ見出し）",
+  ] },
   { v: "1.5.11", d: "2026/12/15", t: [
     "「お知らせ」をメニューから設定に移しました",
   ] },
@@ -1733,7 +1736,7 @@ function infoView() {
   return `<a class="back" href="#set">← 設定へ</a><h2 class="scr-h">お知らせ</h2><div class="info-l">${NEWS.map((n, i) => `<section class="info-c"><div class="info-h"><b>ver.${esc(n.v)}</b>${i === 0 ? `<span class="info-new">最新</span>` : ""}<span class="note">${esc(n.d)}</span></div><ul>${n.t.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>`).join("")}</div>`;
 }
 function menuView() {
-  return `<div class="menu-g">${MENU_ITEMS.map(([h, t, ic]) => `<button type="button" class="menu-i" data-go="#${h}"><span class="menu-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="menu-t"><b>${t}</b>${h === "info" && !infoSeen() ? `<em class="info-dot">ver.${esc(NEWS[0].v)}</em>` : ""}</span><i aria-hidden="true">›</i></button>`).join("")}</div>`;
+  return `<div class="menu-g">${MENU_ITEMS.map(([h, t, ic]) => `<button type="button" class="menu-i" data-go="#${h}"><span class="menu-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="menu-t"><b>${t}</b></span><i aria-hidden="true">›</i></button>`).join("")}</div>`;
 }
 const en = (j, e) => { (window.T16DYN = window.T16DYN || {})[j] = e; return j; };
 const scrPaint = () => { const v = document.getElementById("view"); if (location.hash === "#screen" && v) v.innerHTML = screenView(); };
@@ -1815,9 +1818,9 @@ function outlookHTML(code) {
 function fundHTML(code, price) {
   if (!code) return "";
   const f = S.fund[code];
-  if (f === undefined) { loadFund(code); return `<h3>ファンダメンタル</h3><p class="note">読み込み中…</p>`; }
-  if (f === "loading") return `<h3>ファンダメンタル</h3><p class="note">読み込み中…</p>`;
-  if (!f) return `<h3>ファンダメンタル</h3>${outlookHTML(code)}<p class="note">決算データはまだありません。</p>`;
+  if (f === undefined) { loadFund(code); return `<p class="note">読み込み中…</p>`; }
+  if (f === "loading") return `<p class="note">読み込み中…</p>`;
+  if (!f) return `${outlookHTML(code)}<p class="note">決算データはまだありません。</p>`;
   FUS = isUS(code); const yen = v => FUS ? "$" + v.toLocaleString() : v.toLocaleString() + "円";
   const q = f.q || {}, a = f.a, L = k => a && a[k] ? a[k][a[k].length - 1] : null;
   const per = e => e == null ? "−" : e <= 0 ? "赤字" : (price / e).toFixed(1) + "倍";
@@ -1827,7 +1830,7 @@ function fundHTML(code, price) {
     ["配当利回り", dps != null && price ? (dps / price * 100).toFixed(2) + "%" : "−"], ["ROE", pct(L("ni"), L("eq"))], ["自己資本比率", pct(L("eq"), L("ta"))],
     ["EPS（実績）", q.eps != null ? yen(q.eps) : "−"], ["1株配当", dps != null ? yen(dps) : "−"],
     ["時価総額", cap ? (cap >= 1e12 ? (cap / 1e12).toFixed(2) + "兆円" : Math.round(cap / 1e8).toLocaleString() + "億円") : "−"]];
-  return `<h3>ファンダメンタル</h3><div class="fg">${tiles.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>
+  return `<div class="fg">${tiles.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>
   ${outlookHTML(code)}${fundTable(a, "a")}${fundTable(f.k, "k")}<p class="note">出典：Yahoo!ファイナンスの決算データ（毎週更新）。PER・PBR・配当利回りは現在値から計算しています。</p>`;
 }
 Object.assign(window.T16DYN = window.T16DYN || {}, { "ファンダメンタル": "Fundamentals", "業績（通期・億円）": "Annual results (¥100M)", "四半期（3か月ごと・億円）": "Quarterly results (¥100M)", "業績（通期・百万ドル）": "Annual results ($M)", "四半期（3か月ごと・百万ドル）": "Quarterly results ($M)",
@@ -3299,7 +3302,7 @@ Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Goog
   "送れませんでした。お互いにフォローしているか確かめてください。": "Couldn't send. Check that you both follow each other.",
   "フォローされています。フォローし返すとメッセージを送れます。": "Follows you. Follow back to send messages.",
   "広場": "Plaza", "検索": "Search", "メニュー": "Menu", "株": "sh", "仮想売買する銘柄": "Stock to paper-trade", "株数": "Shares", "お知らせ": "News", "最新": "Latest", "みんな": "Everyone", "なんでも自由に書き込む（500文字まで）": "Write about anything (up to 500 characters)", "フォロー中の人の書き込みはまだありません。": "No posts from people you follow yet.", "銘柄に関係なく、なんでも自由に書き込めます。": "Post about anything, not tied to a stock.", "相手からもフォローされるとメッセージを送れます。": "You can message once they follow you back." });
-el.innerHTML = `<h3>掲示板</h3><div class="snt" id="sent" hidden></div><div class="bbar"></div><div class="bflt" hidden><button type="button" data-f="all"><span>最新</span></button><button type="button" data-f="fol"><span>フォロー中</span></button></div>
+el.innerHTML = `<div class="snt" id="sent" hidden></div><div class="bbar"></div><div class="bflt" hidden><button type="button" data-f="all"><span>最新</span></button><button type="button" data-f="fol"><span>フォロー中</span></button></div>
 <form class="bname" hidden><span class="note">ニックネームを決めてください（20文字まで）</span><div class="brow"><input maxlength="20" placeholder="ニックネーム"><button type="submit">保存</button></div></form>
 <form class="bform" hidden><div class="bqprev"></div><textarea maxlength="500" rows="3" placeholder="この銘柄について書き込む（500文字まで）"></textarea>
 <div class="bwarn" hidden><span class="note">書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。</span><button type="button" class="bwok">確認しました</button></div><div class="brow"><span></span><button type="submit">投稿</button></div></form>
@@ -3326,9 +3329,10 @@ function qbox(no, cls) {
 function paint() {
   const tb = document.querySelector("#tabmsg .chbadge"); if (tb) { const n = user ? unreadN() : 0; tb.hidden = !n; tb.textContent = n || ""; }
   const hasName = !!(prof && prof.name) || admin;
-  bar.innerHTML = user ? (admin ? `<span class="bme"><button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button></span>` : hasName ? `<span class="bme"><button type="button" class="bu" data-uid="${esc(user.uid)}" data-name="${esc(prof.name)}">${avatar(user.uid, prof.name)}<b>${esc(prof.name)}</b></button>${tag(user.uid)}<button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button></span>` : `<span></span>`) + `<button type="button" class="bout">ログアウト</button>`
+  // ログアウトは設定の「アカウント」、自分のプロフィールは名前（運営は「プロフィール」）から開く。同じボタンを二つ並べない
+  bar.innerHTML = user ? (admin ? `<span class="bme"><button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button></span>` : hasName ? `<span class="bme"><button type="button" class="bu" data-uid="${esc(user.uid)}" data-name="${esc(prof.name)}">${avatar(user.uid, prof.name)}<b>${esc(prof.name)}</b></button>${tag(user.uid)}</span>` : "")
     : `<span class="note">掲示板を見る・書き込むには、Googleでログインしてください。</span><button type="button" class="bin">Googleでログイン</button>`;
-  bar.hidden = !!user && cur === FREE;  // 広場ではログアウト・プロフィールのボタンを出さない（左上のアイコンから見られる）
+  bar.hidden = !!user && (cur === FREE || !hasName);  // 広場では出さない（左上のアイコンから見られる）
   if (window.T16HdrMe) window.T16HdrMe();
   nform.hidden = !user || admin || prof === null || (hasName && !editName);
   form.hidden = !user || !hasName || editName;
@@ -3338,7 +3342,6 @@ function paint() {
     + (quote ? `<div class="bqw">${qbox(quote)}<button type="button" class="bqx" aria-label="引用をやめる">×</button></div>` : "");
   ta.placeholder = reply ? "返信を書く（500文字まで）" : cur === FREE ? "なんでも自由に書き込む（500文字まで）" : "この銘柄について書き込む（500文字まで）";
   const isFree = cur === FREE;
-  el.querySelector("h3").hidden = isFree;
   const se = el.querySelector("#sent"); if (se && isFree) se.hidden = true;
   const fe = el.querySelector(".bflt"); fe.hidden = !isFree || !user;
   for (const b of fe.querySelectorAll("button")) { const on = b.dataset.f === flt; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }
