@@ -578,6 +578,20 @@ html,body,button,a,input,label,select{touch-action:manipulation}
 .pf-now{margin:0 0 6px}.pf-now b{font-family:var(--num);color:var(--ink)}
 .pf-go{display:block;width:100%;min-height:50px;margin:12px 0 0;border:0;border-radius:14px;background:var(--acc);color:#0a0c0f;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.pf-go:disabled{opacity:.4;cursor:default}
 .pf-stale{color:#f5c451}
+/* 保有株・自分で決める通知・決算カレンダー・売買ルール */
+.x-row2{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0 8px}.x-row2 .pf-qty input{width:6.4em;min-height:44px}.x-row2 .x-cost input{width:8.4em}
+.x-warn{margin:10px 0;padding:10px 12px;border:1px solid rgba(245,196,81,.55);border-radius:12px;background:rgba(245,196,81,.08);font-size:13px;line-height:1.7}.x-warn b{color:#f5c451}.x-warn a{color:var(--ink)}.x-warn div+div{margin-top:4px}
+.x-ok{margin:8px 0;color:var(--acc)}
+.x-alloc{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--card);border:1px solid var(--line)}.x-alloc i{display:block;height:100%}
+.x-lg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0 4px;font-size:12px;color:var(--mute)}.x-lg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.x-hr .scr-n small{white-space:normal}.x-hr .sig{margin:0 2px;padding:0 6px;width:auto;font-style:normal}
+.x-al{align-items:center;cursor:default}.x-al .scr-n{border:0;background:none;color:inherit;text-align:left;padding:0;font:inherit;cursor:pointer}.x-al.hit{background:rgba(63,208,201,.08)}.x-hit{color:var(--acc)!important;font-weight:700}
+.x-alf{grid-template-columns:minmax(0,1fr) auto;align-items:end;margin:8px 0}.x-alf select{width:100%}.x-alf .pf-qty{flex-direction:row}
+.x-day{display:flex;align-items:baseline;gap:8px;margin:16px 0 6px;font-size:15px}.x-day .note{font-weight:400}.x-day.now{color:var(--acc)}
+.scr-chips select{min-height:34px;border:1px dashed var(--line);border-radius:999px;background:var(--card);color:var(--mute);font-size:13px;padding:0 10px;max-width:100%}
+.x-desc{margin:4px 0 10px;padding:8px 12px;border-left:3px solid var(--acc);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink)}
+.x-share{display:flex;align-items:center;gap:10px;margin:12px 0}.x-share .pf-go{margin:0;flex:1}
+.brule{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:999px;background:var(--acc);color:#0a0c0f!important;font-weight:700;text-decoration:none;font-size:13px}
 .menu-ic{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(62,207,178,.12);color:var(--acc)}
 .menu-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}.menu-t b{font-size:16px}.menu-t small{color:var(--mute);font-size:12px}
 .menu-i>i{font-style:normal;color:var(--mute);font-size:22px}
@@ -1655,10 +1669,20 @@ const MENU_ITEMS = [
   ["rank", "ランキング", '<path d="M8 21V11M12 21V5M16 21v-7M4 21h16"/>'],
   ["track", "的中率", '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'],
   ["pf", "仮想売買", '<path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/>'],
+  ["hold", "保有株", '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>'],
+  ["alert", "自分で決める通知", '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'],
+  ["earn", "決算カレンダー", '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h2M14 14h2M8 17h2"/>'],
+  ["rule", "売買ルール", '<path d="M4 19h16M4 15l4-4 3 3 5-6 4 4"/><circle cx="8" cy="11" r="1.3" fill="currentColor"/><circle cx="16" cy="8" r="1.3" fill="currentColor"/>'],
 ];
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.6.0", d: "2026/12/18", t: [
+    "メニューに「保有株」を追加しました。株数と取得単価を入れると、評価額・含み損益・今日の損益・予想配当・構成比と、判定が売りに傾いた保有株をまとめて表示します（保有株はこの端末だけに保存）",
+    "メニューに「自分で決める通知」を追加しました。「3,000円以上になったら」「RSIが30以下になったら」などの条件を銘柄ごとに作れて、平日の引け後に通知します",
+    "メニューに「決算カレンダー」を追加しました。登録銘柄と保有株の決算発表日を近い順に表示します。通知の条件に「決算発表の前日」も選べます",
+    "メニューに「売買ルール」を追加しました。指標を組み合わせた自分のルールを過去約2年で検証し、広場で公開できます。公開されたルールは「このルールを試す」から誰でも試せます",
+  ] },
   { v: "1.5.13", d: "2026/12/16", t: [
     "仮想売買の銘柄欄を、検索ページと同じ形（入力欄・×・追加ボタン、その下に同じ候補8件）にしました。株数は上の行で入れます",
   ] },
@@ -2045,7 +2069,7 @@ function jumpTo(code) {
 }
 
 /* ===== 通知の設定 ===== */
-const PUSH_CONDS = [["ov", "総合判定が買い／売り優勢に変わった"], ["step", "総合判定が少しでも変わった（やや買い→中立なども）"], ["combo", "組み合わせシグナルが点灯"], ["h52", "52週高値・安値を更新"], ["vol", "出来高急増"]];
+const PUSH_CONDS = [["ov", "総合判定が買い／売り優勢に変わった"], ["step", "総合判定が少しでも変わった（やや買い→中立なども）"], ["combo", "組み合わせシグナルが点灯"], ["h52", "52週高値・安値を更新"], ["vol", "出来高急増"], ["earn", "決算発表の前日"]];
 S.pushMsg = "";
 function pushBox() {
   const P = window.T16Push, st = P ? P.state() : { on: false, conds: PUSH_CONDS.map(c => c[0]) };
@@ -2053,7 +2077,7 @@ function pushBox() {
   let body;
   if (ios && !standalone) body = `<p class="note">iPhoneで通知を受け取るには、まずこのページをホーム画面に追加してください（共有ボタン →「ホーム画面に追加」）。追加したアイコンから開くと、ここで通知をオンにできます。</p>`;
   else if (!("serviceWorker" in navigator) || !("PushManager" in window)) body = `<p class="note">このブラウザは通知に対応していません。</p>`;
-  else body = `<p class="note">登録している銘柄で、平日の引け後（16時半ごろ）に次のことが起きたら通知します。</p>
+  else body = `<p class="note">登録している銘柄と保有株で、平日の引け後（16時半ごろ）に次のことが起きたら通知します。銘柄ごとに自分で決めた条件は、メニューの<a href="#alert">自分で決める通知</a>で作れます。</p>
     ${PUSH_CONDS.map(([k, l]) => `<label class="pc"><input type="checkbox" data-pc="${k}"${st.conds.includes(k) ? " checked" : ""}>${l}</label>`).join("")}
     <button type="button" id="pushbtn" class="pushbtn${st.on ? " on" : ""}">${st.on ? "通知をオフにする" : "通知をオンにする"}</button>${S.pushMsg ? `<p class="note pmsg">${esc(S.pushMsg)}</p>` : ""}`;
   return body;
@@ -2063,7 +2087,7 @@ document.addEventListener("click", async e => {
   const P = window.T16Push; if (!P) return;
   const conds = [...document.querySelectorAll("input[data-pc]")].filter(c => c.checked).map(c => c.dataset.pc);
   S.pushMsg = "設定中…"; drawRules();
-  try { S.pushMsg = P.state().on ? (await P.disable(), "通知をオフにしました") : (await P.enable(conds, S.items.map(i => i.code).filter(Boolean)), "通知をオンにしました。平日の引け後に届きます。"); }
+  try { S.pushMsg = P.state().on ? (await P.disable(), "通知をオフにしました") : (await P.enable(conds, pushCodes(), alStr(alGet())), "通知をオンにしました。平日の引け後に届きます。"); }
   catch (x) { S.pushMsg = x.message || String(x); }
   drawRules();
 });
@@ -2522,7 +2546,7 @@ function render() {
   const ups = Object.values(S.meta).filter(Boolean).map(m => m.updated).filter(Boolean).sort();
   $("#upd").textContent = ups.length ? "最終更新 " + new Date(S.seenAt || ups[ups.length - 1]).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Tokyo" }) : (S.loaded ? "" : "読み込み中…");
   const focusQ = document.activeElement && document.activeElement.id === "q", qv = $("#q") ? $("#q").value : "";
-  const pfF = document.activeElement && ["pfq", "pfn"].includes(document.activeElement.id) ? [document.activeElement.id, document.activeElement.selectionStart] : null;  // 株価の更新で描き直しても、仮想売買の入力欄からフォーカスが外れないように
+  const pfF = document.activeElement && (["pfq", "pfn", "hdn", "hdp", "alv"].includes(document.activeElement.id) || /^xq-/.test(document.activeElement.id)) ? [document.activeElement.id, document.activeElement.selectionStart] : null;  // 株価の更新で描き直しても、仮想売買の入力欄からフォーカスが外れないように
   const bd = $("#board");
   if (bd && bd.contains(document.activeElement) && v.contains(bd) && S.lastH === h) { paintLed(); return; }
   if (bd && v.contains(bd)) v.after(bd);
@@ -2543,6 +2567,7 @@ function render() {
   else if (h === "rank") { v.innerHTML = wide ? `<div class="narrow scrw">${rankView()}</div>` : rankView(); }
   else if (h === "track") { v.innerHTML = wide ? `<div class="narrow scrw">${trackView()}</div>` : trackView(); }
   else if (h === "screen") { v.innerHTML = wide ? `<div class="narrow scrw">${screenView()}</div>` : screenView(); }
+  else if (xHas(h)) { const xv = xView(h); v.innerHTML = wide ? `<div class="narrow scrw">${xv}</div>` : xv; }
   else if (h.startsWith("s") && h.length > 1) {
     if (S.paneCode !== h) { S.pane = 0; S.paneCode = h; }
     const key = h.slice(1);
@@ -2663,8 +2688,8 @@ document.addEventListener("change", e => {
   setTabs({ order: S.tabs.order, hide });
 });
 // メニューの中のページ（下のタブは「メニュー」を選択中にする）
-const MENU_H = ["#menu", "#screen", "#rank", "#track", "#pf"];
-const tabOf = h => h === "#free" ? "tabfree" : h === "#set" || h === "#info" ? "tabset" : MENU_H.includes(h) ? "tabmenu" : "tabhome";
+const MENU_H = ["#menu", "#screen", "#rank", "#track", "#pf", "#hold", "#alert", "#earn", "#rule"];
+const tabOf = h => h.startsWith("#rule=") ? "tabmenu" : h === "#free" ? "tabfree" : h === "#set" || h === "#info" ? "tabset" : MENU_H.includes(h) ? "tabmenu" : "tabhome";
 window.T16TabOf = tabOf;
 // 下のタブとメニューの項目はリンクではなくボタン（長押しでプレビューが出ないように）。押したらそのページへ
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-go]"); if (!b) return; const h = b.dataset.go; if (location.hash !== h && !(h === "#" && !location.hash)) location.hash = h; else if (h === "#" || h === "#menu") scrollTo(0, 0); });
@@ -2772,7 +2797,7 @@ function paintLed() {
 async function saveItems(items) {
   try { localStorage.setItem("t16watch", JSON.stringify(items)); } catch (e) {}
   S.items = items; for (const i of items) if (i.code) watchCode(i.code); render();
-  if (window.T16Push) window.T16Push.sync(items.map(i => i.code).filter(Boolean)).catch(() => {});
+  if (window.T16Push) window.T16Push.sync(pushCodes()).catch(() => {});
   if (window.T16Cloud) window.T16Cloud.save(items).catch(x => console.warn("cloud save", x));
   return true;
 }
@@ -2815,7 +2840,7 @@ window.T16GetItems = () => { if (S.loaded || S.items.length) return S.items; try
 window.T16SetItems = items => {
   try { localStorage.setItem("t16watch", JSON.stringify(items)); } catch (e) {}
   S.items = items; for (const i of items) if (i.code && S.meta[i.code]) watchCode(i.code); render();
-  if (window.T16Push) window.T16Push.sync(items.map(i => i.code).filter(Boolean)).catch(() => {});
+  if (window.T16Push) window.T16Push.sync(pushCodes()).catch(() => {});
 };
 
 document.addEventListener("submit", async ev => {
@@ -3022,6 +3047,411 @@ function applyIndex(ix) {
     applyIndex(ix); pollLive();
   } catch (e) { S.loaded = true; render(); say("データを読み込めませんでした。通信状況を確認してください", true); }
 })();
+/* ===== 保有株・自分で決める通知・決算カレンダー・売買ルール（メニューから開く4つのページ） ===== */
+function lsGet(k, d) { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+const XPAGES = ["hold", "alert", "earn", "rule"];
+function xHas(h) { return /^(hold|alert|earn|rule)(=|$)/.test(h); }  // render から早い時点で呼ばれても動くよう、定数を使わない
+function xView(h) { const k = h.split("=")[0]; return k === "hold" ? holdView() : k === "alert" ? alertView() : k === "earn" ? earnView() : ruleView(h); }
+// 描き直しても、入力中の欄から指が離れないようにする
+function xRepaint() {
+  const a = document.activeElement, id = a && a.id, pos = a && a.selectionStart;
+  const y = scrollY; render(); scrollTo(0, y);
+  if (id) { const el = document.getElementById(id); if (el && el !== document.activeElement) { el.focus({ preventScroll: true }); try { if (pos != null) el.setSelectionRange(pos, pos); } catch (e) {} } }
+}
+const xHash = () => location.hash.replace(/^#/, "").split("=")[0];
+const jstToday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const wdJ = iso => "日月火水木金土"[new Date(iso + "T00:00:00Z").getUTCDay()];
+const yenX = v => `${v > 0 ? "+" : v < 0 ? "−" : "±"}${Math.abs(Math.round(v)).toLocaleString()}円`;
+const pctX = (v, d = 1) => `${v > 0 ? "+" : v < 0 ? "−" : "±"}${Math.abs(v).toFixed(d)}%`;
+const clX = v => v > 0 ? "up" : v < 0 ? "dn" : "";
+// 銘柄のデータ（日足と判定）と、配当のための財務データを読み込む。読み終わると描き直される
+function xEnsure(code, fund) {
+  if (S.cd[code] === undefined) loadCD(code);
+  if (fund && S.fund[code] === undefined) loadFund(code).then(() => { if (XPAGES.includes(xHash())) xRepaint(); });
+}
+function xNow(code) {
+  const r = S.res[code], b = r && r.bars; if (!b || b.length < 2) return null;
+  const px = b[b.length - 1].c, pv = b[b.length - 2].c, x = r.x;
+  return { px, pv, chg: pv > 0 ? (px / pv - 1) * 100 : 0, ov: r.ov, rsi: x && x.rsi ? x.rsi[x.T] : NaN };
+}
+// 通知する銘柄：登録銘柄と保有株の両方
+function pushCodes() { return [...new Set([...S.items.map(i => i.code).filter(Boolean), ...hdGet().map(x => x.code)])]; }
+function pushResync() { if (window.T16Push) window.T16Push.sync(pushCodes()).catch(() => {}); }
+
+/* --- 銘柄を選ぶ欄（検索ページ・仮想売買と同じ形と候補） --- */
+S.xq = {}; S.xqOpen = null;
+const xSugs = q => sugs(q, 200).filter(x => x[2] !== "U" && S.meta[x[0]]);
+const XHAVE = { hd: () => new Set(hdGet().map(x => x.code)), al: () => new Set(), rl: () => new Set(rlCodes()) };
+function xSugHTML(id) {
+  if (S.xqOpen !== id) return "";
+  return sgRows(xSugs(S.xq[id] || "").slice(0, 8), XHAVE[id](), "xpc", id === "rl" ? "対象" : "保有中").replace(/data-xpc=/g, `data-xpi="${id}" data-xpc=`);
+}
+function xPick(id, label, btn) {
+  const q = S.xq[id] || "";
+  return `<div class="addw pf-add x-add" data-xp="${id}"><form class="add" data-xpf="${id}"><span class="qw"><input id="xq-${id}" data-xq="${id}" placeholder="銘柄名・コード" aria-label="${esc(label)}" autocomplete="off" enterkeyhint="done" value="${esc(q)}"><button type="button" class="qx" data-xqx="${id}" aria-label="入力を消す"${q ? "" : " hidden"}>×</button></span><button>${btn}</button></form><div class="sug" id="xsug-${id}">${xSugHTML(id)}</div></div>`;
+}
+const XPICK = { hd: c => hdAdd(c), al: c => alAdd(c), rl: c => rlAddCode(c) };
+function xPicked(id, code) {
+  const x = S.lmap && S.lmap.get(code);
+  if (!x || !S.meta[code]) { say(`「${(x && x[1]) || code}」はまだ対応していない銘柄です`, true); return; }
+  if (x[2] === "U") { say("日本株だけ選べます", true); return; }
+  XPICK[id](code);
+}
+document.addEventListener("input", e => {
+  const id = e.target.dataset && e.target.dataset.xq; if (!id) return;
+  S.xq[id] = e.target.value; S.xqOpen = id;
+  const el = document.getElementById("xsug-" + id); if (el) el.innerHTML = xSugHTML(id);
+  const x = document.querySelector(`[data-xqx="${id}"]`); if (x) x.hidden = !S.xq[id];
+});
+document.addEventListener("focusin", e => {
+  const id = e.target.dataset && e.target.dataset.xq; if (!id) return;
+  const top = e.target.getBoundingClientRect().top + scrollY - 12;
+  if (Math.abs(scrollY - top) > 4) setTimeout(() => scrollTo({ top, behavior: calm() ? "auto" : "smooth" }), 60);
+  if (S.xq[id]) { S.xqOpen = id; const el = document.getElementById("xsug-" + id); if (el) el.innerHTML = xSugHTML(id); }
+});
+document.addEventListener("click", e => {
+  const t = e.target.closest ? e.target : null; if (!t) return;
+  const s = t.closest("[data-xpc]");
+  if (s) { const id = s.dataset.xpi; S.xq[id] = ""; S.xqOpen = null; xPicked(id, s.dataset.xpc); return; }
+  const qx = t.closest("[data-xqx]");
+  if (qx) { const id = qx.dataset.xqx, q = document.getElementById("xq-" + id); S.xq[id] = ""; S.xqOpen = null; if (q) { q.value = ""; q.focus(); } const el = document.getElementById("xsug-" + id); if (el) el.innerHTML = ""; qx.hidden = true; return; }
+  if (S.xqOpen && !t.closest(".x-add")) { const el = document.getElementById("xsug-" + S.xqOpen); S.xqOpen = null; if (el) el.innerHTML = ""; }
+});
+document.addEventListener("submit", e => {
+  const id = e.target.dataset && e.target.dataset.xpf; if (!id) return;
+  e.preventDefault();
+  const q = (S.xq[id] || "").normalize("NFKC").trim();
+  if (!q) { say("銘柄名か証券コードを入れてください", true); return; }
+  const hit = (S.lmap && S.lmap.get(q.toUpperCase())) || xSugs(q)[0];
+  if (!hit) { say("候補から選んでください", true); return; }
+  S.xq[id] = ""; S.xqOpen = null; xPicked(id, hit[0]);
+});
+
+/* ===== 保有株：買値と株数を入れると、損益・配当・判定の悪化がひと目でわかる（この端末の中だけに保存） ===== */
+function hdGet() { const a = lsGet("t16hold", []); return Array.isArray(a) ? a.filter(x => x && x.code && x.qty > 0) : []; }
+function hdSave(a) { lsSet("t16hold", a); pushResync(); }
+function hdAdd(code) {
+  const qty = Math.floor(+(S.hdn || 100)), cost = +(S.hdp || 0);
+  if (!(qty > 0)) { say("株数を1以上で入れてください", true); return; }
+  const n = xNow(code), c = cost > 0 ? cost : n ? n.px : 0;
+  const a = hdGet().filter(x => x.code !== code); a.push({ code, qty, cost: c }); hdSave(a);
+  S.hdp = ""; xEnsure(code, true); xRepaint();
+  say(`${pfName(code)}(${code})を${qty.toLocaleString()}株${c ? `・取得単価${fp(c)}円` : ""}で追加しました`);
+}
+const HD_COL = ["#3fd0c9", "#f5c451", "#ff6b9a", "#7fb0ff", "#b58cff", "#ff9f43", "#9a9fa6"];
+function holdView() {
+  const head = `<a class="back" href="#menu">← メニューへ</a><h2 class="scr-h">保有株</h2>`;
+  if (!S.loaded) return head + `<p class="note">読み込み中…</p>`;
+  const a = hdGet(); a.forEach(x => xEnsure(x.code, true)); earnLoad();
+  const form = `<div class="x-row2"><label class="pf-qty"><span>株数</span><input id="hdn" data-hdin="hdn" type="number" inputmode="numeric" min="1" step="1" value="${esc(S.hdn || 100)}"><span>株</span></label><label class="pf-qty x-cost"><span>取得単価</span><input id="hdp" data-hdin="hdp" type="number" inputmode="decimal" min="0" step="any" placeholder="今の株価" value="${esc(S.hdp || "")}"><span>円</span></label></div>` + xPick("hd", "保有している銘柄", "追加");
+  const lead = `<p class="note scr-lead">${en("持っている株の株数と取得単価を入れると、今の評価額・損益・予想配当と、16指標の判定をまとめて表示します。保有株はこの端末の中だけに保存し、サーバーには送りません。", "Enter the shares and average cost of stocks you own to see their value, gain or loss, expected dividends and the 16-indicator signal together. Holdings stay on this device and are never sent to a server.")}</p>`;
+  if (!a.length) return head + lead + form + `<p class="note">${en("上の欄で株数と取得単価を入れ、銘柄を選んで「追加」を押してください。", "Enter shares and cost above, then choose a stock and tap Add.")}</p>`;
+  const rows = a.map(x => {
+    const n = xNow(x.code), f = S.fund[x.code], q = f && f.q, dps = q ? (q.dpsf != null ? q.dpsf : q.dps) : null;
+    return { ...x, n, val: n ? n.px * x.qty : 0, base: x.cost * x.qty, pl: n ? (n.px - x.cost) * x.qty : 0, day: n ? (n.px - n.pv) * x.qty : 0, div: dps ? dps * x.qty : 0, e: earnOf(x.code) };
+  });
+  const ok = rows.filter(r => r.n), wait = rows.length - ok.length;
+  const sum = k => ok.reduce((s, r) => s + r[k], 0), val = sum("val"), base = sum("base"), pl = sum("pl"), day = sum("day"), div = sum("div");
+  const pv = val - day;
+  const cards = `<div class="tk-g"><div class="tk-c"><div class="tk-l">評価額</div><div class="tk-n pf-yen">${Math.round(val).toLocaleString()}円</div><div class="tk-s">${ok.length}銘柄${wait ? `（${wait}銘柄は読み込み中）` : ""}</div></div>
+    <div class="tk-c ${pl >= 0 ? "b" : "s"}"><div class="tk-l">含み損益</div><div class="tk-n pf-yen ${clX(pl)}">${yenX(pl)}</div><div class="tk-s">${base > 0 ? pctX(pl / base * 100) : ""}</div></div>
+    <div class="tk-c ${day >= 0 ? "b" : "s"}"><div class="tk-l">今日の損益</div><div class="tk-n pf-yen ${clX(day)}">${yenX(day)}</div><div class="tk-s">${pv > 0 ? pctX(day / pv * 100, 2) : ""}</div></div>
+    <div class="tk-c"><div class="tk-l">予想配当（年）</div><div class="tk-n pf-yen">${Math.round(div).toLocaleString()}円</div><div class="tk-s">${base > 0 && div ? `取得額に対して${(div / base * 100).toFixed(2)}%` : "配当データなし"}</div></div></div>`;
+  // 気をつけること：判定が売りに傾いた保有株と、決算が近い保有株
+  const th = T16.getTH().ov, today = jstToday();
+  const bad = ok.filter(r => r.n.ov && r.n.ov.sc < 0).sort((p, q) => p.n.ov.sc - q.n.ov.sc);
+  const soon = rows.filter(r => r.e && r.e[0] >= today && (Date.parse(r.e[0]) - Date.parse(today)) / 864e5 <= 14).sort((p, q) => p.e[0] < q.e[0] ? -1 : 1);
+  const warn = bad.length || soon.length ? `<div class="x-warn">${bad.length ? `<div><b>判定が売りに傾いている保有株</b>　${bad.map(r => `<a href="#s${esc(r.code)}">${esc(pfName(r.code))}</a>（${esc(r.n.ov.label)}${r.n.ov.sc <= -th ? "・要注意" : ""}）`).join("、")}</div>` : ""}${soon.length ? `<div><b>決算発表が近い保有株</b>　${soon.map(r => `<a href="#s${esc(r.code)}">${esc(pfName(r.code))}</a>（${fd(r.e[0])}${r.e[1] ? "予定" : ""}）`).join("、")}</div>` : ""}</div>` : "";
+  // 構成比（評価額の大きい順に6つと、その他）
+  const by = ok.slice().sort((p, q) => q.val - p.val), top = by.slice(0, 6), rest = by.slice(6).reduce((s, r) => s + r.val, 0);
+  const parts = top.map((r, i) => [pfName(r.code), r.val, HD_COL[i]]).concat(rest > 0 ? [["その他", rest, HD_COL[6]]] : []);
+  const alloc = val > 0 ? `<h4 class="scr-sh">構成比</h4><div class="x-alloc">${parts.map(p => `<i style="width:${(p[1] / val * 100).toFixed(2)}%;background:${p[2]}"></i>`).join("")}</div><div class="x-lg">${parts.map(p => `<span><b style="background:${p[2]}"></b>${esc(p[0])} ${(p[1] / val * 100).toFixed(1)}%</span>`).join("")}</div>` : "";
+  const list = by.concat(rows.filter(r => !r.n)).map(r => {
+    const n = r.n, sig = n && n.ov ? (n.ov.sc >= th ? "買" : n.ov.sc <= -th ? "売" : "中") : "";
+    return `<button type="button" class="scr-r x-hr" data-open="${esc(r.code)}"><span class="scr-n"><b>${esc(pfName(r.code))}</b><small>${esc(r.code)}・${r.qty.toLocaleString()}株・取得${fp(r.cost)}${n ? ` → ${fp(n.px)}（今日${pctX(n.chg, 2)}）` : "・読み込み中"}</small><small>${n && n.ov ? `判定 <i class="sig ${cls(sig)}">${esc(n.ov.label)}</i>` : ""}${r.div ? `　配当 ${Math.round(r.div).toLocaleString()}円/年` : ""}${r.e && r.e[0] >= today ? `　決算 ${fd(r.e[0])}` : ""}</small></span>
+      <span class="scr-p"><b class="${clX(r.pl)}">${n ? yenX(r.pl) : "−"}</b><small class="${clX(r.pl)}">${n && r.base > 0 ? pctX(r.pl / r.base * 100) : ""}</small></span></button>`;
+  }).join("");
+  const edit = a.map(x => `<div class="pf-chip"><span class="pf-cn"><b>${esc(pfName(x.code))}</b><small>${esc(x.code)}</small></span><label class="pf-qty"><input type="number" inputmode="numeric" min="1" step="1" value="${x.qty}" data-hdq="${esc(x.code)}" aria-label="${esc(pfName(x.code))}の株数"><span>株</span></label><label class="pf-qty"><input type="number" inputmode="decimal" min="0" step="any" value="${x.cost}" data-hdc="${esc(x.code)}" aria-label="${esc(pfName(x.code))}の取得単価"><span>円</span></label><button type="button" class="pf-x" data-hdx="${esc(x.code)}" aria-label="${esc(pfName(x.code))}を外す">×</button></div>`).join("");
+  return head + cards + warn + alloc + `<h4 class="scr-sh">保有株の一覧 <span class="note">評価額の大きい順</span></h4><div class="scr-list">${list}</div>
+  <h4 class="scr-sh">保有株を追加する</h4>${form}
+  ${secBox("hdedit", "株数・取得単価を直す・外す", `${a.length}銘柄`, `<div class="pf-sel x-edit">${edit}</div>`)}
+  <p class="note">${en("株価は最新の値（取引時間中は途中の値）、配当は会社予想（なければ実績）の1株配当×株数です。手数料・税金は含みません。保有株は通知の対象にも入ります（設定の通知がオンのとき）。", "Prices are the latest (intraday during market hours). Dividends are the forecast (or last) dividend per share times shares. Fees and taxes are not included. Holdings are also covered by notifications when they are on.")}</p>`;
+}
+document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.hdin; if (k) S[k] = e.target.value; });
+document.addEventListener("change", e => {
+  const q = e.target.closest && e.target.closest("[data-hdq],[data-hdc]"); if (!q) return;
+  const code = q.dataset.hdq || q.dataset.hdc, v = +q.value;
+  if (q.dataset.hdq ? !(Math.floor(v) > 0) : !(v >= 0)) { xRepaint(); return; }
+  hdSave(hdGet().map(x => x.code !== code ? x : q.dataset.hdq ? { ...x, qty: Math.floor(v) } : { ...x, cost: v })); xRepaint();
+});
+document.addEventListener("click", e => {
+  const x = e.target.closest && e.target.closest("[data-hdx]"); if (!x) return;
+  hdSave(hdGet().filter(y => y.code !== x.dataset.hdx)); xRepaint();
+});
+
+/* ===== 自分で決める通知：価格・値動き・RSI・総合判定の条件を銘柄ごとに作る。平日の引け後に、条件に届いた日に通知 ===== */
+const AL_K = [["ge", "株価がこの値以上になった", "円"], ["le", "株価がこの値以下になった", "円"], ["up", "1日でこの%以上上がった", "%"], ["dn", "1日でこの%以上下がった", "%"],
+  ["rsiL", "RSIがこの値以下になった（売られすぎ）", ""], ["rsiH", "RSIがこの値以上になった（買われすぎ）", ""], ["ovb", "総合判定が「買いシグナル優勢」になった", null], ["ovs", "総合判定が「売りシグナル優勢」になった", null]];
+const AL_MAX = 30;
+function alGet() { const a = lsGet("t16alerts", []); return Array.isArray(a) ? a.filter(x => x && x.c && AL_K.some(k => k[0] === x.k)) : []; }
+function alStr(a) { return a.map(x => `${x.c}|${x.k}|${x.v == null ? "" : x.v}`); }
+function alSave(a) {
+  lsSet("t16alerts", a); S.alErr = "";
+  if (window.T16Push && window.T16Push.state().on) window.T16Push.setAlerts(alStr(a)).catch(e => { S.alErr = "通知の条件をアカウントに保存できませんでした（" + (e.message || e) + "）"; if (xHash() === "alert") xRepaint(); });
+}
+function alText(x) {
+  const k = AL_K.find(k => k[0] === x.k); if (!k) return "";
+  if (k[2] == null) return k[1];
+  const v = x.k === "ge" || x.k === "le" ? fp(+x.v) + "円" : x.k === "up" || x.k === "dn" ? x.v + "%" : String(x.v);
+  return k[1].replace("この値", v).replace("この%", v);
+}
+function alState(x) {
+  const n = xNow(x.c); if (!n) return ["", "読み込み中…"];
+  const v = +x.v, th = T16.getTH().ov;
+  if (x.k === "ge") return n.px >= v ? ["hit", `今 ${fp(n.px)}円・条件に届いています`] : ["", `今 ${fp(n.px)}円（あと${pctX((v / n.px - 1) * 100)}）`];
+  if (x.k === "le") return n.px <= v ? ["hit", `今 ${fp(n.px)}円・条件に届いています`] : ["", `今 ${fp(n.px)}円（あと${pctX((v / n.px - 1) * 100)}）`];
+  if (x.k === "up") return [n.chg >= v ? "hit" : "", `今日 ${pctX(n.chg, 2)}`];
+  if (x.k === "dn") return [n.chg <= -v ? "hit" : "", `今日 ${pctX(n.chg, 2)}`];
+  if (x.k === "rsiL") return [n.rsi <= v ? "hit" : "", `今のRSI ${isFinite(n.rsi) ? n.rsi.toFixed(1) : "−"}`];
+  if (x.k === "rsiH") return [n.rsi >= v ? "hit" : "", `今のRSI ${isFinite(n.rsi) ? n.rsi.toFixed(1) : "−"}`];
+  if (x.k === "ovb") return [n.ov && n.ov.sc >= th ? "hit" : "", `今は「${n.ov ? n.ov.label : "−"}」`];
+  if (x.k === "ovs") return [n.ov && n.ov.sc <= -th ? "hit" : "", `今は「${n.ov ? n.ov.label : "−"}」`];
+  return ["", ""];
+}
+function alAdd(code) {
+  const k = AL_K.find(k => k[0] === (S.alk || "ge")), v = +S.alv;
+  if (k[2] != null && !(v > 0)) { say(k[0].startsWith("rsi") ? "RSIの値（1〜99）を入れてください" : "条件の値を入れてください", true); return; }
+  if (k[0].startsWith("rsi") && v >= 100) { say("RSIは1〜99で入れてください", true); return; }
+  const a = alGet(); if (a.length >= AL_MAX) { say(`条件は${AL_MAX}個までです`, true); return; }
+  const x = { c: code, k: k[0], v: k[2] == null ? null : v };
+  if (a.some(y => y.c === x.c && y.k === x.k && y.v === x.v)) { say("同じ条件がもうあります", true); return; }
+  a.push(x); alSave(a); xEnsure(code); xRepaint();
+  say(`${pfName(code)}：${alText(x)}、を追加しました`);
+}
+function alertView() {
+  const head = `<a class="back" href="#menu">← メニューへ</a><h2 class="scr-h">自分で決める通知</h2>`;
+  if (!S.loaded) return head + `<p class="note">読み込み中…</p>`;
+  const a = alGet(); a.forEach(x => xEnsure(x.c));
+  const k = AL_K.find(k => k[0] === (S.alk || "ge")), P = window.T16Push, on = P && P.state().on;
+  const opt = AL_K.map(([id, l]) => `<option value="${id}"${id === k[0] ? " selected" : ""}>${esc(l.replace("この値", "◯").replace("この%", "◯%"))}</option>`).join("");
+  const vIn = k[2] == null ? "" : `<label class="pf-qty x-cost"><span>${k[0].startsWith("rsi") ? "RSI" : "値"}</span><input id="alv" data-alv type="number" inputmode="decimal" min="0" step="any" value="${esc(S.alv || "")}" placeholder="${k[0] === "rsiL" ? "30" : k[0] === "rsiH" ? "70" : k[2] === "%" ? "5" : ""}"><span>${k[2]}</span></label>`;
+  const form = `<div class="scr-f x-alf"><label><span>条件</span><select data-alk>${opt}</select></label>${vIn}</div>` + xPick("al", "通知する銘柄", "追加");
+  const st = on ? `<p class="note x-ok">通知はオンです。平日の引け後（16時半ごろ）に、その日の終値で条件に届いた銘柄を通知します。</p>`
+    : `<div class="x-warn"><b>通知がオフです。</b>条件は保存されますが、通知は届きません。<a href="#set" data-seto="push">設定の「通知」</a>でオンにすると届くようになります。</div>`;
+  const list = a.map((x, i) => { const [h, s] = alState(x); return `<div class="scr-r x-al${h ? " hit" : ""}"><button type="button" class="scr-n" data-open="${esc(x.c)}"><b>${esc(pfName(x.c))}</b><small>${esc(alText(x))}</small><small class="${h ? "x-hit" : ""}">${esc(s)}</small></button><button type="button" class="pf-x" data-alx="${i}" aria-label="この条件を消す">×</button></div>`; }).join("");
+  return head + `<p class="note scr-lead">${en("「3,000円を超えたら」「RSIが30を下回ったら」のような条件を、銘柄ごとに自分で作れます。登録していない銘柄も選べます。", "Make your own conditions for each stock, such as \"above ¥3,000\" or \"RSI below 30\". Stocks not on your list work too.")}</p>
+  ${st}${S.alErr ? `<p class="note pf-stale">${esc(S.alErr)}</p>` : ""}${form}
+  <h4 class="scr-sh">作った条件 <span class="note">${a.length}/${AL_MAX}個・条件に届いている銘柄は色が付きます</span></h4>
+  ${a.length ? `<div class="scr-list">${list}</div>` : `<p class="note">まだありません。上で条件と銘柄を選んで「追加」を押してください。</p>`}
+  <p class="note">株価・値動きは終値で判定し、届いた日だけ通知します（「以上になった」「以下になった」は、前の日に届いていなかったときだけ）。RSIは設定の期間で計算します。</p>`;
+}
+document.addEventListener("change", e => {
+  const s = e.target.closest && e.target.closest("[data-alk]"); if (!s) return;
+  S.alk = s.value; S.alv = ""; xRepaint();
+});
+document.addEventListener("input", e => { if (e.target.dataset && e.target.dataset.alv !== undefined) S.alv = e.target.value; });
+document.addEventListener("click", e => {
+  const x = e.target.closest && e.target.closest("[data-alx]"); if (x) { const a = alGet(); a.splice(+x.dataset.alx, 1); alSave(a); xRepaint(); return; }
+  const g = e.target.closest && e.target.closest("[data-seto]"); if (g) S.setOpen = g.dataset.seto;
+});
+
+/* ===== 決算カレンダー：登録銘柄・保有株の決算発表日（fund/_earn.json、毎朝更新）。全銘柄の近い決算も見られる ===== */
+function earnLoad() {
+  if (S.earn !== undefined) return; S.earn = "loading";
+  fetch("fund/_earn.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null).then(j => { S.earn = j && j.d ? j : null; if (XPAGES.includes(xHash())) xRepaint(); });
+}
+// [日付, 予定（会社が正式に発表する前の見込み）なら1]
+function earnOf(code) { const e = S.earn && S.earn.d && S.earn.d[code]; return Array.isArray(e) ? e : null; }
+function earnView() {
+  const head = `<a class="back" href="#menu">← メニューへ</a><h2 class="scr-h">決算カレンダー</h2>`;
+  earnLoad();
+  if (S.earn === "loading" || !S.loaded) return head + `<p class="note">読み込み中…</p>`;
+  if (!S.earn) return head + `<p class="note">決算日のデータがまだありません（平日の朝6時ごろの更新後に出ます）。</p>`;
+  const mine = S.earnAll ? null : new Set(pushCodes()), hold = new Set(hdGet().map(x => x.code)), have = new Set(S.items.map(i => i.code));
+  const today = jstToday(), lim = new Date(Date.parse(today) + (S.earnAll ? 14 : 90) * 864e5).toISOString().slice(0, 10);
+  const by = {};
+  for (const [c, e] of Object.entries(S.earn.d)) {
+    if (!Array.isArray(e) || e[0] < today || e[0] > lim) continue;
+    if (mine && !mine.has(c)) continue;
+    if (!mine) { const mk = ((S.lmap && S.lmap.get(c)) || [])[2]; if (mk === "E" || mk === "R" || mk === "U") continue; }
+    (by[e[0]] = by[e[0]] || []).push([c, e[1]]);
+  }
+  const days = Object.keys(by).sort();
+  const body = days.map(d => {
+    const a = by[d].sort((p, q) => sizeOf(q[0]) - sizeOf(p[0])), more = !mine && a.length > 20 ? a.length - 20 : 0;
+    return `<h4 class="x-day${d === today ? " now" : ""}">${fd(d)}（${wdJ(d)}）${d === today ? "　今日" : ""}<span class="note">${a.length}社</span></h4><div class="scr-list">${a.slice(0, mine ? 999 : 20).map(([c, est]) => `<button type="button" class="scr-r" data-open="${esc(c)}"><span class="scr-n"><b>${esc(pfName(c))}</b><small>${esc(c)} ${esc(mkLabel(((S.lmap && S.lmap.get(c)) || [])[2]))}${hold.has(c) ? "・保有中" : have.has(c) ? "・登録済み" : ""}</small></span><span class="scr-p"><small>${est ? "予定（見込み）" : "発表日"}</small></span></button>`).join("")}${more ? `<p class="note" style="padding:8px 12px;margin:0">ほか${more}社（規模の大きい順に20社を表示）</p>` : ""}</div>`;
+  }).join("");
+  const seg = `<div class="scr-bar tk-f"><div class="seg"><button type="button" data-earn="me"${mine ? ' class="on" aria-pressed="true"' : ""}>登録銘柄・保有株</button><button type="button" data-earn="all"${mine ? "" : ' class="on" aria-pressed="true"'}>全銘柄（2週間）</button></div></div>`;
+  const P = window.T16Push, on = P && P.state().on && P.state().conds.includes("earn");
+  return head + `<p class="note scr-lead">${en("登録銘柄と保有株の決算発表日を、近い順に並べます。", "Upcoming earnings dates of your list and holdings, soonest first.")}${on ? "決算の前の日の引け後に通知が届きます。" : `<a href="#set" data-seto="push">設定の「通知」</a>で「決算発表の前日」を選ぶと、前の日の引け後に通知が届きます。`}</p>${seg}
+  ${body || `<p class="note">${mine ? "この先90日に決算発表が予定されている登録銘柄・保有株はありません。" : "この先2週間の決算発表のデータはありません。"}</p>`}
+  <p class="note">決算日はYahoo!ファイナンスのデータで、毎朝更新します。「予定（見込み）」は会社が正式に発表する前の見込みの日付で、変わることがあります。${S.earn.u ? `（${new Date(S.earn.u).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tokyo" })}更新）` : ""}</p>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-earn]"); if (!b) return; S.earnAll = b.dataset.earn === "all"; xRepaint(); });
+
+/* ===== 売買ルール：指標を組み合わせて「こう買ってこう売る」を作り、過去の成績を確かめて広場で公開できる ===== */
+const RL_DEF = { b: ["ov:b"], s: ["ov:s"], tp: 0, sl: 0, hd: 0 };
+const RL_PRE = [
+  ["判定どおり", { b: ["ov:b"], s: ["ov:s"], tp: 0, sl: 0, hd: 0 }],
+  ["押し目買い", { b: ["c1:b"], s: ["i8:s"], tp: 10, sl: 5, hd: 30 }],
+  ["トレンドに乗る", { b: ["c0:b"], s: ["i11:s"], tp: 0, sl: 8, hd: 0 }],
+  ["高値ブレイク", { b: ["i18:b"], s: ["i4:s"], tp: 0, sl: 8, hd: 0 }],
+  ["出来高を伴う上昇", { b: ["c3:b"], s: ["i0:s"], tp: 15, sl: 7, hd: 0 }]
+];
+const RL_KEY = /^(ov|c[0-4]|i(1[0-8]|[0-9])):[bs]$/;
+function rlLabel(k) {
+  const [a, d] = k.split(":"), w = d === "b" ? "買い" : "売り";
+  if (a === "ov") return `総合判定が${d === "b" ? "買いシグナル優勢" : "売りシグナル優勢"}`;
+  if (a[0] === "c") return `${SF_COMBO[+a.slice(1)]}が${w}`;
+  return `${T16.NAMES[+a.slice(1)]}が${w}`;
+}
+function rlClean(o) {
+  o = o || {}; const num = (v, m) => Math.max(0, Math.min(m, Math.round(+v || 0)));
+  const ks = a => [...new Set((Array.isArray(a) ? a : []).filter(k => typeof k === "string" && RL_KEY.test(k)))].slice(0, 6);
+  const r = { b: ks(o.b), s: ks(o.s), tp: num(o.tp, 200), sl: num(o.sl, 90), hd: num(o.hd, 500) };
+  if (!r.b.length) r.b = RL_DEF.b.slice();
+  return r;
+}
+function rlGet() { return rlClean(lsGet("t16rule", RL_DEF)); }
+function rlSet(r) { lsSet("t16rule", rlClean(r)); S.rlRes = null; }
+function rlDesc(r) {
+  const ex = [r.s.length ? r.s.map(rlLabel).join("・") : "", r.tp ? `+${r.tp}%で利益確定` : "", r.sl ? `−${r.sl}%で損切り` : "", r.hd ? `${r.hd}日たったら` : ""].filter(Boolean);
+  return `買う：${r.b.map(rlLabel).join("＋")}／売る：${ex.length ? ex.join("・") : "売らない"}`;
+}
+const rlEnc = r => btoa(unescape(encodeURIComponent(JSON.stringify(rlClean(r))))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+function rlDec(s) { try { return rlClean(JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/")))))); } catch (e) { return null; } }
+// 検証する銘柄：自分で選んだ銘柄。まだ選んでいなければ登録銘柄（日本株・30まで）
+function rlCodes() { const a = lsGet("t16rulec", null); return Array.isArray(a) ? a.filter(c => typeof c === "string") : S.items.filter(i => i.code && !isUS(i.code)).map(i => i.code).slice(0, 30); }
+function rlAddCode(code) { const a = rlCodes().filter(c => c !== code); if (a.length >= 30) { say("検証する銘柄は30までです", true); return; } a.push(code); lsSet("t16rulec", a); S.rlRes = null; xRepaint(); }
+// 1銘柄ぶんの売買：条件がそろった翌日の始値で買い、売る条件のどれか（利益確定・損切り・日数も）で翌日の始値で売る
+function rlSim(bars, bt, r) {
+  const h = bt.hist, n = bars.length, s0 = bt.start, C = bars.map(b => b.c);
+  const all = (ks, T) => ks.every(k => { const [a, d] = k.split(":"); return (h[a] || [])[T] === (d === "b" ? "買" : "売"); });
+  const any = (ks, T) => ks.some(k => { const [a, d] = k.split(":"); return (h[a] || [])[T] === (d === "b" ? "買" : "売"); });
+  let inPos = false, entry = 0, ent = 0, pend = "", done = 0; const trades = [], eq = [];
+  for (let T = s0; T < n; T++) {
+    const b = bars[T];
+    if (pend === "buy" && b.o > 0) { inPos = true; entry = b.o; ent = T; }
+    else if (pend === "sell" && b.o > 0) { inPos = false; const x = b.o / entry - 1; trades.push({ r: x, d: T - ent }); done += x; }
+    pend = "";
+    const open = inPos ? C[T] / entry - 1 : 0;
+    eq.push([b.d, (done + open) * 100, (C[T] / C[s0] - 1) * 100]);
+    if (T === n - 1) break;
+    if (inPos) { if ((r.tp && open >= r.tp / 100) || (r.sl && open <= -r.sl / 100) || (r.hd && T - ent >= r.hd) || (r.s.length && any(r.s, T))) pend = "sell"; }
+    else if (all(r.b, T)) pend = "buy";
+  }
+  return { trades, eq, open: inPos ? C[n - 1] / entry - 1 : null, hold: C[n - 1] / C[s0] - 1, from: bars[s0].d, to: bars[n - 1].d };
+}
+S.rlHist = {};
+function rlRun() {
+  const r = rlGet(), codes = rlCodes(), cfg = JSON.stringify(window.T16GetCfg ? T16GetCfg() : "");
+  for (const c of codes) xEnsure(c);
+  const key = JSON.stringify(r) + "|" + codes.join(",") + "|" + cfg;
+  if (S.rlRes && S.rlRes.key === key) return;
+  S.rlRes = { key, rows: [], todo: codes.slice(), ng: 0 };
+  const step = () => {
+    const st = S.rlRes; if (!st || st.key !== key) return;
+    const c = st.todo[0];
+    if (c !== undefined) {
+      if (S.cd[c] === null || S.cd[c] === undefined) { setTimeout(step, 150); return; }  // まだ読み込み中
+      st.todo.shift();
+      const bars = S.full && S.full[c] && S.full[c].filter(b => b.c > 0 && b.o > 0);
+      try {
+        const hk = cfg + (bars ? bars.length + bars[bars.length - 1].d : "");
+        let bt = S.rlHist[c] && S.rlHist[c].k === hk ? S.rlHist[c].bt : null;
+        if (!bt && bars) { bt = T16.backtest(bars, 750, [5]); S.rlHist[c] = { k: hk, bt }; }
+        if (bt && bt.hist.ov) st.rows.push({ code: c, x: rlSim(bars, bt, r) }); else st.ng++;
+      } catch (e) { st.ng++; }
+    }
+    if (xHash() === "rule") { const el = document.querySelector(".rl-res"); if (el) el.innerHTML = rlResHTML(); }
+    if (st.todo.length) setTimeout(step, 0);
+  };
+  setTimeout(step, 0);
+}
+function rlStats(rows) {
+  const tr = rows.flatMap(x => x.x.trades), win = tr.filter(t => t.r > 0).length, avg = tr.length ? tr.reduce((s, t) => s + t.r, 0) / tr.length : 0;
+  const hold = rows.length ? rows.reduce((s, x) => s + x.x.hold, 0) / rows.length : 0;
+  const tot = rows.length ? rows.reduce((s, x) => s + x.x.trades.reduce((p, t) => p + t.r, 0) + (x.x.open || 0), 0) / rows.length : 0;
+  const worst = tr.length ? Math.min(...tr.map(t => t.r)) : 0, days = tr.length ? tr.reduce((s, t) => s + t.d, 0) / tr.length : 0;
+  return { n: tr.length, win, wr: tr.length ? win / tr.length * 100 : 0, avg: avg * 100, hold: hold * 100, tot: tot * 100, worst: worst * 100, days };
+}
+function rlResHTML() {
+  const st = S.rlRes;
+  if (!st) return `<p class="note">条件と銘柄を決めて「この条件で検証する」を押してください。</p>`;
+  const busy = st.todo.length, rows = st.rows;
+  if (!rows.length) return busy ? `<p class="note">計算中… 0/${rows.length + st.todo.length}銘柄</p>` : `<p class="note">検証できる銘柄がありませんでした（データが足りないなど）。</p>`;
+  const s = rlStats(rows), r = rlGet();
+  const pts = pfPts(rows.map(x => ({ r: { eq: x.x.eq } }))).map(p => [p[0], p[1] / rows.length, p[2] / rows.length]);
+  const from = rows.map(x => x.x.from).sort()[0], to = rows.map(x => x.x.to).sort().pop();
+  const tbl = rows.slice().sort((p, q) => rlStats([q]).tot - rlStats([p]).tot).map(x => { const t = rlStats([x]); return `<div data-open="${esc(x.code)}" class="pf-r"><span><b>${esc(pfName(x.code))}</b><small>${esc(x.code)}・取引${t.n}回${x.x.open != null ? "・保有中" : ""}</small></span><span class="pf-yc ${clX(t.tot)}">${pctX(t.tot)}</span><span class="pf-yc ${clX(t.hold)}">${pctX(t.hold)}</span><span>${t.n ? Math.round(t.wr) + "%" : "−"}</span></div>`; }).join("");
+  S.rlLast = { s, from, to, n: rows.length, r };
+  return `${busy ? `<p class="note">計算中… ${rows.length}/${rows.length + busy}銘柄</p>` : ""}
+  <p class="note">${from.replace(/-/g, "/")}〜${to.replace(/-/g, "/")}・${rows.length}銘柄で検証</p>
+  ${s.n ? "" : `<p class="note pf-stale">この条件では一度も売り買いが起きませんでした。買う条件を減らすか、別の条件を試してください。</p>`}<div class="tk-g"><div class="tk-c ${!s.n ? "" : s.wr >= 50 ? "b" : "s"}"><div class="tk-l">勝率</div><div class="tk-n">${s.n ? s.wr.toFixed(1) + "%" : "−"}</div><div class="tk-s">売り終わった取引${s.n}回のうち${s.win}回で利益</div></div>
+    <div class="tk-c ${!s.n ? "" : s.avg >= 0 ? "b" : "s"}"><div class="tk-l">1回あたりの平均</div><div class="tk-n ${clX(s.avg)}">${s.n ? pctX(s.avg, 2) : "−"}</div><div class="tk-s">平均${s.days.toFixed(0)}日保有・最大の負け${s.n ? pctX(s.worst) : "−"}</div></div>
+    <div class="tk-c ${s.tot >= s.hold ? "b" : "s"}"><div class="tk-l">このルールの合計</div><div class="tk-n pf-yen ${clX(s.tot)}">${pctX(s.tot)}</div><div class="tk-s">1銘柄あたり（毎回同じ金額で売買）</div></div>
+    <div class="tk-c"><div class="tk-l">ずっと持っていた場合</div><div class="tk-n pf-yen ${clX(s.hold)}">${pctX(s.hold)}</div><div class="tk-s">${s.tot >= s.hold ? "このルールの方が良かった" : "持っていた方が良かった"}</div></div></div>
+  ${pfChart(pts).replace("判定どおり", "このルール").replace('aria-label="損益の推移"', 'aria-label="1銘柄あたりの損益（%）の推移"')}
+  <div class="bt pf-t"><div class="bth"><span>銘柄</span><span class="pf-yc">ルール</span><span class="pf-yc">保有のみ</span><span>勝率</span></div>${tbl}</div>
+  ${st.ng ? `<p class="note">データが足りない${st.ng}銘柄は入っていません。</p>` : ""}
+  ${busy ? "" : `<div class="x-share"><button type="button" class="pf-go" data-rlpost>広場で公開する</button><button type="button" class="chip" data-rlcopy>リンクをコピー</button></div>`}`;
+}
+function ruleView(h) {
+  const m = h.match(/^rule=([A-Za-z0-9_-]+)$/);
+  if (m) { const r = rlDec(m[1]); history.replaceState(null, "", "#rule"); S.lastH = "rule"; if (r) { rlSet(r); setTimeout(() => say("共有されたルールを読み込みました。「この条件で検証する」で試せます"), 0); } }
+  const head = `<a class="back" href="#menu">← メニューへ</a><h2 class="scr-h">売買ルール</h2>`;
+  if (!S.loaded) return head + `<p class="note">読み込み中…</p>`;
+  const r = rlGet(), codes = rlCodes();
+  const sel = (side) => {
+    const used = new Set(r[side]), dir = side === "b" ? "b" : "s", od = dir === "b" ? "s" : "b";
+    const o = (k) => used.has(k) ? "" : `<option value="${k}">${esc(rlLabel(k))}</option>`;
+    return `<select data-rladd="${side}" aria-label="条件を足す"><option value="">＋ 条件を足す</option><optgroup label="総合判定">${o("ov:" + dir)}${o("ov:" + od)}</optgroup><optgroup label="組み合わせシグナル">${SF_COMBO.map((_, i) => o(`c${i}:${dir}`) + o(`c${i}:${od}`)).join("")}</optgroup><optgroup label="指標ごと">${T16.NAMES.map((_, i) => o(`i${i}:${dir}`) + o(`i${i}:${od}`)).join("")}</optgroup></select>`;
+  };
+  const chips = side => r[side].map(k => `<button type="button" class="chip on ${k.endsWith(":b") ? "b" : "s"}" data-rldel="${side}|${k}">${esc(rlLabel(k))} ×</button>`).join("");
+  const num = (k, l, u) => `<label class="pf-qty x-cost"><span>${l}</span><input type="number" inputmode="numeric" min="0" step="1" value="${r[k] || ""}" placeholder="なし" data-rln="${k}"><span>${u}</span></label>`;
+  const act = RL_PRE.find(p => JSON.stringify(rlClean(p[1])) === JSON.stringify(r));
+  const cl = codes.length ? `<div class="pf-sel">${codes.map(c => `<div class="pf-chip"><span class="pf-cn"><b>${esc(pfName(c))}</b><small>${esc(c)}</small></span><button type="button" class="pf-x" data-rlx="${esc(c)}" aria-label="${esc(pfName(c))}を外す">×</button></div>`).join("")}</div>` : `<p class="note">検証する銘柄を選んでください。</p>`;
+  return head + `<p class="note scr-lead">${en("指標を組み合わせて「こう買って、こう売る」ルールを作り、過去約2年の成績を確かめます。良いルールは広場で公開して、ほかの人にも試してもらえます。", "Combine indicators into your own buy and sell rule, check how it did over about the past two years, and share good rules on the Plaza for others to try.")}</p>
+  <h4 class="scr-sh">ひな形</h4><div class="scr-chips">${RL_PRE.map(([l], i) => `<button type="button" class="chip${act && act[0] === l ? " on" : ""}" data-rlpre="${i}">${l}</button>`).join("")}</div>
+  <h4 class="scr-sh">買う条件 <span class="note">全部そろった翌日の始値で買う</span></h4><div class="scr-chips">${chips("b")}${sel("b")}</div>
+  <h4 class="scr-sh">売る条件 <span class="note">どれか1つで翌日の始値で売る</span></h4><div class="scr-chips">${chips("s")}${sel("s")}</div>
+  <div class="x-row2">${num("tp", "利益確定 +", "%")}${num("sl", "損切り −", "%")}${num("hd", "最長", "日")}</div>
+  <p class="note x-desc">${esc(rlDesc(r))}</p>
+  <div class="pf-lay"><div class="pf-cfg">${secBox("rlc", "検証する銘柄", `${codes.length}銘柄`, xPick("rl", "検証する銘柄", "追加") + cl)}
+  <button type="button" class="pf-go" data-rlgo${codes.length ? "" : " disabled"}>この条件で検証する</button></div>
+  <div class="rl-res">${S.rlRes ? (rlRun(), rlResHTML()) : rlResHTML()}</div></div>
+  <p class="note">判定は設定の基準値・期間で計算します。手数料・税金・配当は含みません。過去の成績は将来の結果を約束するものではありません。</p>`;
+}
+document.addEventListener("change", e => {
+  const a = e.target.closest && e.target.closest("[data-rladd],[data-rln]"); if (!a) return;
+  const r = rlGet();
+  if (a.dataset.rladd) { if (!a.value) return; const side = a.dataset.rladd; if (r[side].length >= 6) { say("条件は6つまでです", true); xRepaint(); return; } r[side].push(a.value); }
+  else r[a.dataset.rln] = +a.value || 0;
+  rlSet(r); xRepaint();
+});
+document.addEventListener("click", e => {
+  const t = e.target.closest ? e.target : null; if (!t) return;
+  const d = t.closest("[data-rldel]"), p = t.closest("[data-rlpre]"), x = t.closest("[data-rlx]");
+  if (d) { const [side, k] = d.dataset.rldel.split("|"), r = rlGet(); r[side] = r[side].filter(y => y !== k); rlSet(r); xRepaint(); return; }
+  if (p) { rlSet(RL_PRE[+p.dataset.rlpre][1]); xRepaint(); return; }
+  if (x) { lsSet("t16rulec", rlCodes().filter(c => c !== x.dataset.rlx)); S.rlRes = null; xRepaint(); return; }
+  if (t.closest("[data-rlgo]")) { S.rlRes = null; rlRun(); const el = document.querySelector(".rl-res"); if (el) el.innerHTML = rlResHTML(); return; }
+  if (t.closest("[data-rlcopy]")) { const u = location.origin + location.pathname + "#rule=" + rlEnc(rlGet()); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => say("ルールのリンクをコピーしました")).catch(() => say(u)); return; }
+  if (t.closest("[data-rlpost]")) { rlPost(); return; }
+});
+// 広場の書き込み欄に、ルールと成績と「このルールを試す」のリンクを入れる（投稿は自分で押す）
+function rlPost() {
+  const L = S.rlLast; if (!L) return;
+  const s = L.s, text = `【売買ルール】${rlDesc(L.r)}\n過去約2年・${L.n}銘柄で取引${s.n}回・勝率${s.n ? Math.round(s.wr) : 0}%・1回平均${pctX(s.avg, 1)}（ずっと持っていた場合${pctX(s.hold, 1)}）\n#rule=${rlEnc(L.r)}`.slice(0, 500);
+  location.hash = "#free";
+  let n = 0;
+  const t = setInterval(() => {
+    const ta = document.querySelector("#board .bform:not([hidden]) textarea");
+    if (ta) { clearInterval(t); ta.value = text; ta.dispatchEvent(new Event("input", { bubbles: true })); ta.focus(); say("広場の書き込み欄に入れました。内容を確かめて投稿してください"); }
+    else if (++n > 25) { clearInterval(t); (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).catch(() => {}); say("広場に投稿するにはログインが必要です。文章はコピーしました", true); }
+  }, 200);
+}
 }
 </script>
 <script>
@@ -3385,7 +3815,7 @@ function paint() {
   const rootOf = x => { let c = x, g = 0; while (c.r && byNo[c.r] && g++ < 50) c = byNo[c.r]; return c; };
   const kids = {}, roots = [];
   for (const x of vis || []) { const r = x.r ? rootOf(x) : x; if (r !== x) (kids[r.no] = kids[r.no] || []).push(x); else roots.push(x); }
-  const card = (p, sub, rootNo) => `<div class="${sub ? "bpost bsub" : "bpost"}" id="bp${p.no || ""}"><div class="bh">${p.no ? `<span class="bno">${p.no}</span>` : ""}${admins.has(p.uid) ? `<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="運営">${avatar(p.uid, "運")}${tag(p.uid)}</button>` : `<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="${esc(p.name || "")}">${avatar(p.uid, p.name)}<b>${esc(p.name || "名無し")}</b></button>${tag(p.uid)}`}<span class="note bts">${when(p.ts)}</span>${admin ? (delAsk === p.id ? `<button type="button" class="badel on" data-id="${esc(p.id)}">本当に削除</button>` : `<button type="button" class="badel" data-id="${esc(p.id)}">削除</button>`) : ""}${user && p.uid !== user.uid ? (done.has(p.id) ? `<span class="note">通報しました</span>` : `<button type="button" class="brep" data-id="${esc(p.id)}">通報</button>`) + `<button type="button" class="bblock" data-uid="${esc(p.uid)}" data-name="${esc(p.name)}">ブロック</button>` : ""}</div>${p.r && (!sub || p.r !== rootNo) ? `<a class="brl" data-jump="${p.r}">&gt;&gt;${p.r}</a>` : ""}<div class="bt">${esc(p.text)}</div>${p.q ? qbox(p.q) : ""}${user && p.no ? `<div class="bfoot">${voteBtns(p)}<span class="bsp"></span>${prof && prof.name ? `<button type="button" class="breply" data-no="${p.no}">返信</button><button type="button" class="bquote" data-no="${p.no}">引用する</button>` : ""}</div>` : ""}${rep === p.id ? `<div class="brr"><span class="note">通報の理由：</span>${REASONS.map((r, i) => `<button type="button" class="brs" data-id="${esc(p.id)}" data-r="${i}">${r}</button>`).join("")}<button type="button" class="brx">やめる</button></div>` : ""}</div>`;
+  const card = (p, sub, rootNo) => `<div class="${sub ? "bpost bsub" : "bpost"}" id="bp${p.no || ""}"><div class="bh">${p.no ? `<span class="bno">${p.no}</span>` : ""}${admins.has(p.uid) ? `<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="運営">${avatar(p.uid, "運")}${tag(p.uid)}</button>` : `<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="${esc(p.name || "")}">${avatar(p.uid, p.name)}<b>${esc(p.name || "名無し")}</b></button>${tag(p.uid)}`}<span class="note bts">${when(p.ts)}</span>${admin ? (delAsk === p.id ? `<button type="button" class="badel on" data-id="${esc(p.id)}">本当に削除</button>` : `<button type="button" class="badel" data-id="${esc(p.id)}">削除</button>`) : ""}${user && p.uid !== user.uid ? (done.has(p.id) ? `<span class="note">通報しました</span>` : `<button type="button" class="brep" data-id="${esc(p.id)}">通報</button>`) + `<button type="button" class="bblock" data-uid="${esc(p.uid)}" data-name="${esc(p.name)}">ブロック</button>` : ""}</div>${p.r && (!sub || p.r !== rootNo) ? `<a class="brl" data-jump="${p.r}">&gt;&gt;${p.r}</a>` : ""}<div class="bt">${esc(p.text).replace(/#rule=([A-Za-z0-9_-]{4,600})/g, '<a class="brule" href="#rule=$1">▶ このルールを試す</a>')}</div>${p.q ? qbox(p.q) : ""}${user && p.no ? `<div class="bfoot">${voteBtns(p)}<span class="bsp"></span>${prof && prof.name ? `<button type="button" class="breply" data-no="${p.no}">返信</button><button type="button" class="bquote" data-no="${p.no}">引用する</button>` : ""}</div>` : ""}${rep === p.id ? `<div class="brr"><span class="note">通報の理由：</span>${REASONS.map((r, i) => `<button type="button" class="brs" data-id="${esc(p.id)}" data-r="${i}">${r}</button>`).join("")}<button type="button" class="brx">やめる</button></div>` : ""}</div>`;
   if (!user) { list.innerHTML = ""; blk.innerHTML = ""; return; }
   list.innerHTML = vis === null ? `<p class="note">読み込み中…</p>` : roots.length ? roots.map(p => `<div class="bthread">${card(p, false)}${kids[p.no] ? `<div class="btree">${kids[p.no].slice().sort((a, b) => a.no - b.no).map(x => card(x, true, p.no)).join("")}</div>` : ""}</div>`).join("") : `<p class="note">${onlyF ? "フォロー中の人の書き込みはまだありません。" : "まだ書き込みはありません。"}</p>`;
   const bn = (prof && prof.bnames) || {};
@@ -4081,7 +4511,7 @@ paint();
   async function docOf(u) { const { fs, D } = await init(); const ref = fs.doc(D, "push", u.uid); const d = await fs.getDoc(ref); return { ref, data: d.exists() ? d.data() : { subs: [], codes: [], conds: [] } }; }
   window.T16Push = {
     state: () => st(),
-    async enable(conds, codes) {
+    async enable(conds, codes, alerts) {
       if (!conds.length) throw new Error("通知する条件を1つ以上選んでください");
       const k = await fetch("vapid.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
       if (!k || !k.k) throw new Error("通知の準備がまだできていません（運営の設定待ち）");
@@ -4092,13 +4522,14 @@ paint();
       const js = JSON.stringify(sub.toJSON());
       const { fs } = await init(), { ref, data } = await docOf(u);
       const subs = [js, ...(data.subs || []).filter(x => { try { return JSON.parse(x).endpoint !== sub.endpoint; } catch (e) { return false; } })].slice(0, 5);
-      await fs.setDoc(ref, { subs, codes: codes.slice(0, 300), conds, ts: fs.serverTimestamp() });
+      // 自分で決めた条件（alerts）は、作ってあるときだけ書く
+      await fs.setDoc(ref, { subs, codes: codes.slice(0, 300), conds, ...(alerts && alerts.length ? { alerts: alerts.slice(0, 30) } : {}), ts: fs.serverTimestamp() });
       save({ on: true, conds });
     },
     async disable() {
       const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription();
       const { A, fs } = await init();
-      if (A.currentUser && sub) { const { ref, data } = await docOf(A.currentUser); const subs = (data.subs || []).filter(x => { try { return JSON.parse(x).endpoint !== sub.endpoint; } catch (e) { return false; } }); await fs.setDoc(ref, { subs, codes: data.codes || [], conds: data.conds || [], ts: fs.serverTimestamp() }); }
+      if (A.currentUser && sub) { const { ref, data } = await docOf(A.currentUser); const subs = (data.subs || []).filter(x => { try { return JSON.parse(x).endpoint !== sub.endpoint; } catch (e) { return false; } }); await fs.setDoc(ref, { subs, codes: data.codes || [], conds: data.conds || [], ...(data.alerts ? { alerts: data.alerts } : {}), ts: fs.serverTimestamp() }); }
       if (sub) await sub.unsubscribe();
       save({ ...st(), on: false });
     },
@@ -4106,6 +4537,10 @@ paint();
       save({ ...st(), conds }); if (!st().on) return;
       const { A, fs } = await init(); if (!A.currentUser || !conds.length) return;
       await fs.updateDoc(fs.doc((await init()).D, "push", A.currentUser.uid), { conds, ts: fs.serverTimestamp() });
+    },
+    async setAlerts(alerts) {
+      if (!st().on) return; const { A, fs, D } = await init(); if (!A.currentUser) return;
+      await fs.updateDoc(fs.doc(D, "push", A.currentUser.uid), { alerts: alerts.slice(0, 30), ts: fs.serverTimestamp() });
     },
     async sync(codes) {
       if (!st().on) return; const { A, fs, D } = await init(); if (!A.currentUser) return;

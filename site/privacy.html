@@ -39,7 +39,7 @@ h1+.mute{margin-top:0}
 <p>本ポリシーでは、本アプリがどんな情報を集め、何に使い、どう保存・共有・削除するかを説明します。本アプリを使うことで、本ポリシーに同意したものとみなします。</p>
 
 <h2>2. ログインなしで使う場合</h2>
-<p>銘柄の検索、チャートと指標の判定、条件検索、シグナルの検証、仮想売買は、ログインなしで使えます。このとき、登録銘柄・設定・仮想売買の記録・表示言語などは、お使いの端末のブラウザ内（ローカルストレージ）にだけ保存され、運営者には送られません。ブラウザのサイトデータを消すと削除されます。</p>
+<p>銘柄の検索、チャートと指標の判定、条件検索、シグナルの検証、仮想売買、保有株、決算カレンダー、売買ルールの検証は、ログインなしで使えます。このとき、登録銘柄・設定・仮想売買の記録・保有株（株数と取得単価）・売買ルール・表示言語などは、お使いの端末のブラウザ内（ローカルストレージ）にだけ保存され、運営者には送られません。ブラウザのサイトデータを消すと削除されます。</p>
 <p>株価などのデータを読み込むため、ブラウザはGitHub（本アプリの公開先とデータの保存先）と、文字の表示に使うGoogle Fontsに通信します。これらのサービスは、通常のウェブサイトと同じくIPアドレスなどのアクセス記録を残すことがあります。運営者がこれらの記録を使って利用者を特定することはありません。</p>
 
 <h2>3. Googleログインで受け取る情報（Googleユーザーデータ）</h2>
@@ -72,7 +72,7 @@ h1+.mute{margin-top:0}
 <li><b>プロフィール</b>（名前、自己紹介、アイコン画像）：<b>ログインしたすべての利用者が閲覧できます。</b>アイコン画像は128×128ピクセルに縮小して保存します。ご本人の顔写真など、公開したくない画像は使わないでください。</li>
 <li><b>フォロー</b>：だれがだれをフォローしているか。フォロー数・フォロワー数と、その一覧を表示するために、ログインした利用者が閲覧できます。</li>
 <li><b>メッセージ</b>：お互いにフォローしている利用者どうしで送った文章・写真・送信日時・既読の時刻。<b>読めるのは、やり取りしている2人だけです。</b>写真は長い辺1280ピクセル以下に縮小して保存します。送った本人は、いつでも送信を取り消せます。</li>
-<li><b>通知の受け取り先</b>：通知をオンにした端末のプッシュ通知用の宛先情報、通知する銘柄と条件。ご本人だけが読み書きでき、通知を送るためだけに使います。</li>
+<li><b>通知の受け取り先</b>：通知をオンにした端末のプッシュ通知用の宛先情報、通知する銘柄（登録銘柄と保有株の証券コード。株数や取得単価は含みません）と条件、自分で決めた通知の条件（銘柄と価格などの値）。ご本人だけが読み書きでき、通知を送るためだけに使います。</li>
 <li><b>通報</b>：不適切な書き込みを通報したときの対象、理由、通報した利用者ID。運営者だけが確認します。</li>
 </ul>
 
@@ -137,7 +137,7 @@ h1+.mute{margin-top:0}
 <p>This policy explains what information the App collects, how it is used, and how it is stored, shared and deleted. By using the App, you agree to this policy.</p>
 
 <h2>2. Using the App without signing in</h2>
-<p>You can search stocks, view charts and indicator signals, screen stocks, backtest signals and paper trade without signing in. In that case, your watchlist, settings, paper trades and language are stored only in your browser (local storage) and are never sent to the operator. Clearing your browser's site data deletes them.</p>
+<p>You can search stocks, view charts and indicator signals, screen stocks, backtest signals, paper trade, track holdings, view the earnings calendar and test trading rules without signing in. In that case, your watchlist, settings, paper trades, holdings (shares and cost), trading rules and language are stored only in your browser (local storage) and are never sent to the operator. Clearing your browser's site data deletes them.</p>
 <p>To load prices, your browser connects to GitHub (where the App and its data are hosted) and to Google Fonts (for text display). Like any website, these services may keep access logs such as IP addresses. The operator does not use these logs to identify users.</p>
 
 <h2>3. Information received through Google Sign-In (Google user data)</h2>
@@ -170,7 +170,7 @@ h1+.mute{margin-top:0}
 <li><b>Profile</b> (name, bio, icon image): <b>readable by every signed-in user.</b> Icons are resized to 128×128 pixels. Please do not use images you don't want to share, such as photos of yourself.</li>
 <li><b>Follows</b>: who follows whom, readable by signed-in users to show follower and following counts and lists.</li>
 <li><b>Messages</b>: the text, photos, send time and read time of messages between users who follow each other. <b>Only the two people in the conversation can read them.</b> Photos are resized so the long side is 1280 pixels or less. You can unsend your own messages at any time.</li>
-<li><b>Notification data</b>: the push subscription of each device where you turned on notifications, plus the stocks and conditions to notify. Readable and writable only by you, and used only to send notifications.</li>
+<li><b>Notification data</b>: the push subscription of each device where you turned on notifications, plus the stocks to notify (codes of your watchlist and holdings, without share counts or costs), the conditions, and any custom alert conditions you create (stock and value such as a price). Readable and writable only by you, and used only to send notifications.</li>
 <li><b>Reports</b>: when you report a post, the post, the reason and your user ID. Reviewed only by the operator.</li>
 </ul>
 
