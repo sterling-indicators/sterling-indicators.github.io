@@ -126,6 +126,7 @@ html[lang=en] .bio-ja,html:not([lang=en]) .bio-en{display:none}
 .bpposts .bpp>i{width:40px;height:40px;border-radius:50%;flex:none;background:var(--chip);display:grid;place-items:center;font-style:normal;font-weight:700;overflow:hidden}
 .bpposts .bpp>i img{width:100%;height:100%;object-fit:cover}
 .bpp .bpph{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;font-size:14px}.bpp .bpph b{overflow-wrap:anywhere}
+.bpps{display:flex;gap:4px 22px;flex-wrap:wrap;margin-top:8px;color:var(--mute,#9a9fa6);font-size:13px;font-variant-numeric:tabular-nums}.bpps span{display:inline-flex;align-items:center;gap:5px}.bpps svg{width:16px;height:16px;flex:none}.bpps b{font-weight:500}.bpps .u,.bpps .d{color:var(--mute,#9a9fa6)}.bpps .u svg{color:var(--up)}.bpps .d svg{color:var(--dn);transform:scaleY(-1)}
 .bpp .bppt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin-top:2px}
 .bpposts>.note{padding:18px 0;text-align:center}
 .bprof .bpve{padding:0 0 24px}.bprof .bpve .bpbody{padding-top:0}
@@ -1753,6 +1754,9 @@ const MENU_ITEMS = [
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.8.2", d: "2026/12/18", t: [
+    "プロフィールの書き込みに、返信・引用された数と👍・👎の数を表示するようにしました",
+  ] },
   { v: "1.8.1", d: "2026/12/18", t: [
     "メッセージの一覧で相手のアイコンを押すと、その人のプロフィールが開くようにしました",
   ] },
@@ -4143,7 +4147,20 @@ async function pvPosts(uid) {
     if (!pv || pv.uid !== uid) return;
     pv.posts = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.no || 0) - (a.no || 0)).slice(0, 30);
   } catch (x) { if (pv && pv.uid === uid) pv.posts = []; console.warn("profile posts", x); }
-  if (pv && pv.uid === uid) pvPaint();
+  if (pv && pv.uid === uid) { pvPaint(); pvCounts(uid); }
+}
+// 書き込みごとの返信・引用された数（その番号を r・q に持つ書き込みを数える。in は30件まで）
+async function pvCounts(uid) {
+  const nos = (pv.posts || []).map(x => x.no).filter(Boolean); if (!nos.length) return;
+  try {
+    const { fs, D } = fb, c = fs.collection(D, "boards", FREE, "posts");
+    const [r, q] = await Promise.all(["r", "q"].map(f => fs.getDocs(fs.query(c, fs.where(f, "in", nos), fs.limit(1000)))));
+    if (!pv || pv.uid !== uid) return;
+    const rc = {}, qc = {};
+    for (const d of r.docs) { const n = d.data().r; rc[n] = (rc[n] || 0) + 1; }
+    for (const d of q.docs) { const n = d.data().q; qc[n] = (qc[n] || 0) + 1; }
+    pv.rc = rc; pv.qc = qc; pvPaint();
+  } catch (x) { console.warn("profile counts", x); }
 }
 // 誕生日 "2000-01-01"（年も出す）または "--01-01"（月日だけ）
 const okBirth = v => typeof v === "string" && /^(\d{4}-|--)(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(v);
@@ -4157,6 +4174,8 @@ function fmtBirth(b) {
 }
 const fmtSince = s => isEn() ? `Joined ${MON[+s.slice(5) - 1]} ${s.slice(0, 4)}` : `${s.slice(0, 4)}年${+s.slice(5)}月から利用しています`;
 const ICO = {
+  rep: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>`,
+  quo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>`,
   loc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`,
   url: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>`,
   birth: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.3 0 6 2.6 6 6.2 0 3.7-2.8 6.8-6 6.8s-6-3.1-6-6.8C6 5.6 8.7 3 12 3z"/><path d="M12 16l-1.2 2h2.4zM12 18c0 1.5-1 2-1 3"/></svg>`,
@@ -4202,8 +4221,10 @@ function pvPaint() {
       p && okUrl(p.url) ? `<span>${ICO.url}<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer nofollow ugc" data-notr>${esc(p.url.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a></span>` : "",
       p && okBirth(p.birth) ? `<span>${ICO.birth}<span>誕生日</span><span data-notr>${esc(fmtBirth(p.birth))}</span></span>` : "",
       since ? `<span>${ICO.since}<span data-notr>${esc(fmtSince(since))}</span></span>` : ""].join("");
+    const st = (cls, ico, n, lb) => `<span class="${cls}" title="${lb}" aria-label="${lb} ${n}">${ico}<b>${n}</b></span>`;
+    const ppStats = x => `<div class="bpps">${st("", ICO.rep, pv.rc ? pv.rc[x.no] || 0 : "…", "返信")}${st("", ICO.quo, pv.qc ? pv.qc[x.no] || 0 : "…", "引用")}${st("u", thumb(), x.up || 0, "いいね")}${st("d", thumb(), x.down || 0, "よくないね")}</div>`;
     const pav = u => { const q = profC[u]; return admins.has(u) ? `<i><img src="mark.svg" alt=""></i>` : q && okIcon(q.icon) ? `<i><img src="${q.icon}" alt=""></i>` : `<i>${esc(nm.slice(0, 1))}</i>`; };
-    const posts = pv.posts === undefined ? `<p class="note">読み込み中…</p>` : pv.posts.length ? pv.posts.map(x => `<div class="bpp">${pav(pv.uid)}<div style="flex:1"><div class="bpph">${adm ? tag(pv.uid) : `<b data-notr>${esc(x.name || nm)}</b>`}<span class="note">${when(x.ts)}</span></div><div class="bppt" data-notr>${esc(x.text)}</div></div></div>`).join("") : `<p class="note">広場への書き込みはまだありません。</p>`;
+    const posts = pv.posts === undefined ? `<p class="note">読み込み中…</p>` : pv.posts.length ? pv.posts.map(x => `<div class="bpp">${pav(pv.uid)}<div style="flex:1"><div class="bpph">${adm ? tag(pv.uid) : `<b data-notr>${esc(x.name || nm)}</b>`}<span class="note">${when(x.ts)}</span></div><div class="bppt" data-notr>${esc(x.text)}</div>${ppStats(x)}</div></div>`).join("") : `<p class="note">広場への書き込みはまだありません。</p>`;
     body = `<div class="bphd">${head ? `<img src="${head}" alt="">` : ""}</div>
       <div class="bpbody"><div class="bptop">${bigOf(p && p.icon)}</div>
       ${adm ? `<div class="bpvn">${tag(pv.uid)}</div>` : `<div class="bpvn" data-notr>${esc(nm)}</div><div class="bpid">${tag(pv.uid)}</div>`}
