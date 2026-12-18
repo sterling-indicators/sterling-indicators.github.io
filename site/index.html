@@ -1753,6 +1753,9 @@ const MENU_ITEMS = [
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.8.1", d: "2026/12/18", t: [
+    "メッセージの一覧で相手のアイコンを押すと、その人のプロフィールが開くようにしました",
+  ] },
   { v: "1.8.0", d: "2026/12/18", t: [
     "プロフィールをSNSのような見た目にしました。ヘッダー画像・アイコン・自己紹介に加えて、場所・ウェブサイト・誕生日（年月日か月日だけ）を設定でき、利用開始の年月と広場への書き込みも表示されます",
   ] },
@@ -4664,6 +4667,8 @@ chEl.addEventListener("click", async e => {
     else if (t.closest(".chback")) { if (roomUn) { roomUn(); roomUn = null; } ch = { view: "list", msgs: null, err: "", q: "" }; chPaint(); loadMutual().catch(() => {}); }
     else if (t.closest(".chnew")) { ch.view = "new"; ch.q = ""; chPaint(); if (mutualC === null) loadMutual().catch(() => {}); }
     else if (t.closest(".chme")) { chatClose(); pvOpen(user.uid, nm(user.uid)); }
+    // 一覧のアイコンを押したときは、トークではなくその人のプロフィールを開く
+    else if (t.closest(".chrow > i")) { const u = t.closest(".chrow").dataset.chat; pvOpen(u, nm(u)); }
     else if (t.closest("[data-chat]")) { const u = t.closest("[data-chat]").dataset.chat; ch = { view: "room", with: u, msgs: null, err: "", emo: false, img: null, busy: false, del: null, ok: null }; chPaint(); roomSub(u); }
     else if (t.closest(".chhead .bu")) { const u = ch.with; chatClose(); pvOpen(u, nm(u)); }
     else if (t.closest(".chemob")) { ch.emo = !ch.emo; chPaint(); }
