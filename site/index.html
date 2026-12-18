@@ -246,7 +246,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 <section id="board" class="board" hidden></section>
 <footer class="foot" id="about" data-notr>
 <div class="ab-ja">
-<h2>Sterling Indicators について</h2>
+<details><summary>Sterling Indicators について</summary>
 <p>Sterling Indicators（スターリング・インジケーターズ）は、日本株と米国株の株価から16種類のテクニカル指標（移動平均線、MACD、RSI、ボリンジャーバンド、一目均衡表、パラボリックSARなど）を計算し、銘柄ごとに「買い・売り・中立」のシグナルを一覧で表示する無料のウェブアプリです。</p>
 <ul>
 <li>ログインなしで、銘柄の検索、チャートと16指標の判定、スクリーニング、過去データでの検証（バックテスト）、仮想売買を使えます。</li>
@@ -255,10 +255,11 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 <li>本アプリはGoogle APIを、AIによる画像・動画・文章の生成には一切使っていません。</li>
 </ul>
 <p>表示される判定は過去の株価から機械的に計算したもので、投資の助言ではありません。投資の判断はご自身の責任で行ってください。</p>
+</details>
 <p>© 2026 Sterling Indicators<span aria-hidden="true"> · </span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true"> · </span><a href="mailto:goldbar012345@gmail.com">お問い合わせ</a></p>
 </div>
 <div class="ab-en" lang="en">
-<h2>About Sterling Indicators</h2>
+<details><summary>About Sterling Indicators</summary>
 <p>Sterling Indicators is a free web app that calculates 16 technical indicators (moving averages, MACD, RSI, Bollinger Bands, Ichimoku, Parabolic SAR and more) from Japanese and US stock prices, and shows a buy, sell or neutral signal for each stock at a glance.</p>
 <ul>
 <li>Without signing in, you can search stocks, view charts and the 16 indicator signals, screen stocks, backtest on past data, and paper trade.</li>
@@ -267,9 +268,11 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 <li>The app does not use Google APIs to generate any images, videos or text with AI.</li>
 </ul>
 <p>Signals are calculated mechanically from past prices and are not investment advice.</p>
+</details>
 <p>© 2026 Sterling Indicators<span aria-hidden="true"> · </span><a href="privacy.html?lang=en">Privacy Policy</a><span aria-hidden="true"> · </span><a href="mailto:goldbar012345@gmail.com">Contact</a></p>
 </div>
 </footer>
+<script>/* アプリの説明はトップ（検索）画面にだけ出す */(() => { const f = document.getElementById("about"), u = () => { f.hidden = !!location.hash && location.hash !== "#"; }; u(); addEventListener("hashchange", u); })();</script>
 </div>
 <nav class="tabbar" aria-label="メニュー">
   <button type="button" class="tab" id="tabhome" data-go="#"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>検索</span></button>
@@ -540,7 +543,7 @@ body{background:transparent}
 /* 検索画面の 指標・基準値・期間 ボタン */
 .cfgr{display:flex;gap:6px;margin:-2px 2px 10px}.cfgr .scrb{gap:6px;cursor:pointer;font-family:inherit}.cfgr .scrb small{color:var(--mute);font-weight:600;font-size:12px}
 .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-.foot{margin:40px 0 24px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:12px;line-height:1.7}.foot p{margin:0 0 6px}.foot a{color:var(--mute)}.foot h2{font-size:14px;margin:0 0 6px;color:var(--ink)}.foot ul{margin:0 0 8px;padding-left:1.2em}.foot li{margin:0 0 4px}html[lang=en] .foot .ab-ja,html:not([lang=en]) .foot .ab-en{display:none}
+.foot{margin:40px 0 24px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:12px;line-height:1.7}.foot p{margin:0 0 6px}.foot a{color:var(--mute)}.foot details{margin:0 0 6px}.foot summary{cursor:pointer;width:fit-content}.foot details[open] summary{margin-bottom:6px;color:var(--ink)}.foot ul{margin:0 0 8px;padding-left:1.2em}.foot li{margin:0 0 4px}html[lang=en] .foot .ab-ja,html:not([lang=en]) .foot .ab-en{display:none}
 .top h1{position:relative;padding:.08em 0 .22em;margin-bottom:-.3em}
 .top h1{animation:t16shine 7s ease-in-out infinite}@keyframes t16shine{0%,70%{background-position:120% 0,0 0}100%{background-position:-20% 0,0 0}}@media (prefers-reduced-motion:reduce){.top h1{animation:none}}
 /* i の点だけ金色：点と縦棒のすき間（--cut）より上を金、下を銀にする */
