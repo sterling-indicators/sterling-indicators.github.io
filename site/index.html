@@ -100,6 +100,42 @@ html[lang=en] .bio-ja,html:not([lang=en]) .bio-en{display:none}
 .bpve label{display:block;font-size:13px;color:var(--mute,#9a9fa6);margin:10px 0 4px}.bpve input[type=text],.bpve textarea{width:100%;box-sizing:border-box;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
 .bpve .brow{display:flex;gap:8px;align-items:center;margin-top:14px}.bpve .bsec{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:36px;padding:0 14px;cursor:pointer}
 .bpvact{display:flex;gap:8px;flex-wrap:wrap}.bpvhint{margin-top:8px;font-size:12px}
+/* プロフィール：SNS風（上にヘッダー画像、左にアイコンを重ねる）。スマホは画面いっぱい、PCは真ん中に幅600px */
+.bpv.bprof{padding:0;place-items:start center;overflow:auto}
+.bprof .bpvc{width:min(600px,100%);max-height:none;min-height:100%;padding:0;border:0;border-radius:0;box-shadow:none;background:var(--pop)}
+@media (min-width:640px){.bpv.bprof{padding:24px 16px}.bprof .bpvc{min-height:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.6);background:var(--pop)}}
+.bprof .bpvx{left:12px;right:auto;top:calc(10px + env(safe-area-inset-top));width:38px;height:38px;z-index:2;background:rgba(0,0,0,.55);font-size:22px;line-height:1;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.bphd{position:relative;aspect-ratio:3/1;background:linear-gradient(135deg,rgba(var(--acc2r),.55),rgba(var(--accr),.18) 55%,var(--chip));overflow:hidden}
+.bphd img{width:100%;height:100%;object-fit:cover;display:block}
+.bpbody{padding:0 16px 24px}
+.bptop{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:-42px;min-height:42px}
+.bprof .bbig{width:84px;height:84px;border-radius:50%;flex:none;background:var(--chip);display:grid;place-items:center;font-style:normal;font-size:34px;font-weight:700;overflow:hidden;border:4px solid var(--pop);position:relative}
+.bprof .bbig img{width:100%;height:100%;object-fit:cover}
+.bprof .bpvn{font-size:22px;font-weight:800;margin-top:10px}
+.bpid{margin-top:2px}
+.bprof .bpvbio{color:var(--ink);margin:10px 0 8px}
+.bpmeta{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 10px;color:var(--mute,#9a9fa6);font-size:14px}
+.bpmeta span{display:inline-flex;align-items:center;gap:5px;min-width:0}.bpmeta svg{flex:none;width:16px;height:16px}
+.bpmeta a{color:var(--acc2);text-decoration:none;overflow-wrap:anywhere}.bpmeta a:hover{text-decoration:underline}
+.bprof .bpvcnt{margin:4px 0 14px}
+.bpbtns{display:flex;gap:8px}.bpbtns .bpvbtn{flex:1;min-height:40px}
+.bprof .bpvbtn.on{border-color:var(--line);color:var(--ink)}
+.bptab{display:flex;border-bottom:1px solid var(--line);margin:18px -16px 0}
+.bptab b{padding:12px 18px 10px;margin-left:16px;border-bottom:3px solid var(--acc2);font-size:15px}
+.bpposts .bpp{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.bpposts .bpp>i{width:40px;height:40px;border-radius:50%;flex:none;background:var(--chip);display:grid;place-items:center;font-style:normal;font-weight:700;overflow:hidden}
+.bpposts .bpp>i img{width:100%;height:100%;object-fit:cover}
+.bpp .bpph{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;font-size:14px}.bpp .bpph b{overflow-wrap:anywhere}
+.bpp .bppt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin-top:2px}
+.bpposts>.note{padding:18px 0;text-align:center}
+.bprof .bpve{padding:0 0 24px}.bprof .bpve .bpbody{padding-top:0}
+.bpedhd{position:relative}.bpedhd .bpcam{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;display:flex;gap:8px}
+.bpve .bpcam label,.bpve .bpcam button{display:inline-grid;place-items:center;min-height:34px;margin:0;padding:0 14px;border-radius:999px;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:13px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.bpve .bpavcam{display:inline-grid;place-items:center;min-height:34px;margin:0;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-size:13px;cursor:pointer}
+.bpedav{display:flex;align-items:flex-end;gap:10px;margin-top:-42px}.bpedav .bpavb{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:4px}
+.bpve input[type=date],.bpve select{box-sizing:border-box;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;min-height:40px}
+.bpbd{display:flex;gap:8px;flex-wrap:wrap}.bpbd input{flex:1;min-width:150px}
+.bpve .bph{font-size:12px;color:var(--mute,#9a9fa6);margin-top:4px}
 .bme-m{position:relative}.chbadge{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:6px;padding:0 5px;border-radius:9px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;line-height:1;box-sizing:border-box}
 /* メッセージ：ポップアップではなく画面いっぱいのページ。一覧のときは下のタブバーを上に重ねる */
 .bpv.bch[hidden]{display:none}
@@ -1717,6 +1753,9 @@ const MENU_ITEMS = [
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.8.0", d: "2026/12/18", t: [
+    "プロフィールをSNSのような見た目にしました。ヘッダー画像・アイコン・自己紹介に加えて、場所・ウェブサイト・誕生日（年月日か月日だけ）を設定でき、利用開始の年月と広場への書き込みも表示されます",
+  ] },
   { v: "1.7.0", d: "2026/12/18", t: [
     "設定に「カラー」を追加しました。背景（星空・ネイビー・グレー・ブラック）、ボタンなどのアクセントの色、上昇・下落の色（赤が上昇／緑が上昇）を選べます。ログイン中はアカウントにも保存されます",
   ] },
@@ -3866,7 +3905,7 @@ Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Goog
   "ブロック": "Block", "引用する": "Quote", "返信": "Reply", "返信を書く（500文字まで）": "Write a reply (up to 500 characters)", " さんへの返信": " — replying", "への返信": " — replying", "運営への返信": "Replying to the team", "この書き込みは削除されました": "This post was deleted", "運営": "Admin", "自分のID：": "Your ID: ", "コピー": "Copy", "コピーしました": "Copied", "運営者": "Owner", "削除": "Delete", "本当に削除": "Really delete", "運営者として削除できます": "You can delete posts as the owner", "通報": "Report", "通報しました": "Reported", "通報の理由：": "Reason: ", "やめる": "Cancel", "誹謗中傷": "Abuse", "個人情報": "Personal info", "根拠のない噂・なりすまし": "False rumour / impersonation", "宣伝・スパム": "Ad / spam", "その他": "Other", "解除": "Unblock", "変更": "Change", "保存": "Save", "名前：": "Name: ", "ニックネームを決めてください（20文字まで）": "Choose a nickname (up to 20 characters)",
   "書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。": "Posts can't be deleted or edited later. No abuse or personal information, please.",
   "プロフィール": "Profile", "フォローする": "Follow", "フォロー中": "Following", "フォロー": "Following", "フォロワー": "Followers", "プロフィールを編集": "Edit profile",
-  "アイコン": "Icon", "画像を選ぶ": "Choose image", "アイコンを消す": "Remove icon", "名前（20文字まで）": "Name (up to 20 characters)", "自己紹介（160文字まで）": "Bio (up to 160 characters)",
+  "アイコン": "Icon", "画像を選ぶ": "Choose image", "ヘッダー画像を選ぶ": "Choose header", "消す": "Remove", "アイコンを選ぶ": "Choose icon", "場所（30文字まで）": "Location (up to 30 characters)", "ウェブサイト": "Website", "誕生日": "Birthday", "年月日を表示": "Show full date", "月日だけ表示": "Show month and day only", "空にすると誕生日は表示されません。": "Leave empty to hide your birthday.", "書き込み": "Posts", "広場への書き込みはまだありません。": "No Plaza posts yet.", "保存中…": "Saving…", "ウェブサイトは https:// から始まるURLを入れてください": "Enter a website URL starting with https://", "誕生日の日付が正しくありません": "The birthday date is not valid", "アイコンを消す": "Remove icon", "名前（20文字まで）": "Name (up to 20 characters)", "自己紹介（160文字まで）": "Bio (up to 160 characters)",
   "保存": "Save", "やめる": "Cancel", "まだいません。": "No one yet.", "閉じる": "Close",
   "メッセージ": "Messages", "まだメッセージはありません。": "No messages yet.", "お互いにフォローしている人": "People you follow each other with", "メッセージを送る": "Send a message",
   "チャットできるのは、お互いにフォローしている人どうしだけです。": "You can only chat with people who follow you and whom you follow back.", "あなた：": "You: ",
@@ -4049,13 +4088,14 @@ function avatar(uid, name, cls) {
   if (admins.has(uid)) return "";  // 運営はアイコンを出さない（ロゴのバッジだけ）
   return p && okIcon(p.icon) ? `<i class="bav ${cls || ""}"><img src="${p.icon}" alt=""></i>` : `<i class="${cls || ""}">${esc(((p && p.name) || name || "?").slice(0, 1))}</i>`;
 }
-const pvEl = document.createElement("div"); pvEl.className = "bpv"; pvEl.hidden = true; document.body.appendChild(pvEl);
+const pvEl = document.createElement("div"); pvEl.className = "bpv bprof"; pvEl.hidden = true; document.body.appendChild(pvEl);
 let pv = null;  // {uid, name, fr, fg, isF, list, rows, edit, icon}
 async function pvOpen(uid, name) {
   pv = { uid, name: name || "", fr: null, fg: null, isF: false, list: null, rows: null, edit: false };
   // プロフィールを開いたときは、端末に覚えた分が1時間より古ければ読み直す
   if (profC[uid] !== "loading" && profAt[uid] && Date.now() - profAt[uid] > 3600e3) delete profC[uid];
-  getProf(uid); pvEl.hidden = false; pvPaint();
+  getProf(uid); pvEl.hidden = false; pvPaint(); pvEl.scrollTop = 0;
+  pvPosts(uid);
   try {
     const { fs, D } = fb, c = fs.collection(D, "follows");
     const [a, b, f, r] = await Promise.all([
@@ -4079,61 +4119,140 @@ async function pvList(kind) {
   for (const u of pv.rows) getProf(u);
   pvPaint();
 }
+// ヘッダー画像は大きいので別の文書 heads/{uid} に入れ、プロフィールを開いたときだけ読む（掲示板の一覧では読まない）
+const headC = {};  // uid -> {hd, img}
+const okHead = v => typeof v === "string" && v.length <= 300000 && /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
+function getHead(uid) {
+  const p = profC[uid];
+  if (!p || p === "loading" || !p.hd) return "";
+  const h = headC[uid];
+  if (h && h.hd === p.hd) return h.img;
+  if (h && h.hd === -p.hd) return "";  // 読み込み中
+  headC[uid] = { hd: -p.hd, img: "" };
+  fb.fs.getDoc(fb.fs.doc(fb.D, "heads", uid)).then(d => { const img = d.exists() && okHead(d.data().img) ? d.data().img : ""; headC[uid] = { hd: p.hd, img }; if (pv && pv.uid === uid) pvPaint(); }).catch(() => { delete headC[uid]; });
+  return "";
+}
+// その人の広場の書き込み（新しい順に30件）
+async function pvPosts(uid) {
+  try {
+    const { fs, D } = fb;
+    const s = await fs.getDocs(fs.query(fs.collection(D, "boards", FREE, "posts"), fs.where("uid", "==", uid), fs.limit(200)));
+    if (!pv || pv.uid !== uid) return;
+    pv.posts = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.no || 0) - (a.no || 0)).slice(0, 30);
+  } catch (x) { if (pv && pv.uid === uid) pv.posts = []; console.warn("profile posts", x); }
+  if (pv && pv.uid === uid) pvPaint();
+}
+// 誕生日 "2000-01-01"（年も出す）または "--01-01"（月日だけ）
+const okBirth = v => typeof v === "string" && /^(\d{4}-|--)(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(v);
+const okUrl = v => typeof v === "string" && v.length <= 100 && /^https?:\/\/[^\s<>"']+$/.test(v);
+const okSince = v => typeof v === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(v);
+const isEn = () => document.documentElement.lang === "en";
+const MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function fmtBirth(b) {
+  const [y, m, d] = b.startsWith("--") ? ["", b.slice(2, 4), b.slice(5, 7)] : b.split("-");
+  return isEn() ? `${MON[+m - 1]} ${+d}${y ? ", " + y : ""}` : `${y ? y + "年" : ""}${+m}月${+d}日`;
+}
+const fmtSince = s => isEn() ? `Joined ${MON[+s.slice(5) - 1]} ${s.slice(0, 4)}` : `${s.slice(0, 4)}年${+s.slice(5)}月から利用しています`;
+const ICO = {
+  loc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`,
+  url: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>`,
+  birth: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.3 0 6 2.6 6 6.2 0 3.7-2.8 6.8-6 6.8s-6-3.1-6-6.8C6 5.6 8.7 3 12 3z"/><path d="M12 16l-1.2 2h2.4zM12 18c0 1.5-1 2-1 3"/></svg>`,
+  since: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`
+};
+// 編集中に画像を選んで描き直しても、入力中の文字が消えないよう控えておく
+function pvKeep() {
+  const f = pvEl.querySelector(".bpve"); if (!f || !pv) return;
+  const v = c => { const e = f.querySelector(c); return e ? e.value : undefined; };
+  pv.d = { name: v(".bpvnm"), bio: v(".bpvbi"), bioEn: v(".bpvbe"), loc: v(".bpvloc"), url: v(".bpvurl"), bd: v(".bpvbd"), by: v(".bpvby") };
+}
 function pvPaint() {
   requestAnimationFrame(() => window.goldDots && window.goldDots());
   if (!pv) { pvEl.hidden = true; pvEl.innerHTML = ""; return; }
-  const p = profC[pv.uid], me = user && pv.uid === user.uid, nm = (p && p.name) || pv.name || "名無し";
-  const big = admins.has(pv.uid) ? "" : p && okIcon(p.icon) ? `<i class="bbig"><img src="${p.icon}" alt=""></i>` : `<i class="bbig">${esc(nm.slice(0, 1))}</i>`;
+  const p0 = profC[pv.uid], p = p0 && p0 !== "loading" ? p0 : null, me = user && pv.uid === user.uid, adm = admins.has(pv.uid), nm = (p && p.name) || pv.name || "名無し";
+  const head = getHead(pv.uid);
+  const bigOf = ic => adm ? `<i class="bbig"><img src="mark.svg" alt=""></i>` : okIcon(ic) ? `<i class="bbig"><img src="${ic}" alt=""></i>` : `<i class="bbig">${esc(nm.slice(0, 1))}</i>`;
   let body;
   if (pv.edit) {
+    const d = pv.d || {}, val = (k, def) => d[k] !== undefined ? d[k] : def;
     const ic = pv.icon !== undefined ? pv.icon : (p && p.icon) || "";
-    // 運営は表示がロゴで固定なので、アイコンと名前は編集しない（自己紹介だけ）
-    body = `<form class="bpve">${admins.has(pv.uid) ? "" : `<div class="bpvh">${okIcon(ic) ? `<i class="bbig"><img src="${ic}" alt=""></i>` : `<i class="bbig">${esc(nm.slice(0, 1))}</i>`}
-      <div><label class="bsec" style="display:inline-grid;place-items:center;margin:0;color:var(--ink)">画像を選ぶ<input type="file" accept="image/*" hidden class="bpvf"></label>
-      ${okIcon(ic) ? `<div><button type="button" class="bsec bpvrm" style="margin-top:6px">アイコンを消す</button></div>` : ""}</div></div>
-      <label>名前（20文字まで）</label><input type="text" class="bpvnm" maxlength="20" value="${esc((p && p.name) || (prof && prof.name) || (admin && me ? "運営" : ""))}">`}
-      ${admins.has(pv.uid) ? `<label>自己紹介・日本語（160文字まで）</label><textarea class="bpvbi" maxlength="160" rows="4">${esc((p && p.bio) || ADMIN_BIO_JA)}</textarea>
-      <label>自己紹介・英語（300文字まで）</label><textarea class="bpvbe" maxlength="300" rows="5">${esc((p && p.bioEn) || ADMIN_BIO_EN)}</textarea>` : `<label>自己紹介（160文字まで）</label><textarea class="bpvbi" maxlength="160" rows="4">${esc((p && p.bio) || "")}</textarea>`}
+    const hd = pv.head !== undefined ? pv.head : head;
+    const b0 = p && okBirth(p.birth) ? p.birth : "";
+    const bd = val("bd", b0 ? (b0.startsWith("--") ? "2000-" + b0.slice(2) : b0) : ""), by = val("by", b0.startsWith("--") ? "md" : "ymd");
+    // 運営は表示がロゴで固定なので、アイコンと名前は編集しない
+    body = `<form class="bpve"><div class="bphd bpedhd">${hd ? `<img src="${hd}" alt="">` : ""}<div class="bpcam"><label>ヘッダー画像を選ぶ<input type="file" accept="image/*" hidden class="bpvhf"></label>${hd ? `<button type="button" class="bpvhrm">消す</button>` : ""}</div></div>
+      <div class="bpbody"><div class="bpedav">${bigOf(ic)}${adm ? "" : `<div class="bpavb"><label class="bpavcam">アイコンを選ぶ<input type="file" accept="image/*" hidden class="bpvf"></label>${okIcon(ic) ? `<button type="button" class="bpavcam bpvrm">アイコンを消す</button>` : ""}</div>`}</div>
+      ${adm ? "" : `<label>名前（20文字まで）</label><input type="text" class="bpvnm" maxlength="20" value="${esc(val("name", (p && p.name) || (prof && prof.name) || ""))}">`}
+      ${adm ? `<label>自己紹介・日本語（160文字まで）</label><textarea class="bpvbi" maxlength="160" rows="4">${esc(val("bio", (p && p.bio) || ADMIN_BIO_JA))}</textarea>
+      <label>自己紹介・英語（300文字まで）</label><textarea class="bpvbe" maxlength="300" rows="5">${esc(val("bioEn", (p && p.bioEn) || ADMIN_BIO_EN))}</textarea>` : `<label>自己紹介（160文字まで）</label><textarea class="bpvbi" maxlength="160" rows="4">${esc(val("bio", (p && p.bio) || ""))}</textarea>`}
+      <label>場所（30文字まで）</label><input type="text" class="bpvloc" maxlength="30" value="${esc(val("loc", (p && p.loc) || ""))}">
+      <label>ウェブサイト</label><input type="text" class="bpvurl" maxlength="100" inputmode="url" placeholder="https://" value="${esc(val("url", (p && p.url) || ""))}">
+      <label>誕生日</label><div class="bpbd"><input type="date" class="bpvbd" min="1900-01-01" max="${new Date().toISOString().slice(0, 10)}" value="${esc(bd)}"><select class="bpvby"><option value="ymd"${by === "ymd" ? " selected" : ""}>年月日を表示</option><option value="md"${by === "md" ? " selected" : ""}>月日だけ表示</option></select></div>
+      <div class="bph">空にすると誕生日は表示されません。</div>
       <div class="note berr">${esc(pv.err || "")}</div>
-      <div class="brow"><button type="submit" class="bpvbtn">保存</button><button type="button" class="bsec bpvcan">やめる</button></div></form>`;
+      <div class="brow"><button type="submit" class="bpvbtn"${pv.busy ? " disabled" : ""}>${pv.busy ? "保存中…" : "保存"}</button><button type="button" class="bsec bpvcan">やめる</button></div></div></form>`;
   } else {
     const n = v => v == null ? "…" : v.toLocaleString();
     const rows = pv.list ? (pv.rows === null ? `<p class="note">読み込み中…</p>` : pv.rows.length ? pv.rows.map(u => { const q = profC[u]; return `<button type="button" class="bu" data-uid="${esc(u)}" data-name="${esc((q && q.name) || "")}">${avatar(u, (q && q.name) || "?")}<b>${esc(profName(u))}</b>${tag(u)}</button>`; }).join("") : `<p class="note">まだいません。</p>`) : "";
-    body = `<div class="bpvh">${big}<div>${admins.has(pv.uid) ? "" : `<div class="bpvn">${esc(nm)}</div>`}${tag(pv.uid)}</div></div>
-      ${p && p.bio && p.bioEn ? `<div class="bpvbio bio-ja" data-notr>${esc(p.bio)}</div><div class="bpvbio bio-en" data-notr>${esc(p.bioEn)}</div>` : p && p.bio ? `<div class="bpvbio">${esc(p.bio)}</div>` : ""}
+    const since = p && okSince(p.since) ? p.since : me && user.metadata && user.metadata.creationTime ? new Date(user.metadata.creationTime).toISOString().slice(0, 7) : "";
+    const meta = [
+      p && p.loc ? `<span>${ICO.loc}<span data-notr>${esc(p.loc)}</span></span>` : "",
+      p && okUrl(p.url) ? `<span>${ICO.url}<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer nofollow ugc" data-notr>${esc(p.url.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a></span>` : "",
+      p && okBirth(p.birth) ? `<span>${ICO.birth}<span>誕生日</span><span data-notr>${esc(fmtBirth(p.birth))}</span></span>` : "",
+      since ? `<span>${ICO.since}<span data-notr>${esc(fmtSince(since))}</span></span>` : ""].join("");
+    const pav = u => { const q = profC[u]; return admins.has(u) ? `<i><img src="mark.svg" alt=""></i>` : q && okIcon(q.icon) ? `<i><img src="${q.icon}" alt=""></i>` : `<i>${esc(nm.slice(0, 1))}</i>`; };
+    const posts = pv.posts === undefined ? `<p class="note">読み込み中…</p>` : pv.posts.length ? pv.posts.map(x => `<div class="bpp">${pav(pv.uid)}<div style="flex:1"><div class="bpph">${adm ? tag(pv.uid) : `<b data-notr>${esc(x.name || nm)}</b>`}<span class="note">${when(x.ts)}</span></div><div class="bppt" data-notr>${esc(x.text)}</div></div></div>`).join("") : `<p class="note">広場への書き込みはまだありません。</p>`;
+    body = `<div class="bphd">${head ? `<img src="${head}" alt="">` : ""}</div>
+      <div class="bpbody"><div class="bptop">${bigOf(p && p.icon)}</div>
+      ${adm ? `<div class="bpvn">${tag(pv.uid)}</div>` : `<div class="bpvn" data-notr>${esc(nm)}</div><div class="bpid">${tag(pv.uid)}</div>`}
+      ${p && p.bio && p.bioEn ? `<div class="bpvbio bio-ja" data-notr>${esc(p.bio)}</div><div class="bpvbio bio-en" data-notr>${esc(p.bioEn)}</div>` : p && p.bio ? `<div class="bpvbio" data-notr>${esc(p.bio)}</div>` : ""}
+      ${meta ? `<div class="bpmeta">${meta}</div>` : ""}
       <div class="bpvcnt"><button type="button" class="bpvfg"><b>${n(pv.fg)}</b>フォロー</button><button type="button" class="bpvfr"><b>${n(pv.fr)}</b>フォロワー</button></div>
-      ${me ? `<button type="button" class="bpvbtn on bpved">プロフィールを編集</button>` : `<div class="bpvact"><button type="button" class="bpvbtn${pv.isF ? " on" : ""} bpvfo">${pv.isF ? "フォロー中" : "フォローする"}</button>${pv.isF && pv.fb ? `<button type="button" class="bpvbtn bpvmsg">メッセージ</button>` : ""}</div>${pv.fb && !pv.isF ? `<div class="note bpvhint">フォローされています。フォローし返すとメッセージを送れます。</div>` : pv.isF && pv.fb === false ? `<div class="note bpvhint">相手からもフォローされるとメッセージを送れます。</div>` : ""}`}
+      ${me ? `<div class="bpbtns"><button type="button" class="bpvbtn on bpved">プロフィールを編集</button></div>` : `<div class="bpbtns"><button type="button" class="bpvbtn${pv.isF ? " on" : ""} bpvfo">${pv.isF ? "フォロー中" : "フォローする"}</button>${pv.isF && pv.fb ? `<button type="button" class="bpvbtn on bpvmsg">メッセージ</button>` : ""}</div>${pv.fb && !pv.isF ? `<div class="note bpvhint">フォローされています。フォローし返すとメッセージを送れます。</div>` : pv.isF && pv.fb === false ? `<div class="note bpvhint">相手からもフォローされるとメッセージを送れます。</div>` : ""}`}
       <div class="note berr">${esc(pv.err || "")}</div>
-      ${pv.list ? `<div class="bpvl">${rows}</div>` : ""}`;
+      ${pv.list ? `<div class="bpvl">${rows}</div>` : ""}
+      <div class="bptab"><b>書き込み</b></div><div class="bpposts">${posts}</div></div>`;
   }
-  pvEl.innerHTML = `<div class="bpvc" role="dialog" aria-modal="true" aria-label="プロフィール"><button type="button" class="bpvx" aria-label="閉じる">×</button>${body}</div>`;
+  pvEl.innerHTML = `<div class="bpvc" role="dialog" aria-modal="true" aria-label="プロフィール"><button type="button" class="bpvx" aria-label="閉じる">${pv.edit ? "×" : "‹"}</button>${body}</div>`;
   pvEl.hidden = false;
 }
-// 画像を正方形に切り抜いて 128px の JPEG にする（Firestore に文字として保存するので小さくする）
-function toIcon(file) {
+// 画像を w×h に切り抜いて JPEG にする（Firestore に文字として保存するので小さくする）
+function toJpeg(file, w, h, q) {
   return new Promise((ok, ng) => {
     const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
-      const S2 = 128, c = document.createElement("canvas"); c.width = c.height = S2;
-      const m = Math.min(img.naturalWidth, img.naturalHeight), sx = (img.naturalWidth - m) / 2, sy = (img.naturalHeight - m) / 2;
-      const g = c.getContext("2d"); g.fillStyle = "#28304d"; g.fillRect(0, 0, S2, S2); g.drawImage(img, sx, sy, m, m, 0, 0, S2, S2);
-      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", 0.82));
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const r = Math.min(img.naturalWidth / w, img.naturalHeight / h), sw = w * r, sh = h * r, sx = (img.naturalWidth - sw) / 2, sy = (img.naturalHeight - sh) / 2;
+      const g = c.getContext("2d"); g.fillStyle = "#28304d"; g.fillRect(0, 0, w, h); g.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      let out = c.toDataURL("image/jpeg", q);
+      for (let qq = q - 0.12; out.length > 280000 && qq > 0.3; qq -= 0.12) out = c.toDataURL("image/jpeg", qq);
+      ok(out);
     };
     img.onerror = () => { URL.revokeObjectURL(url); ng(new Error("画像を読み込めませんでした")); };
     img.src = url;
   });
 }
+const toIcon = file => toJpeg(file, 128, 128, 0.82);
+const toHead = file => toJpeg(file, 1050, 350, 0.8);
+const PROF_KEYS = ["name", "bio", "bioEn", "icon", "loc", "url", "birth", "since", "hd"];
 async function saveProfile(patch) {
   const cur0 = profC[user.uid] && profC[user.uid] !== "loading" ? profC[user.uid] : {};
-  const d = { name: (prof && prof.name) || cur0.name || "", ...(cur0.bio ? { bio: cur0.bio } : {}), ...(cur0.bioEn ? { bioEn: cur0.bioEn } : {}), ...(okIcon(cur0.icon) ? { icon: cur0.icon } : {}), ...patch, ts: fb.fs.serverTimestamp() };
-  for (const k of Object.keys(d)) if (d[k] === null) delete d[k];
+  const d = {};
+  for (const k of PROF_KEYS) if (cur0[k] != null && cur0[k] !== "") d[k] = cur0[k];
+  if (!okIcon(d.icon)) delete d.icon;
+  Object.assign(d, patch);
+  d.name = d.name || (prof && prof.name) || "";
+  // いつから使っているか（アカウントを作った年月）。一度入れたら変えない
+  if (!okSince(d.since) && user.metadata && user.metadata.creationTime) d.since = new Date(user.metadata.creationTime).toISOString().slice(0, 7);
+  for (const k of Object.keys(d)) if (d[k] === null || d[k] === "" || d[k] === undefined) delete d[k];
+  d.ts = fb.fs.serverTimestamp();
   await fb.fs.setDoc(fb.fs.doc(fb.D, "profiles", user.uid), d);
   const { ts, ...rest } = d; profC[user.uid] = rest; profAt[user.uid] = Date.now(); saveProfCache();
 }
 pvEl.addEventListener("click", async e => {
   const t = e.target;
   try {
-    if (t === pvEl || t.closest(".bpvx")) { pv = null; pvPaint(); }
+    if (t === pvEl || t.closest(".bpvx")) { if (pv && pv.edit) { pv.edit = false; pv.err = ""; pvPaint(); } else { pv = null; pvPaint(); } }
     else if (t.closest(".bpvfo")) {
       const { fs, D } = fb, ref = fs.doc(D, "follows", user.uid + "_" + pv.uid);
       if (pv.isF) { await fs.deleteDoc(ref); pv.isF = false; if (pv.fr) pv.fr--; fset.delete(pv.uid); }
@@ -4144,30 +4263,47 @@ pvEl.addEventListener("click", async e => {
     else if (t.closest(".bpvmsg")) chatOpen(pv.uid);
     else if (t.closest(".bpvfr")) await pvList("fr");
     else if (t.closest(".bpvfg")) await pvList("fg");
-    else if (t.closest(".bpved")) { pv.edit = true; pv.icon = undefined; pv.err = ""; pvPaint(); }
+    else if (t.closest(".bpved")) { pv.edit = true; pv.icon = undefined; pv.head = undefined; pv.d = null; pv.err = ""; pvPaint(); pvEl.scrollTop = 0; }
     else if (t.closest(".bpvcan")) { pv.edit = false; pv.err = ""; pvPaint(); }
-    else if (t.closest(".bpvrm")) { pv.icon = ""; pvPaint(); }
+    else if (t.closest(".bpvrm")) { pvKeep(); pv.icon = ""; pvPaint(); }
+    else if (t.closest(".bpvhrm")) { pvKeep(); pv.head = ""; pvPaint(); }
     else if (t.closest(".bu")) { const b = t.closest(".bu"); pvOpen(b.dataset.uid, b.dataset.name); }
   } catch (x) { if (pv) { pv.err = "うまくいきませんでした（" + (x.code || x.message) + "）"; pvPaint(); } }
 });
 pvEl.addEventListener("change", async e => {
-  const f = e.target.closest(".bpvf"); if (!f || !f.files || !f.files[0] || !pv) return;
-  try { const nm = pvEl.querySelector(".bpvnm").value, bi = pvEl.querySelector(".bpvbi").value; pv.icon = await toIcon(f.files[0]); pvPaint(); pvEl.querySelector(".bpvnm").value = nm; pvEl.querySelector(".bpvbi").value = bi; }
-  catch (x) { pv.err = x.message; pvPaint(); }
+  const f = e.target.closest(".bpvf, .bpvhf"); if (!f || !f.files || !f.files[0] || !pv) return;
+  pvKeep();
+  try { if (f.classList.contains("bpvhf")) pv.head = await toHead(f.files[0]); else pv.icon = await toIcon(f.files[0]); pv.err = ""; }
+  catch (x) { pv.err = x.message; }
+  pvPaint();
 });
 pvEl.addEventListener("submit", async e => {
-  e.preventDefault(); if (!pv || !user) return;
-  const nmEl = pvEl.querySelector(".bpvnm"), p0 = profC[pv.uid];
-  const nm = nmEl ? nmEl.value.trim().slice(0, 20) : ((p0 && p0.name) || "運営"), bi = pvEl.querySelector(".bpvbi").value.trim().slice(0, 160);
+  e.preventDefault(); if (!pv || !user || pv.busy) return;
+  pvKeep();
+  const d = pv.d, p0 = profC[pv.uid];
+  const nm = d.name !== undefined ? d.name.trim().slice(0, 20) : ((p0 && p0.name) || "運営"), bi = (d.bio || "").trim().slice(0, 160);
   if (!nm) { pv.err = "名前を入れてください"; pvPaint(); return; }
+  let url = (d.url || "").trim();
+  if (url && !/^https?:\/\//i.test(url)) url = "https://" + url;
+  if (url && !okUrl(url)) { pv.err = "ウェブサイトは https:// から始まるURLを入れてください"; pvPaint(); return; }
+  const birth = d.bd ? (d.by === "md" ? "--" + d.bd.slice(5) : d.bd) : "";
+  if (birth && !okBirth(birth)) { pv.err = "誕生日の日付が正しくありません"; pvPaint(); return; }
+  pv.busy = true; pv.err = ""; pvPaint();
   try {
-    const patch = { name: nm, bio: bi || null };
-    const beEl = pvEl.querySelector(".bpvbe"); if (beEl) patch.bioEn = beEl.value.trim().slice(0, 300) || null;
+    const patch = { name: nm, bio: bi || null, loc: (d.loc || "").trim().slice(0, 30) || null, url: url || null, birth: birth || null };
+    if (d.bioEn !== undefined) patch.bioEn = d.bioEn.trim().slice(0, 300) || null;
     if (pv.icon !== undefined) patch.icon = pv.icon || null;
+    if (pv.head !== undefined) {
+      const { fs, D } = fb, ref = fs.doc(D, "heads", user.uid);
+      if (pv.head) { const hd = Date.now(); await fs.setDoc(ref, { img: pv.head, ts: fs.serverTimestamp() }); patch.hd = hd; headC[user.uid] = { hd, img: pv.head }; }
+      else { await fs.deleteDoc(ref).catch(() => {}); patch.hd = null; delete headC[user.uid]; }
+    }
     await saveProfile(patch);
     if (!admin && (!prof || prof.name !== nm)) await saveProf({ name: nm });
-    pv.edit = false; pv.err = ""; pvPaint(); paint();
-  } catch (x) { pv.err = "保存できませんでした（" + (x.code || x.message) + "）"; pvPaint(); }
+    if (pv) { pv.edit = false; pv.d = null; }
+    paint();
+  } catch (x) { if (pv) pv.err = "保存できませんでした（" + (x.code || x.message) + "）"; }
+  if (pv) { pv.busy = false; pvPaint(); }
 });
 addEventListener("keydown", e => { if (e.key === "Escape" && pv) { pv = null; pvPaint(); } });
 // 下のタブの「メッセージ」。ログインしていなければ、メッセージの画面にログインボタンを出す
