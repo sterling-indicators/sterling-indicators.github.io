@@ -591,6 +591,9 @@ html,body,button,a,input,label,select{touch-action:manipulation}
 .scr-chips select{min-height:34px;border:1px dashed var(--line);border-radius:999px;background:var(--card);color:var(--mute);font-size:13px;padding:0 10px;max-width:100%}
 .x-desc{margin:4px 0 10px;padding:8px 12px;border-left:3px solid var(--acc);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink)}
 .x-share{display:flex;align-items:center;gap:10px;margin:12px 0}.x-share .pf-go{margin:0;flex:1}
+.x-alink{width:100%;margin-top:12px}.x-alink .menu-t{flex-direction:column!important;align-items:flex-start!important;gap:0!important}.x-alink .menu-t small{font-size:12px;color:var(--mute);font-weight:400}.x-alink .note{margin-left:auto;flex:0 0 auto}
+.aff{margin:18px 0 8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.aff-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.aff-pr{font-size:11px;padding:0 6px;border:1px solid var(--mute);border-radius:4px;color:var(--mute)}
+.aff-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.aff-i{display:flex;flex-direction:column;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}.aff-i span{font-size:12px;color:var(--acc)}.aff .note{margin:8px 0 0;font-size:11.5px}
 .brule{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:999px;background:var(--acc);color:#0a0c0f!important;font-weight:700;text-decoration:none;font-size:13px}
 .menu-ic{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(62,207,178,.12);color:var(--acc)}
 .menu-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}.menu-t b{font-size:16px}.menu-t small{color:var(--mute);font-size:12px}
@@ -1584,7 +1587,7 @@ function pfView() {
   const chips = sel.length ? `<div class="pf-sel">${sel.map(x => `<div class="pf-chip"><span class="pf-cn"><b>${esc(pfName(x.code))}</b><small>${esc(x.code)}</small></span><label class="pf-qty"><input type="number" inputmode="numeric" min="1" step="1" value="${x.qty}" data-pfq="${esc(x.code)}" aria-label="${esc(pfName(x.code))}の株数"><span>株</span></label><button type="button" class="pf-x" data-pfx="${esc(x.code)}" aria-label="${esc(pfName(x.code))}を外す">×</button></div>`).join("")}</div>` : "";
   const go = `<button type="button" class="pf-go" data-pfgo${sel.length ? "" : " disabled"}>シミュレーション開始</button>`;
   const lead = `<p class="note scr-lead">${en("銘柄と株数を選んで「シミュレーション開始」を押すと、過去1年、総合判定が「買いシグナル優勢」になった翌日の始値でその株数を買い、「売りシグナル優勢」になった翌日の始値で売った場合の損益を計算します。判定は設定の基準値・指標で計算します。", "Pick stocks and share counts, then tap Start simulation. Over the past year, this buys that many shares at the next day's open when the overall signal turns Strong buy and sells at the next open when it turns Strong sell. Signals use your settings.")}</p>`;
-  return head + lead + `<div class="pf-lay"><div class="pf-cfg">` + form + chips + go + `</div><div class="pf-res">` + pfResHTML() + `</div></div>`;
+  return head + lead + `<div class="pf-lay"><div class="pf-cfg">` + form + chips + go + `</div><div class="pf-res">` + pfResHTML() + `</div></div>` + affHTML("実際に売買するなら");
 }
 function pfResHTML() {
   const sel = pfList();
@@ -1670,16 +1673,18 @@ const MENU_ITEMS = [
   ["track", "的中率", '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'],
   ["pf", "仮想売買", '<path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/>'],
   ["hold", "保有株", '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>'],
-  ["alert", "自分で決める通知", '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'],
   ["earn", "決算カレンダー", '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h2M14 14h2M8 17h2"/>'],
   ["rule", "売買ルール", '<path d="M4 19h16M4 15l4-4 3 3 5-6 4 4"/><circle cx="8" cy="11" r="1.3" fill="currentColor"/><circle cx="16" cy="8" r="1.3" fill="currentColor"/>'],
 ];
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.6.1", d: "2026/12/18", t: [
+    "「自分で決める通知」をメニューから設定の「通知」の中に移し、通知の設定を一か所にまとめました",
+  ] },
   { v: "1.6.0", d: "2026/12/18", t: [
     "メニューに「保有株」を追加しました。株数と取得単価を入れると、評価額・含み損益・今日の損益・予想配当・構成比と、判定が売りに傾いた保有株をまとめて表示します（保有株はこの端末だけに保存）",
-    "メニューに「自分で決める通知」を追加しました。「3,000円以上になったら」「RSIが30以下になったら」などの条件を銘柄ごとに作れて、平日の引け後に通知します",
+    "「自分で決める通知」を追加しました。「3,000円以上になったら」「RSIが30以下になったら」などの条件を銘柄ごとに作れて、平日の引け後に通知します",
     "メニューに「決算カレンダー」を追加しました。登録銘柄と保有株の決算発表日を近い順に表示します。通知の条件に「決算発表の前日」も選べます",
     "メニューに「売買ルール」を追加しました。指標を組み合わせた自分のルールを過去約2年で検証し、広場で公開できます。公開されたルールは「このルールを試す」から誰でも試せます",
   ] },
@@ -2021,7 +2026,7 @@ function detailView(key) {
   <div class="kv"><div><span>${fd(f0[0])}</span><span>${cloud(f0)}</span></div><div><span>${fd(f1[0])}</span><span>${cloud(f1)}</span></div>
   <div><span>雲のねじれ</span><span>${x.twist.map(fd).join("、") || "なし"}</span></div></div>
   <div id="btbox">${btHTML(code)}</div>
-  </section><section class="pane">${fundHTML(code, c)}${newsHTML(code)}</section>
+  </section><section class="pane">${fundHTML(code, c)}${newsHTML(code)}${isUS(code) ? "" : affHTML("この銘柄を買える証券会社")}</section>
   <section class="pane"><div id="boardslot" data-code="${esc(code)}"></div></section></div>
   ${foot()}`;
 }
@@ -2077,10 +2082,12 @@ function pushBox() {
   let body;
   if (ios && !standalone) body = `<p class="note">iPhoneで通知を受け取るには、まずこのページをホーム画面に追加してください（共有ボタン →「ホーム画面に追加」）。追加したアイコンから開くと、ここで通知をオンにできます。</p>`;
   else if (!("serviceWorker" in navigator) || !("PushManager" in window)) body = `<p class="note">このブラウザは通知に対応していません。</p>`;
-  else body = `<p class="note">登録している銘柄と保有株で、平日の引け後（16時半ごろ）に次のことが起きたら通知します。銘柄ごとに自分で決めた条件は、メニューの<a href="#alert">自分で決める通知</a>で作れます。</p>
+  else body = `<p class="note">登録している銘柄と保有株で、平日の引け後（16時半ごろ）に次のことが起きたら通知します。</p>
     ${PUSH_CONDS.map(([k, l]) => `<label class="pc"><input type="checkbox" data-pc="${k}"${st.conds.includes(k) ? " checked" : ""}>${l}</label>`).join("")}
     <button type="button" id="pushbtn" class="pushbtn${st.on ? " on" : ""}">${st.on ? "通知をオフにする" : "通知をオンにする"}</button>${S.pushMsg ? `<p class="note pmsg">${esc(S.pushMsg)}</p>` : ""}`;
-  return body;
+  // 銘柄ごとに自分で決める条件（価格・RSIなど）のページへ
+  const na = alGet().length;
+  return body + `<button type="button" class="menu-i x-alink" data-go="#alert"><span class="menu-t"><b>自分で決める通知</b><small>「3,000円以上」「RSIが30以下」など、銘柄ごとの条件</small></span><span class="note">${na ? na + "個" : ""}</span><i aria-hidden="true">›</i></button>`;
 }
 document.addEventListener("click", async e => {
   if (!e.target.closest("#pushbtn")) return;
@@ -2688,8 +2695,8 @@ document.addEventListener("change", e => {
   setTabs({ order: S.tabs.order, hide });
 });
 // メニューの中のページ（下のタブは「メニュー」を選択中にする）
-const MENU_H = ["#menu", "#screen", "#rank", "#track", "#pf", "#hold", "#alert", "#earn", "#rule"];
-const tabOf = h => h.startsWith("#rule=") ? "tabmenu" : h === "#free" ? "tabfree" : h === "#set" || h === "#info" ? "tabset" : MENU_H.includes(h) ? "tabmenu" : "tabhome";
+const MENU_H = ["#menu", "#screen", "#rank", "#track", "#pf", "#hold", "#earn", "#rule"];
+const tabOf = h => h.startsWith("#rule=") ? "tabmenu" : h === "#free" ? "tabfree" : h === "#set" || h === "#info" || h === "#alert" ? "tabset" : MENU_H.includes(h) ? "tabmenu" : "tabhome";
 window.T16TabOf = tabOf;
 // 下のタブとメニューの項目はリンクではなくボタン（長押しでプレビューが出ないように）。押したらそのページへ
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-go]"); if (!b) return; const h = b.dataset.go; if (location.hash !== h && !(h === "#" && !location.hash)) location.hash = h; else if (h === "#" || h === "#menu") scrollTo(0, 0); });
@@ -3176,6 +3183,7 @@ function holdView() {
   return head + cards + warn + alloc + `<h4 class="scr-sh">保有株の一覧 <span class="note">評価額の大きい順</span></h4><div class="scr-list">${list}</div>
   <h4 class="scr-sh">保有株を追加する</h4>${form}
   ${secBox("hdedit", "株数・取得単価を直す・外す", `${a.length}銘柄`, `<div class="pf-sel x-edit">${edit}</div>`)}
+  ${affHTML("証券口座を開く")}
   <p class="note">${en("株価は最新の値（取引時間中は途中の値）、配当は会社予想（なければ実績）の1株配当×株数です。手数料・税金は含みません。保有株は通知の対象にも入ります（設定の通知がオンのとき）。", "Prices are the latest (intraday during market hours). Dividends are the forecast (or last) dividend per share times shares. Fees and taxes are not included. Holdings are also covered by notifications when they are on.")}</p>`;
 }
 document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.hdin; if (k) S[k] = e.target.value; });
@@ -3194,7 +3202,8 @@ document.addEventListener("click", e => {
 const AL_K = [["ge", "株価がこの値以上になった", "円"], ["le", "株価がこの値以下になった", "円"], ["up", "1日でこの%以上上がった", "%"], ["dn", "1日でこの%以上下がった", "%"],
   ["rsiL", "RSIがこの値以下になった（売られすぎ）", ""], ["rsiH", "RSIがこの値以上になった（買われすぎ）", ""], ["ovb", "総合判定が「買いシグナル優勢」になった", null], ["ovs", "総合判定が「売りシグナル優勢」になった", null]];
 const AL_MAX = 30;
-function alGet() { const a = lsGet("t16alerts", []); return Array.isArray(a) ? a.filter(x => x && x.c && AL_K.some(k => k[0] === x.k)) : []; }
+// 設定の画面から早い時点で呼ばれても動くよう、AL_K（後で定義）を使わない
+function alGet() { const a = lsGet("t16alerts", []); return Array.isArray(a) ? a.filter(x => x && x.c && /^(ge|le|up|dn|rsiL|rsiH|ovb|ovs)$/.test(x.k)) : []; }
 function alStr(a) { return a.map(x => `${x.c}|${x.k}|${x.v == null ? "" : x.v}`); }
 function alSave(a) {
   lsSet("t16alerts", a); S.alErr = "";
@@ -3230,7 +3239,7 @@ function alAdd(code) {
   say(`${pfName(code)}：${alText(x)}、を追加しました`);
 }
 function alertView() {
-  const head = `<a class="back" href="#menu">← メニューへ</a><h2 class="scr-h">自分で決める通知</h2>`;
+  const head = `<a class="back" href="#set" data-seto="push">← 設定へ</a><h2 class="scr-h">自分で決める通知</h2>`;
   if (!S.loaded) return head + `<p class="note">読み込み中…</p>`;
   const a = alGet(); a.forEach(x => xEnsure(x.c));
   const k = AL_K.find(k => k[0] === (S.alk || "ge")), P = window.T16Push, on = P && P.state().on;
@@ -3238,7 +3247,7 @@ function alertView() {
   const vIn = k[2] == null ? "" : `<label class="pf-qty x-cost"><span>${k[0].startsWith("rsi") ? "RSI" : "値"}</span><input id="alv" data-alv type="number" inputmode="decimal" min="0" step="any" value="${esc(S.alv || "")}" placeholder="${k[0] === "rsiL" ? "30" : k[0] === "rsiH" ? "70" : k[2] === "%" ? "5" : ""}"><span>${k[2]}</span></label>`;
   const form = `<div class="scr-f x-alf"><label><span>条件</span><select data-alk>${opt}</select></label>${vIn}</div>` + xPick("al", "通知する銘柄", "追加");
   const st = on ? `<p class="note x-ok">通知はオンです。平日の引け後（16時半ごろ）に、その日の終値で条件に届いた銘柄を通知します。</p>`
-    : `<div class="x-warn"><b>通知がオフです。</b>条件は保存されますが、通知は届きません。<a href="#set" data-seto="push">設定の「通知」</a>でオンにすると届くようになります。</div>`;
+    : `<div class="x-warn"><b>通知がオフです。</b>条件は保存されますが、通知は届きません。<a href="#set" data-seto="push">設定の「通知」</a>で「通知をオンにする」を押すと届くようになります。</div>`;
   const list = a.map((x, i) => { const [h, s] = alState(x); return `<div class="scr-r x-al${h ? " hit" : ""}"><button type="button" class="scr-n" data-open="${esc(x.c)}"><b>${esc(pfName(x.c))}</b><small>${esc(alText(x))}</small><small class="${h ? "x-hit" : ""}">${esc(s)}</small></button><button type="button" class="pf-x" data-alx="${i}" aria-label="この条件を消す">×</button></div>`; }).join("");
   return head + `<p class="note scr-lead">${en("「3,000円を超えたら」「RSIが30を下回ったら」のような条件を、銘柄ごとに自分で作れます。登録していない銘柄も選べます。", "Make your own conditions for each stock, such as \"above ¥3,000\" or \"RSI below 30\". Stocks not on your list work too.")}</p>
   ${st}${S.alErr ? `<p class="note pf-stale">${esc(S.alErr)}</p>` : ""}${form}
@@ -3440,6 +3449,18 @@ document.addEventListener("click", e => {
   if (t.closest("[data-rlcopy]")) { const u = location.origin + location.pathname + "#rule=" + rlEnc(rlGet()); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => say("ルールのリンクをコピーしました")).catch(() => say(u)); return; }
   if (t.closest("[data-rlpost]")) { rlPost(); return; }
 });
+/* ===== 証券会社のアフィリエイト：aff.json の u（ASPで発行したリンク）が入っている会社だけ「PR」付きで出す ===== */
+function affLoad() {
+  if (S.aff !== undefined) return; S.aff = null;
+  fetch("aff.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null).then(j => {
+    S.aff = j && Array.isArray(j.list) ? j.list.filter(x => x && x.n && /^https:\/\//.test(x.u || "")) : [];
+    if (S.aff.length) xRepaint();
+  });
+}
+function affHTML(title) {
+  affLoad(); const a = S.aff; if (!a || !a.length) return "";
+  return `<section class="aff"><div class="aff-h"><b>${esc(title)}</b><span class="aff-pr">PR</span></div><div class="aff-l">${a.map(x => `<a class="aff-i" href="${esc(x.u)}" target="_blank" rel="sponsored noopener"><b>${esc(x.n)}</b><span>口座開設（無料）›</span></a>`).join("")}</div><p class="note">広告です。リンク先で口座を開くと、運営者に紹介料が支払われることがあります。判定や表示の内容には影響しません。</p></section>`;
+}
 // 広場の書き込み欄に、ルールと成績と「このルールを試す」のリンクを入れる（投稿は自分で押す）
 function rlPost() {
   const L = S.rlLast; if (!L) return;
