@@ -1,0 +1,36 @@
+name: 決算発表日を更新
+
+on:
+  schedule:
+    - cron: "0 21 * * 0-4"   # 平日の朝 6:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: earn
+  cancel-in-progress: false
+
+jobs:
+  earn:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/earn.py
+        timeout-minutes: 15
+      - name: 変更を保存して公開し直す
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add site/fund/_earn.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "決算発表日を更新"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push && break; sleep 10; done
+          gh workflow run update.yml --ref main

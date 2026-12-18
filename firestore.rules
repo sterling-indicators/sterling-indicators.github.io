@@ -219,10 +219,12 @@ service cloud.firestore {
     match /push/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['subs', 'codes', 'conds', 'ts'])
+        && request.resource.data.keys().hasOnly(['subs', 'codes', 'conds', 'alerts', 'ts'])
         && request.resource.data.subs is list && request.resource.data.subs.size() <= 5
         && request.resource.data.codes is list && request.resource.data.codes.size() <= 300
-        && request.resource.data.conds is list && request.resource.data.conds.size() <= 10;
+        && request.resource.data.conds is list && request.resource.data.conds.size() <= 10
+        // 自分で決めた通知の条件（"コード|種類|値" を30個まで）
+        && (!('alerts' in request.resource.data) || (request.resource.data.alerts is list && request.resource.data.alerts.size() <= 30));
     }
   }
 }
