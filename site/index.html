@@ -1682,6 +1682,9 @@ const MENU_ITEMS = [
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.6.2", d: "2026/12/18", t: [
+    "保有株の取得単価を、2512.5円のように小数点以下まで入れられるようにしました",
+  ] },
   { v: "1.6.1", d: "2026/12/18", t: [
     "「自分で決める通知」をメニューから設定の「通知」の中に移し、通知の設定を一か所にまとめました",
   ] },
@@ -3139,22 +3142,26 @@ document.addEventListener("submit", e => {
 });
 
 /* ===== 保有株：買値と株数を入れると、損益・配当・判定の悪化がひと目でわかる（この端末の中だけに保存） ===== */
+// 取得単価は小数も入れられる（全角数字・カンマ・「円」も受け付ける）。type="number" だと「2512.」の途中で描き直すと点が消えるので文字の欄にしている
+function hdNum(v) { const t = String(v == null ? "" : v).normalize("NFKC").replace(/[,\s円]/g, ""); return /^\d+(\.\d+)?$/.test(t) ? +t : NaN; }
+const hdYen = v => v.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 4 });
 function hdGet() { const a = lsGet("t16hold", []); return Array.isArray(a) ? a.filter(x => x && x.code && x.qty > 0) : []; }
 function hdSave(a) { lsSet("t16hold", a); pushResync(); }
 function hdAdd(code) {
-  const qty = Math.floor(+(S.hdn || 100)), cost = +(S.hdp || 0);
+  const qty = Math.floor(+(S.hdn || 100)), cost = hdNum(S.hdp);
+  if (String(S.hdp || "").trim() && !(cost > 0)) { say("取得単価は数字で入れてください（例：2512.5）", true); return; }
   if (!(qty > 0)) { say("株数を1以上で入れてください", true); return; }
   const n = xNow(code), c = cost > 0 ? cost : n ? n.px : 0;
   const a = hdGet().filter(x => x.code !== code); a.push({ code, qty, cost: c }); hdSave(a);
   S.hdp = ""; xEnsure(code, true); xRepaint();
-  say(`${pfName(code)}(${code})を${qty.toLocaleString()}株${c ? `・取得単価${fp(c)}円` : ""}で追加しました`);
+  say(`${pfName(code)}(${code})を${qty.toLocaleString()}株${c ? `・取得単価${hdYen(c)}円` : ""}で追加しました`);
 }
 const HD_COL = ["#3fd0c9", "#f5c451", "#ff6b9a", "#7fb0ff", "#b58cff", "#ff9f43", "#9a9fa6"];
 function holdView() {
   const head = `<a class="back" href="#menu">← メニューへ</a><h2 class="scr-h">保有株</h2>`;
   if (!S.loaded) return head + `<p class="note">読み込み中…</p>`;
   const a = hdGet(); a.forEach(x => xEnsure(x.code, true)); earnLoad();
-  const form = `<div class="x-row2"><label class="pf-qty"><span>株数</span><input id="hdn" data-hdin="hdn" type="number" inputmode="numeric" min="1" step="1" value="${esc(S.hdn || 100)}"><span>株</span></label><label class="pf-qty x-cost"><span>取得単価</span><input id="hdp" data-hdin="hdp" type="number" inputmode="decimal" min="0" step="any" placeholder="今の株価" value="${esc(S.hdp || "")}"><span>円</span></label></div>` + xPick("hd", "保有している銘柄", "追加");
+  const form = `<div class="x-row2"><label class="pf-qty"><span>株数</span><input id="hdn" data-hdin="hdn" type="number" inputmode="numeric" min="1" step="1" value="${esc(S.hdn || 100)}"><span>株</span></label><label class="pf-qty x-cost"><span>取得単価</span><input id="hdp" data-hdin="hdp" type="text" inputmode="decimal" autocomplete="off" placeholder="今の株価" value="${esc(S.hdp || "")}"><span>円</span></label></div>` + xPick("hd", "保有している銘柄", "追加");
   const lead = `<p class="note scr-lead">${en("持っている株の株数と取得単価を入れると、今の評価額・損益・予想配当と、16指標の判定をまとめて表示します。保有株はこの端末の中だけに保存し、サーバーには送りません。", "Enter the shares and average cost of stocks you own to see their value, gain or loss, expected dividends and the 16-indicator signal together. Holdings stay on this device and are never sent to a server.")}</p>`;
   if (!a.length) return head + lead + form + `<p class="note">${en("上の欄で株数と取得単価を入れ、銘柄を選んで「追加」を押してください。", "Enter shares and cost above, then choose a stock and tap Add.")}</p>`;
   const rows = a.map(x => {
@@ -3179,10 +3186,10 @@ function holdView() {
   const alloc = val > 0 ? `<h4 class="scr-sh">構成比</h4><div class="x-alloc">${parts.map(p => `<i style="width:${(p[1] / val * 100).toFixed(2)}%;background:${p[2]}"></i>`).join("")}</div><div class="x-lg">${parts.map(p => `<span><b style="background:${p[2]}"></b>${esc(p[0])} ${(p[1] / val * 100).toFixed(1)}%</span>`).join("")}</div>` : "";
   const list = by.concat(rows.filter(r => !r.n)).map(r => {
     const n = r.n, sig = n && n.ov ? (n.ov.sc >= th ? "買" : n.ov.sc <= -th ? "売" : "中") : "";
-    return `<button type="button" class="scr-r x-hr" data-open="${esc(r.code)}"><span class="scr-n"><b>${esc(pfName(r.code))}</b><small>${esc(r.code)}・${r.qty.toLocaleString()}株・取得${fp(r.cost)}${n ? ` → ${fp(n.px)}（今日${pctX(n.chg, 2)}）` : "・読み込み中"}</small><small>${n && n.ov ? `判定 <i class="sig ${cls(sig)}">${esc(n.ov.label)}</i>` : ""}${r.div ? `　配当 ${Math.round(r.div).toLocaleString()}円/年` : ""}${r.e && r.e[0] >= today ? `　決算 ${fd(r.e[0])}` : ""}</small></span>
+    return `<button type="button" class="scr-r x-hr" data-open="${esc(r.code)}"><span class="scr-n"><b>${esc(pfName(r.code))}</b><small>${esc(r.code)}・${r.qty.toLocaleString()}株・取得${hdYen(r.cost)}${n ? ` → ${fp(n.px)}（今日${pctX(n.chg, 2)}）` : "・読み込み中"}</small><small>${n && n.ov ? `判定 <i class="sig ${cls(sig)}">${esc(n.ov.label)}</i>` : ""}${r.div ? `　配当 ${Math.round(r.div).toLocaleString()}円/年` : ""}${r.e && r.e[0] >= today ? `　決算 ${fd(r.e[0])}` : ""}</small></span>
       <span class="scr-p"><b class="${clX(r.pl)}">${n ? yenX(r.pl) : "−"}</b><small class="${clX(r.pl)}">${n && r.base > 0 ? pctX(r.pl / r.base * 100) : ""}</small></span></button>`;
   }).join("");
-  const edit = a.map(x => `<div class="pf-chip"><span class="pf-cn"><b>${esc(pfName(x.code))}</b><small>${esc(x.code)}</small></span><label class="pf-qty"><input type="number" inputmode="numeric" min="1" step="1" value="${x.qty}" data-hdq="${esc(x.code)}" aria-label="${esc(pfName(x.code))}の株数"><span>株</span></label><label class="pf-qty"><input type="number" inputmode="decimal" min="0" step="any" value="${x.cost}" data-hdc="${esc(x.code)}" aria-label="${esc(pfName(x.code))}の取得単価"><span>円</span></label><button type="button" class="pf-x" data-hdx="${esc(x.code)}" aria-label="${esc(pfName(x.code))}を外す">×</button></div>`).join("");
+  const edit = a.map(x => `<div class="pf-chip"><span class="pf-cn"><b>${esc(pfName(x.code))}</b><small>${esc(x.code)}</small></span><label class="pf-qty"><input type="number" inputmode="numeric" min="1" step="1" value="${x.qty}" data-hdq="${esc(x.code)}" aria-label="${esc(pfName(x.code))}の株数"><span>株</span></label><label class="pf-qty"><input type="text" inputmode="decimal" autocomplete="off" value="${x.cost}" data-hdc="${esc(x.code)}" aria-label="${esc(pfName(x.code))}の取得単価"><span>円</span></label><button type="button" class="pf-x" data-hdx="${esc(x.code)}" aria-label="${esc(pfName(x.code))}を外す">×</button></div>`).join("");
   return head + cards + warn + alloc + `<h4 class="scr-sh">保有株の一覧 <span class="note">評価額の大きい順</span></h4><div class="scr-list">${list}</div>
   <h4 class="scr-sh">保有株を追加する</h4>${form}
   ${secBox("hdedit", "株数・取得単価を直す・外す", `${a.length}銘柄`, `<div class="pf-sel x-edit">${edit}</div>`)}
@@ -3192,7 +3199,7 @@ function holdView() {
 document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.hdin; if (k) S[k] = e.target.value; });
 document.addEventListener("change", e => {
   const q = e.target.closest && e.target.closest("[data-hdq],[data-hdc]"); if (!q) return;
-  const code = q.dataset.hdq || q.dataset.hdc, v = +q.value;
+  const code = q.dataset.hdq || q.dataset.hdc, v = q.dataset.hdc ? hdNum(q.value) : +q.value;
   if (q.dataset.hdq ? !(Math.floor(v) > 0) : !(v >= 0)) { xRepaint(); return; }
   hdSave(hdGet().map(x => x.code !== code ? x : q.dataset.hdq ? { ...x, qty: Math.floor(v) } : { ...x, cost: v })); xRepaint();
 });
