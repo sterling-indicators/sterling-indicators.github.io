@@ -3375,10 +3375,10 @@ function holdView() {
   const ok = rows.filter(r => r.n), wait = rows.length - ok.length;
   const sum = k => ok.reduce((s, r) => s + r[k], 0), val = sum("val"), base = sum("base"), pl = sum("pl"), day = sum("day"), div = sum("div");
   const pv = val - day;
-  const cards = `<div class="tk-g"><div class="tk-c"><div class="tk-l">評価額</div><div class="tk-n pf-yen">${Math.round(val).toLocaleString()}円</div><div class="tk-s">${ok.length}銘柄${wait ? `（${wait}銘柄は読み込み中）` : ""}</div></div>
-    <div class="tk-c ${pl >= 0 ? "b" : "s"}"><div class="tk-l">含み損益</div><div class="tk-n pf-yen ${clX(pl)}">${yenX(pl)}</div><div class="tk-s">${base > 0 ? pctX(pl / base * 100) : ""}</div></div>
-    <div class="tk-c ${day >= 0 ? "b" : "s"}"><div class="tk-l">今日の損益</div><div class="tk-n pf-yen ${clX(day)}">${yenX(day)}</div><div class="tk-s">${pv > 0 ? pctX(day / pv * 100, 2) : ""}</div></div>
-    <div class="tk-c"><div class="tk-l">予想配当（年）</div><div class="tk-n pf-yen">${Math.round(div).toLocaleString()}円</div><div class="tk-s">${base > 0 && div ? `取得額に対して${(div / base * 100).toFixed(2)}%` : "配当データなし"}</div></div></div>`;
+  const cards = `<div class="tk-g"><div class="tk-c"><div class="tk-l">評価額</div><div class="tk-n pf-yen dgt" data-dk="hv" data-dv="${Math.round(val)}">${dgH(Math.round(val).toLocaleString() + "円")}</div><div class="tk-s">${ok.length}銘柄${wait ? `（${wait}銘柄は読み込み中）` : ""}</div></div>
+    <div class="tk-c ${pl >= 0 ? "b" : "s"}"><div class="tk-l">含み損益</div><div class="tk-n pf-yen dgt ${clX(pl)}" data-dk="hp" data-dv="${Math.round(pl)}">${dgH(yenX(pl))}</div><div class="tk-s">${base > 0 ? pctX(pl / base * 100) : ""}</div></div>
+    <div class="tk-c ${day >= 0 ? "b" : "s"}"><div class="tk-l">今日の損益</div><div class="tk-n pf-yen dgt ${clX(day)}" data-dk="hd" data-dv="${Math.round(day)}">${dgH(yenX(day))}</div><div class="tk-s">${pv > 0 ? pctX(day / pv * 100, 2) : ""}</div></div>
+    <div class="tk-c"><div class="tk-l">予想配当（年）</div><div class="tk-n pf-yen dgt" data-dk="hdv" data-dv="${Math.round(div)}">${dgH(Math.round(div).toLocaleString() + "円")}</div><div class="tk-s">${base > 0 && div ? `取得額に対して${(div / base * 100).toFixed(2)}%` : "配当データなし"}</div></div></div>`;
   // 気をつけること：判定が売りに傾いた保有株と、決算が近い保有株
   const th = T16.getTH().ov, today = jstToday();
   const bad = ok.filter(r => r.n.ov && r.n.ov.sc < 0).sort((p, q) => p.n.ov.sc - q.n.ov.sc);
