@@ -2053,7 +2053,7 @@ function listView() {
     <ol><li>上の欄に「8058」や「三菱商事」と入れて追加</li><li>株価は平日の取引時間中と引け後に自動で更新されます</li><li>カードをタップすると、チャートや判定の中身が見られる</li></ol>
     <div class="legend"><span class="b">買い</span><span class="s">売り</span><span>中立</span></div></div>` + foot();
   const ref = `<div class="ref">${updArea("all", "更新", "16指標アプリを更新して")}<span class="note">${progInfo() ? "" : statusNote()}</span></div>${progHTML()}<div class="msg" id="msg"></div>`;
-  return ref + formW + cfgRow() + `<div class="bar"><div class="seg">${[["add", "登録順"], ["score", "スコア順"], ["sector", "業種別"]].map(([k, l]) => `<button data-sort="${k}"${S.sort === k ? ' class="on" aria-pressed="true"' : ""}>${l}</button>`).join("")}</div></div>`
+  return ref + formW + cfgRow() + `<div class="bar"><div class="seg">${[["add", "登録順"], ["score", "スコア順"], ["sector", "業種別順"]].map(([k, l]) => `<button data-sort="${k}"${S.sort === k ? ' class="on" aria-pressed="true"' : ""}>${l}</button>`).join("")}</div></div>`
     + `<div class="rows"><div class="lh"><span>銘柄名</span><span>現在値</span><span>前日比</span></div>` + bodyRows(items) + `</div>` + `<div class="legend"><span class="b">買い</span><span class="s">売り</span><span>中立</span></div>` + foot();
 }
 const foot = () => "";
@@ -3334,7 +3334,7 @@ document.addEventListener("click", async ev => {
     if (await saveItems(S.items.filter(i => i.code !== k && i.id !== k))) say(delMsg(it, k));
     return;
   }
-  if (t.dataset.sort) { S.sort = t.dataset.sort; try { localStorage.setItem("t16sort", S.sort); } catch (e) {} render(); }
+  if (t.dataset.sort) { S.sort = t.dataset.sort; try { localStorage.setItem("t16sort", S.sort); } catch (e) {} dgAgain = true; render(); }  // 並び順を切りかえたら数字もくるくる回す
   if (t.id === "delb") { S.confirmDel = true; render(); }
   if (t.id === "peekadd") {
     const code = location.hash.slice(2), x = S.lmap && S.lmap.get(code);
@@ -4108,6 +4108,7 @@ function rlPost() {
     ["登録順", "Added"],
     ["スコア順", "Score"],
     ["業種別", "Sector"],
+    ["業種別順", "Sector"],
     ["業種不明", "Unknown sector"],
     ["登録済み・", "On list · "],
     ["メニューへ", "Back to menu"],
