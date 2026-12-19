@@ -211,7 +211,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .pane{flex:0 0 100%;min-width:0}
 .pane>h3:first-child{margin-top:4px}
 </style>
-<script>/* カラー設定を最初の描画の前に当てる（ちらつき防止） */try{const c=JSON.parse(localStorage.getItem("t16color")||"{}"),d=document.documentElement;if(c.bg&&c.bg!=="star")d.dataset.bg=c.bg;if(c.ac&&c.ac!=="teal")d.dataset.ac=c.ac;if(c.updn==="g")d.dataset.updn="g";const l=localStorage.getItem("t16lang");if(l)d.lang=l}catch(e){}</script>
+<script>/* カラー設定を最初の描画の前に当てる（ちらつき防止） */try{const c=JSON.parse(localStorage.getItem("t16color")||"{}"),d=document.documentElement;if(c.bg&&c.bg!=="star")d.dataset.bg=c.bg;if(c.ac&&c.ac!=="teal")d.dataset.ac=c.ac;if(c.updn==="g")d.dataset.updn="g";if(localStorage.getItem("t16num")==="p")d.dataset.num="p";const l=localStorage.getItem("t16lang");if(l)d.lang=l}catch(e){}</script>
 </head>
 <body>
 <div id="sky" aria-hidden="true"><canvas></canvas></div>
@@ -367,6 +367,15 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .dgo .dgb{position:absolute;right:0;top:0;opacity:.17;text-shadow:none;pointer-events:none}
 .dgo .dgf{position:relative}
 .dgo .dgp{font-style:normal;margin-left:.1em}
+/* 設定 → カラー →「数字の表示」で「ふつう」を選んだときは、デジタル数字を出さずに前の字体に戻す */
+html[data-num=p] .dgt .dgz{visibility:visible}html[data-num=p] .dgt .dgo{display:none}
+html[data-num=p] .dgs{font-family:var(--num);letter-spacing:normal}
+html[data-num=p] .card .chg{font-size:15px;line-height:1.25}
+html[data-num=p] .dh .chg.dgs{font-size:15px;margin-top:0}html[data-num=p] .dh .big.dgt{line-height:1.05}
+.colnum{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.colnum button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--mute);font-size:13px;font-weight:700;cursor:pointer;text-align:left}
+.colnum button[aria-pressed=true]{border-color:var(--acc2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--acc2)}
+.colnum b{font-size:22px;color:var(--up);line-height:1.2}.colnum .sd{font-family:"T16Seg",var(--num);font-weight:700;font-synthesis:none;letter-spacing:-.03em}.colnum .sp{font-family:var(--num)}
 .dgt.dgu .dgo{animation:dgu .9s ease-out}.dgt.dgd .dgo{animation:dgd .9s ease-out}
 @keyframes dgu{0%,40%{text-shadow:0 0 14px var(--up),0 0 4px var(--up)}}
 @keyframes dgd{0%,40%{text-shadow:0 0 14px var(--dn),0 0 4px var(--dn)}}
@@ -2731,6 +2740,7 @@ let dgPage = null, dgAgain = false;
 // アプリを開き直したときも、もう一度くるくる回す
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { dgAgain = true; const v = document.getElementById("view"); if (v) dgRun(v); } });
 function dgRun(root) {
+  if (document.documentElement.dataset.num === "p") return;  // 数字の表示が「ふつう」のときは動かさない
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // ページを開いたとき（別のページから来たとき・アプリを開き直したとき）は毎回くるくる回す。同じページのまま株価が変わったときは数字を進める
   const pg = location.hash, fresh = dgAgain || pg !== dgPage; dgPage = pg; dgAgain = false;
@@ -2856,15 +2866,26 @@ function colBox() {
   return `<div class="colg"><h4>背景</h4><div class="colbg" role="group" aria-label="背景">${COL_BG.map(([k, n]) => `<button type="button" data-colbg="${k}" aria-pressed="${c.bg === k}"><i class="cbg cbg-${k}" aria-hidden="true"></i><span>${n}</span></button>`).join("")}</div></div>
   <div class="colg"><h4>アクセント</h4><div class="colac" role="group" aria-label="アクセント">${COL_AC.map(([k, n, h]) => `<button type="button" data-colac="${k}" aria-pressed="${c.ac === k}" aria-label="${n}" title="${n}" style="--c:${h}"></button>`).join("")}</div><p class="note">ボタンや選択中のタブの色です。</p></div>
   <div class="colg"><h4>上昇・下落の色</h4><div class="colud" role="group" aria-label="上昇・下落の色">${[["r", "#ff3b2f", "#3ad14a"], ["g", "#3ad14a", "#ff3b2f"]].map(([k, u, d]) => `<button type="button" data-colud="${k}" aria-pressed="${c.updn === k}"><span class="cud"><i style="background:${u}"></i>上昇・買い</span><span class="cud"><i style="background:${d}"></i>下落・売り</span></button>`).join("")}</div><p class="note">ランプ・判定・チャートの色が変わります。日本では赤が上昇、海外では緑が上昇です。</p></div>
+  <div class="colg"><h4>数字の表示</h4><div class="colnum" role="group" aria-label="数字の表示">${[["d", "デジタル", "sd"], ["p", "ふつう", "sp"]].map(([k, n, cl]) => `<button type="button" data-numst="${k}" aria-pressed="${numSt() === k}"><b class="${cl}">4,084.0</b><span>${n}</span></button>`).join("")}</div><p class="note">株価や損益の数字を、電光掲示板のようなデジタル数字にするか、ふつうの字体にするかを選べます。</p></div>
   ${colKey(c) !== colKey({}) ? `<button type="button" class="tbreset" data-colreset>初期の色に戻す</button>` : ""}`;
 }
+// 数字の表示（デジタル／ふつう）。この端末だけの設定
+const numSt = () => document.documentElement.dataset.num === "p" ? "p" : "d";
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-numst]"); if (!b) return;
+  const k = b.dataset.numst, d = document.documentElement;
+  if (k === "p") d.dataset.num = "p"; else delete d.dataset.num;
+  try { if (k === "p") localStorage.setItem("t16num", "p"); else localStorage.removeItem("t16num"); } catch (x) {}
+  document.querySelectorAll("[data-numst]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.numst === k)));
+  if (k === "d") document.querySelectorAll(".dgt").forEach(dgFit);
+});
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("[data-colbg],[data-colac],[data-colud],[data-colreset]"); if (!b) return;
   const c = { ...S.col };
   if (b.dataset.colbg) c.bg = b.dataset.colbg; else if (b.dataset.colac) c.ac = b.dataset.colac; else if (b.dataset.colud) c.updn = b.dataset.colud; else { setCol({}); return; }
   setCol(c);
 });
-Object.assign(window.T16DYN = window.T16DYN || {}, { "カラー": "Colors", "背景": "Background", "アクセント": "Accent", "上昇・下落の色": "Up / down colors", "星空": "Starry", "ネイビー": "Navy", "グレー": "Gray", "ブラック": "Black", "上昇・買い": "Up / Buy", "下落・売り": "Down / Sell", "ボタンや選択中のタブの色です。": "Color of buttons and the selected tab.", "ランプ・判定・チャートの色が変わります。日本では赤が上昇、海外では緑が上昇です。": "Changes the lamps, signals and charts. In Japan red means up; elsewhere green means up.", "初期の色に戻す": "Reset colors" });
+Object.assign(window.T16DYN = window.T16DYN || {}, { "カラー": "Colors", "背景": "Background", "アクセント": "Accent", "上昇・下落の色": "Up / down colors", "星空": "Starry", "ネイビー": "Navy", "グレー": "Gray", "ブラック": "Black", "上昇・買い": "Up / Buy", "下落・売り": "Down / Sell", "ボタンや選択中のタブの色です。": "Color of buttons and the selected tab.", "ランプ・判定・チャートの色が変わります。日本では赤が上昇、海外では緑が上昇です。": "Changes the lamps, signals and charts. In Japan red means up; elsewhere green means up.", "初期の色に戻す": "Reset colors", "数字の表示": "Number style", "デジタル": "Digital", "ふつう": "Standard", "株価や損益の数字を、電光掲示板のようなデジタル数字にするか、ふつうの字体にするかを選べます。": "Show prices and gains in a digital display font or the standard font." });
 const tbFocus = t => { const h = document.querySelector(`[data-tbrow="${t}"] [data-tbh]`); if (h) h.focus({ preventScroll: true }); };
 document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-tbreset]")) setTabs({}); });
 // ≡ にキーボードで触れているときは上下の矢印キーで1つずつ動かす
