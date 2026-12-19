@@ -47,7 +47,7 @@ button,input{font:inherit;color:inherit}
 .sec{margin-top:8px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}.sec>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:14px;cursor:pointer;font-size:15px}.sec>summary::-webkit-details-marker{display:none}.sec>summary::after{content:"";margin-left:8px;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}.sec[open]>summary::after{transform:rotate(-135deg)}.secs{margin-left:auto;color:var(--mute);font-size:13px}.secb{padding:0 14px 14px}.secb .thbox{background:rgba(255,255,255,.04)}
 .dlgx{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
 html.noscr,body.noscr{overflow:hidden}
-html[lang=en] .rt{margin-left:.35em}
+html:not([lang=ja]) .rt{margin-left:.35em}
 .ru .use{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .ru .use input{width:18px;height:18px;margin:0;accent-color:var(--acc2);cursor:pointer}
 .ru.off,.thr.off{opacity:.42}
@@ -92,7 +92,7 @@ html[lang=en] .rt{margin-left:.35em}
 .bpvx{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;border:0;background:var(--chip);color:#fff;font-size:18px;cursor:pointer}
 .bpvh{display:flex;align-items:center;gap:14px;margin-bottom:10px}.bpvh .bbig{width:72px;height:72px;border-radius:50%;flex:none;background:var(--chip);display:grid;place-items:center;font-style:normal;font-size:30px;font-weight:700;overflow:hidden}
 .bpvh .bbig img{width:100%;height:100%;object-fit:cover}.bpvn{font-size:20px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
-html[lang=en] .bio-ja,html:not([lang=en]) .bio-en{display:none}
+html:not([lang=ja]) .bio-ja,html[lang=ja] .bio-en{display:none}
 .bpvbio{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;color:#cfd5e2;margin:6px 0 12px}
 .bpvcnt{display:flex;gap:16px;margin-bottom:14px}.bpvcnt button{background:none;border:0;padding:0;color:var(--mute,#9a9fa6);font:inherit;cursor:pointer}.bpvcnt b{color:var(--ink);font-size:17px;margin-right:4px}
 .bpvbtn{min-height:40px;padding:0 20px;border-radius:999px;border:1px solid var(--acc2);background:var(--acc2);color:#0b1715;font-weight:700;cursor:pointer}.bpvbtn.on{background:none;color:var(--acc2)}
@@ -211,7 +211,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .pane{flex:0 0 100%;min-width:0}
 .pane>h3:first-child{margin-top:4px}
 </style>
-<script>/* カラー設定を最初の描画の前に当てる（ちらつき防止） */try{const c=JSON.parse(localStorage.getItem("t16color")||"{}"),d=document.documentElement;if(c.bg&&c.bg!=="star")d.dataset.bg=c.bg;if(c.ac&&c.ac!=="teal")d.dataset.ac=c.ac;if(c.updn==="g")d.dataset.updn="g"}catch(e){}</script>
+<script>/* カラー設定を最初の描画の前に当てる（ちらつき防止） */try{const c=JSON.parse(localStorage.getItem("t16color")||"{}"),d=document.documentElement;if(c.bg&&c.bg!=="star")d.dataset.bg=c.bg;if(c.ac&&c.ac!=="teal")d.dataset.ac=c.ac;if(c.updn==="g")d.dataset.updn="g";const l=localStorage.getItem("t16lang");if(l)d.lang=l}catch(e){}</script>
 </head>
 <body>
 <div id="sky" aria-hidden="true"><canvas></canvas></div>
@@ -468,9 +468,9 @@ details div{padding:4px 0;border-top:1px solid var(--line)}
 
 /* 言語切り替え */
 .trc{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.langr{margin-top:8px;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:15px}.langs{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.langs button{min-height:34px;padding:0 14px;border:0;background:transparent;color:var(--mute);font-weight:700;font-size:14px;cursor:pointer}.langs button[aria-pressed=true]{background:var(--card);color:var(--ink)}
-html[lang=en] .ind div{grid-template-columns:7.2em 4.6em 1fr}
-html[lang=en] .sig{width:4.4em}
+.langl{display:flex;flex-direction:column;gap:6px}.langl button{display:flex;align-items:center;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font-size:15px;font-weight:700;text-align:left;cursor:pointer}.langl button[aria-checked=true]{border-color:var(--acc2);box-shadow:inset 0 0 0 1px var(--acc2)}.langl button i{margin-left:auto;font-style:normal;color:var(--acc2)}
+html:not([lang=ja]) .ind div{grid-template-columns:7.2em 4.6em 1fr}
+html:not([lang=ja]) .sig{width:4.4em}
 /* 見出しと数値の列をそろえる */
 .card .r1,.lh{grid-template-columns:minmax(0,1fr) auto 5.6rem}
 .card .px{text-align:right}
@@ -611,11 +611,11 @@ body{background:transparent}
 /* 動いている途中のページで横幅が広がって、画面が縮んだり引っかかったりしないように */
 .wrap,.bpv.bch:not(.inroom){overflow-x:clip}
 /* 設定タブ */
-.setp{padding-top:16px}#boardslot[data-code="free"]{padding-top:8px}.setp .langr{margin-top:0}.setc{margin-top:10px;border-radius:14px}.setc.open{background:var(--card);border:1px solid var(--line)}.setc.open>.seti{border-color:transparent;background:none}.seti>i{transition:transform .15s}.setc.open>.seti>i{transform:rotate(90deg)}.setc>.secb{padding:0 14px 14px}
+.setp{padding-top:16px}#boardslot[data-code="free"]{padding-top:8px}.setp>.setc:first-child{margin-top:0}.setc{margin-top:10px;border-radius:14px}.setc.open{background:var(--card);border:1px solid var(--line)}.setc.open>.seti{border-color:transparent;background:none}.seti>i{transition:transform .15s}.setc.open>.seti>i{transform:rotate(90deg)}.setc>.secb{padding:0 14px 14px}
 /* 検索画面の 指標・基準値・期間 ボタン */
 .cfgr{display:flex;gap:6px;margin:-2px 2px 10px}.cfgr .scrb{gap:6px;cursor:pointer;font-family:inherit}.cfgr .scrb small{color:var(--mute);font-weight:600;font-size:12px}
 .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-.foot{margin:40px 0 24px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:12px;line-height:1.7}.foot p{margin:0 0 6px}.foot a{color:var(--mute)}.foot details{margin:0 0 6px}.foot summary{cursor:pointer;width:fit-content}.foot details[open] summary{margin-bottom:6px;color:var(--ink)}.foot ul{margin:0 0 8px;padding-left:1.2em}.foot li{margin:0 0 4px}html[lang=en] .foot .ab-ja,html:not([lang=en]) .foot .ab-en{display:none}
+.foot{margin:40px 0 24px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:12px;line-height:1.7}.foot p{margin:0 0 6px}.foot a{color:var(--mute)}.foot details{margin:0 0 6px}.foot summary{cursor:pointer;width:fit-content}.foot details[open] summary{margin-bottom:6px;color:var(--ink)}.foot ul{margin:0 0 8px;padding-left:1.2em}.foot li{margin:0 0 4px}html:not([lang=ja]) .foot .ab-ja,html[lang=ja] .foot .ab-en{display:none}
 .top h1{position:relative;padding:.08em 0 .22em;margin-bottom:-.3em}
 .top h1{animation:t16shine 7s ease-in-out infinite}@keyframes t16shine{0%,70%{background-position:120% 0,0 0}100%{background-position:-20% 0,0 0}}@media (prefers-reduced-motion:reduce){.top h1{animation:none}}
 /* i の点だけ金色：点と縦棒のすき間（--cut）より上を金、下を銀にする */
@@ -1754,6 +1754,11 @@ const MENU_ITEMS = [
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.8.3", d: "2026/12/19", t: [
+    "対応する言語に、中国語（簡体字・繁体字）・韓国語・スペイン語を追加しました",
+    "設定の「言語」を、アカウント・通知と同じ一行の項目にしました。押すと言語の一覧が開きます",
+    "英語表示で日本語のまま残っていた画面（条件検索・保有株・決算カレンダー・売買ルールなど）を訳しました",
+  ] },
   { v: "1.8.2", d: "2026/12/18", t: [
     "プロフィールの書き込みに、返信・引用された数と👍・👎の数を表示するようにしました",
   ] },
@@ -2228,14 +2233,22 @@ function rulesBox() {
   // 検索画面のボタンから開く小窓。指標か、基準値・期間のどちらかだけを出す
   return S.cfgKind === "th" ? `<h3 class="dlgh">基準値・期間</h3>${thp}` : `<h3 class="dlgh">指標</h3>${ind}`;
 }
+// 設定の「言語」：アカウント・通知と同じ一行の項目で、開くと言語の一覧（それぞれの言語の名前で表示）
+const langList = () => window.T16LANGS || [["ja", "日本語"], ["en", "English"]];
+const langCur = () => { const l = document.documentElement.lang; return langList().some(x => x[0] === l) ? l : "ja"; };
+const langName = () => (langList().find(x => x[0] === langCur()) || [, "日本語"])[1];
+function langBox() {
+  const cur = langCur();
+  return `<div class="langl" role="radiogroup" aria-label="言語 / Language" data-notr>${langList().map(([k, n]) => `<button type="button" role="radio" data-setlang="${k}" aria-checked="${k === cur}" lang="${k}"><span>${n}</span>${k === cur ? `<i aria-hidden="true">✓</i>` : ""}</button>`).join("")}</div>`;
+}
 // 下のタブの「設定」ページ：言語・アカウント・通知
 function setView() {
-  const en = document.documentElement.lang === "en", A = window.T16Acct, u = A && A.user(), P = window.T16Push, pon = P && P.state().on;
+  const A = window.T16Acct, u = A && A.user(), P = window.T16Push, pon = P && P.state().on;
   // メニューと同じ一行の項目。押すとその下に中身を開く（もう一度押すと閉じる）
   const ic = d => `<span class="menu-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></span>`;
   const card = (id, t, sub, svg, inner) => { const o = S.setOpen === id; return `<section class="setc${o ? " open" : ""}"><button type="button" class="menu-i seti" data-seti="${id}" aria-expanded="${o}">${ic(svg)}<span class="menu-t"><b>${t}</b><small>${sub}</small></span><i aria-hidden="true">›</i></button>${o ? `<div class="secb">${inner}</div>` : ""}</section>`; };
   return `<div class="setp" id="setp">
-  <div class="langr" data-notr><b>言語 / Language</b><span class="langs" role="group" aria-label="言語 / Language"><button type="button" data-setlang="ja" aria-pressed="${!en}">日本語</button><button type="button" data-setlang="en" aria-pressed="${en}">English</button></span></div>
+  ${card("lang", "言語", `<span data-notr>${esc(langName())}</span>`, '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>', langBox())}
   ${card("acct", "アカウント", u ? "ログイン中" : "未ログイン", '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>', acctBox())}
   ${card("push", "通知", pon ? "オン" : "オフ", '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>', pushBox())}
   ${card("color", "カラー", colSub(), '<circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/>', colBox())}
@@ -3621,6 +3634,11 @@ function rlPost() {
     "プライバシーポリシー": "Privacy Policy",
     "プライム": "Prime", "スタンダード": "Standard", "グロース": "Growth", "REIT・インフラ": "REIT / Infra", "札証": "Sapporo", "福証": "Fukuoka", "米国株": "US stocks", "検索対象市場": "Markets to search",
   });
+  // 英語以外の言語でも使う追加分（scripts/i18n/build.py が書き込む）
+  // <i18n-new>
+  Object.assign(EXACT, {"言語": "Language", "掲示板を見る・書き込むには、Googleでログインしてください。": "To read or post on the board, sign in with Google.", "保有株": "Holdings", "決算カレンダー": "Earnings calendar", "売買ルール": "Trading rules", "全銘柄から、条件に合う銘柄を探します。": "Find stocks that match your conditions across all stocks.", "よく使う条件": "Popular filters", "買いサインが多い": "Many buy signals", "売りサインが多い": "Many sell signals", "52週高値を更新": "New 52-week high", "出来高が急増": "Volume surge", "売られすぎから反発": "Rebound from oversold", "上昇トレンド入り": "Entering an uptrend", "条件を細かく指定": "Custom filters", "指定なし": "Any", "こだわらない": "Any", "買いサインの数": "Number of buy signals", "売りサインの数": "Number of sell signals", "総合判定": "Overall signal", "買い寄り": "Leaning buy", "売り寄り": "Leaning sell", "すべての市場が対象です。タップで対象から外す・戻す": "All markets are included. Tap to exclude or include.", "タップで 買い → 売り → 解除": "Tap: Buy → Sell → Clear", "指標ごとのサイン": "Signals by indicator", "判定は初期の基準値・期間で計算しています。設定で使わないことにした指標は、ここにも数にも入りません。": "Signals use the default thresholds and periods. Indicators you turned off in Settings are left out here and from the counts.", "並び順": "Sort by", "時価総額が大きい順": "Largest market cap", "買いサインが多い順": "Most buy signals", "売りサインが多い順": "Most sell signals", "上昇率が高い順": "Biggest gain", "出来高が増えた順": "Biggest volume increase", "条件検索用のデータがまだありません（平日16時過ぎの更新後に作られます）。": "Screener data isn't ready yet (it's built after the weekday update around 4 p.m. Japan time).", "データがまだありません（平日16時過ぎの更新後に作られます）。": "No data yet (it's built after the weekday update around 4 p.m. Japan time).", "集計データがまだありません（平日16時過ぎの更新後に作られます）。": "No summary data yet (it's built after the weekday update around 4 p.m. Japan time).", "シミュレーション開始": "Start simulation", "株": "sh", "株数": "Shares", "取得単価": "Avg. cost", "円": "JPY", "設定の「通知」": "Notifications in Settings", "で「決算発表の前日」を選ぶと、前の日の引け後に通知が届きます。": ": choose \"Day before earnings\" to get an alert after the previous day's close.", "登録銘柄・保有株": "My list & holdings", "全銘柄（2週間）": "All stocks (2 weeks)", "この先90日に決算発表が予定されている登録銘柄・保有株はありません。": "None of your stocks or holdings have earnings scheduled in the next 90 days.", "予定（見込み）": "Expected", "ひな形": "Templates", "押し目買い": "Buy the dip", "トレンドに乗る": "Ride the trend", "高値ブレイク": "High breakout", "出来高を伴う上昇": "Rise on volume", "買う条件": "Buy when", "全部そろった翌日の始値で買う": "Buy at the next day's open when all are met", "＋ 条件を足す": "+ Add condition", "売る条件": "Sell when", "どれか1つで翌日の始値で売る": "Sell at the next day's open when any one is met", "利益確定 +": "Take profit +", "損切り −": "Stop loss −", "最長": "Max hold", "日": "days", "買う：総合判定が買いシグナル優勢／売る：総合判定が売りシグナル優勢": "Buy: overall Strong buy / Sell: overall Strong sell", "検証する銘柄": "Stocks to test", "検証する銘柄を選んでください。": "Choose stocks to test.", "この条件で検証する": "Test this rule", "条件と銘柄を決めて「この条件で検証する」を押してください。": "Set the conditions and stocks, then tap \"Test this rule\".", "判定は設定の基準値・期間で計算します。手数料・税金・配当は含みません。過去の成績は将来の結果を約束するものではありません。": "Signals use your thresholds and periods. Fees, taxes and dividends are not included. Past results do not guarantee future results.", "掲示板を読み込めませんでした": "Could not load the board", "Googleでログインすると、登録銘柄と設定（基準値・期間・指標）がアカウントに保存され、ほかの端末でも同じになります。今この端末に登録している銘柄も引き継がれます。": "Sign in with Google to save your list and settings (thresholds, periods, indicators) to your account and use them on other devices. Stocks on this device carry over.", "登録している銘柄と保有株で、平日の引け後（16時半ごろ）に次のことが起きたら通知します。": "After the weekday close (around 4:30 p.m. Japan time), you'll get an alert when any of these happens to your stocks or holdings.", "総合判定が買い／売り優勢に変わった": "Overall signal turned Strong buy / Strong sell", "総合判定が少しでも変わった（やや買い→中立なども）": "Overall signal changed at all (e.g. Mild buy → Neutral)", "組み合わせシグナルが点灯": "A combined signal fired", "52週高値・安値を更新": "New 52-week high or low", "決算発表の前日": "Day before earnings", "自分で決める通知": "Custom alerts", "「3,000円以上」「RSIが30以下」など、銘柄ごとの条件": "Per-stock conditions such as \"¥3,000 or more\" or \"RSI 30 or below\"", "銘柄名・コード": "Name or code", "この銘柄について書き込む（500文字まで）": "Write about this stock (up to 500 characters)", "なんでも自由に書き込む（500文字まで）": "Write anything (up to 500 characters)", "仮想売買する銘柄": "Stock to paper trade", "今の株価": "Current price", "保有している銘柄": "Stock you own", "ニックネーム": "Nickname", "ログイン中": "Signed in", "オン": "On", "ティール": "Teal", "ブルー": "Blue", "パープル": "Purple", "ピンク": "Pink", "オレンジ": "Orange", "ゴールド": "Gold", "シルバー": "Silver"});
+  const RX0 = [[/^(.+)が買い$/g, "$1: Buy"], [/^(.+)が売り$/g, "$1: Sell"], [/(\d+)個以上（(\d+)個中）/g, "$1+ (of $2)"], [/総合判定が買いシグナル優勢/g, "Overall: Strong buy"], [/総合判定が売りシグナル優勢/g, "Overall: Strong sell"], [/決算日はYahoo!ファイナンスのデータで、毎朝更新します。「予定（見込み）」は会社が正式に発表する前の見込みの日付で、変わることがあります。/g, "Earnings dates come from Yahoo! Finance and update every morning. \"Expected\" dates are estimates before the company's official announcement and may change."], [/（(\d+)\/(\d+) (\d+):(\d+)更新）/g, " (updated $1/$2 $3:$4)"]];
+  // </i18n-new>
   const RX = [
     [/（(\d+)日中(\d+)日上昇）/g, " ($2 of $1 days up)"], [/（(\d+)日前比）/g, " (vs $1 days ago)"],
     [/注 : (.+?)\(([0-9A-Z]{4})\)を追加しました。/g, "Note: Added $1 ($2)."],
@@ -3823,15 +3841,29 @@ function rlPost() {
   ];
   // sectors (TSE 33)
   const SEC = { "水産・農林業": "Fishery & Agriculture", "鉱業": "Mining", "建設業": "Construction", "食料品": "Foods", "繊維製品": "Textiles", "パルプ・紙": "Pulp & Paper", "化学": "Chemicals", "医薬品": "Pharmaceuticals", "石油・石炭製品": "Oil & Coal Products", "ゴム製品": "Rubber Products", "ガラス・土石製品": "Glass & Ceramics", "鉄鋼": "Iron & Steel", "非鉄金属": "Nonferrous Metals", "金属製品": "Metal Products", "機械": "Machinery", "電気機器": "Electric Appliances", "輸送用機器": "Transportation Equipment", "精密機器": "Precision Instruments", "その他製品": "Other Products", "電気・ガス業": "Electric Power & Gas", "陸運業": "Land Transportation", "海運業": "Marine Transportation", "空運業": "Air Transportation", "倉庫・運輸関連業": "Warehousing", "情報・通信業": "Information & Communication", "卸売業": "Wholesale Trade", "小売業": "Retail Trade", "銀行業": "Banks", "証券、商品先物取引業": "Securities", "保険業": "Insurance", "その他金融業": "Other Financing", "不動産業": "Real Estate", "サービス業": "Services" };
-  const pairs = [...Object.entries(SEC), ...PH].sort((a, b) => b[0].length - a[0].length);
+  // 対応言語。日本語以外は英語のしくみで訳し、英語以外は i18n/<言語>.json の訳を上に重ねる（足りない所は英語のまま）
+  const LANGS = [["ja", "日本語"], ["en", "English"], ["zh-CN", "简体中文"], ["zh-TW", "繁體中文"], ["ko", "한국어"], ["es", "Español"]];
+  window.T16LANGS = LANGS;
+  if (!LANGS.some(x => x[0] === lang)) lang = "ja";
+  const fx = lang !== "ja";
+  let pairs = [...Object.entries(SEC), ...PH].sort((a, b) => b[0].length - a[0].length), XE = {}, RXA = [...RX0, ...RX.slice(0, 25)], RXB = RX.slice(25), ready = lang === "en";
+  function useDict(d) {
+    XE = d.e || {};
+    const m = new Map([...Object.entries(SEC), ...PH]);
+    for (const [k, v] of Object.entries(d.p || {})) v === null ? m.delete(k) : m.set(k, v);
+    pairs = [...m].sort((a, b) => b[0].length - a[0].length);
+    const rr = ([r, v]) => [r, d.r && d.r[r.source] != null ? d.r[r.source] : v];
+    RXA = RXA.map(rr); RXB = RXB.map(rr);
+  }
   const JP = /[　-ヿ一-鿿！-～]/;
   function tr(s) {
     if (!JP.test(s)) return s;
-    const t = s.trim(); const dy = window.T16DYN || {}; if (dy[t]) return s.replace(t, dy[t]); if (EXACT[t]) return s.replace(t, EXACT[t]);
+    const t = s.trim(); if (XE[t]) return s.replace(t, () => XE[t]);
+    const dy = window.T16DYN || {}; if (dy[t]) return s.replace(t, () => dy[t]); if (EXACT[t]) return s.replace(t, () => EXACT[t]);
     const ph = () => { for (const [a, b] of pairs) if (s.includes(a)) s = s.split(a).join(b); };
-    for (const [r, v] of RX.slice(0, 25)) s = s.replace(r, v);
+    for (const [r, v] of RXA) s = s.replace(r, v);
     ph();
-    for (const [r, v] of RX.slice(25)) s = s.replace(r, v);
+    for (const [r, v] of RXB) s = s.replace(r, v);
     ph();
     return s;
   }
@@ -3848,10 +3880,10 @@ function rlPost() {
       walk(document.body);
     } catch (e) {}
   }
-  window.T16TR = t => lang === "en" ? tr(String(t).replace(/^注 : (.+?)(?=\(|を|は)/, (m, n) => "注 : " + (JP2EN[n] || n))) : t;
+  window.T16TR = t => fx && ready ? tr(String(t).replace(/^注 : (.+?)(?=\(|を|は)/, (m, n) => "注 : " + (JP2EN[n] || n))) : t;
   const orig = new WeakMap();
   function walk(root) {
-    if (lang !== "en") return;
+    if (!fx || !ready) return;
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => !n.parentElement || n.parentElement.closest("[data-notr],script,style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     const ns = []; while (w.nextNode()) ns.push(w.currentNode);
     for (const n of ns) {
@@ -3868,19 +3900,26 @@ function rlPost() {
       const k = v.trim(), e = JP2EN[k] || JP2EN[k.normalize("NFKC")];
       if (e) { orig.set(n, v); n.nodeValue = v.replace(k, e); continue; }
       const t = tr(v); if (t !== v) { orig.set(n, v); n.nodeValue = t; } }
-    const q = document.getElementById("q"); if (q && JP.test(q.placeholder)) q.placeholder = tr(q.placeholder);
+    const el = root.nodeType === 1 ? root : document.body;
+    for (const q of [el, ...el.querySelectorAll("[placeholder]")]) if (q.placeholder && JP.test(q.placeholder)) q.placeholder = tr(q.placeholder);
   }
   let busy = false;
-  const mo = new MutationObserver(ms => { if (busy || lang !== "en") return; busy = true; for (const m of ms) { if (m.type === "characterData") walk(m.target.parentNode || document.body); else m.addedNodes.forEach(n => walk(n.nodeType === 3 ? n.parentNode : n)); } busy = false; });
+  const mo = new MutationObserver(ms => { if (busy || !fx || !ready) return; busy = true; for (const m of ms) { if (m.type === "characterData") walk(m.target.parentNode || document.body); else m.addedNodes.forEach(n => walk(n.nodeType === 3 ? n.parentNode : n)); } busy = false; });
+  // 言語を変えたら読み直す（訳は表示のたびに当てているので、読み直すのがいちばん確実）
   function setLang(l) {
-    lang = l; try { localStorage.setItem(KEY, l); } catch (e) {}
-    document.documentElement.lang = l;
-    document.querySelectorAll("[data-setlang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setlang === l)));
-    if (l === "en") { walk(document.body); loadEn(); } else location.reload();
+    if (l === lang || !LANGS.some(x => x[0] === l)) return;
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+    location.reload();
+  }
+  async function loadLang() {
+    if (lang !== "en") { try { useDict(await fetch("i18n/" + lang + ".json").then(r => r.json())); } catch (e) {} ready = true; }
+    walk(document.body); loadEn();
+    if (typeof window.paintLed === "function") window.paintLed();
   }
   document.addEventListener("click", e => { const b = e.target.closest("[data-setlang]"); if (b && b.dataset.setlang !== lang) setLang(b.dataset.setlang); });
   mo.observe(document.body, { subtree: true, childList: true, characterData: true });
-  if (lang === "en") { document.documentElement.lang = "en"; walk(document.body); loadEn(); }
+  document.documentElement.lang = lang;
+  if (fx) loadLang();
 })();
 </script>
 <script type="module">
@@ -3959,7 +3998,7 @@ function paint() {
   const rp = reply && findNo(reply);
   qprev.innerHTML = (reply ? `<div class="brw"><span><span class="brl">&gt;&gt;${reply}</span> ${rp && !rp.gone ? (admins.has(rp.uid) ? "運営への返信" : esc(rp.name || "名無し") + " さんへの返信") : "への返信"}</span><button type="button" class="brxx" aria-label="返信をやめる">×</button></div>` : "")
     + (quote ? `<div class="bqw">${qbox(quote)}<button type="button" class="bqx" aria-label="引用をやめる">×</button></div>` : "");
-  ta.placeholder = reply ? "返信を書く（500文字まで）" : cur === FREE ? "なんでも自由に書き込む（500文字まで）" : "この銘柄について書き込む（500文字まで）";
+  ta.placeholder = (window.T16TR || (t => t))(reply ? "返信を書く（500文字まで）" : cur === FREE ? "なんでも自由に書き込む（500文字まで）" : "この銘柄について書き込む（500文字まで）");
   const isFree = cur === FREE;
   const se = el.querySelector("#sent"); if (se && isFree) se.hidden = true;
   const fe = el.querySelector(".bflt"); fe.hidden = !isFree || !user;
@@ -4166,13 +4205,17 @@ async function pvCounts(uid) {
 const okBirth = v => typeof v === "string" && /^(\d{4}-|--)(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(v);
 const okUrl = v => typeof v === "string" && v.length <= 100 && /^https?:\/\/[^\s<>"']+$/.test(v);
 const okSince = v => typeof v === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(v);
-const isEn = () => document.documentElement.lang === "en";
+const isEn = () => document.documentElement.lang !== "ja";
+const intlDate = (y, m, d) => new Intl.DateTimeFormat(document.documentElement.lang, y ? { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" } : { month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(+y || 2000, +m - 1, +d)));
+const JOINED = { "zh-CN": "加入于 ", "zh-TW": "加入於 ", ko: "가입: ", es: "Se unió en " };
 const MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 function fmtBirth(b) {
   const [y, m, d] = b.startsWith("--") ? ["", b.slice(2, 4), b.slice(5, 7)] : b.split("-");
+  const l = document.documentElement.lang;
+  if (l !== "ja" && l !== "en") try { return intlDate(y, m, d); } catch (e) {}
   return isEn() ? `${MON[+m - 1]} ${+d}${y ? ", " + y : ""}` : `${y ? y + "年" : ""}${+m}月${+d}日`;
 }
-const fmtSince = s => isEn() ? `Joined ${MON[+s.slice(5) - 1]} ${s.slice(0, 4)}` : `${s.slice(0, 4)}年${+s.slice(5)}月から利用しています`;
+const fmtSince = s => JOINED[document.documentElement.lang] ? JOINED[document.documentElement.lang] + new Intl.DateTimeFormat(document.documentElement.lang, { year: "numeric", month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(+s.slice(0, 4), +s.slice(5) - 1, 1))) : isEn() ? `Joined ${MON[+s.slice(5) - 1]} ${s.slice(0, 4)}` : `${s.slice(0, 4)}年${+s.slice(5)}月から利用しています`;
 const ICO = {
   rep: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>`,
   quo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>`,

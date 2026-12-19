@@ -1,0 +1,126 @@
+NE	言語	Language	语言	언어	Idioma
+NE	掲示板を見る・書き込むには、Googleでログインしてください。	To read or post on the board, sign in with Google.	要查看或在论坛发帖，请使用 Google 登录。	게시판을 보거나 글을 쓰려면 Google로 로그인하세요.	Para leer o publicar en el foro, inicia sesión con Google.
+NE	保有株	Holdings	持仓	보유 주식	Mi cartera
+NE	決算カレンダー	Earnings calendar	财报日历	실적 발표 캘린더	Calendario de resultados
+NE	売買ルール	Trading rules	交易规则	매매 규칙	Reglas de trading
+NE	全銘柄から、条件に合う銘柄を探します。	Find stocks that match your conditions across all stocks.	从全部股票中查找符合条件的股票。	전체 종목에서 조건에 맞는 종목을 찾습니다.	Busca entre todas las acciones las que cumplen tus condiciones.
+NE	よく使う条件	Popular filters	常用条件	자주 쓰는 조건	Filtros habituales
+NE	買いサインが多い	Many buy signals	买入信号多	매수 신호가 많음	Muchas señales de compra
+NE	売りサインが多い	Many sell signals	卖出信号多	매도 신호가 많음	Muchas señales de venta
+NE	52週高値を更新	New 52-week high	创52周新高	52주 신고가 경신	Nuevo máximo de 52 semanas
+NE	出来高が急増	Volume surge	成交量激增	거래량 급증	Pico de volumen
+NE	売られすぎから反発	Rebound from oversold	超卖反弹	과매도에서 반등	Rebote desde sobreventa
+NE	上昇トレンド入り	Entering an uptrend	进入上升趋势	상승 추세 진입	Entrando en tendencia alcista
+NE	条件を細かく指定	Custom filters	详细设置条件	조건 상세 지정	Filtros personalizados
+NE	指定なし	Any	不限	지정 안 함	Cualquiera
+NE	こだわらない	Any	不限	상관없음	Cualquiera
+NE	買いサインの数	Number of buy signals	买入信号数	매수 신호 수	Nº de señales de compra
+NE	売りサインの数	Number of sell signals	卖出信号数	매도 신호 수	Nº de señales de venta
+NE	総合判定	Overall signal	综合判定	종합 판정	Señal global
+NE	買い寄り	Leaning buy	偏买入	매수 쪽	Tendente a compra
+NE	売り寄り	Leaning sell	偏卖出	매도 쪽	Tendente a venta
+NE	すべての市場が対象です。タップで対象から外す・戻す	All markets are included. Tap to exclude or include.	已包含全部市场。点按可排除或恢复。	모든 시장이 대상입니다. 탭하면 제외·복원합니다.	Se incluyen todos los mercados. Toca para excluir o incluir.
+NE	タップで 買い → 売り → 解除	Tap: Buy → Sell → Clear	点按：买入 → 卖出 → 取消	탭: 매수 → 매도 → 해제	Toca: Compra → Venta → Quitar
+NE	指標ごとのサイン	Signals by indicator	各指标信号	지표별 신호	Señales por indicador
+NE	判定は初期の基準値・期間で計算しています。設定で使わないことにした指標は、ここにも数にも入りません。	Signals use the default thresholds and periods. Indicators you turned off in Settings are left out here and from the counts.	判定使用初始阈值和周期计算。在设置中停用的指标不会出现在这里，也不计入数量。	판정은 초기 기준값·기간으로 계산합니다. 설정에서 끈 지표는 여기에도 개수에도 들어가지 않습니다.	Las señales usan los umbrales y periodos predeterminados. Los indicadores desactivados en Ajustes no aparecen aquí ni cuentan.
+NE	並び順	Sort by	排序	정렬	Ordenar por
+NE	時価総額が大きい順	Largest market cap	市值从大到小	시가총액 큰 순	Mayor capitalización
+NE	買いサインが多い順	Most buy signals	买入信号从多到少	매수 신호 많은 순	Más señales de compra
+NE	売りサインが多い順	Most sell signals	卖出信号从多到少	매도 신호 많은 순	Más señales de venta
+NE	上昇率が高い順	Biggest gain	涨幅从高到低	상승률 높은 순	Mayor subida
+NE	出来高が増えた順	Biggest volume increase	成交量增幅从大到小	거래량 증가 순	Mayor aumento de volumen
+NE	条件検索用のデータがまだありません（平日16時過ぎの更新後に作られます）。	Screener data isn't ready yet (it's built after the weekday update around 4 p.m. Japan time).	条件选股数据尚未生成（工作日日本时间16点后更新时生成）。	조건 검색용 데이터가 아직 없습니다(평일 일본 시간 16시 이후 업데이트 후에 만들어집니다).	Los datos del filtro aún no están listos (se generan tras la actualización de los días laborables, hacia las 16:00 hora de Japón).
+NE	データがまだありません（平日16時過ぎの更新後に作られます）。	No data yet (it's built after the weekday update around 4 p.m. Japan time).	暂无数据（工作日日本时间16点后更新时生成）。	데이터가 아직 없습니다(평일 일본 시간 16시 이후 업데이트 후에 만들어집니다).	Aún no hay datos (se generan tras la actualización de los días laborables, hacia las 16:00 hora de Japón).
+NE	集計データがまだありません（平日16時過ぎの更新後に作られます）。	No summary data yet (it's built after the weekday update around 4 p.m. Japan time).	暂无统计数据（工作日日本时间16点后更新时生成）。	집계 데이터가 아직 없습니다(평일 일본 시간 16시 이후 업데이트 후에 만들어집니다).	Aún no hay datos agregados (se generan tras la actualización de los días laborables, hacia las 16:00 hora de Japón).
+NE	シミュレーション開始	Start simulation	开始模拟	시뮬레이션 시작	Iniciar simulación
+NE	株	sh	股	주	acc.
+NE	株数	Shares	股数	주식 수	Acciones
+NE	取得単価	Avg. cost	买入均价	매입 단가	Coste medio
+NE	円	JPY	日元	엔	JPY
+NE	設定の「通知」	Notifications in Settings	设置中的「通知」	설정의 '알림'	Notificaciones en Ajustes
+NE	で「決算発表の前日」を選ぶと、前の日の引け後に通知が届きます。	: choose "Day before earnings" to get an alert after the previous day's close.	中选择「财报发布前一天」，即可在前一天收盘后收到通知。	에서 '실적 발표 전날'을 선택하면 전날 장 마감 후 알림이 옵니다.	: elige «Día antes de resultados» para recibir un aviso tras el cierre del día anterior.
+NE	登録銘柄・保有株	My list & holdings	自选股・持仓	등록 종목·보유 주식	Mi lista y cartera
+NE	全銘柄（2週間）	All stocks (2 weeks)	全部股票（2周）	전체 종목(2주)	Todas (2 semanas)
+NE	この先90日に決算発表が予定されている登録銘柄・保有株はありません。	None of your stocks or holdings have earnings scheduled in the next 90 days.	未来90天内，自选股和持仓都没有预定的财报发布。	앞으로 90일 안에 실적 발표가 예정된 등록 종목·보유 주식이 없습니다.	Ninguna acción de tu lista o cartera presenta resultados en los próximos 90 días.
+NE	予定（見込み）	Expected	预计	예정(추정)	Previsto
+NE	ひな形	Templates	模板	템플릿	Plantillas
+NE	押し目買い	Buy the dip	逢低买入	눌림목 매수	Comprar en retrocesos
+NE	トレンドに乗る	Ride the trend	顺势而为	추세 추종	Seguir la tendencia
+NE	高値ブレイク	High breakout	突破高点	고가 돌파	Ruptura de máximos
+NE	出来高を伴う上昇	Rise on volume	放量上涨	거래량 동반 상승	Subida con volumen
+NE	買う条件	Buy when	买入条件	매수 조건	Comprar cuando
+NE	全部そろった翌日の始値で買う	Buy at the next day's open when all are met	全部满足时于次日开盘买入	모두 충족되면 다음 날 시가에 매수	Comprar en la apertura del día siguiente si se cumplen todas
+NE	＋ 条件を足す	+ Add condition	＋ 添加条件	+ 조건 추가	+ Añadir condición
+NE	売る条件	Sell when	卖出条件	매도 조건	Vender cuando
+NE	どれか1つで翌日の始値で売る	Sell at the next day's open when any one is met	满足任一条件时于次日开盘卖出	하나라도 충족되면 다음 날 시가에 매도	Vender en la apertura del día siguiente si se cumple alguna
+NE	利益確定 +	Take profit +	止盈 +	익절 +	Recoger beneficios +
+NE	損切り −	Stop loss −	止损 −	손절 −	Stop loss −
+NE	最長	Max hold	最长	최장	Máx.
+NE	日	days	天	일	días
+NE	買う：総合判定が買いシグナル優勢／売る：総合判定が売りシグナル優勢	Buy: overall Strong buy / Sell: overall Strong sell	买入：综合判定为买入信号占优／卖出：综合判定为卖出信号占优	매수: 종합 판정 매수 신호 우세 / 매도: 종합 판정 매도 신호 우세	Comprar: global Compra fuerte / Vender: global Venta fuerte
+NE	検証する銘柄	Stocks to test	回测股票	검증할 종목	Acciones a probar
+NE	検証する銘柄を選んでください。	Choose stocks to test.	请选择要回测的股票。	검증할 종목을 선택하세요.	Elige las acciones a probar.
+NE	この条件で検証する	Test this rule	用此条件回测	이 조건으로 검증	Probar esta regla
+NE	条件と銘柄を決めて「この条件で検証する」を押してください。	Set the conditions and stocks, then tap "Test this rule".	设定条件和股票后，请点按「用此条件回测」。	조건과 종목을 정한 뒤 '이 조건으로 검증'을 누르세요.	Define las condiciones y las acciones y toca «Probar esta regla».
+NE	判定は設定の基準値・期間で計算します。手数料・税金・配当は含みません。過去の成績は将来の結果を約束するものではありません。	Signals use your thresholds and periods. Fees, taxes and dividends are not included. Past results do not guarantee future results.	判定使用设置中的阈值和周期计算。不含手续费、税费和股息。过去的成绩不代表未来的结果。	판정은 설정한 기준값·기간으로 계산합니다. 수수료·세금·배당은 포함하지 않습니다. 과거 성적이 미래 결과를 보장하지 않습니다.	Las señales usan tus umbrales y periodos. No incluye comisiones, impuestos ni dividendos. Los resultados pasados no garantizan resultados futuros.
+NE	掲示板を読み込めませんでした	Could not load the board	无法加载论坛	게시판을 불러오지 못했습니다	No se pudo cargar el foro
+NE	Googleでログインすると、登録銘柄と設定（基準値・期間・指標）がアカウントに保存され、ほかの端末でも同じになります。今この端末に登録している銘柄も引き継がれます。	Sign in with Google to save your list and settings (thresholds, periods, indicators) to your account and use them on other devices. Stocks on this device carry over.	使用 Google 登录后，自选股和设置（阈值、周期、指标）会保存到账户，在其他设备上也保持一致。当前设备上的自选股也会保留。	Google로 로그인하면 등록 종목과 설정(기준값·기간·지표)이 계정에 저장되어 다른 기기에서도 똑같이 쓸 수 있습니다. 지금 이 기기에 등록한 종목도 이어집니다.	Inicia sesión con Google para guardar tu lista y tus ajustes (umbrales, periodos, indicadores) en tu cuenta y usarlos en otros dispositivos. Las acciones de este dispositivo se conservan.
+NE	登録している銘柄と保有株で、平日の引け後（16時半ごろ）に次のことが起きたら通知します。	After the weekday close (around 4:30 p.m. Japan time), you'll get an alert when any of these happens to your stocks or holdings.	工作日收盘后（日本时间16:30左右），自选股或持仓出现以下情况时会通知你。	평일 장 마감 후(일본 시간 16시 30분쯤) 등록 종목과 보유 주식에 다음 일이 생기면 알려 드립니다.	Tras el cierre de los días laborables (hacia las 16:30 hora de Japón), te avisamos si ocurre lo siguiente en tu lista o cartera.
+NE	総合判定が買い／売り優勢に変わった	Overall signal turned Strong buy / Strong sell	综合判定变为买入／卖出占优	종합 판정이 매수/매도 우세로 바뀜	La señal global pasó a Compra/Venta fuerte
+NE	総合判定が少しでも変わった（やや買い→中立なども）	Overall signal changed at all (e.g. Mild buy → Neutral)	综合判定有任何变化（如略偏买入→中性）	종합 판정이 조금이라도 바뀜(약한 매수→중립 등)	La señal global cambió (p. ej., Compra moderada → Neutral)
+NE	組み合わせシグナルが点灯	A combined signal fired	组合信号亮灯	조합 신호 점등	Se activó una señal combinada
+NE	52週高値・安値を更新	New 52-week high or low	创52周新高或新低	52주 고가·저가 경신	Nuevo máximo o mínimo de 52 semanas
+NE	決算発表の前日	Day before earnings	财报发布前一天	실적 발표 전날	Día antes de resultados
+NE	自分で決める通知	Custom alerts	自定义通知	직접 정하는 알림	Alertas personalizadas
+NE	「3,000円以上」「RSIが30以下」など、銘柄ごとの条件	Per-stock conditions such as "¥3,000 or more" or "RSI 30 or below"	为每只股票设置「3,000日元以上」「RSI 30以下」等条件	'3,000엔 이상' 'RSI 30 이하' 같은 종목별 조건	Condiciones por acción, como «¥3.000 o más» o «RSI de 30 o menos»
+NE	銘柄名・コード	Name or code	公司名・代码	종목명·코드	Nombre o código
+NE	この銘柄について書き込む（500文字まで）	Write about this stock (up to 500 characters)	发表关于该股票的看法（最多500字）	이 종목에 대해 쓰기(500자까지)	Escribe sobre esta acción (hasta 500 caracteres)
+NE	なんでも自由に書き込む（500文字まで）	Write anything (up to 500 characters)	自由发言（最多500字）	자유롭게 쓰기(500자까지)	Escribe lo que quieras (hasta 500 caracteres)
+NE	仮想売買する銘柄	Stock to paper trade	模拟交易的股票	모의 매매할 종목	Acción para simular
+NE	今の株価	Current price	当前股价	현재 주가	Precio actual
+NE	保有している銘柄	Stock you own	持有的股票	보유 종목	Acción que tienes
+NE	ニックネーム	Nickname	昵称	닉네임	Apodo
+NE	ログイン中	Signed in	已登录	로그인 중	Sesión iniciada
+NE	オン	On	开	켬	Activado
+NE	ティール	Teal	青绿	틸	Verde azulado
+NE	ブルー	Blue	蓝	블루	Azul
+NE	パープル	Purple	紫	퍼플	Morado
+NE	ピンク	Pink	粉	핑크	Rosa
+NE	オレンジ	Orange	橙	오렌지	Naranja
+NE	ゴールド	Gold	金	골드	Dorado
+NE	シルバー	Silver	银	실버	Plateado
+NR	^(.+)が買い$	$1: Buy	$1：买入	$1: 매수	$1: Compra
+NR	^(.+)が売り$	$1: Sell	$1：卖出	$1: 매도	$1: Venta
+NR	(\d+)個以上（(\d+)個中）	$1+ (of $2)	$1个以上（共$2个）	$1개 이상($2개 중)	$1 o más (de $2)
+NR	総合判定が買いシグナル優勢	Overall: Strong buy	综合判定：买入信号占优	종합 판정: 매수 신호 우세	Global: Compra fuerte
+NR	総合判定が売りシグナル優勢	Overall: Strong sell	综合判定：卖出信号占优	종합 판정: 매도 신호 우세	Global: Venta fuerte
+NR	決算日はYahoo!ファイナンスのデータで、毎朝更新します。「予定（見込み）」は会社が正式に発表する前の見込みの日付で、変わることがあります。	Earnings dates come from Yahoo! Finance and update every morning. "Expected" dates are estimates before the company's official announcement and may change.	财报日期来自 Yahoo!财经，每天早上更新。「预计」是公司正式公布前的预估日期，可能会变动。	실적 발표일은 Yahoo!파이낸스 데이터로 매일 아침 업데이트합니다. '예정(추정)'은 회사가 정식 발표하기 전의 추정 날짜로 바뀔 수 있습니다.	Las fechas de resultados proceden de Yahoo! Finanzas y se actualizan cada mañana. Las fechas «Previsto» son estimaciones previas al anuncio oficial y pueden cambiar.
+NR	（(\d+)\/(\d+) (\d+):(\d+)更新）	 (updated $1/$2 $3:$4)	（$1/$2 $3:$4 更新）	␣($1/$2 $3:$4 업데이트)	␣(actualizado $1/$2 $3:$4)
+D	くらべる基準：シグナルに関係なく毎日買った場合、20日後に上がった割合は	-	对比基准：不论信号每天都买入时，20天后上涨的比例为	비교 기준: 신호와 상관없이 매일 샀을 때 20일 후 오른 비율은	Referencia: comprando cada día sin importar las señales, la proporción que subió a 20 días fue
+D	シミュレーション中…	-	模拟中…	시뮬레이션 중…	Simulando…
+D	上の欄で株数と取得単価を入れ、銘柄を選んで「追加」を押してください。	-	请在上方输入股数和买入均价，选择股票后点按「添加」。	위 칸에 주식 수와 매입 단가를 넣고 종목을 고른 뒤 '추가'를 누르세요.	Introduce arriba las acciones y el coste, elige una acción y toca Añadir.
+D	上の欄で銘柄を選んで、株数を入れて「追加」を押してください。	-	请在上方选择股票，输入股数后点按「添加」。	위 칸에서 종목을 고르고 주식 수를 넣은 뒤 '추가'를 누르세요.	Elige una acción arriba, introduce el número de acciones y toca Añadir.
+D	仮想の成績で、実際の売買ではありません。手数料・税金・配当は含みません。過去の成績は将来の結果を約束するものではありません。	-	这是虚拟成绩，并非实际交易。不含手续费、税费和股息。过去的成绩不代表未来的结果。	가상 성적이며 실제 매매가 아닙니다. 수수료·세금·배당은 포함하지 않습니다. 과거 성적이 미래 결과를 보장하지 않습니다.	Resultados virtuales, no operaciones reales. No incluye comisiones, impuestos ni dividendos. Los resultados pasados no garantizan resultados futuros.
+D	持っている株の株数と取得単価を入れると、今の評価額・損益・予想配当と、16指標の判定をまとめて表示します。保有株はこの端末の中だけに保存し、サーバーには送りません。	-	输入所持股票的股数和买入均价，即可一并查看当前市值、盈亏、预计股息以及16项指标的判定。持仓仅保存在本设备中，不会发送到服务器。	보유 주식의 주식 수와 매입 단가를 넣으면 현재 평가액·손익·예상 배당과 16개 지표 판정을 한눈에 보여 줍니다. 보유 주식은 이 기기에만 저장되며 서버로 보내지 않습니다.	Introduce las acciones y el coste medio de lo que tienes para ver su valor, ganancia o pérdida, dividendos previstos y la señal de los 16 indicadores. Tu cartera se guarda solo en este dispositivo y nunca se envía a un servidor.
+D	指標を組み合わせて「こう買って、こう売る」ルールを作り、過去約2年の成績を確かめます。良いルールは広場で公開して、ほかの人にも試してもらえます。	-	组合指标制定自己的买卖规则，检验其过去约2年的成绩。好的规则可以在广场公开，让其他人也来试试。	지표를 조합해 '이렇게 사고 이렇게 판다'는 규칙을 만들고 지난 약 2년의 성적을 확인합니다. 좋은 규칙은 광장에 공개해 다른 사람도 써 볼 수 있습니다.	Combina indicadores en tu propia regla de compra y venta, comprueba cómo le fue en los últimos 2 años aprox. y comparte las buenas en la Plaza para que otros las prueben.
+D	株価は最新の値（取引時間中は途中の値）、配当は会社予想（なければ実績）の1株配当×株数です。手数料・税金は含みません。保有株は通知の対象にも入ります（設定の通知がオンのとき）。	-	股价为最新价格（交易时段内为盘中价），股息为公司预测（无预测时为实际）的每股股息×股数。不含手续费和税费。通知开启时，持仓也在通知范围内。	주가는 최신 값(거래 시간 중에는 장중 값), 배당은 회사 예상(없으면 실적) 주당 배당×주식 수입니다. 수수료·세금은 포함하지 않습니다. 알림이 켜져 있으면 보유 주식도 알림 대상입니다.	Los precios son los últimos (intradía en horario de mercado). Los dividendos son el dividendo previsto (o el último) por acción × acciones. No incluye comisiones ni impuestos. Si las notificaciones están activadas, también cubren tu cartera.
+D	登録銘柄と保有株の決算発表日を、近い順に並べます。	-	按日期由近到远列出自选股和持仓的财报发布日。	등록 종목과 보유 주식의 실적 발표일을 가까운 순으로 보여 줍니다.	Próximas fechas de resultados de tu lista y cartera, de la más cercana a la más lejana.
+D	過去の成績は将来の結果を約束するものではありません。判定は初期の基準値・期間で計算しています。手数料や税金は含みません。	-	过去的成绩不代表未来的结果。判定使用初始阈值和周期计算。不含手续费和税费。	과거 성적이 미래 결과를 보장하지 않습니다. 판정은 초기 기준값·기간으로 계산합니다. 수수료와 세금은 포함하지 않습니다.	Los resultados pasados no garantizan resultados futuros. Las señales usan los umbrales y periodos predeterminados. No incluye comisiones ni impuestos.
+D	銘柄と株数を選び終わったら「シミュレーション開始」を押してください。	-	选好股票和股数后，请点按「开始模拟」。	종목과 주식 수를 다 고르면 '시뮬레이션 시작'을 누르세요.	Cuando hayas elegido acciones y cantidades, toca Iniciar simulación.
+D	銘柄と株数を選んで「シミュレーション開始」を押すと、過去1年、総合判定が「買いシグナル優勢」になった翌日の始値でその株数を買い、「売りシグナル優勢」になった翌日の始値で売った場合の損益を計算します。判定は設定の基準値・指標で計算します。	-	选择股票和股数后点按「开始模拟」，将计算过去1年中，在综合判定变为「买入信号占优」的次日开盘买入、变为「卖出信号占优」的次日开盘卖出时的盈亏。判定使用设置中的阈值和指标。	종목과 주식 수를 고르고 '시뮬레이션 시작'을 누르면, 지난 1년 동안 종합 판정이 '매수 신호 우세'가 된 다음 날 시가에 매수하고 '매도 신호 우세'가 된 다음 날 시가에 매도했을 때의 손익을 계산합니다. 판정은 설정의 기준값·지표로 계산합니다.	Elige acciones y cantidades y toca Iniciar simulación: durante el último año, se compra en la apertura siguiente cuando la señal global pasa a Compra fuerte y se vende en la apertura siguiente cuando pasa a Venta fuerte. Las señales usan tus ajustes.
+D	銘柄・株数を変えました。「シミュレーション開始」を押すと計算し直します。	-	已更改股票或股数。点按「开始模拟」即可重新计算。	종목·주식 수를 바꿨습니다. '시뮬레이션 시작'을 누르면 다시 계산합니다.	Cambiaste las acciones o cantidades. Toca Iniciar simulación para recalcular.
+XP	zh-CN	26日前：上	26日前：上方
+XP	zh-CN	26日前：下	26日前：下方
+XP	zh-CN	26日前：中	26日前：持平
+XP	zh-CN	75日线：上	75日线：上方
+XP	zh-CN	75日线：下	75日线：下方
+XP	ko	봉보다 上	봉보다 위
+XP	ko	봉보다 下	봉보다 아래
+XP	ko	봉보다 中	봉보다 같은 수준
+XP	ko	75일선보다 上	75일선보다 위
+XP	ko	75일선보다 下	75일선보다 아래
+XP	es	26 días: 上	26 días: por encima
+XP	es	26 días: 下	26 días: por debajo
+XP	es	26 días: 中	26 días: al mismo nivel
+XP	es	MM75: 上	MM75: por encima
+XP	es	MM75: 下	MM75: por debajo
