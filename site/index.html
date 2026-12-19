@@ -750,6 +750,9 @@ html,body,button,a,input,label,select{touch-action:manipulation}
 .drawbar button{min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:13px;cursor:pointer}
 .drawbar button.on{background:#4dd2ff;border-color:#4dd2ff;color:#04121a;font-weight:700}
 .drawbar span{font-size:12px;color:#ffd34d}
+.drawbar .dmsg{flex-basis:100%;min-height:16px;line-height:16px}
+.drawbar button.mag.on{background:#2b3a5c;border-color:#7fb0ff;color:#cfe0ff;font-weight:600}
+.drawbar button.del1{border-color:#ff6b6b;color:#ff8a8a}
 .ind.pro .t span+span:not(.nl){margin-left:.35em}
 .ind.pro .t>span:first-child{color:var(--ink)}
 .kv.pro div{grid-template-columns:10.5em 1fr}
@@ -2659,22 +2662,27 @@ let ro1 = null, ro2 = null, rafQ = 0, G = null;
 /* チャートの線（銘柄ごとにこの端末に保存） */
 function linesOf(code) { try { return (JSON.parse(localStorage.getItem("t16lines") || "{}")[code]) || []; } catch (e) { return []; } }
 function saveLines(code, a) { try { const o = JSON.parse(localStorage.getItem("t16lines") || "{}"); if (a.length) o[code] = a; else delete o[code]; localStorage.setItem("t16lines", JSON.stringify(o)); } catch (e) {} }
+let MAG = true; try { MAG = localStorage.getItem("t16mag") !== "0"; } catch (e) {}
 function drawBar() {
-  const code = (location.hash.match(/^#s(.+)$/) || [])[1] || "", n = linesOf(code).length;
-  const msg = S.drawMode === "h" ? "線を引きたい価格をタップ" : S.drawMode === "l" ? (S.drawPend ? "2点目をタップ" : "1点目をタップ") : "";
-  return `<div class="drawbar" id="drawbar"><button type="button" data-draw="h"${S.drawMode === "h" ? ' class="on"' : ""}>水平線</button><button type="button" data-draw="l"${S.drawMode === "l" ? ' class="on"' : ""}>トレンドライン</button>`
-    + (n ? `<button type="button" data-draw="undo">1本消す</button><button type="button" data-draw="clear">全部消す</button>` : "") + (msg ? `<span>${msg}</span>` : "") + `</div>`;
+  const code = (location.hash.match(/^#s(.+)$/) || [])[1] || "", n = linesOf(code).length, sel = S.drawSel != null && S.drawSel < n;
+  const msg = S.drawMode === "h" ? "線を引きたい価格をタップ" : S.drawMode ? (S.drawPend ? "2点目をタップ" : "1点目をタップ") : sel ? "つかんで動かせます" : n ? "線をタップで選択・つかんで移動" : "";
+  const b = (k, l) => `<button type="button" data-draw="${k}"${S.drawMode === k ? ' class="on"' : ""}>${l}</button>`;
+  return `<div class="drawbar" id="drawbar">${b("h", "水平線")}${b("l", "トレンドライン")}${b("f", "フィボナッチ")}<button type="button" data-draw="mag" class="mag${MAG ? " on" : ""}" aria-pressed="${MAG}">マグネット</button>`
+    + (sel ? `<button type="button" data-draw="del" class="del1">選んだ線を消す</button>` : "") + (n ? `<button type="button" data-draw="clear">全部消す</button>` : "") + `<span class="dmsg">${msg}</span></div>`;
 }
 function paintDrawBar() { const b = document.getElementById("drawbar"); if (b) b.outerHTML = drawBar(); const f = document.getElementById("fig1"); if (f) f.classList.toggle("drawing", !!S.drawMode); }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-draw]"); if (!b) return;
   const code = (location.hash.match(/^#s(.+)$/) || [])[1]; if (!code) return;
   const k = b.dataset.draw;
-  if (k === "h" || k === "l") { S.drawMode = S.drawMode === k ? null : k; S.drawPend = null; }
+  if (k === "h" || k === "l" || k === "f") { S.drawMode = S.drawMode === k ? null : k; S.drawPend = null; S.drawSel = null; }
+  else if (k === "mag") { MAG = !MAG; try { localStorage.setItem("t16mag", MAG ? "1" : "0"); } catch (x) {} }
+  else if (k === "del") { const a = linesOf(code); if (S.drawSel != null) a.splice(S.drawSel, 1); saveLines(code, a); S.drawSel = null; }
   else if (k === "undo") saveLines(code, linesOf(code).slice(0, -1));
-  else if (k === "clear") saveLines(code, []);
+  else if (k === "clear") { saveLines(code, []); S.drawSel = null; }
   paintDrawBar(); drawCharts(code);
 });
+const FIBS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
 function drawCharts(code) {
   setTZ(code);
   const svg1 = $("#ch1"), svg2 = $("#ch2"); if (!svg1) return;
@@ -2731,14 +2739,22 @@ function drawCharts(code) {
       prevDay = dk;
       o += `<text x="${Math.max(X(i), 9)}" y="${Hh - 6}" font-size="11" text-anchor="${i === s0 ? "start" : "middle"}" fill="#dfe3ff">${tLabel(rows[i].t, iv, first && !"DWM".includes(iv))}</text>`;
     }
-    G = { s0, N, F, w, padT, h, lo, hi };
     const ix = t => { let a = 0, b = len - 1; if (t <= rows[0].t) return 0; if (t >= rows[b].t) return b + (t - rows[b].t) / Math.max(1, rows[b].t - rows[b - 1].t); while (b - a > 1) { const m = (a + b) >> 1; if (rows[m].t <= t) a = m; else b = m; } return a + (t - rows[a].t) / Math.max(1, rows[b].t - rows[a].t); };
     o += `<clipPath id="clp"><rect x="6" y="${padT}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#clp)">`;
-    for (const ln of linesOf(code)) {
-      if (ln.k === "h") { const y = Y(ln.p); o += `<line x1="6" x2="${6 + w}" y1="${y}" y2="${y}" stroke="#ffd34d" stroke-width="1.4"/><text x="${6 + w - 4}" y="${y - 4}" text-anchor="end" font-size="11" fill="#ffd34d">${fp(ln.p)}</text>`; }
-      else { const i1 = ix(ln.a[0]), i2 = ix(ln.b[0]); if (Math.abs(i2 - i1) < 1e-6) continue; const sl = (ln.b[1] - ln.a[1]) / (i2 - i1), iE = s0 + N + F; o += `<line x1="${X(i1)}" y1="${Y(ln.a[1])}" x2="${X(iE)}" y2="${Y(ln.a[1] + sl * (iE - i1))}" stroke="#4dd2ff" stroke-width="1.4"/>`; }
-    }
-    if (S.drawPend && S.drawPend.code === code) o += `<circle cx="${X(ix(S.drawPend.a[0]))}" cy="${Y(S.drawPend.a[1])}" r="4" fill="#4dd2ff"/>`;
+    const tAt = fi => { const i0 = Math.max(0, Math.min(len - 1, Math.floor(fi))), i1 = Math.min(len - 1, i0 + 1); return fi >= len - 1 ? rows[len - 1].t + (fi - (len - 1)) * (rows[len - 1].t - rows[Math.max(0, len - 2)].t) : rows[i0].t + (fi - i0) * (rows[i1].t - rows[i0].t); };
+    G = { s0, N, F, w, padT, h, lo, hi, X, Y, ix, tAt, iE: s0 + N + F, rows };
+    const LS = S.lineTmp && S.lineTmp.code === code ? S.lineTmp.lines : linesOf(code);
+    LS.forEach((ln, k) => {
+      const on = S.drawSel === k, sw = on ? 2.4 : 1.4, hd = (x, y) => on ? `<circle cx="${x}" cy="${y}" r="7" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="1.5"/>` : "";
+      if (ln.k === "h") { const y = Y(ln.p); o += `<line x1="6" x2="${6 + w}" y1="${y}" y2="${y}" stroke="#ffd34d" stroke-width="${sw}"/><text x="${6 + w - 4}" y="${y - 4}" text-anchor="end" font-size="11" fill="#ffd34d">${fp(ln.p)}</text>${hd(6 + w / 2, y)}`; }
+      else if (ln.k === "f") {
+        const x1 = X(Math.min(ix(ln.a[0]), ix(ln.b[0])));
+        for (const r of FIBS) { const v = ln.b[1] - (ln.b[1] - ln.a[1]) * r, y = Y(v); o += `<line x1="${x1}" x2="${6 + w}" y1="${y}" y2="${y}" stroke="#ff9f43" stroke-width="${r === 0 || r === 1 ? sw : on ? 1.6 : 1}"${r === 0 || r === 1 ? "" : ' stroke-dasharray="4 3"'}/><text x="${6 + w - 4}" y="${y - 3}" text-anchor="end" font-size="10.5" fill="#ff9f43" stroke="rgba(10,14,40,.85)" stroke-width="3" paint-order="stroke">${(r * 100).toFixed(1).replace(".0", "")}% ${fp(Math.round(v * 10) / 10)}</text>`; }
+        o += `<line x1="${X(ix(ln.a[0]))}" y1="${Y(ln.a[1])}" x2="${X(ix(ln.b[0]))}" y2="${Y(ln.b[1])}" stroke="rgba(255,159,67,.6)" stroke-dasharray="2 3"/>` + hd(X(ix(ln.a[0])), Y(ln.a[1])) + hd(X(ix(ln.b[0])), Y(ln.b[1]));
+      }
+      else { const i1 = ix(ln.a[0]), i2 = ix(ln.b[0]); if (Math.abs(i2 - i1) < 1e-6) return; const sl = (ln.b[1] - ln.a[1]) / (i2 - i1), iE = s0 + N + F; o += `<line x1="${X(i1)}" y1="${Y(ln.a[1])}" x2="${X(iE)}" y2="${Y(ln.a[1] + sl * (iE - i1))}" stroke="#4dd2ff" stroke-width="${sw}"/>` + hd(X(i1), Y(ln.a[1])) + hd(X(i2), Y(ln.b[1])); }
+    });
+    if (S.drawPend && S.drawPend.code === code) o += `<circle cx="${X(ix(S.drawPend.a[0]))}" cy="${Y(S.drawPend.a[1])}" r="4" fill="${S.drawMode === "f" ? "#ff9f43" : "#4dd2ff"}"/>`;
     o += `</g>`;
     const lb = rows[e];
     o += `<text x="10" y="${padT + 14}" font-size="12" fill="#dfe3ff">${esc(ivName(iv))}　${tLabel(lb.t, iv, true)}　終 ${fp(lb.c)}</text>`;
@@ -2772,19 +2788,81 @@ function drawCharts(code) {
     svg2.innerHTML = o;
   };
   const redraw = () => { if (rafQ) return; rafQ = requestAnimationFrame(() => { rafQ = 0; draw1(); draw2(); }); };
-  // 線を引くモード：チャートをタップした位置を価格・日時に戻して保存
+  // 線を引く・動かす：画面の位置を価格・日時に戻して保存。マグネットがオンなら近くの足の高値・安値・始値・終値に吸い付く
   const f1 = $("#fig1");
+  const posOf = ev => { const r = svg1.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+  const fiAt = px => G.s0 + (px - 6) / (G.w / (G.N + G.F)) - 0.5;
+  const prAt = py => G.hi - (py - G.padT) / G.h * (G.hi - G.lo);
+  const snap = (fi, py) => {
+    let pr = prAt(py);
+    if (MAG) { const i = Math.round(fi); if (i >= 0 && i < len) { const b = rows[i]; let best = null, bd = 22; for (const v of [b.h, b.l, b.o, b.c]) { const d = Math.abs(G.Y(v) - py); if (d < bd) { bd = d; best = v; } } if (best !== null) return [Math.max(0, Math.min(len - 1, i)), best]; } }
+    return [fi, Math.round(pr * 10) / 10];
+  };
+  // 線に当たったか（指で触りやすいよう、線から18px以内）
+  const hit = (px, py) => {
+    const LS = linesOf(code), dSeg = (ax, ay, bx, by) => { const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy || 1, u = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L2)); return Math.hypot(px - ax - u * dx, py - ay - u * dy); };
+    let ep = null, ed = 22, bo = null, bd = 18;  // 端点を優先し、なければ線そのもの
+    const take = (k, part, d) => { if (part === "body") { if (d < bd) { bd = d; bo = { k, part }; } } else if (d < ed) { ed = d; ep = { k, part }; } };
+    LS.forEach((ln, k) => {
+      if (ln.k === "h") { take(k, "body", Math.abs(py - G.Y(ln.p))); return; }
+      const ax = G.X(G.ix(ln.a[0])), ay = G.Y(ln.a[1]), bx = G.X(G.ix(ln.b[0])), by = G.Y(ln.b[1]);
+      take(k, "a", Math.hypot(px - ax, py - ay)); take(k, "b", Math.hypot(px - bx, py - by));
+      if (ln.k === "f") { const x1 = Math.min(ax, bx); if (px >= x1 - 10) for (const r of FIBS) take(k, "body", Math.abs(py - G.Y(ln.b[1] - (ln.b[1] - ln.a[1]) * r))); }
+      else { const i1 = G.ix(ln.a[0]), i2 = G.ix(ln.b[0]); if (Math.abs(i2 - i1) < 1e-6) return; const sl = (ln.b[1] - ln.a[1]) / (i2 - i1); take(k, "body", dSeg(ax, ay, G.X(G.iE), G.Y(ln.a[1] + sl * (G.iE - i1)))); }
+    });
+    return ep || bo;
+  };
+  if (f1) {
+    f1._ld = {
+      down(ev) {
+        if (S.drawMode || !G || ev.button > 0) return false;
+        const [px, py] = posOf(ev); if (py < G.padT || py > G.padT + G.h) return false;
+        const hh = hit(px, py); if (!hh) return false;
+        const LS = linesOf(code), ln = LS[hh.k];
+        S.drag = { ...hh, px, py, fi0: fiAt(px), pr0: prAt(py), orig: JSON.parse(JSON.stringify(ln)), LS, moved: false, id: ev.pointerId };
+        return true;
+      },
+      move(ev) {
+        const d = S.drag; if (!d || ev.pointerId !== d.id) return false;
+        const [px, py] = posOf(ev);
+        if (!d.moved && Math.hypot(px - d.px, py - d.py) < 5) return true;
+        d.moved = true; S.drawSel = d.k;
+        const o = d.orig, ln = d.LS[d.k];
+        if (o.k === "h") ln.p = snap(fiAt(px), py)[1];
+        else if (d.part === "a" || d.part === "b") { const [fi, pr] = snap(fiAt(px), py); ln[d.part] = [G.tAt(fi), pr]; }
+        else { const dfi = fiAt(px) - d.fi0, dpr = prAt(py) - d.pr0, mv = q => [G.tAt(G.ix(q[0]) + dfi), Math.round((q[1] + dpr) * 10) / 10]; ln.a = mv(o.a); ln.b = mv(o.b); }
+        S.lineTmp = { code, lines: d.LS }; redraw();
+        return true;
+      },
+      up(ev) {
+        const d = S.drag; if (!d || ev.pointerId !== d.id) return false;
+        S.drag = null; S.lineTmp = null; S.noClick = Date.now();
+        if (d.moved && ev.type !== "pointercancel") saveLines(code, d.LS);
+        else if (!d.moved) S.drawSel = S.drawSel === d.k ? null : d.k;
+        paintDrawBar(); redraw();
+        return true;
+      }
+    };
+    if (!f1._ldBound) {
+      f1._ldBound = true;
+      const wrap = f => ev => { if (f1._ld && f1._ld[f](ev)) { ev.stopImmediatePropagation(); if (f === "down") { try { f1.setPointerCapture(ev.pointerId); } catch (x) {} } } };
+      f1.addEventListener("pointerdown", wrap("down"), true); f1.addEventListener("pointermove", wrap("move"), true);
+      f1.addEventListener("pointerup", wrap("up"), true); f1.addEventListener("pointercancel", wrap("up"), true);
+      // iPhone：線をつかんだときは、ページの縦スクロールを止める
+      f1.addEventListener("touchstart", ev => { if (S.drawMode || !G || ev.touches.length !== 1) return; const r = svg1.getBoundingClientRect(), t = ev.touches[0]; if (hit(t.clientX - r.left, t.clientY - r.top)) ev.preventDefault(); }, { passive: false });
+      f1.addEventListener("touchmove", ev => { if (S.drag) ev.preventDefault(); }, { passive: false });
+    }
+  }
   if (f1) f1.onclick = ev => {
-    if (!S.drawMode || !G) return;
-    const r = svg1.getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top;
+    if (S.noClick && Date.now() - S.noClick < 250) return;
+    if (!G) return;
+    if (!S.drawMode) { if (S.drawSel != null) { S.drawSel = null; paintDrawBar(); redraw(); } return; }
+    const [px, py] = posOf(ev);
     if (py < G.padT || py > G.padT + G.h) return;
-    const fi = G.s0 + (px - 6) / (G.w / (G.N + G.F)) - 0.5, price = G.hi - (py - G.padT) / G.h * (G.hi - G.lo);
-    const i0 = Math.max(0, Math.min(len - 1, Math.floor(fi))), i1 = Math.min(len - 1, i0 + 1);
-    const t = fi >= len - 1 ? rows[len - 1].t + (fi - (len - 1)) * (rows[len - 1].t - rows[len - 2].t) : rows[i0].t + (fi - i0) * (rows[i1].t - rows[i0].t);
-    const pr = Math.round(price * 10) / 10;
-    if (S.drawMode === "h") { saveLines(code, [...linesOf(code), { k: "h", p: pr }]); S.drawMode = null; }
+    const [fi, pr] = snap(fiAt(px), py), t = G.tAt(fi);
+    if (S.drawMode === "h") { saveLines(code, [...linesOf(code), { k: "h", p: pr }]); S.drawMode = null; S.drawSel = linesOf(code).length - 1; }
     else if (!S.drawPend) { S.drawPend = { code, a: [t, pr] }; }
-    else { saveLines(code, [...linesOf(code), { k: "l", a: S.drawPend.a, b: [t, pr] }]); S.drawPend = null; S.drawMode = null; }
+    else { saveLines(code, [...linesOf(code), { k: S.drawMode, a: S.drawPend.a, b: [t, pr] }]); S.drawPend = null; S.drawMode = null; S.drawSel = linesOf(code).length - 1; }
     paintDrawBar(); redraw();
   };
   ro1 && ro1.disconnect(); ro2 && ro2.disconnect();
@@ -3462,7 +3540,7 @@ document.addEventListener("click", ev => {
   const ow = document.querySelector(".sw.open");
   if (ow && !LP.just && !ev.target.closest(".swdel")) { ev.preventDefault(); ev.stopPropagation(); ow.classList.remove("open"); S.openK = null; return; }
   if (LP.just && ev.target.closest(".card")) { ev.preventDefault(); ev.stopPropagation(); LP.just = false; } }, true);
-addEventListener("hashchange", () => { if (location.hash.startsWith("#s")) loadSnap(location.hash.slice(2)); S.confirmDel = false; S.drawMode = null; S.drawPend = null; S.ivOpen = false; S.zoom = { n: defN(S.iv), end: 0 }; render(); scrollTo(0, 0); });
+addEventListener("hashchange", () => { if (location.hash.startsWith("#s")) loadSnap(location.hash.slice(2)); S.confirmDel = false; S.drawMode = null; S.drawPend = null; S.drawSel = null; S.ivOpen = false; S.zoom = { n: defN(S.iv), end: 0 }; render(); scrollTo(0, 0); });
 try { S.sort = localStorage.getItem("t16sort") || "add"; } catch (e) {}
 fetch("logo/index.json").then(r => r.json()).then(a => { S.logos = Array.isArray(a) ? Object.fromEntries(a.map(c => [c, "png"])) : a; render(); }).catch(() => {});
 fetch("yomi.json").then(r => r.json()).then(y => { S.yomi = y; if (S.list) S.list.forEach(x => { x.k = null; }); }).catch(() => {});
