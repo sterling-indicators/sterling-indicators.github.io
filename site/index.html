@@ -750,6 +750,14 @@ html,body,button,a,input,label,select{touch-action:manipulation}
 .drawbar button{min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:13px;cursor:pointer}
 .drawbar button.on{background:#4dd2ff;border-color:#4dd2ff;color:#04121a;font-weight:700}
 .drawbar span{font-size:12px;color:#ffd34d}
+.ind.pro .t span+span:not(.nl){margin-left:.35em}
+.ind.pro .t>span:first-child{color:var(--ink)}
+.kv.pro div{grid-template-columns:10.5em 1fr}
+.pro-sq{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:6px;font-size:12.5px;font-weight:700}
+.pro-sq.sq{background:rgba(255,211,77,.16);color:#ffd34d}.pro-sq.ex{background:rgba(77,210,255,.14);color:#4dd2ff}
+.lg b.dash{background:none;border-top:1.5px dashed var(--mute);height:0;border-radius:0}
+.chopt{margin:8px 0 6px;gap:5px}.chopt button{padding:0 9px;font-size:12.5px;min-height:30px}.chopt>span{color:var(--mute)!important;font-size:12.5px!important;margin-right:2px}
+.chopt button.on{background:var(--acc);border-color:var(--acc);color:#0a0c0f}
 .fig.drawing{outline:2px solid #4dd2ff;cursor:crosshair}
 
 .pc{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}.pc input{width:18px;height:18px;accent-color:var(--acc2)}
@@ -889,6 +897,7 @@ const T16 = (() => {
       tr.push(i ? Math.max(H[i] - L[i], Math.abs(H[i] - C[i - 1]), Math.abs(L[i] - C[i - 1])) : H[i] - L[i]);
     }
     const st = wilderSum(tr), sp = wilderSum(pdm), sm = wilderSum(mdm);
+    x.atr = st.map(v => v / 14);
     x.pdi = sp.map((v, i) => 100 * v / st[i]); x.mdi = sm.map((v, i) => 100 * v / st[i]);
     const dx = x.pdi.map((v, i) => 100 * Math.abs(v - x.mdi[i]) / (v + x.mdi[i]));
     x.adx = dx.map(() => NaN_);
@@ -1133,6 +1142,97 @@ const T16 = (() => {
     out.push(["MACD＋RSI", ...(g(11) === "買" && rsi >= 50 && rsi < TH.rsiS ? ["買", `MACDが買いで、RSI ${rsi.toFixed(1)}（50以上で過熱前）`] : g(11) === "売" && rsi <= 50 && rsi > TH.rsiB ? ["売", `MACDが売りで、RSI ${rsi.toFixed(1)}（50以下で売られすぎ前）`] : ["中", `MACD：${g(11)}・RSI ${rsi.toFixed(1)}（条件がそろっていない）`])]);
     return out;
   }
+  // ---- 専門家向け：ダイバージェンス・ローソク足・値動きの幅（ATR）・複数の時間軸
+  // 山（谷）：前後k本より高い（安い）足。新しい山は右側にk本たまってから確定する
+  function pivots(a, T, hi, k = 3, look = 70) {
+    const out = [];
+    for (let i = Math.max(k, T - look); i <= T - k; i++) {
+      const v = a[i]; if (!isN(v)) continue;
+      let ok = true;
+      for (let j = i - k; j <= i + k && ok; j++) if (j !== i && (hi ? a[j] > v : a[j] < v)) ok = false;
+      if (ok && (!out.length || i - out[out.length - 1] > k)) out.push(i);
+    }
+    return out;
+  }
+  // 直近2つの山（谷）で、株価とオシレーターの向きが逆なら逆行（ダイバージェンス）。新しい山が15本以内のときだけ「いま有効」
+  function diverge(x, osc, T, nm) {
+    const H = x.H, L = x.L, f = v => Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1), hit = [];
+    const ph = pivots(H, T, true), pl = pivots(L, T, false);
+    if (ph.length >= 2) {
+      const a = ph[ph.length - 2], b = ph[ph.length - 1];
+      if (T - b <= 15 && b - a >= 5 && isN(osc[a]) && isN(osc[b]) && H[b] > H[a] && osc[b] < osc[a])
+        hit.push({ b, sig: "売", parts: ["高値", `${fd(x.D[a])} ${fp(H[a])} → ${fd(x.D[b])} ${fp(H[b])}`, "（切り上げ）", "／", nm, `${f(osc[a])} → ${f(osc[b])}`, "（切り下げ）", "\n", "弱気の逆行：上昇の勢いが弱まっている"] });
+    }
+    if (pl.length >= 2) {
+      const a = pl[pl.length - 2], b = pl[pl.length - 1];
+      if (T - b <= 15 && b - a >= 5 && isN(osc[a]) && isN(osc[b]) && L[b] < L[a] && osc[b] > osc[a])
+        hit.push({ b, sig: "買", parts: ["安値", `${fd(x.D[a])} ${fp(L[a])} → ${fd(x.D[b])} ${fp(L[b])}`, "（切り下げ）", "／", nm, `${f(osc[a])} → ${f(osc[b])}`, "（切り上げ）", "\n", "強気の逆行：下落の勢いが弱まっている"] });
+    }
+    hit.sort((p, q) => q.b - p.b);
+    return hit[0] || { sig: "中", parts: ["直近の山・谷では見当たらない"] };
+  }
+  // ローソク足の形（最後の足で完成したもの）。前の流れ（5日前より上か下か）と合わせて判定
+  function candles(x, T) {
+    const O = x.O, H = x.H, L = x.L, C = x.C, atr = x.atr[T - 1] || x.atr[T] || 0, out = [];
+    const body = i => Math.abs(C[i] - O[i]), rng = i => H[i] - L[i], upS = i => H[i] - Math.max(O[i], C[i]), loS = i => Math.min(O[i], C[i]) - L[i];
+    const bull = i => C[i] > O[i], bear = i => C[i] < O[i];
+    const down = C[T - 1] < C[T - 6], up = C[T - 1] > C[T - 6], down3 = C[T - 3] < C[T - 8], up3 = C[T - 3] > C[T - 8];
+    const add = (name, sig, desc) => out.push({ name, sig, desc });
+    if (down && bear(T - 1) && bull(T) && O[T] <= C[T - 1] && C[T] >= O[T - 1] && body(T) > body(T - 1)) add("陽の包み足", "買", "前日の陰線を丸ごと包む陽線。下げ止まりのサイン");
+    if (up && bull(T - 1) && bear(T) && O[T] >= C[T - 1] && C[T] <= O[T - 1] && body(T) > body(T - 1)) add("陰の包み足", "売", "前日の陽線を丸ごと包む陰線。天井のサイン");
+    const inside = Math.max(O[T], C[T]) < Math.max(O[T - 1], C[T - 1]) && Math.min(O[T], C[T]) > Math.min(O[T - 1], C[T - 1]) && body(T) <= body(T - 1) * 0.5;
+    if (down && bear(T - 1) && body(T - 1) >= atr * 0.6 && inside) add("はらみ線（下げの後）", "買", "大きな陰線の中に小さな足。下げの勢いが止まりかけ");
+    if (up && bull(T - 1) && body(T - 1) >= atr * 0.6 && inside) add("はらみ線（上げの後）", "売", "大きな陽線の中に小さな足。上げの勢いが止まりかけ");
+    const star = body(T - 1) <= body(T - 2) * 0.4, mid2 = (O[T - 2] + C[T - 2]) / 2;
+    if (down3 && bear(T - 2) && body(T - 2) >= atr * 0.6 && star && Math.max(O[T - 1], C[T - 1]) <= C[T - 2] + body(T - 2) * 0.2 && bull(T) && C[T] > mid2) add("明けの明星", "買", "大陰線・小さな足・陽線の3本。底打ちの代表的な形");
+    if (up3 && bull(T - 2) && body(T - 2) >= atr * 0.6 && star && Math.min(O[T - 1], C[T - 1]) >= C[T - 2] - body(T - 2) * 0.2 && bear(T) && C[T] < mid2) add("宵の明星", "売", "大陽線・小さな足・陰線の3本。天井の代表的な形");
+    const r = rng(T), b = body(T);
+    if (r >= atr * 0.5 && loS(T) >= b * 2 && upS(T) <= Math.max(b * 0.5, r * 0.1)) {
+      if (down) add("カラカサ（下ヒゲの長い足）", "買", "安値から大きく押し戻された。下げ止まりのサイン");
+      else if (up) add("首吊り線", "売", "上げの後の長い下ヒゲ。高値圏での売り圧力に注意");
+    }
+    if (r >= atr * 0.5 && upS(T) >= b * 2 && loS(T) <= Math.max(b * 0.5, r * 0.1)) {
+      if (up) add("流れ星（上ヒゲの長い足）", "売", "高値から大きく押し戻された。上げ止まりのサイン");
+      else if (down) add("トンカチ", "買", "下げの後の長い上ヒゲ。買いが入り始めた可能性");
+    }
+    if (r > 0 && b <= r * 0.1 && !out.length) add("十字線", "中", "売り買いが拮抗。流れが変わる前触れのことがある");
+    if ([T - 2, T - 1, T].every(bull) && C[T] > C[T - 1] && C[T - 1] > C[T - 2] && O[T] > O[T - 1] && O[T - 1] > O[T - 2] && [T - 2, T - 1, T].every(i => body(i) >= atr * 0.3)) add("赤三兵", "買", "陽線が3本続けて切り上げ。上昇の始まりに多い");
+    if ([T - 2, T - 1, T].every(bear) && C[T] < C[T - 1] && C[T - 1] < C[T - 2] && O[T] < O[T - 1] && O[T - 1] < O[T - 2] && [T - 2, T - 1, T].every(i => body(i) >= atr * 0.3)) add("三羽烏", "売", "陰線が3本続けて切り下げ。下落の始まりに多い");
+    if (atr && b >= atr * 1.5 && !out.some(o => o.sig !== "中")) add(bull(T) ? "大陽線" : "大陰線", bull(T) ? "買" : "売", bull(T) ? "ふだんの値幅の1.5倍以上の陽線。強い買い" : "ふだんの値幅の1.5倍以上の陰線。強い売り");
+    if (L[T] > H[T - 1]) add("上への窓開け", "買", "前日の高値より上で取引。強い上昇の勢い");
+    else if (H[T] < L[T - 1]) add("下への窓開け", "売", "前日の安値より下で取引。強い下落の勢い");
+    return out;
+  }
+  // 値動きの幅：ATR・損切りの目安・ボリンジャーのスクイーズ
+  function vola(x, T) {
+    const c = x.C[T], atr = x.atr[T], a20 = x.atr[T - 20];
+    const hh = Math.max(...x.H.slice(Math.max(0, T - 21), T + 1));
+    const w = x.bw.slice(Math.max(0, T - 119), T + 1).filter(isN), pct = w.length ? Math.round(w.filter(v => v < x.bw[T]).length / w.length * 100) : NaN_;
+    return { atr, atrp: atr / c * 100, atrUp: isN(a20) ? Math.sign(atr - a20) : 0, stopL: c - 2 * atr, stopS: c + 2 * atr, trail: hh - 3 * atr, bw: x.bw[T], pct,
+      sq: pct <= 10 ? "sq" : pct >= 90 ? "ex" : "" };
+  }
+  // 日足・週足・月足：終値と短期線・長期線の並び、MACDの向き
+  function mtf(x, full) {
+    const D = full && full.length > x.D.length ? full.map(b => b.d) : x.D, C = full && full.length > x.D.length ? full.map(b => b.c) : x.C;
+    const grp = key => { const o = []; let k0 = null; D.forEach((d, i) => { const k = key(d); if (k !== k0) { o.push(C[i]); k0 = k; } else o[o.length - 1] = C[i]; }); return o; };
+    const wk = d => Math.floor((Date.parse(d + "T00:00:00Z") / 864e5 + 3) / 7), mo = d => d.slice(0, 7);
+    const one = (cl, s, l, label) => {
+      const n = cl.length, T = n - 1; if (n < l + 1) return null;
+      const ms = sma(cl, s), ml = sma(cl, l), c = cl[T];
+      const st = c > ms[T] && ms[T] > ml[T] ? 1 : c < ms[T] && ms[T] < ml[T] ? -1 : 0;
+      let md = 0; if (n >= 40) { const e26 = ewm(cl, 26), m = ewm(cl, 12).map((v, i) => v - e26[i]), sg = ewm(m, 9); md = Math.sign(m[T] - sg[T]); }
+      return { label, st, md, ms: ms[T], ml: ml[T] };
+    };
+    const rows = [one(C, 25, 75, "日足"), one(grp(wk), 13, 26, "週足"), one(grp(mo), 6, 12, "月足")].filter(Boolean);
+    const u = rows.filter(r => r.st > 0).length, d = rows.filter(r => r.st < 0).length;
+    const sum = rows.length >= 2 && u === rows.length ? ["買", "すべての時間軸で上昇がそろっている"] : rows.length >= 2 && d === rows.length ? ["売", "すべての時間軸で下降がそろっている"]
+      : u > d ? ["中", "上向きが多いが、そろってはいない"] : d > u ? ["中", "下向きが多いが、そろってはいない"] : ["中", "時間軸によって向きが分かれている"];
+    return { rows, sum };
+  }
+  function pro(x, full) {
+    const T = x.T;
+    return { div: [["RSI", diverge(x, x.rsi, T, "RSI")], ["MACD", diverge(x, x.macd, T, "MACD")]], candle: candles(x, T), vol: vola(x, T), mtf: mtf(x, full) };
+  }
   // シグナルの検証：全期間を1回計算し、過去の各日の判定を再現。シグナルが点いた翌日の始値で入り、N日後の終値で手じまいした成績
   function backtest(bars, days = 750, hs = [5, 20]) {
     const n = bars.length; if (n < 200) return null;
@@ -1172,9 +1272,10 @@ const T16 = (() => {
     if (ext && isFinite(ext.h52)) { x.h52 = ext.h52; x.l52 = ext.l52; x.w52 = ext.w52; }
     else { const p = bars.slice(-251, -1); x.h52 = Math.max(...p.map(b => b.h)); x.l52 = Math.min(...p.map(b => b.l)); x.w52 = p.length; }
     const all = judge(x), rows = all.filter((r, i) => !OFF.has(i));
-    return { x, rows, ov: overall(rows), trend: trend(x), lv: levels(x), combo: combos(x, all) };
+    let pr = null; try { pr = pro(x, ext && ext.full); } catch (e) {}
+    return { x, rows, ov: overall(rows), trend: trend(x), lv: levels(x), combo: combos(x, all), pro: pr };
   }
-  return { parseRow, checkBars, analyze, backtest, compute, judge, overall, trend, levels, isTradingDay, nextTradingDays, fd, fp, cents, NAMES, rules, DEF, setTH, getTH: () => ({ ...TH }), getOff: () => [...OFF], setOff };
+  return { parseRow, checkBars, analyze, backtest, compute, pro, judge, overall, trend, levels, isTradingDay, nextTradingDays, fd, fp, cents, NAMES, rules, DEF, setTH, getTH: () => ({ ...TH }), getOff: () => [...OFF], setOff };
 })();
 
 
@@ -1213,7 +1314,7 @@ function analyze(code) {
     }
   }
   if (isUS(code) && meta && bars.length && !live) { const d = bars[bars.length - 1].d; meta.asof = `${+d.slice(5, 7)}/${+d.slice(8, 10)} 終値`; } // 米国株は現地の日付
-  const p52 = bars.slice(-251, -1), ext = { h52: Math.max(...p52.map(b => b.h)), l52: Math.min(...p52.map(b => b.l)), w52: p52.length };
+  const p52 = bars.slice(-251, -1), ext = { h52: Math.max(...p52.map(b => b.h)), l52: Math.min(...p52.map(b => b.l)), w52: p52.length, full: bars };
   S.full = S.full || {}; S.full[code] = bars;
   bars = bars.slice(-160);
   const nod = new Set((meta && Array.isArray(meta.nodata)) ? meta.nodata : []);
@@ -2128,15 +2229,16 @@ function detailView(key) {
   <div class="panes" id="panes"><section class="pane">
   ${ivHTML()}${drawBar()}
   <div class="fig${S.drawMode ? " drawing" : ""}" id="fig1"><svg id="ch1" role="img" aria-label="${name}のチャート"></svg></div><div class="note" id="chmsg"></div>
-  <div class="lg"><span><b style="background:#ff8a1c;height:8px"></b>陽線</span><span><b style="background:#f4f4f4;height:8px"></b>陰線</span><span><b style="background:#ff3df0"></b>5本線</span><span><b style="background:#35e04a"></b>25本線</span><span><b style="background:#7fb0ff"></b>75本線</span><span><b style="background:rgba(255,59,47,.35);height:8px"></b>陽雲</span><span><b style="background:rgba(58,209,74,.3);height:8px"></b>陰雲</span><span><b style="background:#d9a21b;height:8px"></b>出来高</span></div>
-  <div class="fig fig2" id="fig2"><svg id="ch2" role="img" aria-label="MACD"></svg></div>
-  <div class="lg"><span><b style="background:var(--ink)"></b>MACD</span><span><b style="background:#ff3df0"></b>シグナル</span><span>棒：差</span></div>
+  ${lgMain()}${choOver()}${choSub()}
+  <div class="fig fig2" id="fig2"><svg id="ch2" role="img" aria-label="${esc(SUBS.find(z => z[0] === CHO.sub)[1])}"></svg></div>
+  ${lgSub()}
   </section><section class="pane">
   ${r.combo ? `<h3>組み合わせシグナル</h3>
   <div class="ind combo">${r.combo.map(z => `<div><span>${esc(z[0])}</span><span class="sig ${cls(z[1])}">${z[1]}</span><span class="t">${esc(z[2])}</span></div>`).join("")}</div>
   <p class="note">定番の2つが同じ向きにそろったときだけ「買」「売」になります。</p>` : ""}
   <h3>指標ごとの判定</h3>
   <div class="ind">${r.rows.map(z => `<div><span>${esc(z[0])}</span><span class="sig ${cls(z[1])}">${z[1]}</span><span class="t">${esc(z[2])}</span></div>`).join("")}</div>
+  ${proHTML(r, code)}
   <h3>トレンドと期間</h3>
   <div class="kv">${r.trend.map(z => `<div><span>${esc(z[0])}</span><span><b>${esc(z[1])}</b><br><span class="note">${esc(z[2])}</span></span></div>`).join("")}</div>
   <h3>近くの価格帯</h3>
@@ -2149,6 +2251,31 @@ function detailView(key) {
   </section><section class="pane">${fundHTML(code, c)}${newsHTML(code)}${isUS(code) ? "" : affHTML("この銘柄を買える証券会社")}</section>
   <section class="pane"><div id="boardslot" data-code="${esc(code)}"></div></section></div>
   ${foot()}`;
+}
+
+// 専門家向けの欄（時間軸・逆行・ローソク足・値動きの幅）。文は語句ごとに分けて、訳が当たるようにする
+function proHTML(r, code) {
+  const p = r.pro; if (!p) return "";
+  const ph = a => a.map(s => s === "\n" ? "<br>" : `<span>${esc(s)}</span>`).join("").replace(/<br><span>/g, "<br><span class=\"nl\">");
+  const row = (name, sig, parts) => `<div><span>${esc(name)}</span><span class="sig ${cls(sig)}">${sig}</span><span class="t pro">${ph(parts)}</span></div>`;
+  const stT = s => s > 0 ? "上昇（終値＞短期線＞長期線）" : s < 0 ? "下降（終値＜短期線＜長期線）" : "もみ合い（線の並びがそろっていない）";
+  const lines = { "日足": "25日・75日線", "週足": "13週・26週線", "月足": "6か月・12か月線" };
+  const m = p.mtf, v = p.vol;
+  let o = `<h3>時間軸のそろい具合</h3><div class="ind pro">`
+    + m.rows.map(z => row(z.label, z.st > 0 ? "買" : z.st < 0 ? "売" : "中", [stT(z.st), "\n", lines[z.label], `${fp(Math.round(z.ms * 10) / 10)} / ${fp(Math.round(z.ml * 10) / 10)}`, ...(z.md ? ["\n", z.md > 0 ? "MACDは上向き" : "MACDは下向き"] : [])])).join("")
+    + row("まとめ", m.sum[0], [m.sum[1]]) + `</div>`;
+  o += `<h3>ダイバージェンス（逆行）</h3><div class="ind pro">` + p.div.map(([k, d]) => row(k, d.sig, d.parts)).join("") + `</div>`
+    + `<p class="note">株価が高値（安値）を更新したのに、指標が逆に動いたときに出ます。流れが変わる前触れとして使われます。</p>`;
+  o += `<h3>ローソク足の形</h3><div class="ind pro">` + (p.candle.length ? p.candle.map(c => row(c.name, c.sig, [c.desc])).join("") : row("最新の足", "中", ["目立った形はなし"])) + `</div>`;
+  const sqT = v.sq === "sq" ? "スクイーズ：値動きが縮んでいる。大きく動く前のことが多い" : v.sq === "ex" ? "エクスパンション：値動きが広がっている" : "";
+  o += `<h3>値動きの幅と損切りの目安</h3><div class="kv pro">`
+    + `<div><span>ATR（14日）</span><span><b>${fp(v.atr)}</b>　<span class="note">${v.atrp.toFixed(2)}%</span>${v.atrUp ? ` <span class="note">${v.atrUp > 0 ? "（20日前より拡大）" : "（20日前より縮小）"}</span>` : ""}<br><span class="note">1日にこのくらい動くのがふつう</span></span></div>`
+    + `<div><span>損切りの目安（買い）</span><span><b>${fp(v.stopL)}</b><br><span class="note">終値 − ATR×2</span></span></div>`
+    + `<div><span>損切りの目安（空売り）</span><span><b>${fp(v.stopS)}</b><br><span class="note">終値 ＋ ATR×2</span></span></div>`
+    + `<div><span>トレーリングストップ</span><span><b>${fp(v.trail)}</b><br><span class="note">22日高値 − ATR×3</span></span></div>`
+    + `<div><span>ボリンジャーバンド幅</span><span><b>${v.bw.toFixed(1)}%</b>${isFinite(v.pct) ? `　<span class="note">${v.pct}%</span>` : ""}<br><span class="note">過去120日の中での位置（0%が最も狭い）</span>${sqT ? `<br><span class="pro-sq ${v.sq}">${esc(sqT)}</span>` : ""}</span></div>`
+    + `</div>`;
+  return o;
 }
 
 const PER_UI = [
@@ -2450,8 +2577,84 @@ function ind(rows) {
   for (let i = 0; i < n + 25; i++) { const j = i - 25; sA.push(j >= 0 && j < n ? sAr[j] : NaN); sB.push(j >= 0 && j < n ? b52[j] : NaN); }
   const ew = (x, sp) => { const a = 2 / (sp + 1), o = []; x.forEach((v, i) => o.push(i ? a * v + (1 - a) * o[i - 1] : v)); return o; };
   const e12 = ew(C, 12), e26 = ew(C, 26), macd = e12.map((v, i) => v - e26[i]), sig = ew(macd, 9);
-  return { ma5: sma(5), ma25: sma(25), ma75: sma(75), sA, sB, macd, sig, hist: macd.map((v, i) => v - sig[i]) };
+  const out = { ma5: sma(5), ma25: sma(25), ma75: sma(75), sA, sB, macd, sig, hist: macd.map((v, i) => v - sig[i]) };
+  const th = T16.getTH(), pp = (k, d) => Math.max(2, Math.min(100, Math.round(th[k]) || d));
+  // ボリンジャー（±2σ）
+  const pb = pp("pBb", 20), bm = sma(pb), bs = C.map((_, i) => { if (i < pb - 1) return NaN; let q = 0; for (let k = i - pb + 1; k <= i; k++) q += (C[k] - bm[i]) ** 2; return Math.sqrt(q / pb); });
+  out.bbm = bm; out.bbu = bm.map((m, i) => m + 2 * bs[i]); out.bbl = bm.map((m, i) => m - 2 * bs[i]);
+  // パラボリックSAR
+  if (n > 2) {
+    let upt = C[1] > C[0], s = upt ? L[0] : H[0], ep = upt ? H[0] : L[0], af = 0.02; out.sar = [NaN]; out.sarUp = [upt];
+    for (let i = 1; i < n; i++) {
+      s = s + af * (ep - s);
+      if (upt) { s = Math.min(s, L[i - 1], i >= 2 ? L[i - 2] : L[i - 1]); if (L[i] < s) { upt = false; s = ep; ep = L[i]; af = 0.02; } else if (H[i] > ep) { ep = H[i]; af = Math.min(af + 0.02, 0.2); } }
+      else { s = Math.max(s, H[i - 1], i >= 2 ? H[i - 2] : H[i - 1]); if (H[i] > s) { upt = true; s = ep; ep = H[i]; af = 0.02; } else if (L[i] < ep) { ep = L[i]; af = Math.min(af + 0.02, 0.2); } }
+      out.sar.push(s); out.sarUp.push(upt);
+    }
+  } else { out.sar = C.map(() => NaN); out.sarUp = []; }
+  // RSI（ワイルダー）
+  const rp = pp("pRsi", 14); out.rsi = C.map(() => NaN);
+  if (n > rp) {
+    let au = 0, ad = 0; for (let i = 1; i <= rp; i++) { const d = C[i] - C[i - 1]; au += Math.max(d, 0); ad += Math.max(-d, 0); } au /= rp; ad /= rp;
+    out.rsi[rp] = ad > 0 ? 100 - 100 / (1 + au / ad) : 100;
+    for (let i = rp + 1; i < n; i++) { const d = C[i] - C[i - 1]; au = (au * (rp - 1) + Math.max(d, 0)) / rp; ad = (ad * (rp - 1) + Math.max(-d, 0)) / rp; out.rsi[i] = ad > 0 ? 100 - 100 / (1 + au / ad) : 100; }
+  }
+  // ストキャスティクス（%D・Slow%D）
+  const sp = pp("pSt", 14), win = (i, f, a) => { let v = a; for (let k = i - sp + 1; k <= i; k++) v = f(v, k); return v; };
+  const ll = C.map((_, i) => i < sp - 1 ? NaN : win(i, (v, k) => Math.min(v, L[k]), Infinity)), hh = C.map((_, i) => i < sp - 1 ? NaN : win(i, (v, k) => Math.max(v, H[k]), -Infinity));
+  out.stD = C.map((_, i) => { if (i < sp + 1) return NaN; let a = 0, b = 0; for (let k = i - 2; k <= i; k++) { a += C[k] - ll[k]; b += hh[k] - ll[k]; } return b ? a / b * 100 : 50; });
+  out.stS = out.stD.map((_, i) => i < 2 || !isFinite(out.stD[i - 2]) ? NaN : (out.stD[i] + out.stD[i - 1] + out.stD[i - 2]) / 3);
+  // DMI（14）
+  const pdm = [0], mdm = [0], tr = [H[0] - L[0]];
+  for (let i = 1; i < n; i++) { const u = H[i] - H[i - 1], d = L[i - 1] - L[i]; pdm.push(u > d && u > 0 ? u : 0); mdm.push(d > u && d > 0 ? d : 0); tr.push(Math.max(H[i] - L[i], Math.abs(H[i] - C[i - 1]), Math.abs(L[i] - C[i - 1]))); }
+  const ws = a => { const r = a.map(() => NaN); if (n <= 14) return r; let q = 0; for (let i = 1; i <= 14; i++) q += a[i]; r[14] = q; for (let i = 15; i < n; i++) { q = q - q / 14 + a[i]; r[i] = q; } return r; };
+  const st = ws(tr), s1 = ws(pdm), s2 = ws(mdm);
+  out.pdi = s1.map((v, i) => 100 * v / st[i]); out.mdi = s2.map((v, i) => 100 * v / st[i]);
+  const dx = out.pdi.map((v, i) => v + out.mdi[i] ? 100 * Math.abs(v - out.mdi[i]) / (v + out.mdi[i]) : 0);
+  out.adx = C.map(() => NaN); if (n > 28) { let a = 0; for (let i = 15; i <= 28; i++) a += dx[i]; a /= 14; out.adx[28] = a; for (let i = 29; i < n; i++) { a = (a * 13 + dx[i]) / 14; out.adx[i] = a; } }
+  // RCI（短期・中期）
+  const rci = p => C.map((_, i) => {
+    if (i < p - 1) return NaN;
+    const w = C.slice(i - p + 1, i + 1), ix = w.map((v, k) => [v, k]).sort((a, b) => b[0] - a[0]), rk = new Array(p);
+    for (let a = 0; a < p;) { let b = a; while (b + 1 < p && ix[b + 1][0] === ix[a][0]) b++; for (let k = a; k <= b; k++) rk[ix[k][1]] = (a + b) / 2 + 1; a = b + 1; }
+    let d = 0; for (let k = 0; k < p; k++) d += (p - k - rk[k]) ** 2;
+    return (1 - 6 * d / (p * (p * p - 1))) * 100;
+  });
+  out.rciS = rci(pp("pRci", 9)); out.rciL = rci(26);
+  return out;
 }
+/* チャートの表示の選び方（下段の指標・上段に重ねる線）。この端末に保存 */
+const SUBS = [["macd", "MACD"], ["rsi", "RSI"], ["st", "ストキャス"], ["dmi", "DMI"], ["rci", "RCI"]];
+let CHO = { sub: "macd", bb: false, sar: false };
+try { CHO = { ...CHO, ...JSON.parse(localStorage.getItem("t16cho") || "{}") }; if (!SUBS.some(z => z[0] === CHO.sub)) CHO.sub = "macd"; } catch (e) {}
+function choOver() {
+  return `<div class="drawbar chopt" id="choOv"><span>重ねる</span><button type="button" data-cho="bb"${CHO.bb ? ' class="on"' : ""}>ボリンジャー</button><button type="button" data-cho="sar"${CHO.sar ? ' class="on"' : ""}>パラボリック</button></div>`;
+}
+function choSub() {
+  return `<div class="drawbar chopt" id="choSub"><span>下段</span>${SUBS.map(([k, l]) => `<button type="button" data-chosub="${k}"${CHO.sub === k ? ' class="on"' : ""}>${l}</button>`).join("")}</div>`;
+}
+function lgMain() {
+  return `<div class="lg" id="lg1"><span><b style="background:#ff8a1c;height:8px"></b>陽線</span><span><b style="background:#f4f4f4;height:8px"></b>陰線</span><span><b style="background:#ff3df0"></b>5本線</span><span><b style="background:#35e04a"></b>25本線</span><span><b style="background:#7fb0ff"></b>75本線</span><span><b style="background:rgba(255,59,47,.35);height:8px"></b>陽雲</span><span><b style="background:rgba(58,209,74,.3);height:8px"></b>陰雲</span><span><b style="background:#d9a21b;height:8px"></b>出来高</span>`
+    + (CHO.bb ? `<span><b style="background:#c8a2ff"></b>ボリンジャー±2σ</span>` : "") + (CHO.sar ? `<span><b style="background:#00e5c3;width:6px;height:6px;border-radius:50%"></b>パラボリック</span>` : "") + `</div>`;
+}
+function lgSub() {
+  const th = T16.getTH(), L = {
+    macd: `<span><b style="background:var(--ink)"></b>MACD</span><span><b style="background:#ff3df0"></b>シグナル</span><span>棒：差</span>`,
+    rsi: `<span><b style="background:var(--ink)"></b>RSI</span><span><b class="dash"></b>${th.rsiS} / ${th.rsiB}</span>`,
+    st: `<span><b style="background:var(--ink)"></b>%D</span><span><b style="background:#ff3df0"></b>Slow%D</span><span><b class="dash"></b>${th.stS} / ${th.stB}</span>`,
+    dmi: `<span><b style="background:var(--up)"></b>+DI</span><span><b style="background:var(--dn)"></b>−DI</span><span><b style="background:var(--ink)"></b>ADX</span>`,
+    rci: `<span><b style="background:var(--ink)"></b>RCI短期</span><span><b style="background:#ff3df0"></b>RCI26</span><span><b class="dash"></b>${th.rciS} / ${th.rciB}</span>` };
+  return `<div class="lg" id="lg2">${L[CHO.sub]}</div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-cho],[data-chosub]"); if (!b) return;
+  const code = (location.hash.match(/^#s(.+)$/) || [])[1]; if (!code) return;
+  if (b.dataset.chosub) CHO.sub = b.dataset.chosub; else CHO[b.dataset.cho] = !CHO[b.dataset.cho];
+  try { localStorage.setItem("t16cho", JSON.stringify(CHO)); } catch (x) {}
+  for (const [id, f] of [["choOv", choOver], ["choSub", choSub], ["lg1", lgMain], ["lg2", lgSub]]) { const el = document.getElementById(id); if (el) el.outerHTML = f(); }
+  const f2 = document.getElementById("ch2"); if (f2) f2.setAttribute("aria-label", SUBS.find(z => z[0] === CHO.sub)[1]);
+  drawCharts(code);
+});
 let ro1 = null, ro2 = null, rafQ = 0, G = null;
 /* チャートの線（銘柄ごとにこの端末に保存） */
 function linesOf(code) { try { return (JSON.parse(localStorage.getItem("t16lines") || "{}")[code]) || []; } catch (e) { return []; } }
@@ -2499,6 +2702,7 @@ function drawCharts(code) {
     let lo = Infinity, hi = -Infinity, vmax = 0;
     for (let i = s0; i <= e; i++) { lo = Math.min(lo, rows[i].l); hi = Math.max(hi, rows[i].h); vmax = Math.max(vmax, rows[i].v); }
     for (let i = s0; i <= e + F; i++) [I.sA[i], I.sB[i]].forEach(v => { if (isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } });
+    if (CHO.bb) for (let i = s0; i <= e; i++) [I.bbu[i], I.bbl[i]].forEach(v => { if (isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } });
     const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
     const X = i => 6 + (i - s0 + 0.5) * w / (N + F), Y = v => padT + (hi - v) / (hi - lo) * h, bw = Math.max(1, w / (N + F) * 0.62);
     const vy0 = padT + hAll, VY = v => vy0 - (vmax ? v / vmax * vh : 0);
@@ -2518,6 +2722,8 @@ function drawCharts(code) {
     }
     const line = (arr, c, wd) => { let p = ""; for (let i = s0; i <= e; i++) { const v = arr[i]; if (isFinite(v)) p += (p ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); } return p ? `<path d="${p}" fill="none" stroke="${c}" stroke-width="${wd}"/>` : ""; };
     o += line(I.ma5, "#ff3df0", 1.4) + line(I.ma25, "#35e04a", 1.5) + line(I.ma75, "#7fb0ff", 1.5);
+    if (CHO.bb) o += line(I.bbu, "#c8a2ff", 1.2).replace("<path ", '<path stroke-dasharray="4 3" ') + line(I.bbm, "rgba(200,162,255,.55)", 1) + line(I.bbl, "#c8a2ff", 1.2).replace("<path ", '<path stroke-dasharray="4 3" ');
+    if (CHO.sar) { const rr = Math.max(1.2, Math.min(2.4, bw * 0.35)); for (let i = s0; i <= e; i++) { const v = I.sar[i]; if (isFinite(v) && v >= lo && v <= hi) o += `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${rr}" fill="#00e5c3"/>`; } }
     const step = Math.max(1, Math.round((N + F) / (W < 520 ? 4 : 6)));
     let prevDay = null;
     for (let i = s0; i <= e; i += step) {
@@ -2542,6 +2748,20 @@ function drawCharts(code) {
     const W = svg2.clientWidth, Hh = svg2.clientHeight; if (!W) return;
     const { N, s0, e, F } = geo();
     const padR = W < 520 ? 44 : 56, w = W - padR - 6, h = Hh - 16;
+    if (CHO.sub !== "macd") {
+      const th = T16.getTH(), sub = CHO.sub;
+      const cfg = sub === "rsi" ? { lo: 0, hi: 100, g: [th.rsiS, 50, th.rsiB], ls: [[I.rsi, "#f4f4f4"]] }
+        : sub === "st" ? { lo: 0, hi: 100, g: [th.stS, th.stB], ls: [[I.stD, "#f4f4f4"], [I.stS, "#ff3df0"]] }
+        : sub === "rci" ? { lo: -100, hi: 100, g: [th.rciS, 0, th.rciB], ls: [[I.rciS, "#f4f4f4"], [I.rciL, "#ff3df0"]] }
+        : { lo: 0, hi: 0, g: [th.adx], ls: [[I.pdi, col("--up")], [I.mdi, col("--dn")], [I.adx, "#f4f4f4"]] };
+      if (sub === "dmi") { let mx = 0; for (let i = s0; i <= e; i++) for (const [a] of cfg.ls) if (isFinite(a[i])) mx = Math.max(mx, a[i]); cfg.hi = Math.ceil((mx || 50) / 10) * 10 + 5; }
+      const X = i => 6 + (i - s0 + 0.5) * w / (N + F), Y = v => 8 + (cfg.hi - v) / (cfg.hi - cfg.lo) * h;
+      let o = `<rect x="6" y="0" width="${w}" height="${Hh}" fill="${col("--plot")}"/>`;
+      for (const g of cfg.g) if (isFinite(g) && g > cfg.lo && g < cfg.hi) o += `<line x1="6" x2="${6 + w}" y1="${Y(g)}" y2="${Y(g)}" stroke="rgba(255,255,255,.3)" stroke-dasharray="2 3"/><text x="${W - 4}" y="${Y(g) + 4}" text-anchor="end" font-size="11" fill="${col("--mute")}">${g}</text>`;
+      for (const [a, c] of cfg.ls) { let d = ""; for (let i = s0; i <= e; i++) if (isFinite(a[i])) d += (d ? "L" : "M") + X(i).toFixed(1) + " " + Y(a[i]).toFixed(1); if (d) o += `<path d="${d}" fill="none" stroke="${c}" stroke-width="1.5"/>`; }
+      const lv = cfg.ls[0][0][e]; if (isFinite(lv)) o += `<text x="10" y="18" font-size="11.5" fill="#dfe3ff" stroke="rgba(0,0,0,.75)" stroke-width="3" paint-order="stroke">${esc(SUBS.find(z => z[0] === sub)[1])} ${lv.toFixed(1)}</text>`;
+      svg2.innerHTML = o; return;
+    }
     let m = 0; for (let i = s0; i <= e; i++) m = Math.max(m, Math.abs(I.macd[i]), Math.abs(I.sig[i]), Math.abs(I.hist[i]));
     m = m || 1;
     const X = i => 6 + (i - s0 + 0.5) * w / (N + F), Y = v => 8 + (m - v) / (2 * m) * h, bw = Math.max(1, w / (N + F) * 0.62);
@@ -3728,7 +3948,7 @@ function rlPost() {
   });
   // 英語以外の言語でも使う追加分（scripts/i18n/build.py が書き込む）
   // <i18n-new>
-  Object.assign(EXACT, {"言語": "Language", "掲示板を見る・書き込むには、Googleでログインしてください。": "To read or post on the board, sign in with Google.", "保有株": "Holdings", "決算カレンダー": "Earnings calendar", "売買ルール": "Trading rules", "全銘柄から、条件に合う銘柄を探します。": "Find stocks that match your conditions across all stocks.", "よく使う条件": "Popular filters", "買いサインが多い": "Many buy signals", "売りサインが多い": "Many sell signals", "52週高値を更新": "New 52-week high", "出来高が急増": "Volume surge", "売られすぎから反発": "Rebound from oversold", "上昇トレンド入り": "Entering an uptrend", "条件を細かく指定": "Custom filters", "指定なし": "Any", "こだわらない": "Any", "買いサインの数": "Number of buy signals", "売りサインの数": "Number of sell signals", "総合判定": "Overall signal", "買い寄り": "Leaning buy", "売り寄り": "Leaning sell", "すべての市場が対象です。タップで対象から外す・戻す": "All markets are included. Tap to exclude or include.", "タップで 買い → 売り → 解除": "Tap: Buy → Sell → Clear", "指標ごとのサイン": "Signals by indicator", "判定は初期の基準値・期間で計算しています。設定で使わないことにした指標は、ここにも数にも入りません。": "Signals use the default thresholds and periods. Indicators you turned off in Settings are left out here and from the counts.", "並び順": "Sort by", "時価総額が大きい順": "Largest market cap", "買いサインが多い順": "Most buy signals", "売りサインが多い順": "Most sell signals", "上昇率が高い順": "Biggest gain", "出来高が増えた順": "Biggest volume increase", "条件検索用のデータがまだありません（平日16時過ぎの更新後に作られます）。": "Screener data isn't ready yet (it's built after the weekday update around 4 p.m. Japan time).", "データがまだありません（平日16時過ぎの更新後に作られます）。": "No data yet (it's built after the weekday update around 4 p.m. Japan time).", "集計データがまだありません（平日16時過ぎの更新後に作られます）。": "No summary data yet (it's built after the weekday update around 4 p.m. Japan time).", "シミュレーション開始": "Start simulation", "株": "sh", "株数": "Shares", "取得単価": "Avg. cost", "円": "JPY", "設定の「通知」": "Notifications in Settings", "で「決算発表の前日」を選ぶと、前の日の引け後に通知が届きます。": ": choose \"Day before earnings\" to get an alert after the previous day's close.", "登録銘柄・保有株": "My list & holdings", "全銘柄（2週間）": "All stocks (2 weeks)", "この先90日に決算発表が予定されている登録銘柄・保有株はありません。": "None of your stocks or holdings have earnings scheduled in the next 90 days.", "予定（見込み）": "Expected", "ひな形": "Templates", "押し目買い": "Buy the dip", "トレンドに乗る": "Ride the trend", "高値ブレイク": "High breakout", "出来高を伴う上昇": "Rise on volume", "買う条件": "Buy when", "全部そろった翌日の始値で買う": "Buy at the next day's open when all are met", "＋ 条件を足す": "+ Add condition", "売る条件": "Sell when", "どれか1つで翌日の始値で売る": "Sell at the next day's open when any one is met", "利益確定 +": "Take profit +", "損切り −": "Stop loss −", "最長": "Max hold", "日": "days", "買う：総合判定が買いシグナル優勢／売る：総合判定が売りシグナル優勢": "Buy: overall Strong buy / Sell: overall Strong sell", "検証する銘柄": "Stocks to test", "検証する銘柄を選んでください。": "Choose stocks to test.", "この条件で検証する": "Test this rule", "条件と銘柄を決めて「この条件で検証する」を押してください。": "Set the conditions and stocks, then tap \"Test this rule\".", "判定は設定の基準値・期間で計算します。手数料・税金・配当は含みません。過去の成績は将来の結果を約束するものではありません。": "Signals use your thresholds and periods. Fees, taxes and dividends are not included. Past results do not guarantee future results.", "掲示板を読み込めませんでした": "Could not load the board", "Googleでログインすると、登録銘柄と設定（基準値・期間・指標）がアカウントに保存され、ほかの端末でも同じになります。今この端末に登録している銘柄も引き継がれます。": "Sign in with Google to save your list and settings (thresholds, periods, indicators) to your account and use them on other devices. Stocks on this device carry over.", "登録している銘柄と保有株で、平日の引け後（16時半ごろ）に次のことが起きたら通知します。": "After the weekday close (around 4:30 p.m. Japan time), you'll get an alert when any of these happens to your stocks or holdings.", "総合判定が買い／売り優勢に変わった": "Overall signal turned Strong buy / Strong sell", "総合判定が少しでも変わった（やや買い→中立なども）": "Overall signal changed at all (e.g. Mild buy → Neutral)", "組み合わせシグナルが点灯": "A combined signal fired", "52週高値・安値を更新": "New 52-week high or low", "決算発表の前日": "Day before earnings", "自分で決める通知": "Custom alerts", "「3,000円以上」「RSIが30以下」など、銘柄ごとの条件": "Per-stock conditions such as \"¥3,000 or more\" or \"RSI 30 or below\"", "銘柄名・コード": "Name or code", "この銘柄について書き込む（500文字まで）": "Write about this stock (up to 500 characters)", "なんでも自由に書き込む（500文字まで）": "Write anything (up to 500 characters)", "仮想売買する銘柄": "Stock to paper trade", "今の株価": "Current price", "保有している銘柄": "Stock you own", "ニックネーム": "Nickname", "ログイン中": "Signed in", "オン": "On", "ティール": "Teal", "ブルー": "Blue", "パープル": "Purple", "ピンク": "Pink", "オレンジ": "Orange", "ゴールド": "Gold", "シルバー": "Silver"});
+  Object.assign(EXACT, {"言語": "Language", "掲示板を見る・書き込むには、Googleでログインしてください。": "To read or post on the board, sign in with Google.", "保有株": "Holdings", "決算カレンダー": "Earnings calendar", "売買ルール": "Trading rules", "全銘柄から、条件に合う銘柄を探します。": "Find stocks that match your conditions across all stocks.", "よく使う条件": "Popular filters", "買いサインが多い": "Many buy signals", "売りサインが多い": "Many sell signals", "52週高値を更新": "New 52-week high", "出来高が急増": "Volume surge", "売られすぎから反発": "Rebound from oversold", "上昇トレンド入り": "Entering an uptrend", "条件を細かく指定": "Custom filters", "指定なし": "Any", "こだわらない": "Any", "買いサインの数": "Number of buy signals", "売りサインの数": "Number of sell signals", "総合判定": "Overall signal", "買い寄り": "Leaning buy", "売り寄り": "Leaning sell", "すべての市場が対象です。タップで対象から外す・戻す": "All markets are included. Tap to exclude or include.", "タップで 買い → 売り → 解除": "Tap: Buy → Sell → Clear", "指標ごとのサイン": "Signals by indicator", "判定は初期の基準値・期間で計算しています。設定で使わないことにした指標は、ここにも数にも入りません。": "Signals use the default thresholds and periods. Indicators you turned off in Settings are left out here and from the counts.", "並び順": "Sort by", "時価総額が大きい順": "Largest market cap", "買いサインが多い順": "Most buy signals", "売りサインが多い順": "Most sell signals", "上昇率が高い順": "Biggest gain", "出来高が増えた順": "Biggest volume increase", "条件検索用のデータがまだありません（平日16時過ぎの更新後に作られます）。": "Screener data isn't ready yet (it's built after the weekday update around 4 p.m. Japan time).", "データがまだありません（平日16時過ぎの更新後に作られます）。": "No data yet (it's built after the weekday update around 4 p.m. Japan time).", "集計データがまだありません（平日16時過ぎの更新後に作られます）。": "No summary data yet (it's built after the weekday update around 4 p.m. Japan time).", "シミュレーション開始": "Start simulation", "株": "sh", "株数": "Shares", "取得単価": "Avg. cost", "円": "JPY", "設定の「通知」": "Notifications in Settings", "で「決算発表の前日」を選ぶと、前の日の引け後に通知が届きます。": ": choose \"Day before earnings\" to get an alert after the previous day's close.", "登録銘柄・保有株": "My list & holdings", "全銘柄（2週間）": "All stocks (2 weeks)", "この先90日に決算発表が予定されている登録銘柄・保有株はありません。": "None of your stocks or holdings have earnings scheduled in the next 90 days.", "予定（見込み）": "Expected", "ひな形": "Templates", "押し目買い": "Buy the dip", "トレンドに乗る": "Ride the trend", "高値ブレイク": "High breakout", "出来高を伴う上昇": "Rise on volume", "買う条件": "Buy when", "全部そろった翌日の始値で買う": "Buy at the next day's open when all are met", "＋ 条件を足す": "+ Add condition", "売る条件": "Sell when", "どれか1つで翌日の始値で売る": "Sell at the next day's open when any one is met", "利益確定 +": "Take profit +", "損切り −": "Stop loss −", "最長": "Max hold", "日": "days", "買う：総合判定が買いシグナル優勢／売る：総合判定が売りシグナル優勢": "Buy: overall Strong buy / Sell: overall Strong sell", "検証する銘柄": "Stocks to test", "検証する銘柄を選んでください。": "Choose stocks to test.", "この条件で検証する": "Test this rule", "条件と銘柄を決めて「この条件で検証する」を押してください。": "Set the conditions and stocks, then tap \"Test this rule\".", "判定は設定の基準値・期間で計算します。手数料・税金・配当は含みません。過去の成績は将来の結果を約束するものではありません。": "Signals use your thresholds and periods. Fees, taxes and dividends are not included. Past results do not guarantee future results.", "掲示板を読み込めませんでした": "Could not load the board", "Googleでログインすると、登録銘柄と設定（基準値・期間・指標）がアカウントに保存され、ほかの端末でも同じになります。今この端末に登録している銘柄も引き継がれます。": "Sign in with Google to save your list and settings (thresholds, periods, indicators) to your account and use them on other devices. Stocks on this device carry over.", "登録している銘柄と保有株で、平日の引け後（16時半ごろ）に次のことが起きたら通知します。": "After the weekday close (around 4:30 p.m. Japan time), you'll get an alert when any of these happens to your stocks or holdings.", "総合判定が買い／売り優勢に変わった": "Overall signal turned Strong buy / Strong sell", "総合判定が少しでも変わった（やや買い→中立なども）": "Overall signal changed at all (e.g. Mild buy → Neutral)", "組み合わせシグナルが点灯": "A combined signal fired", "52週高値・安値を更新": "New 52-week high or low", "決算発表の前日": "Day before earnings", "自分で決める通知": "Custom alerts", "「3,000円以上」「RSIが30以下」など、銘柄ごとの条件": "Per-stock conditions such as \"¥3,000 or more\" or \"RSI 30 or below\"", "銘柄名・コード": "Name or code", "この銘柄について書き込む（500文字まで）": "Write about this stock (up to 500 characters)", "なんでも自由に書き込む（500文字まで）": "Write anything (up to 500 characters)", "仮想売買する銘柄": "Stock to paper trade", "今の株価": "Current price", "保有している銘柄": "Stock you own", "ニックネーム": "Nickname", "ログイン中": "Signed in", "オン": "On", "ティール": "Teal", "ブルー": "Blue", "パープル": "Purple", "ピンク": "Pink", "オレンジ": "Orange", "ゴールド": "Gold", "シルバー": "Silver", "時間軸のそろい具合": "Timeframe alignment", "まとめ": "Summary", "上昇（終値＞短期線＞長期線）": "Uptrend (close > short MA > long MA)", "下降（終値＜短期線＜長期線）": "Downtrend (close < short MA < long MA)", "もみ合い（線の並びがそろっていない）": "Range (lines not aligned)", "25日・75日線": "25/75-day MA", "13週・26週線": "13/26-week MA", "6か月・12か月線": "6/12-month MA", "MACDは上向き": "MACD pointing up", "MACDは下向き": "MACD pointing down", "すべての時間軸で上昇がそろっている": "Uptrend on every timeframe", "すべての時間軸で下降がそろっている": "Downtrend on every timeframe", "上向きが多いが、そろってはいない": "Mostly up, but not aligned", "下向きが多いが、そろってはいない": "Mostly down, but not aligned", "時間軸によって向きが分かれている": "Direction differs by timeframe", "ダイバージェンス（逆行）": "Divergence", "高値": "High", "安値": "Low", "（切り上げ）": "(higher)", "（切り下げ）": "(lower)", "／": "/", "弱気の逆行：上昇の勢いが弱まっている": "Bearish divergence: upward momentum is fading", "強気の逆行：下落の勢いが弱まっている": "Bullish divergence: downward momentum is fading", "直近の山・谷では見当たらない": "None at the latest peaks and troughs", "株価が高値（安値）を更新したのに、指標が逆に動いたときに出ます。流れが変わる前触れとして使われます。": "Shown when the price makes a new high (low) but the indicator moves the other way. Often read as an early sign of a turn.", "ローソク足の形": "Candlestick patterns", "最新の足": "Latest bar", "目立った形はなし": "No notable pattern", "陽の包み足": "Bullish engulfing", "前日の陰線を丸ごと包む陽線。下げ止まりのサイン": "An up candle that engulfs the previous down candle. A sign the decline is ending", "陰の包み足": "Bearish engulfing", "前日の陽線を丸ごと包む陰線。天井のサイン": "A down candle that engulfs the previous up candle. A sign of a top", "はらみ線（下げの後）": "Harami (after a decline)", "大きな陰線の中に小さな足。下げの勢いが止まりかけ": "A small candle inside a large down candle. Selling is losing steam", "はらみ線（上げの後）": "Harami (after a rally)", "大きな陽線の中に小さな足。上げの勢いが止まりかけ": "A small candle inside a large up candle. Buying is losing steam", "明けの明星": "Morning star", "大陰線・小さな足・陽線の3本。底打ちの代表的な形": "Large down candle, small candle, up candle. A classic bottom pattern", "宵の明星": "Evening star", "大陽線・小さな足・陰線の3本。天井の代表的な形": "Large up candle, small candle, down candle. A classic top pattern", "カラカサ（下ヒゲの長い足）": "Hammer (long lower shadow)", "安値から大きく押し戻された。下げ止まりのサイン": "Pushed back up strongly from the low. A sign the decline is ending", "首吊り線": "Hanging man", "上げの後の長い下ヒゲ。高値圏での売り圧力に注意": "A long lower shadow after a rally. Watch for selling near the highs", "流れ星（上ヒゲの長い足）": "Shooting star (long upper shadow)", "高値から大きく押し戻された。上げ止まりのサイン": "Pushed back down strongly from the high. A sign the rally is ending", "トンカチ": "Inverted hammer", "下げの後の長い上ヒゲ。買いが入り始めた可能性": "A long upper shadow after a decline. Buyers may be stepping in", "十字線": "Doji", "売り買いが拮抗。流れが変わる前触れのことがある": "Buyers and sellers are evenly matched. Can come before a turn", "赤三兵": "Three white soldiers", "陽線が3本続けて切り上げ。上昇の始まりに多い": "Three up candles in a row, each higher. Common at the start of a rally", "三羽烏": "Three black crows", "陰線が3本続けて切り下げ。下落の始まりに多い": "Three down candles in a row, each lower. Common at the start of a decline", "大陽線": "Long up candle", "大陰線": "Long down candle", "ふだんの値幅の1.5倍以上の陽線。強い買い": "An up candle 1.5x the usual range or more. Strong buying", "ふだんの値幅の1.5倍以上の陰線。強い売り": "A down candle 1.5x the usual range or more. Strong selling", "上への窓開け": "Gap up", "前日の高値より上で取引。強い上昇の勢い": "Trading entirely above the previous high. Strong upward momentum", "下への窓開け": "Gap down", "前日の安値より下で取引。強い下落の勢い": "Trading entirely below the previous low. Strong downward momentum", "値動きの幅と損切りの目安": "Volatility and stop-loss levels", "ATR（14日）": "ATR (14 days)", "（20日前より拡大）": "(wider than 20 days ago)", "（20日前より縮小）": "(narrower than 20 days ago)", "1日にこのくらい動くのがふつう": "Typical daily move", "損切りの目安（買い）": "Stop-loss (long)", "終値 − ATR×2": "Close − ATR×2", "損切りの目安（空売り）": "Stop-loss (short)", "終値 ＋ ATR×2": "Close + ATR×2", "トレーリングストップ": "Trailing stop", "22日高値 − ATR×3": "22-day high − ATR×3", "ボリンジャーバンド幅": "Bollinger bandwidth", "過去120日の中での位置（0%が最も狭い）": "Rank within the last 120 days (0% = narrowest)", "スクイーズ：値動きが縮んでいる。大きく動く前のことが多い": "Squeeze: volatility is contracting. Often comes before a big move", "エクスパンション：値動きが広がっている": "Expansion: volatility is widening", "重ねる": "Overlay", "下段": "Lower pane", "ボリンジャー": "Bollinger", "パラボリック": "Parabolic SAR", "ストキャス": "Stochastics", "ボリンジャー±2σ": "Bollinger ±2σ", "RCI短期": "RCI short"});
   const RX0 = [[/^(.+)が買い$/g, "$1: Buy"], [/^(.+)が売り$/g, "$1: Sell"], [/(\d+)個以上（(\d+)個中）/g, "$1+ (of $2)"], [/総合判定が買いシグナル優勢/g, "Overall: Strong buy"], [/総合判定が売りシグナル優勢/g, "Overall: Strong sell"], [/決算日はYahoo!ファイナンスのデータで、毎朝更新します。「予定（見込み）」は会社が正式に発表する前の見込みの日付で、変わることがあります。/g, "Earnings dates come from Yahoo! Finance and update every morning. \"Expected\" dates are estimates before the company's official announcement and may change."], [/（(\d+)\/(\d+) (\d+):(\d+)更新）/g, " (updated $1/$2 $3:$4)"]];
   // </i18n-new>
   const RX = [

@@ -124,3 +124,87 @@ XP	es	26 días: 下	26 días: por debajo
 XP	es	26 días: 中	26 días: al mismo nivel
 XP	es	MM75: 上	MM75: por encima
 XP	es	MM75: 下	MM75: por debajo
+NE	時間軸のそろい具合	Timeframe alignment	多周期一致度	시간축 정렬	Alineación de marcos temporales
+NE	まとめ	Summary	总结	요약	Resumen
+NE	上昇（終値＞短期線＞長期線）	Uptrend (close > short MA > long MA)	上升（收盘价＞短期线＞长期线）	상승 (종가 > 단기선 > 장기선)	Alcista (cierre > MM corta > MM larga)
+NE	下降（終値＜短期線＜長期線）	Downtrend (close < short MA < long MA)	下降（收盘价＜短期线＜长期线）	하락 (종가 < 단기선 < 장기선)	Bajista (cierre < MM corta < MM larga)
+NE	もみ合い（線の並びがそろっていない）	Range (lines not aligned)	盘整（均线排列不一致）	횡보 (선 배열이 엇갈림)	Lateral (medias no alineadas)
+NE	25日・75日線	25/75-day MA	25日・75日均线	25일·75일선	MM 25/75 días
+NE	13週・26週線	13/26-week MA	13周・26周均线	13주·26주선	MM 13/26 semanas
+NE	6か月・12か月線	6/12-month MA	6个月・12个月均线	6개월·12개월선	MM 6/12 meses
+NE	MACDは上向き	MACD pointing up	MACD向上	MACD 상향	MACD al alza
+NE	MACDは下向き	MACD pointing down	MACD向下	MACD 하향	MACD a la baja
+NE	すべての時間軸で上昇がそろっている	Uptrend on every timeframe	所有周期均为上升	모든 시간축에서 상승으로 일치	Alcista en todos los marcos
+NE	すべての時間軸で下降がそろっている	Downtrend on every timeframe	所有周期均为下降	모든 시간축에서 하락으로 일치	Bajista en todos los marcos
+NE	上向きが多いが、そろってはいない	Mostly up, but not aligned	多数向上，但不一致	상승이 많지만 일치하지 않음	Mayormente al alza, sin alinear
+NE	下向きが多いが、そろってはいない	Mostly down, but not aligned	多数向下，但不一致	하락이 많지만 일치하지 않음	Mayormente a la baja, sin alinear
+NE	時間軸によって向きが分かれている	Direction differs by timeframe	各周期方向不一	시간축마다 방향이 다름	La dirección varía según el marco
+NE	ダイバージェンス（逆行）	Divergence	背离	다이버전스	Divergencia
+NE	高値	High	高点	고점	Máximo
+NE	安値	Low	低点	저점	Mínimo
+NE	（切り上げ）	(higher)	（抬高）	(상승)	(más alto)
+NE	（切り下げ）	(lower)	（降低）	(하락)	(más bajo)
+NE	／	/	/	/	/
+NE	弱気の逆行：上昇の勢いが弱まっている	Bearish divergence: upward momentum is fading	看跌背离：上涨动能减弱	약세 다이버전스: 상승 탄력이 약해지는 중	Divergencia bajista: el impulso alcista se debilita
+NE	強気の逆行：下落の勢いが弱まっている	Bullish divergence: downward momentum is fading	看涨背离：下跌动能减弱	강세 다이버전스: 하락 탄력이 약해지는 중	Divergencia alcista: el impulso bajista se debilita
+NE	直近の山・谷では見当たらない	None at the latest peaks and troughs	最近的高低点未见背离	최근 고점·저점에서는 없음	No aparece en los últimos picos y valles
+NE	株価が高値（安値）を更新したのに、指標が逆に動いたときに出ます。流れが変わる前触れとして使われます。	Shown when the price makes a new high (low) but the indicator moves the other way. Often read as an early sign of a turn.	当股价创出新高（新低）而指标反向运动时显示。常被视为趋势转变的前兆。	주가가 고점(저점)을 경신했는데 지표가 반대로 움직일 때 표시됩니다. 추세 전환의 전조로 쓰입니다.	Aparece cuando el precio marca un nuevo máximo (mínimo) pero el indicador se mueve en sentido contrario. Suele anticipar un giro.
+NE	ローソク足の形	Candlestick patterns	K线形态	캔들 패턴	Patrones de velas
+NE	最新の足	Latest bar	最新K线	최신 봉	Última vela
+NE	目立った形はなし	No notable pattern	无明显形态	눈에 띄는 패턴 없음	Ningún patrón destacable
+NE	陽の包み足	Bullish engulfing	看涨吞没	상승 장악형	Envolvente alcista
+NE	前日の陰線を丸ごと包む陽線。下げ止まりのサイン	An up candle that engulfs the previous down candle. A sign the decline is ending	阳线完全包住前一日阴线。止跌信号	전날 음봉을 완전히 감싸는 양봉. 하락이 멈추는 신호	Vela alcista que envuelve la bajista anterior. Señal de fin de caída
+NE	陰の包み足	Bearish engulfing	看跌吞没	하락 장악형	Envolvente bajista
+NE	前日の陽線を丸ごと包む陰線。天井のサイン	A down candle that engulfs the previous up candle. A sign of a top	阴线完全包住前一日阳线。见顶信号	전날 양봉을 완전히 감싸는 음봉. 천장 신호	Vela bajista que envuelve la alcista anterior. Señal de techo
+NE	はらみ線（下げの後）	Harami (after a decline)	孕线（下跌后）	잉태형 (하락 후)	Harami (tras una caída)
+NE	大きな陰線の中に小さな足。下げの勢いが止まりかけ	A small candle inside a large down candle. Selling is losing steam	大阴线内的小K线。下跌势头趋缓	큰 음봉 안의 작은 봉. 하락 탄력이 멈추는 중	Vela pequeña dentro de una gran bajista. La caída pierde fuerza
+NE	はらみ線（上げの後）	Harami (after a rally)	孕线（上涨后）	잉태형 (상승 후)	Harami (tras una subida)
+NE	大きな陽線の中に小さな足。上げの勢いが止まりかけ	A small candle inside a large up candle. Buying is losing steam	大阳线内的小K线。上涨势头趋缓	큰 양봉 안의 작은 봉. 상승 탄력이 멈추는 중	Vela pequeña dentro de una gran alcista. La subida pierde fuerza
+NE	明けの明星	Morning star	晨星	샛별형	Estrella de la mañana
+NE	大陰線・小さな足・陽線の3本。底打ちの代表的な形	Large down candle, small candle, up candle. A classic bottom pattern	大阴线、小K线、阳线三根。典型的见底形态	큰 음봉·작은 봉·양봉의 3개. 대표적인 바닥 패턴	Gran vela bajista, vela pequeña y vela alcista. Patrón clásico de suelo
+NE	宵の明星	Evening star	黄昏星	석별형	Estrella del atardecer
+NE	大陽線・小さな足・陰線の3本。天井の代表的な形	Large up candle, small candle, down candle. A classic top pattern	大阳线、小K线、阴线三根。典型的见顶形态	큰 양봉·작은 봉·음봉의 3개. 대표적인 천장 패턴	Gran vela alcista, vela pequeña y vela bajista. Patrón clásico de techo
+NE	カラカサ（下ヒゲの長い足）	Hammer (long lower shadow)	锤子线（长下影线）	망치형 (긴 아래꼬리)	Martillo (sombra inferior larga)
+NE	安値から大きく押し戻された。下げ止まりのサイン	Pushed back up strongly from the low. A sign the decline is ending	从低点大幅回升。止跌信号	저점에서 크게 되밀려 올라옴. 하락이 멈추는 신호	Fuerte rebote desde el mínimo. Señal de fin de caída
+NE	首吊り線	Hanging man	上吊线	교수형	Hombre colgado
+NE	上げの後の長い下ヒゲ。高値圏での売り圧力に注意	A long lower shadow after a rally. Watch for selling near the highs	上涨后的长下影线。注意高位抛压	상승 후 긴 아래꼬리. 고가권 매도 압력에 주의	Sombra inferior larga tras una subida. Atención a ventas en máximos
+NE	流れ星（上ヒゲの長い足）	Shooting star (long upper shadow)	流星线（长上影线）	유성형 (긴 위꼬리)	Estrella fugaz (sombra superior larga)
+NE	高値から大きく押し戻された。上げ止まりのサイン	Pushed back down strongly from the high. A sign the rally is ending	从高点大幅回落。滞涨信号	고점에서 크게 밀려 내려옴. 상승이 멈추는 신호	Fuerte retroceso desde el máximo. Señal de fin de subida
+NE	トンカチ	Inverted hammer	倒锤子线	역망치형	Martillo invertido
+NE	下げの後の長い上ヒゲ。買いが入り始めた可能性	A long upper shadow after a decline. Buyers may be stepping in	下跌后的长上影线。可能开始有买盘	하락 후 긴 위꼬리. 매수가 들어오기 시작했을 가능성	Sombra superior larga tras una caída. Pueden estar entrando compradores
+NE	十字線	Doji	十字星	도지	Doji
+NE	売り買いが拮抗。流れが変わる前触れのことがある	Buyers and sellers are evenly matched. Can come before a turn	多空势均力敌。有时是趋势转变的前兆	매수·매도가 팽팽함. 추세 전환의 전조일 수 있음	Compradores y vendedores igualados. Puede anticipar un giro
+NE	赤三兵	Three white soldiers	红三兵	적삼병	Tres soldados blancos
+NE	陽線が3本続けて切り上げ。上昇の始まりに多い	Three up candles in a row, each higher. Common at the start of a rally	连续三根阳线逐步抬高。常见于上涨初期	양봉 3개가 연속으로 상승. 상승 초입에 많음	Tres velas alcistas seguidas, cada una más alta. Habitual al inicio de una subida
+NE	三羽烏	Three black crows	三只乌鸦	흑삼병	Tres cuervos negros
+NE	陰線が3本続けて切り下げ。下落の始まりに多い	Three down candles in a row, each lower. Common at the start of a decline	连续三根阴线逐步降低。常见于下跌初期	음봉 3개가 연속으로 하락. 하락 초입에 많음	Tres velas bajistas seguidas, cada una más baja. Habitual al inicio de una caída
+NE	大陽線	Long up candle	大阳线	장대양봉	Gran vela alcista
+NE	大陰線	Long down candle	大阴线	장대음봉	Gran vela bajista
+NE	ふだんの値幅の1.5倍以上の陽線。強い買い	An up candle 1.5x the usual range or more. Strong buying	实体为平常波幅1.5倍以上的阳线。买盘强劲	평소 변동폭의 1.5배 이상인 양봉. 강한 매수	Vela alcista de 1,5 veces el rango habitual o más. Compras fuertes
+NE	ふだんの値幅の1.5倍以上の陰線。強い売り	A down candle 1.5x the usual range or more. Strong selling	实体为平常波幅1.5倍以上的阴线。卖压强劲	평소 변동폭의 1.5배 이상인 음봉. 강한 매도	Vela bajista de 1,5 veces el rango habitual o más. Ventas fuertes
+NE	上への窓開け	Gap up	向上跳空	갭 상승	Hueco al alza
+NE	前日の高値より上で取引。強い上昇の勢い	Trading entirely above the previous high. Strong upward momentum	全天在前一日高点之上交易。上涨势头强劲	전날 고가보다 위에서 거래. 강한 상승 탄력	Cotiza por encima del máximo anterior. Fuerte impulso alcista
+NE	下への窓開け	Gap down	向下跳空	갭 하락	Hueco a la baja
+NE	前日の安値より下で取引。強い下落の勢い	Trading entirely below the previous low. Strong downward momentum	全天在前一日低点之下交易。下跌势头强劲	전날 저가보다 아래에서 거래. 강한 하락 탄력	Cotiza por debajo del mínimo anterior. Fuerte impulso bajista
+NE	値動きの幅と損切りの目安	Volatility and stop-loss levels	波动幅度与止损参考	변동폭과 손절 기준	Volatilidad y niveles de stop
+NE	ATR（14日）	ATR (14 days)	ATR（14日）	ATR (14일)	ATR (14 días)
+NE	（20日前より拡大）	(wider than 20 days ago)	（比20日前扩大）	(20일 전보다 확대)	(mayor que hace 20 días)
+NE	（20日前より縮小）	(narrower than 20 days ago)	（比20日前缩小）	(20일 전보다 축소)	(menor que hace 20 días)
+NE	1日にこのくらい動くのがふつう	Typical daily move	每天通常波动这么多	하루에 보통 이 정도 움직임	Movimiento diario habitual
+NE	損切りの目安（買い）	Stop-loss (long)	止损参考（买入）	손절 기준 (매수)	Stop (compra)
+NE	終値 − ATR×2	Close − ATR×2	收盘价 − ATR×2	종가 − ATR×2	Cierre − ATR×2
+NE	損切りの目安（空売り）	Stop-loss (short)	止损参考（做空）	손절 기준 (공매도)	Stop (corto)
+NE	終値 ＋ ATR×2	Close + ATR×2	收盘价 ＋ ATR×2	종가 + ATR×2	Cierre + ATR×2
+NE	トレーリングストップ	Trailing stop	移动止损	트레일링 스톱	Stop dinámico
+NE	22日高値 − ATR×3	22-day high − ATR×3	22日高点 − ATR×3	22일 고가 − ATR×3	Máximo de 22 días − ATR×3
+NE	ボリンジャーバンド幅	Bollinger bandwidth	布林带宽度	볼린저 밴드 폭	Ancho de Bollinger
+NE	過去120日の中での位置（0%が最も狭い）	Rank within the last 120 days (0% = narrowest)	在过去120日中的位置（0%为最窄）	최근 120일 중 위치 (0%가 가장 좁음)	Posición en los últimos 120 días (0% = la más estrecha)
+NE	スクイーズ：値動きが縮んでいる。大きく動く前のことが多い	Squeeze: volatility is contracting. Often comes before a big move	收窄：波动在收缩。常出现在大幅波动之前	스퀴즈: 변동폭이 줄어드는 중. 큰 움직임 전인 경우가 많음	Compresión: la volatilidad se contrae. Suele preceder a un gran movimiento
+NE	エクスパンション：値動きが広がっている	Expansion: volatility is widening	扩张：波动在扩大	확장: 변동폭이 커지는 중	Expansión: la volatilidad se amplía
+NE	重ねる	Overlay	叠加	겹치기	Superponer
+NE	下段	Lower pane	下方	하단	Panel inferior
+NE	ボリンジャー	Bollinger	布林带	볼린저	Bollinger
+NE	パラボリック	Parabolic SAR	抛物线SAR	파라볼릭	SAR parabólico
+NE	ストキャス	Stochastics	随机指标	스토캐스틱	Estocástico
+NE	ボリンジャー±2σ	Bollinger ±2σ	布林带±2σ	볼린저 ±2σ	Bollinger ±2σ
+NE	RCI短期	RCI short	RCI短期	RCI 단기	RCI corto
