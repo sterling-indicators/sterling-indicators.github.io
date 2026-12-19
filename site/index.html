@@ -357,9 +357,8 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 /* 一覧の株価は電光掲示板のようなデジタル数字（数字・小数点・マイナスだけをこの字体にし、カンマや＋・％はふだんの字体） */
 @font-face{font-family:"T16Seg";src:url(fonts/DSEG7Classic-BoldItalic.woff2) format("woff2");font-display:swap;unicode-range:U+0030-0039,U+002E,U+002D}
 .card .px,.card .chg{font-family:"T16Seg",var(--num);font-weight:700;font-style:normal;letter-spacing:.02em;text-shadow:0 0 6px color-mix(in srgb,currentColor 55%,transparent)}
-.card .px{font-size:21px;line-height:1.25}
-.card .chg{font-size:12px;line-height:1.55}
-.side .card .px{font-size:18px}
+.card .px{font-size:clamp(19px,7vw - 1px,26px);line-height:1.2}
+.card .chg{font-size:14px;line-height:1.5}
 .dg{position:relative;display:inline-block}
 .dg .dgb{position:absolute;right:0;top:0;opacity:.17;text-shadow:none;pointer-events:none}
 .dg .dgf{position:relative}
