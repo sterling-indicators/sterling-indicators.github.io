@@ -2773,15 +2773,16 @@ function drawCharts(code) {
   const draw1 = () => {
     const W = svg1.clientWidth, Hh = svg1.clientHeight; if (!W) return;
     const { N, s0, e, F } = geo();
-    const padR = W < 520 ? 44 : 56, padT = 10, padB = 22, w = W - padR - 6, hAll = Hh - padT - padB, h = hAll * 0.8, vh = hAll * 0.18;
+    // 上は左上の文字（足・日時・終値）の下から描き、高値が上の端に当たらないようにする
+    const padR = W < 520 ? 44 : 56, padT = 32, padB = 22, w = W - padR - 6, hAll = Hh - padT - padB, h = hAll * 0.8, vh = hAll * 0.18;
     let lo = Infinity, hi = -Infinity, vmax = 0;
     for (let i = s0; i <= e; i++) { lo = Math.min(lo, rows[i].l); hi = Math.max(hi, rows[i].h); vmax = Math.max(vmax, rows[i].v); }
     for (let i = s0; i <= e + F; i++) [I.sA[i], I.sB[i]].forEach(v => { if (isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } });
     if (CHO.bb) for (let i = s0; i <= e; i++) [I.bbu[i], I.bbl[i]].forEach(v => { if (isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } });
-    const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
+    const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
     const X = i => 6 + (i - s0 + 0.5) * w / (N + F), Y = v => padT + (hi - v) / (hi - lo) * h, bw = Math.max(1, w / (N + F) * 0.62);
     const vy0 = padT + hAll, VY = v => vy0 - (vmax ? v / vmax * vh : 0);
-    let o = `<rect x="6" y="${padT}" width="${w}" height="${hAll}" fill="${col("--plot")}"/>`;
+    let o = `<rect x="6" y="10" width="${w}" height="${hAll + padT - 10}" fill="${col("--plot")}"/>`;
     for (let i = s0; i < e + F; i++) {
       const a1 = I.sA[i], b1 = I.sB[i], a2 = I.sA[i + 1], b2 = I.sB[i + 1];
       if (![a1, b1, a2, b2].every(isFinite)) continue;
@@ -2800,11 +2801,14 @@ function drawCharts(code) {
     if (CHO.bb) o += line(I.bbu, "#c8a2ff", 1.2).replace("<path ", '<path stroke-dasharray="4 3" ') + line(I.bbm, "rgba(200,162,255,.55)", 1) + line(I.bbl, "#c8a2ff", 1.2).replace("<path ", '<path stroke-dasharray="4 3" ');
     if (CHO.sar) { const rr = Math.max(1.2, Math.min(2.4, bw * 0.35)); for (let i = s0; i <= e; i++) { const v = I.sar[i]; if (isFinite(v) && v >= lo && v <= hi) o += `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${rr}" fill="#00e5c3"/>`; } }
     const step = Math.max(1, Math.round((N + F) / (W < 520 ? 4 : 6)));
-    let prevDay = null;
+    let prevDay = null, lastR = -99;
     for (let i = s0; i <= e; i += step) {
       const dk = dayK(rows[i].t), first = prevDay !== null && dk !== prevDay || i === s0;
       prevDay = dk;
-      o += `<text x="${Math.max(X(i), 9)}" y="${Hh - 6}" font-size="11" text-anchor="${i === s0 ? "start" : "middle"}" fill="#dfe3ff">${tLabel(rows[i].t, iv, first && !"DWM".includes(iv))}</text>`;
+      const tx = tLabel(rows[i].t, iv, first && !"DWM".includes(iv)), tw = tx.length * 6.6, x = Math.max(X(i), 9), L = i === s0 ? x : x - tw / 2;
+      if (L < lastR + 8) continue;  // 前の日付と重なるときは出さない
+      lastR = L + tw;
+      o += `<text x="${x}" y="${Hh - 6}" font-size="11" text-anchor="${i === s0 ? "start" : "middle"}" fill="#dfe3ff">${tx}</text>`;
     }
     const ix = t => { let a = 0, b = len - 1; if (t <= rows[0].t) return 0; if (t >= rows[b].t) return b + (t - rows[b].t) / Math.max(1, rows[b].t - rows[b - 1].t); while (b - a > 1) { const m = (a + b) >> 1; if (rows[m].t <= t) a = m; else b = m; } return a + (t - rows[a].t) / Math.max(1, rows[b].t - rows[a].t); };
     o += `<clipPath id="clp"><rect x="6" y="${padT}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#clp)">`;
@@ -2824,7 +2828,7 @@ function drawCharts(code) {
     if (S.drawPend && S.drawPend.code === code) o += `<circle cx="${X(ix(S.drawPend.a[0]))}" cy="${Y(S.drawPend.a[1])}" r="4" fill="${S.drawMode === "f" ? "#ff9f43" : "#4dd2ff"}"/>`;
     o += `</g>`;
     const lb = rows[e];
-    o += `<text x="10" y="${padT + 14}" font-size="12" fill="#dfe3ff">${esc(ivName(iv))}　${tLabel(lb.t, iv, true)}　終 ${fp(lb.c)}</text>`;
+    o += `<text x="10" y="25" font-size="12" fill="#dfe3ff">${esc(ivName(iv))}　${tLabel(lb.t, iv, true)}　終 ${fp(lb.c)}</text>`;
     svg1.innerHTML = o;
   };
   const draw2 = () => {
