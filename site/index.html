@@ -310,7 +310,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 <p>© 2026 Sterling Indicators<span aria-hidden="true"> · </span><a href="privacy.html?lang=en">Privacy Policy</a><span aria-hidden="true"> · </span><a href="mailto:goldbar012345@gmail.com">Contact</a></p>
 </div>
 </footer>
-<script>/* アプリの説明はトップ（検索）画面にだけ出す */(() => { const f = document.getElementById("about"), u = () => { f.hidden = !!location.hash && location.hash !== "#"; }; u(); addEventListener("hashchange", u); })();</script>
+<script>/* アプリの説明（折りたたみ・© とリンク）は設定画面のいちばん下にだけ出す */(() => { const f = document.getElementById("about"), u = () => { f.hidden = location.hash !== "#set"; }; u(); addEventListener("hashchange", u); })();</script>
 </div>
 <nav class="tabbar" aria-label="メニュー">
   <button type="button" class="tab" id="tabhome" data-go="#"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>検索</span></button>
