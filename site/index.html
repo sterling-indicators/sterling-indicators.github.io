@@ -354,6 +354,18 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .px{font-size:28px;white-space:nowrap;line-height:1.1;text-align:right;letter-spacing:-.01em}
 .chg{font-size:15px;white-space:nowrap;text-align:right;line-height:1.25}
 .u{color:var(--up)}.d{color:var(--dn)}
+/* 一覧の株価は電光掲示板のようなデジタル数字（数字・小数点・マイナスだけをこの字体にし、カンマや＋・％はふだんの字体） */
+@font-face{font-family:"T16Seg";src:url(fonts/DSEG7Classic-BoldItalic.woff2) format("woff2");font-display:swap;unicode-range:U+0030-0039,U+002E,U+002D}
+.card .px,.card .chg{font-family:"T16Seg",var(--num);font-weight:700;font-style:normal;letter-spacing:.02em;text-shadow:0 0 6px color-mix(in srgb,currentColor 55%,transparent)}
+.card .px{font-size:21px;line-height:1.25}
+.card .chg{font-size:12px;line-height:1.55}
+.side .card .px{font-size:18px}
+.dg{position:relative;display:inline-block}
+.dg .dgb{position:absolute;right:0;top:0;opacity:.17;text-shadow:none;pointer-events:none}
+.dg .dgf{position:relative}
+.px.dgu{animation:dgu .9s ease-out}.px.dgd{animation:dgd .9s ease-out}
+@keyframes dgu{0%,40%{text-shadow:0 0 14px var(--up),0 0 4px var(--up)}}
+@keyframes dgd{0%,40%{text-shadow:0 0 14px var(--dn),0 0 4px var(--dn)}}
 .lamps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;margin:8px 0 7px}
 .lamps i{height:12px;border-radius:2px;background:var(--nt)}
 .lamps i.b{background:var(--up)}.lamps i.s{background:var(--dn)}
@@ -1349,7 +1361,7 @@ function cardHTML(it) {
   const lamps = r.rows.map(z => `<i class="${cls(z[1])}" title="${esc(z[0])}：${z[1]}"></i>`).join("");
   const pcls = r.ov.sc > 0 ? "b" : r.ov.sc < 0 ? "s" : "n";
   return `<div class="card ${up ? "u" : "d"}" role="link" tabindex="0" data-h="s${esc(code)}" aria-label="${name} ${esc(r.ov.label)}">${head}
-    <div class="pr"><div class="px ${up ? "u" : "d"}">${fp(c)}</div><div class="chg ${up ? "u" : "d"}">${sgn(ch)}<br>${ch >= 0 ? "+" : ""}${(ch / pc * 100).toFixed(2)}%</div></div></div>
+    <div class="pr"><div class="px ${up ? "u" : "d"}" data-dk="${esc(code)}" data-dv="${c}">${dgH(fp(c))}</div><div class="chg ${up ? "u" : "d"}">${sgn(ch)}<br>${ch >= 0 ? "+" : ""}${(ch / pc * 100).toFixed(2)}%</div></div></div>
     <div class="lamps" role="img" aria-label="指標：買い${r.ov.b}・売り${r.ov.s}・中立${r.ov.n}">${lamps}</div>
     <div class="r3"><span class="pill ${pcls}">${esc(r.ov.label)} ${r.ov.sc > 0 ? "+" : ""}${r.ov.sc}</span>
     <span>買${r.ov.b}・売${r.ov.s}・中${r.ov.n}</span><span>一目 ${esc(x.ichi.st)}</span>
@@ -2696,7 +2708,46 @@ function render() {
   document.documentElement.classList.toggle("hcen", tabOf("#" + h) !== "tabhome");
   document.documentElement.classList.toggle("hme", h === "free");  // 左上の自分のアイコンは広場だけ
   if (pfF) { const el = document.getElementById(pfF[0]); if (el) { el.focus({ preventScroll: true }); try { if (pfF[1] != null) el.setSelectionRange(pfF[1], pfF[1]); } catch (e) {} } }
-  paintLed(); fitNames(); slideRun(v); tapHint(h);
+  paintLed(); fitNames(); slideRun(v); tapHint(h); dgRun(v);
+}
+/* 一覧の株価をデジタル数字で動かす。初めて出たときは数字がくるくる回って左から止まり、
+   株価が変わったときは前の値から新しい値まで数字が進んで、上がれば上げの色・下がれば下げの色で光る */
+const dgH = t => `<span class="dg"><span class="dgb" aria-hidden="true">${String(t).replace(/\d/g, "8")}</span><span class="dgf">${t}</span></span>`;
+const DG = {};
+function dgRun(root) {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  root.querySelectorAll(".card .px[data-dk]").forEach(el => {
+    const k = el.dataset.dk, v = +el.dataset.dv, old = DG[k], txt = el.querySelector(".dgf").textContent;
+    DG[k] = v;
+    if (calm || old === v) return;
+    const chg = el.parentNode.querySelector(".chg"), chT = chg ? chg.innerHTML : "";
+    const t0 = performance.now(), cents = /\.\d\d$/.test(txt);
+    const fmt = x => x.toLocaleString("en-US", { minimumFractionDigits: cents ? 2 : 1, maximumFractionDigits: cents ? 2 : 1 });
+    if (old === undefined) {
+      // くるくる回して、左の桁から順に止める
+      const n = txt.length, dur = 450 + n * 55;
+      const step = now => {
+        if (!el.isConnected) return;
+        const e = now - t0, fix = Math.floor((e - 300) / 55);
+        const s = [...txt].map((ch, i) => /\d/.test(ch) && i > fix ? String(Math.floor(Math.random() * 10)) : ch).join("");
+        el.innerHTML = dgH(s);
+        if (chg) chg.innerHTML = e < dur - 100 ? chT.replace(/\d(?![^<]*>)/g, () => Math.floor(Math.random() * 10)) : chT;
+        if (e < dur) requestAnimationFrame(step); else { el.innerHTML = dgH(txt); if (chg) chg.innerHTML = chT; }
+      };
+      requestAnimationFrame(step);
+      return;
+    }
+    // 前の値から新しい値まで数字を進める
+    const dur = 700;
+    el.classList.remove("dgu", "dgd"); void el.offsetWidth; el.classList.add(v > old ? "dgu" : "dgd");
+    const step = now => {
+      if (!el.isConnected) return;
+      const e = Math.min(1, (now - t0) / dur), q = 1 - Math.pow(1 - e, 3);
+      el.innerHTML = dgH(e < 1 ? fmt(old + (v - old) * q) : txt);
+      if (e < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
 }
 // 初めて開いたとき、一覧のいちばん上の銘柄に「ここを押して」の光る手を出す。一度銘柄を開いたら二度と出さない
 function tapHint(h) {
