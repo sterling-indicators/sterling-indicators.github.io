@@ -3114,7 +3114,7 @@ document.addEventListener("click", async ev => {
     if (await saveItems(S.items.filter(i => i.code !== k && i.id !== k))) say(delMsg(it, k));
     return;
   }
-  if (t.dataset.sort) { S.sort = t.dataset.sort; try { localStorage.setItem("t16sort", S.sort); } catch (e) {} render(); }
+  if (t.dataset.sort) { S.sort = t.dataset.sort; try { localStorage.setItem("t16sort", S.sort); } catch (e) {} dgAgain = true; render(); }  // 並び順を切りかえたら数字もくるくる回す
   if (t.id === "delb") { S.confirmDel = true; render(); }
   if (t.id === "peekadd") {
     const code = location.hash.slice(2), x = S.lmap && S.lmap.get(code);
