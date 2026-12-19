@@ -1,0 +1,209 @@
+ファンダメンタル	基本面	펀더멘털	Fundamentales
+業績（通期・億円）	业绩（全年・亿日元）	실적(연간·억 엔)	Resultados anuales (¥100M)
+四半期（3か月ごと・億円）	季度（每3个月・亿日元）	분기(3개월마다·억 엔)	Resultados trimestrales (¥100M)
+業績（通期・百万ドル）	业绩（全年・百万美元）	실적(연간·백만 달러)	Resultados anuales (M$)
+四半期（3か月ごと・百万ドル）	季度（每3个月・百万美元）	분기(3개월마다·백만 달러)	Resultados trimestrales (M$)
+決算期	财年	결산기	Periodo
+売上高	营业收入	매출액	Ingresos
+営業利益	营业利润	영업이익	Beneficio operativo
+純利益	净利润	순이익	Beneficio neto
+利益率	利润率	이익률	Margen operativo
+PER（実績）	市盈率（实际）	PER(실적)	PER (real)
+PER（予想）	市盈率（预测）	PER(예상)	PER (previsto)
+PBR	市净率	PBR	P/VC
+配当利回り	股息率	배당수익률	Rentab. por dividendo
+自己資本比率	自有资本比率	자기자본비율	Ratio de capital propio
+EPS（実績）	每股收益（实际）	EPS(실적)	BPA (real)
+1株配当	每股股息	주당 배당	Dividendo por acción
+時価総額	市值	시가총액	Capitalización
+赤字	亏损	적자	Pérdidas
+読み込み中…	加载中…	불러오는 중…	Cargando…
+ニュース	新闻	뉴스	Noticias
+開示書類	披露文件	공시 서류	Documentos regulatorios
+直近の開示書類はありません。	近期没有披露文件。	최근 공시 서류가 없습니다.	No hay documentos recientes.
+出典：EDINET（金融庁）。大量保有報告書・臨時報告書・有価証券報告書など。毎日更新。	来源：EDINET（日本金融厅）。包括大量持股报告、临时报告、有价证券报告等。每日更新。	출처: EDINET(일본 금융청). 대량보유보고서·임시보고서·유가증권보고서 등. 매일 업데이트.	Fuente: EDINET (FSA de Japón). Informes de participaciones significativas, extraordinarios y anuales. Actualizado a diario.
+株探	Kabutan	Kabutan	Kabutan
+日経	日经	닛케이	Nikkei
+みんかぶ	Minkabu	Minkabu	Minkabu
+決算データはまだありません。	暂无财务数据。	결산 데이터가 아직 없습니다.	Aún no hay datos financieros.
+会社の方針と見通し	公司方针与展望	회사 방침과 전망	Política y perspectivas de la empresa
+方針	方针	방침	Política
+見通し	展望	전망	Perspectivas
+会社の開示書類の記載をAIが要約したもので、誤りを含むことがあります。投資の助言ではありません。	由AI概括公司披露文件（日文）的内容，可能包含错误。不构成投资建议。	회사 공시 서류(일본어)의 내용을 AI가 요약한 것으로 오류가 있을 수 있습니다. 투자 조언이 아닙니다.	Resumen por IA de los documentos de la empresa (en japonés). Puede contener errores y no es asesoramiento de inversión.
+出典：Yahoo!ファイナンスの決算データ（毎週更新）。PER・PBR・配当利回りは現在値から計算しています。	来源：Yahoo!财经的财务数据（每周更新）。市盈率、市净率、股息率按现价计算。	출처: Yahoo!파이낸스 결산 데이터(매주 업데이트). PER·PBR·배당수익률은 현재가로 계산합니다.	Fuente: datos financieros de Yahoo! Finanzas (actualizados semanalmente). PER, P/VC y rentabilidad se calculan con el precio actual.
+チャート	图表	차트	Gráfico
+テクニカル分析	技术分析	기술적 분석	Análisis técnico
+ファンダメンタル分析	基本面分析	펀더멘털 분석	Análisis fundamental
+タブ	标签	탭	Pestañas
+すべて表示	全部显示	모두 표시	Todas visibles
+1個を非表示	隐藏1个	1개 숨김	1 oculta
+2個を非表示	隐藏2个	2개 숨김	2 ocultas
+3個を非表示	隐藏3个	3개 숨김	3 ocultas
+4個を非表示	隐藏4个	4개 숨김	4 ocultas
+常に表示	始终显示	항상 표시	Siempre visible
+初期の並びに戻す	恢复默认顺序	초기 순서로 되돌리기	Restablecer orden
+以上で買い（−側で売り）	以上买入（负侧卖出）	이상이면 매수(− 쪽은 매도)	o más: Compra (lado negativo: Venta)
+以上で売り	以上卖出	이상이면 매도	o más: Venta
+すべて	全部	전체	Todo
+指標が1つも選ばれていません。使う指標にチェックを入れてください。	未选择任何指标。请勾选要使用的指标。	선택된 지표가 없습니다. 사용할 지표에 체크하세요.	No hay indicadores seleccionados. Marca los que quieras usar.
+倍以上で判定	倍以上时判定	배 이상이면 판정	x o más: evaluar
+基準値・期間を初期値に戻す	将阈值和周期恢复默认	기준값·기간을 초기값으로 되돌리기	Restablecer umbrales y periodos
+通知	通知	알림	Notificaciones
+指標	指标	지표	Indicadores
+アカウント	账户	계정	Cuenta
+基準値・期間	阈值・周期	기준값·기간	Umbrales y periodos
+通知をオンにする	开启通知	알림 켜기	Activar notificaciones
+通知をオフにする	关闭通知	알림 끄기	Desactivar notificaciones
+期間	周期	기간	Periodos
+水平線	水平线	수평선	Línea horizontal
+トレンドライン	趋势线	추세선	Línea de tendencia
+1本消す	撤销一条	1개 지우기	Deshacer
+全部消す	全部清除	모두 지우기	Borrar todo
+線を引きたい価格をタップ	点按要画线的价格	선을 그을 가격을 탭	Toca un precio
+1点目をタップ	点按第1个点	첫 번째 점을 탭	Toca el 1.er punto
+2点目をタップ	点按第2个点	두 번째 점을 탭	Toca el 2.º punto
+短期	短期	단기	Corto
+中期	中期	중기	Medio
+長期	长期	장기	Largo
+シグナル	信号线	시그널	Señal
+日	天	일	d
+判定に使う日数です（条件検索は初期値で計算）。	判定使用的天数（条件选股按默认值计算）。	판정에 쓰는 일수입니다(조건 검색은 초기값으로 계산).	Días usados para las señales (el filtro usa los valores predeterminados).
+以下で買い	以下买入	이하이면 매수	o menos: Compra
+以上で買い	以上买入	이상이면 매수	o más: Compra
+以下で売り	以下卖出	이하이면 매도	o menos: Venta
+%以上で売り	%以上卖出	% 이상이면 매도	% o más: Venta
+%以下で買い	%以下买入	% 이하이면 매수	% o menos: Compra
+%以上で買い	%以上买入	% 이상이면 매수	% o más: Compra
+%以下で売り	%以下卖出	% 이하이면 매도	% o menos: Venta
+以上で判定	以上时判定	이상이면 판정	o más para evaluar
+一覧から削除	从列表删除	목록에서 삭제	Quitar de la lista
+以上で「優勢」	以上为「占优」	이상이면 '우세'	o más: Fuerte
+スコア	评分	점수	Puntuación
+総合	综合	종합	Global
+基準値	阈值	기준값	Umbrales
+設定	设置	설정	Ajustes
+変更あり	已更改	변경됨	Modificado
+初期値	默认值	초기값	Predeterminado
+未ログイン	未登录	로그아웃 상태	Sin sesión
+ログイン中	已登录	로그인 중	Sesión iniciada
+オン	开	켬	Activado
+オフ	关	끔	Desactivado
+初期値に戻す	恢复默认	초기값으로 되돌리기	Restablecer
+（変更あり）	（已更改）	␣(변경됨)	␣(modificado)
+数字を変えると、すべての銘柄の判定にすぐ反映されます（この端末に保存）。	更改数值后会立即应用到所有股票的判定（保存在本设备）。	숫자를 바꾸면 모든 종목의 판정에 바로 반영됩니다(이 기기에 저장).	Los cambios se aplican al instante a todas las acciones (se guardan en este dispositivo).
+掲示板	论坛	게시판	Foro
+Googleでログイン	使用 Google 登录	Google로 로그인	Iniciar sesión con Google
+ログアウト	退出登录	로그아웃	Cerrar sesión
+投稿	发布	게시	Publicar
+確認しました	我知道了	확인했습니다	Entendido
+総合の判定	综合判定	종합 판정	Señal global
+まだ書き込みはありません。	还没有帖子。	아직 글이 없습니다.	Aún no hay publicaciones.
+書き込むにはGoogleでログインしてください。	发帖请使用 Google 登录。	글을 쓰려면 Google로 로그인하세요.	Inicia sesión con Google para publicar.
+メッセージを使うには、Googleでログインしてください。	使用私信请先用 Google 登录。	메시지를 쓰려면 Google로 로그인하세요.	Inicia sesión con Google para usar los mensajes.
+ブロック	屏蔽	차단	Bloquear
+引用する	引用	인용하기	Citar
+返信	回复	답글	Responder
+返信を書く（500文字まで）	写回复（最多500字）	답글 쓰기(500자까지)	Escribe una respuesta (hasta 500 caracteres)
+␣さんへの返信	␣的回复	␣님에게 답글	␣— respuesta
+への返信	的回复	␣에게 답글	␣— respuesta
+運営への返信	回复运营方	운영팀에게 답글	Respuesta al equipo
+この書き込みは削除されました	该帖子已被删除	이 글은 삭제되었습니다	Esta publicación se eliminó
+運営	运营	운영	Admin
+自分のID：	我的ID：	내 ID:␣	Tu ID:␣
+コピー	复制	복사	Copiar
+コピーしました	已复制	복사했습니다	Copiado
+運営者	运营者	운영자	Administrador
+削除	删除	삭제	Eliminar
+本当に削除	确定删除	정말 삭제	Eliminar de verdad
+運営者として削除できます	你可以以运营者身份删除	운영자로서 삭제할 수 있습니다	Puedes eliminar como administrador
+通報	举报	신고	Denunciar
+通報しました	已举报	신고했습니다	Denunciado
+通報の理由：	举报原因：	신고 이유:␣	Motivo:␣
+やめる	取消	취소	Cancelar
+誹謗中傷	诽谤中伤	비방·중상	Insultos
+個人情報	个人信息	개인정보	Datos personales
+根拠のない噂・なりすまし	无根据的谣言・冒充	근거 없는 소문·사칭	Rumor falso / suplantación
+宣伝・スパム	广告・垃圾信息	광고·스팸	Publicidad / spam
+その他	其他	기타	Otro
+解除	解除	해제	Desbloquear
+変更	更改	변경	Cambiar
+保存	保存	저장	Guardar
+名前：	名字：	이름:␣	Nombre:␣
+ニックネームを決めてください（20文字まで）	请设置昵称（最多20字）	닉네임을 정하세요(20자까지)	Elige un apodo (hasta 20 caracteres)
+書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。	帖子发布后无法删除或修改。请勿发布伤害他人的内容或个人信息。	글은 나중에 지우거나 고칠 수 없습니다. 다른 사람을 상처 주는 글이나 개인정보는 쓰지 마세요.	Las publicaciones no se pueden borrar ni editar después. No publiques insultos ni datos personales.
+プロフィール	个人资料	프로필	Perfil
+フォローする	关注	팔로우하기	Seguir
+フォロー中	已关注	팔로잉	Siguiendo
+フォロー	关注	팔로잉	Siguiendo
+フォロワー	粉丝	팔로워	Seguidores
+プロフィールを編集	编辑个人资料	프로필 편집	Editar perfil
+アイコン	头像	아이콘	Icono
+画像を選ぶ	选择图片	이미지 선택	Elegir imagen
+ヘッダー画像を選ぶ	选择封面图	헤더 이미지 선택	Elegir portada
+消す	删除	지우기	Quitar
+アイコンを選ぶ	选择头像	아이콘 선택	Elegir icono
+場所（30文字まで）	所在地（最多30字）	위치(30자까지)	Ubicación (hasta 30 caracteres)
+ウェブサイト	网站	웹사이트	Sitio web
+誕生日	生日	생일	Cumpleaños
+年月日を表示	显示年月日	연월일 표시	Mostrar fecha completa
+月日だけ表示	仅显示月日	월일만 표시	Mostrar solo día y mes
+空にすると誕生日は表示されません。	留空则不显示生日。	비워 두면 생일이 표시되지 않습니다.	Déjalo vacío para ocultar tu cumpleaños.
+書き込み	帖子	글	Publicaciones
+広場への書き込みはまだありません。	广场上还没有帖子。	광장에 쓴 글이 아직 없습니다.	Aún no hay publicaciones en la Plaza.
+保存中…	保存中…	저장 중…	Guardando…
+ウェブサイトは https:// から始まるURLを入れてください	网站请输入以 https:// 开头的网址	웹사이트는 https://로 시작하는 URL을 입력하세요	Introduce una URL que empiece por https://
+誕生日の日付が正しくありません	生日日期不正确	생일 날짜가 올바르지 않습니다	La fecha de cumpleaños no es válida
+アイコンを消す	删除头像	아이콘 지우기	Quitar icono
+名前（20文字まで）	名字（最多20字）	이름(20자까지)	Nombre (hasta 20 caracteres)
+自己紹介（160文字まで）	自我介绍（最多160字）	자기소개(160자까지)	Biografía (hasta 160 caracteres)
+まだいません。	还没有人。	아직 없습니다.	Todavía nadie.
+閉じる	关闭	닫기	Cerrar
+メッセージ	私信	메시지	Mensajes
+まだメッセージはありません。	还没有私信。	아직 메시지가 없습니다.	Aún no hay mensajes.
+お互いにフォローしている人	互相关注的人	서로 팔로우하는 사람	Personas que os seguís mutuamente
+メッセージを送る	发送私信	메시지 보내기	Enviar mensaje
+チャットできるのは、お互いにフォローしている人どうしだけです。	只有互相关注的人之间才能聊天。	서로 팔로우하는 사람끼리만 채팅할 수 있습니다.	Solo puedes chatear con personas que se siguen mutuamente contigo.
+あなた：	你：	나:␣	Tú:␣
+最初のメッセージを送ってみましょう。	发送第一条私信吧。	첫 메시지를 보내 보세요.	¡Envía el primer mensaje!
+お互いにフォローするとメッセージを送れます。	互相关注后即可发送私信。	서로 팔로우하면 메시지를 보낼 수 있습니다.	Podréis enviaros mensajes cuando os sigáis mutuamente.
+送信	发送	보내기	Enviar
+既読	已读	읽음	Leído
+送信を取り消す	撤回	보내기 취소	Anular envío
+写真	照片	사진	Foto
+📷 写真	📷 照片	📷 사진	📷 Foto
+写真が大きすぎます	照片太大	사진이 너무 큽니다	La foto es demasiado grande
+写真を読み込めませんでした	无法读取照片	사진을 불러오지 못했습니다	No se pudo leer la foto
+送れませんでした。お互いにフォローしているか確かめてください。	发送失败。请确认是否互相关注。	보내지 못했습니다. 서로 팔로우하고 있는지 확인하세요.	No se pudo enviar. Comprueba que os seguís mutuamente.
+フォローされています。フォローし返すとメッセージを送れます。	对方已关注你。回关后即可发送私信。	나를 팔로우하고 있습니다. 맞팔로우하면 메시지를 보낼 수 있습니다.	Te sigue. Síguele para enviarle mensajes.
+広場	广场	광장	Plaza
+検索	搜索	검색	Buscar
+メニュー	菜单	메뉴	Menú
+株	股	주	acc.
+仮想売買する銘柄	模拟交易的股票	모의 매매할 종목	Acción para simular
+株数	股数	주식 수	Acciones
+お知らせ	公告	공지	Novedades
+最新	最新	최신	Últimas
+みんな	所有人	모두	Todos
+なんでも自由に書き込む（500文字まで）	自由发言（最多500字）	자유롭게 쓰기(500자까지)	Escribe lo que quieras (hasta 500 caracteres)
+フォロー中の人の書き込みはまだありません。	关注的人还没有发帖。	팔로우한 사람의 글이 아직 없습니다.	Aún no hay publicaciones de quienes sigues.
+銘柄に関係なく、なんでも自由に書き込めます。	不限股票，可以自由发言。	종목과 상관없이 자유롭게 쓸 수 있습니다.	Publica sobre lo que quieras, sin ligarlo a una acción.
+相手からもフォローされるとメッセージを送れます。	对方也关注你后即可发送私信。	상대도 나를 팔로우하면 메시지를 보낼 수 있습니다.	Podrás enviar mensajes cuando te siga también.
+みんなの予想	大家的预测	모두의 예상	Previsión de la comunidad
+強気に1票	投看涨一票	강세에 1표	Votar alcista
+弱気に1票	投看跌一票	약세에 1표	Votar bajista
+まだ票がありません	还没有投票	아직 표가 없습니다	Aún no hay votos
+ログインすると投票できます	登录后即可投票	로그인하면 투표할 수 있습니다	Inicia sesión para votar
+もう一度押すと取り消し	再按一次可取消	한 번 더 누르면 취소	Toca otra vez para deshacer
+カラー	颜色	색상	Colores
+背景	背景	배경	Fondo
+アクセント	强调色	강조색	Acento
+上昇・下落の色	涨跌颜色	상승·하락 색	Colores de subida / bajada
+星空	星空	별하늘	Estrellado
+ネイビー	海军蓝	네이비	Azul marino
+グレー	灰色	그레이	Gris
+ブラック	黑色	블랙	Negro
+上昇・買い	上涨・买入	상승·매수	Subida / Compra
+下落・売り	下跌・卖出	하락·매도	Bajada / Venta
+ボタンや選択中のタブの色です。	按钮和所选标签的颜色。	버튼과 선택한 탭의 색입니다.	Color de los botones y de la pestaña seleccionada.
+ランプ・判定・チャートの色が変わります。日本では赤が上昇、海外では緑が上昇です。	会改变指示灯、判定和图表的颜色。在日本红色代表上涨，海外通常绿色代表上涨。	램프·판정·차트의 색이 바뀝니다. 일본에서는 빨강이 상승, 해외에서는 초록이 상승입니다.	Cambia las luces, señales y gráficos. En Japón el rojo indica subida; en otros países, el verde.
+初期の色に戻す	恢复默认颜色	초기 색으로 되돌리기	Restablecer colores

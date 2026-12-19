@@ -1,0 +1,309 @@
+# kind	key(JP or regex)	zh-CN	ko	es   (␣ = significant space, - = skip)
+E	仮想売買	模拟交易	모의 매매	Simulación
+E	仮想ポートフォリオ	虚拟投资组合	가상 포트폴리오	Cartera virtual
+E	判定どおり売買	按信号交易	신호대로 매매	Según señales
+E	判定どおり	按信号交易	신호대로 매매	Según señales
+E	ずっと持っていた場合	一直持有	계속 보유한 경우	Comprar y mantener
+E	保有のみ	仅持有	보유만	Solo mantener
+E	いま	当前	현재	Ahora
+E	保有中	持有中	보유 중	En cartera
+E	様子見	观望	관망	En espera
+E	次の寄りで買い	下一开盘买入	다음 시가에 매수	Comprar en la próxima apertura
+E	次の寄りで売り	下一开盘卖出	다음 시가에 매도	Vender en la próxima apertura
+E	ランキング	排行榜	랭킹	Rankings
+E	判定が強い（買い）	信号最强（买入）	신호가 강함(매수)	Compra más fuerte
+E	判定が強い（売り）	信号最强（卖出）	신호가 강함(매도)	Venta más fuerte
+E	掲示板で話題	论坛热门	게시판 화제	Más comentadas
+E	的中率	命中率	적중률	Tasa de acierto
+E	判定の的中率	信号命中率	신호 적중률	Tasa de acierto de señales
+E	買いシグナル	买入信号	매수 신호	Señales de compra
+E	売りシグナル	卖出信号	매도 신호	Señales de venta
+E	20日後に上がった割合	20天后上涨比例	20일 후 상승 비율	subió a 20 días
+E	20日後に下がった割合	20天后下跌比例	20일 후 하락 비율	bajó a 20 días
+E	20日後の平均	20天后平均	20일 후 평균	media a 20 días
+E	月ごとの的中率	各月命中率	월별 적중률	Acierto por mes
+E	20日後で判定	按20天后判定	20일 후 기준 판정	evaluado a 20 días
+E	点灯した月	亮灯月份	점등 월	Mes
+E	組み合わせシグナルの的中率	组合信号命中率	조합 신호 적중률	Acierto de señales combinadas
+E	20日後	20天后	20일 후	a 20 días
+E	最近点灯した銘柄のその後	最近亮灯股票的后续	최근 점등 종목의 이후	Señales recientes hasta hoy
+E	登録銘柄だけ	仅自选股	등록 종목만	Solo mi lista
+E	点灯後	亮灯后	점등 후	desde la señal
+E	該当する銘柄はありません	没有符合条件的股票	해당 종목이 없습니다	No hay acciones que coincidan
+E	買	买	매수	Compra
+E	売	卖	매도	Venta
+E	中	中	중립	Neutral
+E	上	上方	위	por encima
+E	下	下方	아래	por debajo
+E	日足	日线	일봉	Diario
+E	週足	周线	주봉	Semanal
+E	月足	月线	월봉	Mensual
+E	削除	删除	삭제	Eliminar
+E	追加	添加	추가	Añadir
+E	外す	移除	제외	Quitar
+E	やめる	取消	취소	Cancelar
+E	なし	无	없음	ninguno
+E	東	东证	도쿄	TSE
+E	Sterling Indicators は、株価のテクニカル指標で売買シグナルを表示する無料のウェブアプリです。ログイン不要で銘柄検索や指標の閲覧ができ、Googleログインは登録銘柄・設定の同期、掲示板への書き込み、通知にのみ使用します。	Sterling Indicators 是一款用股价技术指标显示买卖信号的免费网页应用。无需登录即可搜索股票和查看指标；Google 登录仅用于同步自选股和设置、在论坛发帖以及通知。	Sterling Indicators는 주가의 기술적 지표로 매매 신호를 보여 주는 무료 웹 앱입니다. 로그인 없이 종목 검색과 지표 열람이 가능하며, Google 로그인은 등록 종목·설정 동기화, 게시판 글쓰기, 알림에만 사용합니다.	Sterling Indicators es una app web gratuita que muestra señales de compra y venta según indicadores técnicos. No hace falta iniciar sesión para buscar acciones y ver indicadores; el inicio de sesión con Google solo se usa para sincronizar tu lista y ajustes, publicar en el foro y recibir notificaciones.
+E	プライバシーポリシー	隐私政策	개인정보처리방침	Política de privacidad
+E	プライム	Prime	프라임	Prime
+E	スタンダード	Standard	스탠더드	Standard
+E	グロース	Growth	그로스	Growth
+E	REIT・インフラ	REIT・基础设施	리츠·인프라	REIT / Infraestructura
+E	札証	札幌证交所	삿포로	Sapporo
+E	福証	福冈证交所	후쿠오카	Fukuoka
+E	米国株	美股	미국 주식	Acciones de EE. UU.
+E	検索対象市場	搜索的市场	검색 대상 시장	Mercados de búsqueda
+P	総合は「買いの数−売りの数」で、+4以上=買いシグナル優勢、+1〜+3=やや買い、0=中立、−1〜−3=やや売り、−4以下=売りシグナル優勢。上昇が続くと、RSIなどの指標は「売り（過熱）」になりやすい点に注意。	综合 = 买入数 − 卖出数：+4 以上 = 买入信号占优，+1〜+3 = 略偏买入，0 = 中性，−1〜−3 = 略偏卖出，−4 以下 = 卖出信号占优。持续上涨时，RSI 等指标容易显示「卖出（过热）」，请注意。	종합 = 매수 수 − 매도 수: +4 이상 = 매수 신호 우세, +1~+3 = 약한 매수, 0 = 중립, −1~−3 = 약한 매도, −4 이하 = 매도 신호 우세. 상승이 계속되면 RSI 등의 지표는 '매도(과열)'가 되기 쉬우니 주의하세요.	Puntuación global = compras − ventas: +4 o más = Compra fuerte, +1 a +3 = Compra moderada, 0 = Neutral, −1 a −3 = Venta moderada, −4 o menos = Venta fuerte. Con subidas prolongadas, indicadores como el RSI tienden a marcar «Venta (sobrecompra)».
+P	登録した銘柄ごとに、テクニカル指標を「買い・売り・中立」で判定して、ランプで並べるで。	对每只自选股，用技术指标判定「买入・卖出・中性」，并以指示灯排列显示。	등록한 종목마다 기술적 지표를 '매수·매도·중립'으로 판정해 램프로 나란히 보여 줍니다.	Para cada acción de tu lista, los indicadores técnicos se evalúan como Compra, Venta o Neutral y se muestran como luces.
+P	「5日線>25日線」「25日線>75日線」「終値>25日線」を+1/−1で数え、+2以上=買い、−2以下=売り	计算「5日线>25日线」「25日线>75日线」「收盘价>25日线」为 +1/−1：+2 以上 = 买入，−2 以下 = 卖出	'5일선>25일선' '25일선>75일선' '종가>25일선'을 +1/−1로 세어 +2 이상 = 매수, −2 이하 = 매도	Cuenta MM5>MM25, MM25>MM75 y cierre>MM25 como +1/−1: +2 o más = Compra, −2 o menos = Venta
+P	−20以上（または直近2日で下抜け）=売り、−80以下（または上抜け）=買い	−20 以上（或近2日下穿）= 卖出，−80 以下（或上穿）= 买入	−20 이상(또는 최근 2일 내 하향 돌파) = 매도, −80 이하(또는 상향 돌파) = 매수	−20 o más (o cruce a la baja en los últimos 2 días) = Venta, −80 o menos (o cruce al alza) = Compra
+P	終値が直近の上フラクタルを上抜け=買い、下フラクタルを下抜け=売り	收盘价突破最近的上分形 = 买入，跌破下分形 = 卖出	종가가 최근 상단 프랙털을 상향 돌파 = 매수, 하단 프랙털을 하향 돌파 = 매도	Cierre por encima del último fractal superior = Compra, por debajo del fractal inferior = Venta
+P	高値→安値の戻り率61.8%以上=買い、23.6%以下=売り	从高点到低点的回撤率 61.8% 以上 = 买入，23.6% 以下 = 卖出	고점→저점 되돌림 61.8% 이상 = 매수, 23.6% 이하 = 매도	Retroceso de máximo a mínimo del 61,8% o más = Compra, 23,6% o menos = Venta
+P	%B が1以上=売り（過熱）、0以下=買い（売られ過ぎ）	%B 1 以上 = 卖出（过热），0 以下 = 买入（超卖）	%B 1 이상 = 매도(과열), 0 이하 = 매수(과매도)	%B de 1 o más = Venta (sobrecompra), 0 o menos = Compra (sobreventa)
+P	ADXが20以上かつ上昇中で、+DI>−DI=買い、−DI>+DI=売り	ADX 20 以上且上升中：+DI>−DI = 买入，−DI>+DI = 卖出	ADX 20 이상이고 상승 중일 때 +DI>−DI = 매수, −DI>+DI = 매도	ADX 20+ y subiendo: +DI>−DI = Compra, −DI>+DI = Venta
+P	%Dが80以上で%D<Slow%D=売り、20以下で%D>Slow%D=買い	%D 80 以上且 %D<Slow%D = 卖出，20 以下且 %D>Slow%D = 买入	%D 80 이상이고 %D<Slow%D = 매도, 20 이하이고 %D>Slow%D = 매수	%D 80+ y %D<Slow%D = Venta, %D 20 o menos y %D>Slow%D = Compra
+P	上昇トレンド中=買い、下降トレンド中=売り	上升趋势中 = 买入，下降趋势中 = 卖出	상승 추세 = 매수, 하락 추세 = 매도	Tendencia alcista = Compra, bajista = Venta
+P	25日線から+5%以上=売り、−5%以下=買い	高于25日线 +5% 以上 = 卖出，−5% 以下 = 买入	25일선 대비 +5% 이상 = 매도, −5% 이하 = 매수	+5% o más sobre la MM25 = Venta, −5% o menos = Compra
+P	9日RCIが+80以上=売り、−80以下=買い	9日 RCI +80 以上 = 卖出，−80 以下 = 买入	9일 RCI +80 이상 = 매도, −80 이하 = 매수	RCI de 9 días +80 o más = Venta, −80 o menos = Compra
+P	三役好転=買い、三役逆転=売り	三役好转 = 买入，三役逆转 = 卖出	삼역호전 = 매수, 삼역역전 = 매도	Las tres alcistas = Compra, las tres bajistas = Venta
+P	MACD>シグナル=買い、<シグナル=売り	MACD > 信号线 = 买入，< 信号线 = 卖出	MACD > 시그널 = 매수, < 시그널 = 매도	MACD > señal = Compra, < señal = Venta
+P	+100以上=売り、−100以下=買い	+100 以上 = 卖出，−100 以下 = 买入	+100 이상 = 매도, −100 이하 = 매수	+100 o más = Venta, −100 o menos = Compra
+P	75%以上=売り、25%以下=買い	75% 以上 = 卖出，25% 以下 = 买入	75% 이상 = 매도, 25% 이하 = 매수	75% o más = Venta, 25% o menos = Compra
+P	70以上=売り、30以下=買い	70 以上 = 卖出，30 以下 = 买入	70 이상 = 매도, 30 이하 = 매수	70 o más = Venta, 30 o menos = Compra
+P	プラス=買い、マイナス=売り	正值 = 买入，负值 = 卖出	플러스 = 매수, 마이너스 = 매도	Positivo = Compra, negativo = Venta
+P	上の欄に「8058」や「三菱商事」と入れて追加	在上方输入框输入「8058」或公司名后添加	위 칸에 '8058' 같은 코드나 회사명을 넣고 추가	Escribe un código como 8058 o el nombre de una empresa en el cuadro de arriba y añádela
+P	カードをタップすると、チャートや判定の中身が見られる	点按卡片即可查看图表和判定详情	카드를 탭하면 차트와 판정 내용을 볼 수 있습니다	Toca una tarjeta para ver su gráfico y el detalle de cada señal
+P	株価は平日の取引時間中と引け後に自動で更新されます	股价在工作日交易时段及收盘后自动更新	주가는 평일 거래 시간 중과 장 마감 후 자동으로 업데이트됩니다	Los precios se actualizan solos en horario de mercado y tras el cierre los días laborables
+P	ランプの見本（左から 移動平均線 … 52週高値・安値）	指示灯示例（从左起 移动平均线 … 52周高低点）	램프 예시(왼쪽부터 이동평균선 … 52주 고가·저가)	Ejemplo de luces (de izquierda: Medias móviles … Máx./mín. de 52 semanas)
+P	まだ判定に必要な株価がそろっていません。	判定所需的股价数据尚不足。	판정에 필요한 주가 데이터가 아직 부족합니다.	Aún no hay suficiente historial de precios.
+P	データを読み込めませんでした。通信状況を確認してください	无法加载数据。请检查网络连接	데이터를 불러오지 못했습니다. 연결 상태를 확인하세요	No se pudieron cargar los datos. Revisa tu conexión
+P	データを読み込めませんでした	无法加载数据	데이터를 불러오지 못했습니다	No se pudieron cargar los datos
+P	チャートのデータを読み込み中…	正在加载图表数据…	차트 데이터를 불러오는 중…	Cargando datos del gráfico…
+P	は自動更新の主要銘柄だけ見られます。	仅可查看自动更新的主要股票。	␣는 자동 업데이트되는 주요 종목만 볼 수 있습니다.	␣solo está disponible para las principales acciones actualizadas automáticamente.
+P	のデータはまだありません。	的数据尚未提供。	␣데이터는 아직 없습니다.	: datos aún no disponibles.
+P	のデータが抜けています。	的数据有缺失。	␣데이터가 빠져 있습니다.	: faltan datos.
+P	四本値に不整合がある日があります（	部分日期的四个价格不一致（	일부 날짜의 시가·고가·저가·종가가 맞지 않습니다(	Algunos días tienen valores OHLC incoherentes (
+P	この銘柄はリストにありません	该股票不在列表中	이 종목은 목록에 없습니다	Esta acción no está en tu lista
+P	まだ対応していない銘柄です	尚不支持的股票	아직 지원하지 않는 종목입니다	Aún no disponible
+P	銘柄名か証券コードを入れてください	请输入公司名或股票代码	종목명이나 종목 코드를 입력하세요	Escribe el nombre de una empresa o un código
+P	候補から選んでください	请从候选中选择	후보에서 선택하세요	Elige entre las sugerencias
+P	まず銘柄を追加しよう	先添加股票吧	먼저 종목을 추가해 보세요	Empieza añadiendo una acción
+P	をリストから外しますか？	：要从列表中移除吗？	␣— 목록에서 뺄까요?	␣— ¿quitar de tu lista?
+P	を一覧から削除しますか？	：要从列表中删除吗？	␣— 목록에서 삭제할까요?	␣— ¿quitar de tu lista?
+P	リストから外す	从列表中移除	목록에서 빼기	Quitar de la lista
+P	一目均衡表　これからの雲	一目均衡表：未来的云	일목균형표: 앞으로의 구름	Ichimoku: nube futura
+P	判定ルールと設定	判定规则与设置	판정 규칙과 설정	Reglas y ajustes
+P	指標ごとの判定	各指标判定	지표별 판정	Señales por indicador
+P	条件検索	条件选股	조건 검색	Filtro
+P	シグナルの検証	信号回测	신호 검증	Prueba de señales
+P	検証する	回测	검증하기	Probar
+P	指標ごとの成績	各指标成绩	지표별 성적	Por indicador
+P	条件をリセット	重置条件	조건 초기화	Restablecer filtros
+P	組み合わせシグナル	组合信号	조합 신호	Señales combinadas
+P	その他の条件	其他条件	기타 조건	Otros filtros
+P	定番の2つが同じ向きにそろったときだけ「買」「売」になります。	只有当经典的两个指标方向一致时才显示「买」「卖」。	정석인 두 지표의 방향이 같을 때만 '매수' '매도'가 됩니다.	Solo marca Compra/Venta cuando los dos indicadores de un par clásico coinciden.
+P	移動平均線＋MACD	均线＋MACD	이동평균선+MACD	MM + MACD
+P	ボリンジャー＋RSI	布林带＋RSI	볼린저+RSI	Bollinger + RSI
+P	一目均衡表＋MACD	一目均衡表＋MACD	일목균형표+MACD	Ichimoku + MACD
+P	移動平均線＋出来高	均线＋成交量	이동평균선+거래량	MM + Volumen
+P	MACD＋RSI	MACD＋RSI	MACD+RSI	MACD + RSI
+P	トレンドと期間	趋势与持续时间	추세와 기간	Tendencia y duración
+P	近くの価格帯	附近价格区间	가까운 가격대	Niveles cercanos
+P	上値の目安	阻力位	저항선	Resistencia
+P	下値の目安	支撑位	지지선	Soporte
+P	雲のねじれ	云的扭转	구름 꼬임	Giro de la nube
+P	中期（25日線と75日線）	中期（25日线与75日线）	중기(25일선과 75일선)	Medio plazo (MM25 vs MM75)
+P	短期（パラボリック）	短期（抛物线）	단기(파라볼릭)	Corto plazo (Parabólico)
+P	トレンドの強さ（ADX）	趋势强度（ADX）	추세 강도(ADX)	Fuerza de la tendencia (ADX)
+P	高値・安値の流れ	高低点走势	고가·저가 흐름	Máximos y mínimos
+P	上昇（高値・安値とも切り上げ）	上涨（高点、低点均抬高）	상승(고가·저가 모두 높아짐)	Alcista (máximos y mínimos más altos)
+P	下落（高値・安値とも切り下げ）	下跌（高点、低点均降低）	하락(고가·저가 모두 낮아짐)	Bajista (máximos y mínimos más bajos)
+P	一目の雲	一目云	일목 구름	Nube Ichimoku
+P	25日線が75日線より	25日线相对75日线：	25일선이 75일선보다␣	MM25 respecto a MM75:␣
+P	強いトレンド	强趋势	강한 추세	Tendencia fuerte
+P	トレンド発生	趋势形成	추세 발생	Tendencia en formación
+P	方向感が弱い	方向不明	방향성 약함	Sin dirección clara
+P	もみ合い	盘整	횡보	Lateral
+P	） / 遅行スパンは26日前の足より	）/ 迟行线相对26日前：	) / 후행스팬은 26일 전 봉보다␣	) / Línea retrasada vs hace 26 días:␣
+P	遅行スパンは26日前の足より	迟行线相对26日前：	후행스팬은 26일 전 봉보다␣	Línea retrasada vs hace 26 días:␣
+P	直近40日の高値圏（	接近近40日高位（	최근 40일 고가권(	Cerca del máximo de 40 días (
+P	（トレンド弱い）	（趋势弱）	(추세 약함)	␣(tendencia débil)
+P	（売られ過ぎ圏）	（超卖区）	(과매도권)	␣(sobreventa)
+P	（過熱圏）	（过热区）	(과열권)	␣(sobrecompra)
+P	（10日前比）	（较10日前）	(10일 전 대비)	␣(vs hace 10 días)
+P	（0ライン	（零轴	(0선␣	␣(línea cero:␣
+P	上フラクタルなし	无上分形	상단 프랙털 없음	Sin fractal superior
+P	下フラクタルなし	无下分形	하단 프랙털 없음	Sin fractal inferior
+P	上フラクタル	上分形	상단 프랙털	Fractal superior
+P	下フラクタル	下分形	하단 프랙털	Fractal inferior
+P	+DI上抜け	+DI 上穿	+DI 상향 돌파	Cruce de +DI
+P	−DI上抜け	−DI 上穿	−DI 상향 돌파	Cruce de −DI
+P	トレンド（	趋势（	추세(	tendencia (
+P	転換）/ 翌日SAR	转换）/ 次日SAR	␣전환) / 다음 날 SAR	␣giro) / SAR siguiente
+P	転換）	转换）	␣전환)	␣giro)
+P	翌日SAR	次日SAR	다음 날 SAR	SAR siguiente
+P	買いシグナル優勢	买入信号占优	매수 신호 우세	Compra fuerte
+P	売りシグナル優勢	卖出信号占优	매도 신호 우세	Venta fuerte
+P	やや買い	略偏买入	약한 매수	Compra moderada
+P	やや売り	略偏卖出	약한 매도	Venta moderada
+P	ボリンジャーバンド	布林带	볼린저 밴드	Bandas de Bollinger
+P	ボリンジャー+2σ	布林带 +2σ	볼린저 +2σ	Bollinger +2σ
+P	ボリンジャー−2σ	布林带 −2σ	볼린저 −2σ	Bollinger −2σ
+P	一目均衡表	一目均衡表	일목균형표	Ichimoku
+P	移動平均線	移动平均线	이동평균선	Medias móviles
+P	パラボリック	抛物线SAR	파라볼릭 SAR	SAR parabólico
+P	フラクタル	分形	프랙털	Fractales
+P	エンベロープ	包络线	엔벨로프	Envolvente
+P	フィボナッチ	斐波那契	피보나치	Fibonacci
+P	フィボ	斐波	피보␣	Fib␣
+P	ストキャスティクス	随机指标	스토캐스틱	Estocástico
+P	サイコロジカルライン	心理线	심리선	Línea psicológica
+P	ウィリアムズ%R	威廉指标%R	윌리엄스 %R	Williams %R
+P	モメンタム	动量	모멘텀	Momentum
+P	OBV	OBV	OBV	OBV
+P	出来高急増	成交量激增	거래량 급증	Pico de volumen
+P	52週高値・安値	52周高低点	52주 고가·저가	Máx./mín. de 52 semanas
+P	出来高データなし	无成交量数据	거래량 데이터 없음	Sin datos de volumen
+P	三役好転	三役好转	삼역호전	Las tres alcistas
+P	三役逆転	三役逆转	삼역역전	Las tres bajistas
+P	転換線	转换线	전환선	Conversión
+P	基準線	基准线	기준선	Base
+P	雲の上限	云上沿	구름 상단	Techo de la nube
+P	雲の下限	云下沿	구름 하단	Suelo de la nube
+P	雲の上	云上方	구름 위	sobre la nube
+P	雲の下	云下方	구름 아래	bajo la nube
+P	雲の中	云中	구름 안	en la nube
+P	バンド幅	带宽	밴드 폭	Ancho de banda
+P	シグナル	信号线	시그널	Señal
+P	%戻し	% 回撤	% 되돌림	% de retroceso
+P	戻し	回撤	되돌림	retroceso
+P	より上	上方	위	por encima
+P	より下	下方	아래	por debajo
+P	上昇	上涨	상승	Alza
+P	下降	下降	하락	Baja
+P	高値	高点	␣고가	␣máximo
+P	安値	低点	␣저가	␣mínimo
+P	銘柄名 or 銘柄コード	公司名或代码	종목명 또는 코드	Nombre o código
+P	追加する銘柄	要添加的股票	추가할 종목	Acción a añadir
+P	銘柄名	名称	종목명	Nombre
+P	現在値	现价	현재가	Precio
+P	前日比	涨跌	전일 대비	Cambio
+P	登録順	添加顺序	등록순	Orden añadido
+P	スコア順	按评分	점수순	Puntuación
+P	業種別	按行业	업종별	Sector
+P	業種不明	行业不明	업종 불명	Sector desconocido
+P	登録済み・	已添加・	등록됨 ·␣	En lista ·␣
+P	メニューへ	返回菜单	메뉴로	Volver al menú
+P	選択済み・	已选择・	선택됨 ·␣	Seleccionada ·␣
+P	一覧へ	返回列表	목록으로	Volver a la lista
+P	途中経過・	盘中・	장중 ·␣	Intradía ·␣
+P	途中経過␣	盘中␣	장중␣	Intradía␣
+P	途中経過	盘中	장중	Intradía
+P	終値	收盘价	종가	cierre
+P	読み込み中…	加载中…	불러오는 중…	Cargando…
+P	計算できませんでした：	无法计算：	계산하지 못했습니다:␣	No se pudo calcular:␣
+P	・時価総額 未取得	・市值 未获取	␣· 시가총액 미취득	␣· Cap. bursátil n/d
+P	・時価総額␣	・市值␣	␣· 시가총액␣	␣· Cap. bursátil␣
+P	銘柄	只股票	␣종목	␣acciones
+P	スコア	评分	점수	Puntuación
+P	一目␣	一目␣	일목␣	Ichimoku␣
+P	一目	一目	일목	Ichimoku
+P	最終更新␣	最后更新␣	최종 업데이트␣	Última actualización␣
+P	更新␣	更新␣	업데이트␣	Actualizado␣
+P	陽線	阳线	양봉	Vela alcista
+P	陰線	阴线	음봉	Vela bajista
+P	陽雲	阳云	양운	Nube alcista
+P	陰雲	阴云	음운	Nube bajista
+P	出来高	成交量	거래량	Volumen
+P	棒：差	柱：差值	막대: 차이	Barras: histograma
+P	買い	买入	매수	Compra
+P	売り	卖出	매도	Venta
+P	中立	中性	중립	Neutral
+P	のチャート	的图表	␣차트	: gráfico
+P	日線から	日线：	일선 대비:␣	d MM:␣
+P	日足	日线	일봉	Diario
+P	週足	周线	주봉	Semanal
+P	月足	月线	월봉	Mensual
+P	雲␣	云␣	구름␣	Nube␣
+P	␣の␣	，	,␣	,␣
+P	ago: 上	-	-	-
+P	ago: 下	-	-	-
+P	ago: 中	-	-	-
+P	MA is 上	-	-	-
+P	MA is 下	-	-	-
+P	指標のランプ	指标指示灯	지표 램프	luces de indicadores
+P	直近40日	近40日	최근 40일	Últimos 40 días
+P	終␣	收␣	종가␣	Cierre␣
+P	・	・	␣·␣	␣·␣
+P	　	␣␣	␣␣	␣␣
+P	（	（	␣(	␣(
+P	）	）	)	)
+P	〜	〜	~	–
+R	（(\d+)日中(\d+)日上昇）	（$1天中$2天上涨）	␣($1일 중 $2일 상승)	␣($2 de $1 días al alza)
+R	（(\d+)日前比）	（较$1天前）	␣($1일 전 대비)	␣(vs hace $1 días)
+R	注 : (.+?)\(([0-9A-Z]{4})\)を追加しました。	提示：已添加 $1（$2）。	알림: $1($2)을(를) 추가했습니다.	Nota: se añadió $1 ($2).
+R	注 : (.+?)\(([0-9A-Z]{4})\)を削除しました。	提示：已删除 $1（$2）。	알림: $1($2)을(를) 삭제했습니다.	Nota: se quitó $1 ($2).
+R	注 : (.+?)\(([0-9A-Z]{4})\)はもう登録されています。	提示：$1（$2）已在列表中。	알림: $1($2)은(는) 이미 등록되어 있습니다.	Nota: $1 ($2) ya está en tu lista.
+R	注 : (.+?)を追加しました。	提示：已添加 $1。	알림: $1을(를) 추가했습니다.	Nota: se añadió $1.
+R	注 : (.+?)を削除しました。	提示：已删除 $1。	알림: $1을(를) 삭제했습니다.	Nota: se quitó $1.
+R	注 : (.+?)はもう登録されています。	提示：$1 已在列表中。	알림: $1은(는) 이미 등록되어 있습니다.	Nota: $1 ya está en tu lista.
+R	注 : 並び替えは登録順のときのみできます。	提示：仅在「添加顺序」时可以调整顺序。	알림: 순서 변경은 등록순일 때만 할 수 있습니다.	Nota: solo puedes reordenar en «Orden añadido».
+R	「(.+?)」はまだ対応していない銘柄です（対応しているのは(\d+)銘柄）	「$1」尚不支持（目前支持 $2 只股票）	'$1'은(는) 아직 지원하지 않는 종목입니다($2종목 지원)	$1 aún no está disponible ($2 acciones disponibles)
+R	「(.+?)」は見つからないか、まだ対応していない銘柄です	未找到「$1」或尚不支持	'$1'을(를) 찾을 수 없거나 아직 지원하지 않는 종목입니다	No se encontró $1 o aún no está disponible
+R	買い(\d+)・売り(\d+)・中立(\d+)	买入 $1・卖出 $2・中性 $3	매수 $1 · 매도 $2 · 중립 $3	Compra $1 · Venta $2 · Neutral $3
+R	買(\d+)・売(\d+)・中(\d+)	买入 $1・卖出 $2・中性 $3	매수 $1 · 매도 $2 · 중립 $3	Compra $1 · Venta $2 · Neutral $3
+R	指標：買い(\d+)・売り(\d+)・中立(\d+)	指标：买入 $1・卖出 $2・中性 $3	지표: 매수 $1 · 매도 $2 · 중립 $3	Indicadores: Compra $1, Venta $2, Neutral $3
+R	好転(\d+)・逆転(\d+)	好转 $1・逆转 $2	호전 $1 · 역전 $2	$1 alcistas · $2 bajistas
+R	(\d+)分足	$1分钟线	$1분봉	$1 min
+R	(\d+)本線	$1根均线	$1봉선	MM de $1 barras
+R	(\d+)日間	$1天	$1일간	$1 días
+R	(\d+)\/(\d+) (\d+):(\d+)時点（NY時間）	$1/$2 $3:$4（纽约时间）	$1/$2 $3:$4(뉴욕 시간)	$1/$2 $3:$4 Nueva York
+R	(\d+)\/(\d+) (\d+):(\d+)時点	$1/$2 $3:$4	$1/$2 $3:$4 기준	$1/$2 $3:$4
+R	(\d+)日分（90日分そろうと判定します）	$1天的数据（满90天后开始判定）	$1일분(90일분이 모이면 판정합니다)	$1 días de datos (se evalúa con 90 días)
+R	(\d+)本しかありません（90本以上必要）	仅有$1根（需要90根以上）	$1봉뿐입니다(90봉 이상 필요)	solo $1 barras (se necesitan 90+)
+R	東([PSG])\b	东证$1	도쿄$1	TSE-$1
+R	␣札証$	␣札幌	␣삿포로	␣Sapporo
+R	␣福証$	␣福冈	␣후쿠오카	␣Fukuoka
+R	␣米国$	␣美国	␣미국	␣EE. UU.
+R	(\d+(?:\.\d+)?)兆円	$1万亿日元	$1조 엔	¥$1 billones
+R	([\d,]+)億円	$1亿日元	$1억 엔	¥$1×100M
+R	(\d+)日RCI	$1日RCI	$1일 RCI	RCI de $1 días
+R	(\d+)日線	$1日线	$1일선	MM$1
+R	(\d+)日・	$1日・	$1일 ·␣	$1d ·␣
+R	(\d+)日␣	$1日␣	$1일␣	$1d␣
+R	(\d+)日	$1日	$1일	$1d
+R	(\d+)本	$1根	$1봉	$1 barras
+S	水産・農林業	水产・农林业	수산·농림업	Pesca y agricultura
+S	鉱業	矿业	광업	Minería
+S	建設業	建筑业	건설업	Construcción
+S	食料品	食品	식료품	Alimentación
+S	繊維製品	纺织品	섬유제품	Textil
+S	パルプ・紙	纸浆・纸	펄프·종이	Papel y celulosa
+S	化学	化学	화학	Química
+S	医薬品	医药品	의약품	Farmacéuticas
+S	石油・石炭製品	石油・煤炭制品	석유·석탄제품	Petróleo y carbón
+S	ゴム製品	橡胶制品	고무제품	Caucho
+S	ガラス・土石製品	玻璃・土石制品	유리·토석제품	Vidrio y cerámica
+S	鉄鋼	钢铁	철강	Siderurgia
+S	非鉄金属	有色金属	비철금속	Metales no férreos
+S	金属製品	金属制品	금속제품	Productos metálicos
+S	機械	机械	기계	Maquinaria
+S	電気機器	电气设备	전기기기	Equipos eléctricos
+S	輸送用機器	运输设备	수송용기기	Equipos de transporte
+S	精密機器	精密仪器	정밀기기	Instrumentos de precisión
+S	その他製品	其他制品	기타제품	Otros productos
+S	電気・ガス業	电力・燃气	전기·가스업	Electricidad y gas
+S	陸運業	陆运	육운업	Transporte terrestre
+S	海運業	海运	해운업	Transporte marítimo
+S	空運業	空运	항공운송업	Transporte aéreo
+S	倉庫・運輸関連業	仓储・运输相关	창고·운수관련업	Almacenaje
+S	情報・通信業	信息・通信	정보·통신업	Información y comunicación
+S	卸売業	批发	도매업	Comercio mayorista
+S	小売業	零售	소매업	Comercio minorista
+S	銀行業	银行	은행업	Bancos
+S	証券、商品先物取引業	证券・商品期货	증권·상품선물거래업	Valores
+S	保険業	保险	보험업	Seguros
+S	その他金融業	其他金融	기타금융업	Otras finanzas
+S	不動産業	房地产	부동산업	Inmobiliario
+S	サービス業	服务业	서비스업	Servicios
