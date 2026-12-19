@@ -750,6 +750,15 @@ html,body,button,a,input,label,select{touch-action:manipulation}
 .drawbar button{min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:13px;cursor:pointer}
 .drawbar button.on{background:#4dd2ff;border-color:#4dd2ff;color:#04121a;font-weight:700}
 .drawbar span{font-size:12px;color:#ffd34d}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g4c{position:relative;display:block;height:168px;padding:0;border:1px solid var(--line);border-radius:14px;background:#1d2470;overflow:hidden;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.g4c:active{transform:scale(.98)}
+.g4c svg{position:absolute;left:0;right:0;top:34px;bottom:0;width:100%;height:calc(100% - 34px)}
+.g4l{position:absolute;left:9px;top:6px;font-size:12.5px;font-weight:700;color:#dfe3ff}
+.g4p{position:absolute;left:9px;top:20px;font-size:11px;color:#c5cbe8;font-variant-numeric:tabular-nums}.g4p b{font-weight:600;margin-left:3px}.g4p b.u{color:var(--up)}.g4p b.d{color:var(--dn)}
+.g4n{text-align:center;margin:6px 0 2px}
+.g4top{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin-bottom:8px}.g4top .ivw{margin:0}.g4top .ivw{flex:1}.g4top .ivg{flex-basis:100%}
+.g4back{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:14px;cursor:pointer;white-space:nowrap}
 .drawbar .dmsg{flex-basis:100%;min-height:16px;line-height:16px}
 .drawbar button.mag.on{background:#2b3a5c;border-color:#7fb0ff;color:#cfe0ff;font-weight:600}
 .drawbar button.del1{border-color:#ff6b6b;color:#ff8a8a}
@@ -2230,11 +2239,11 @@ function detailView(key) {
   <div class="lamps" role="img" aria-label="指標のランプ">${r.rows.map(z => `<i class="${cls(z[1])}"></i>`).join("")}</div>
   <div class="ptabs" role="tablist">${PANES.map((t, i) => `<button type="button" role="tab" data-pane="${i}" class="${i === (S.pane || 0) ? "on" : ""}">${t}</button>`).join("")}</div>
   <div class="panes" id="panes"><section class="pane">
-  ${ivHTML()}${drawBar()}
+  ${S.g4open ? "" : g4HTML()}${S.g4open ? `<div class="g4top"><button type="button" class="g4back" data-g4back="1">← 4画面</button>${ivHTML()}</div>${drawBar()}
   <div class="fig${S.drawMode ? " drawing" : ""}" id="fig1"><svg id="ch1" role="img" aria-label="${name}のチャート"></svg></div><div class="note" id="chmsg"></div>
   ${lgMain()}${choOver()}${choSub()}
   <div class="fig fig2" id="fig2"><svg id="ch2" role="img" aria-label="${esc(SUBS.find(z => z[0] === CHO.sub)[1])}"></svg></div>
-  ${lgSub()}
+  ${lgSub()}` : ""}
   </section><section class="pane">
   ${r.combo ? `<h3>組み合わせシグナル</h3>
   <div class="ind combo">${r.combo.map(z => `<div><span>${esc(z[0])}</span><span class="sig ${cls(z[1])}">${z[1]}</span><span class="t">${esc(z[2])}</span></div>`).join("")}</div>
@@ -2547,9 +2556,9 @@ function withDaily(base, code, key) {
   const cur = agg(dr.filter(b => key(b) === lastK), key);
   return base.filter(b => key(b) < lastK).concat(cur);
 }
-function seriesFor(code) {
+function seriesFor(code, ivArg) {
   setTZ(code);
-  const f = S.cd[code], iv = S.iv;
+  const f = S.cd[code], iv = ivArg || S.iv;
   const wk = b => Math.floor((dayK(b.t) + 3) / 7), mo = b => { const d = new Date((b.t + JST) * 1000); return d.getUTCFullYear() * 12 + d.getUTCMonth(); };
   if (iv === "D") return dailyRows(code);
   if (iv === "W") { if (f && dec(f["1wk"]).length) return withDaily(toB(f["1wk"]), code, wk); return agg(dailyRows(code), wk); }
@@ -2683,8 +2692,50 @@ document.addEventListener("click", e => {
   paintDrawBar(); drawCharts(code);
 });
 const FIBS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
+/* 4画面チャート：日足・週足・月足・5分足を小さく並べ、押すとその足で大きく開く */
+const G4 = [["D", "日足", 60], ["W", "週足", 52], ["M", "月足", 48], ["5", "5分足", 66]];
+function g4HTML() {
+  return `<div class="g4" id="g4">${G4.map(([k, l]) => `<button type="button" class="g4c" data-g4="${k}" aria-label="${l}を大きく開く"><span class="g4l">${l}</span><span class="g4p" id="g4p${k}"></span><svg id="g4s${k}"></svg></button>`).join("")}</div><p class="note g4n">チャートを押すと大きく開きます</p>`;
+}
+let g4ro = null;
+function drawG4(code) {
+  loadCD(code);
+  const draw = () => {
+    for (const [k, , nb] of G4) {
+      const svg = document.getElementById("g4s" + k), pl = document.getElementById("g4p" + k); if (!svg) continue;
+      const W = svg.clientWidth, Hh = svg.clientHeight; if (!W) continue;
+      let rows = null; try { rows = seriesFor(code, k); } catch (e) {}
+      if (!rows || rows.length < 2) { svg.innerHTML = `<text x="${W / 2}" y="${Hh / 2}" text-anchor="middle" font-size="11" fill="#9aa3c7">${S.cd[code] === null ? "読み込み中…" : "データなし"}</text>`; if (pl) pl.textContent = ""; continue; }
+      const I = ind(rows), n = rows.length, s0 = Math.max(0, n - nb), N = n - s0, padR = 4, padT = 6, padB = 6, w = W - padR - 2, h = Hh - padT - padB;
+      let lo = Infinity, hi = -Infinity;
+      for (let i = s0; i < n; i++) { lo = Math.min(lo, rows[i].l); hi = Math.max(hi, rows[i].h); }
+      const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
+      const X = i => 2 + (i - s0 + 0.5) * w / N, Y = v => padT + (hi - v) / (hi - lo) * h, bw = Math.max(1, w / N * 0.62);
+      let o = "";
+      for (let i = s0; i < n; i++) {
+        const b = rows[i], up = b.c >= b.o, c = up ? "#ff8a1c" : "#f4f4f4", x = X(i).toFixed(1), y1 = Y(Math.max(b.o, b.c)), y2 = Y(Math.min(b.o, b.c));
+        o += `<line x1="${x}" x2="${x}" y1="${Y(b.h).toFixed(1)}" y2="${Y(b.l).toFixed(1)}" stroke="${c}" stroke-width=".8"/><rect x="${(X(i) - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(.8, y2 - y1).toFixed(1)}" fill="${c}"/>`;
+      }
+      // 足の範囲から外れた平均線は描かない（データの欠けで飛ぶのを防ぐ）
+      const line = (a, c) => { let d = "", pen = false; for (let i = s0; i < n; i++) { const v = a[i]; if (isFinite(v) && v >= lo && v <= hi) { d += (pen ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); pen = true; } else pen = false; } return d ? `<path d="${d}" fill="none" stroke="${c}" stroke-width="1.1"/>` : ""; };
+      o += line(I.ma5, "#ff3df0") + line(I.ma25, "#35e04a");
+      svg.innerHTML = o;
+      if (pl) { const c = rows[n - 1].c, p = rows[n - 2].c, ch = (c / p - 1) * 100; pl.innerHTML = `${fp(c)} <b class="${ch >= 0 ? "u" : "d"}">${ch >= 0 ? "+" : ""}${ch.toFixed(2)}%</b>`; }
+    }
+  };
+  draw();
+  g4ro && g4ro.disconnect(); const g = document.getElementById("g4"); if (g && window.ResizeObserver) { g4ro = new ResizeObserver(draw); g4ro.observe(g); }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-g4],[data-g4back]"); if (!b) return;
+  if (b.dataset.g4back) { S.g4open = false; S.drawMode = null; S.drawPend = null; S.drawSel = null; render(); return; }
+  S.iv = b.dataset.g4; S.g4open = true; S.ivOpen = false; S.zoom = { n: defN(S.iv), end: 0 };
+  try { localStorage.setItem("t16iv", S.iv); } catch (x) {}
+  render();
+});
 function drawCharts(code) {
   setTZ(code);
+  if (!S.g4open && document.getElementById("g4")) { drawG4(code); return; }
   const svg1 = $("#ch1"), svg2 = $("#ch2"); if (!svg1) return;
   loadCD(code);
   const rows = seriesFor(code), iv = S.iv;
@@ -3540,7 +3591,7 @@ document.addEventListener("click", ev => {
   const ow = document.querySelector(".sw.open");
   if (ow && !LP.just && !ev.target.closest(".swdel")) { ev.preventDefault(); ev.stopPropagation(); ow.classList.remove("open"); S.openK = null; return; }
   if (LP.just && ev.target.closest(".card")) { ev.preventDefault(); ev.stopPropagation(); LP.just = false; } }, true);
-addEventListener("hashchange", () => { if (location.hash.startsWith("#s")) loadSnap(location.hash.slice(2)); S.confirmDel = false; S.drawMode = null; S.drawPend = null; S.drawSel = null; S.ivOpen = false; S.zoom = { n: defN(S.iv), end: 0 }; render(); scrollTo(0, 0); });
+addEventListener("hashchange", () => { if (location.hash.startsWith("#s")) loadSnap(location.hash.slice(2)); S.confirmDel = false; S.drawMode = null; S.drawPend = null; S.drawSel = null; S.g4open = false; S.ivOpen = false; S.zoom = { n: defN(S.iv), end: 0 }; render(); scrollTo(0, 0); });
 try { S.sort = localStorage.getItem("t16sort") || "add"; } catch (e) {}
 fetch("logo/index.json").then(r => r.json()).then(a => { S.logos = Array.isArray(a) ? Object.fromEntries(a.map(c => [c, "png"])) : a; render(); }).catch(() => {});
 fetch("yomi.json").then(r => r.json()).then(y => { S.yomi = y; if (S.list) S.list.forEach(x => { x.k = null; }); }).catch(() => {});
