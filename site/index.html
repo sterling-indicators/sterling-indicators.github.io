@@ -357,11 +357,12 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 /* 一覧の株価は電光掲示板のようなデジタル数字（数字・小数点・マイナスだけをこの字体にし、カンマや＋・％はふだんの字体） */
 @font-face{font-family:"T16Seg";src:url(fonts/DSEG7Classic-BoldItalic.woff2) format("woff2");font-display:swap;unicode-range:U+0030-0039,U+002E,U+002D}
 .card .px,.card .chg{font-family:"T16Seg",var(--num);font-weight:700;font-style:normal;letter-spacing:.02em;text-shadow:0 0 6px color-mix(in srgb,currentColor 55%,transparent)}
-.card .px{font-size:clamp(19px,7vw - 1px,26px);line-height:1.2}
+.card .px{font-size:clamp(19px,7vw - 2px,25px);line-height:1.2;letter-spacing:-.05em}
 .card .chg{font-size:14px;line-height:1.5}
 .dg{position:relative;display:inline-block}
 .dg .dgb{position:absolute;right:0;top:0;opacity:.17;text-shadow:none;pointer-events:none}
 .dg .dgf{position:relative}
+.dg .dgp{font-style:normal;margin-left:.1em}
 .px.dgu{animation:dgu .9s ease-out}.px.dgd{animation:dgd .9s ease-out}
 @keyframes dgu{0%,40%{text-shadow:0 0 14px var(--up),0 0 4px var(--up)}}
 @keyframes dgd{0%,40%{text-shadow:0 0 14px var(--dn),0 0 4px var(--dn)}}
@@ -2711,7 +2712,8 @@ function render() {
 }
 /* 一覧の株価をデジタル数字で動かす。初めて出たときは数字がくるくる回って左から止まり、
    株価が変わったときは前の値から新しい値まで数字が進んで、上がれば上げの色・下がれば下げの色で光る */
-const dgH = t => `<span class="dg"><span class="dgb" aria-hidden="true">${String(t).replace(/\d/g, "8")}</span><span class="dgf">${t}</span></span>`;
+const dgD = t => String(t).replace(/\./g, '<i class="dgp">.</i>');  // 字間を詰めても小数点がつぶれないよう、点だけ少し間をあける
+const dgH = t => `<span class="dg"><span class="dgb" aria-hidden="true">${dgD(String(t).replace(/\d/g, "8"))}</span><span class="dgf">${dgD(t)}</span></span>`;
 const DG = {};
 function dgRun(root) {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
