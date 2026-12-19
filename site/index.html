@@ -2726,39 +2726,45 @@ function dgFit(el) {
   o.style.fontSize = ""; const r = z.getBoundingClientRect().width / (o.getBoundingClientRect().width || 1);
   if (r < 1) o.style.fontSize = (0.89 * r).toFixed(3) + "em";
 }
-const DG = {};
+const DG = {}, DGA = {};
+let dgPage = null, dgAgain = false;
+// アプリを開き直したときも、もう一度くるくる回す
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { dgAgain = true; const v = document.getElementById("view"); if (v) dgRun(v); } });
 function dgRun(root) {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // ページを開いたとき（別のページから来たとき・アプリを開き直したとき）は毎回くるくる回す。同じページのまま株価が変わったときは数字を進める
+  const pg = location.hash, fresh = dgAgain || pg !== dgPage; dgPage = pg; dgAgain = false;
+  const now0 = performance.now();
   root.querySelectorAll(".dgt[data-dk]").forEach(el => {
-    const k = el.dataset.dk, v = +el.dataset.dv, old = DG[k], txt = el.querySelector(".dgf").textContent;
-    DG[k] = v; dgFit(el);
-    if (calm || old === v) return;
-    const chg = el.parentNode.querySelector(".dgs"), chT = chg ? chg.innerHTML : "";
+    const k = el.dataset.dk, v = +el.dataset.dv, txt = el.querySelector(".dgf").textContent;
+    dgFit(el);
+    // 動いている途中で画面が描き直されたら、新しい要素で続きから動かす（最初からやり直さず、途中で止めもしない）
+    const a = DGA[k];
+    if (a && a.v === v && now0 < a.end && !fresh) { a.el = el; a.chg = el.parentNode.querySelector(".dgs"); if (a.last) dgSet(el, a.last); return; }
+    const old = fresh ? undefined : DG[k];
+    DG[k] = v;
+    if (calm || old === v) { delete DGA[k]; return; }
+    const chg = el.parentNode.querySelector(".dgs");
     // 表示の形（＋や円、小数の桁）はそのままで、数字の部分だけを途中の値に入れかえる
-    const t0 = performance.now(), m = txt.match(/\d[\d,]*(\.\d+)?/), dec = m && m[1] ? m[1].length - 1 : 0;
+    const m = txt.match(/\d[\d,]*(\.\d+)?/), dec = m && m[1] ? m[1].length - 1 : 0;
     const fmt = x => m ? txt.replace(m[0], Math.abs(x).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec })) : txt;
-    if (old === undefined) {
-      // くるくる回して、左の桁から順に止める
-      const n = txt.length, dur = 450 + n * 55;
-      const step = now => {
-        if (!el.isConnected) return;
-        const e = now - t0, fix = Math.floor((e - 300) / 55);
-        const s = [...txt].map((ch, i) => /\d/.test(ch) && i > fix ? String(Math.floor(Math.random() * 10)) : ch).join("");
-        dgSet(el, s);
-        if (chg) chg.innerHTML = e < dur - 100 ? chT.replace(/\d(?![^<]*>)/g, () => Math.floor(Math.random() * 10)) : chT;
-        if (e < dur) requestAnimationFrame(step); else { dgSet(el, txt); if (chg) chg.innerHTML = chT; }
-      };
-      requestAnimationFrame(step);
-      return;
-    }
-    // 前の値から新しい値まで数字を進める
-    const dur = 700;
-    el.classList.remove("dgu", "dgd"); void el.offsetWidth; el.classList.add(v > old ? "dgu" : "dgd");
+    const spin = old === undefined, dur = spin ? 450 + txt.length * 55 : 700;
+    const me = DGA[k] = { v, el, chg, chT: chg ? chg.innerHTML : "", t0: now0, end: now0 + dur };
+    if (!spin) { el.classList.remove("dgu", "dgd"); void el.offsetWidth; el.classList.add(v > old ? "dgu" : "dgd"); }
     const step = now => {
-      if (!el.isConnected) return;
-      const e = Math.min(1, (now - t0) / dur), q = 1 - Math.pow(1 - e, 3);
-      dgSet(el, e < 1 ? fmt(old + (v - old) * q) : txt);
-      if (e < 1) requestAnimationFrame(step);
+      if (DGA[k] !== me) return;
+      const e = now - me.t0, done = e >= dur, el = me.el, chg = me.chg;
+      if (!el.isConnected) { if (!done) requestAnimationFrame(step); return; }
+      if (spin) {
+        // くるくる回して、左の桁から順に止める
+        const fix = Math.floor((e - 300) / 55);
+        dgSet(el, me.last = done ? txt : [...txt].map((ch, i) => /\d/.test(ch) && i > fix ? String(Math.floor(Math.random() * 10)) : ch).join(""));
+        if (chg) chg.innerHTML = e < dur - 100 ? me.chT.replace(/\d(?![^<]*>)/g, () => Math.floor(Math.random() * 10)) : me.chT;
+      } else {
+        const q = 1 - Math.pow(1 - Math.min(1, e / dur), 3);
+        dgSet(el, me.last = done ? txt : fmt(old + (v - old) * q));
+      }
+      if (done) delete DGA[k]; else requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   });
