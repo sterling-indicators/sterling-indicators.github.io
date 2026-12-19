@@ -750,13 +750,11 @@ html,body,button,a,input,label,select{touch-action:manipulation}
 .drawbar button{min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:13px;cursor:pointer}
 .drawbar button.on{background:#4dd2ff;border-color:#4dd2ff;color:#04121a;font-weight:700}
 .drawbar span{font-size:12px;color:#ffd34d}
-.g4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.g4c{position:relative;display:block;height:168px;padding:0;border:1px solid var(--line);border-radius:14px;background:#1d2470;overflow:hidden;cursor:pointer;color:inherit;font:inherit;text-align:left}
-.g4c:active{transform:scale(.98)}
-.g4c svg{position:absolute;left:0;right:0;top:34px;bottom:0;width:100%;height:calc(100% - 34px)}
-.g4l{position:absolute;left:9px;top:6px;font-size:12.5px;font-weight:700;color:#dfe3ff}
-.g4p{position:absolute;left:9px;top:20px;font-size:11px;color:#c5cbe8;font-variant-numeric:tabular-nums}.g4p b{font-weight:600;margin-left:3px}.g4p b.u{color:var(--up)}.g4p b.d{color:var(--dn)}
-.g4n{text-align:center;margin:6px 0 2px}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g4c{position:relative;display:block;height:clamp(250px,42vh,340px);padding:0;border:0;border-radius:4px;background:#1d2470;overflow:hidden;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.g4c:active{filter:brightness(1.15)}
+.g4c svg{position:absolute;left:0;right:0;top:24px;bottom:0;width:100%;height:calc(100% - 24px)}
+.g4l{position:absolute;left:8px;top:3px;font-size:14px;font-weight:700;color:#eef0ff}
 .g4top{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin-bottom:8px}.g4top .ivw{margin:0}.g4top .ivw{flex:1}.g4top .ivg{flex-basis:100%}
 .g4back{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:14px;cursor:pointer;white-space:nowrap}
 .drawbar .dmsg{flex-basis:100%;min-height:16px;line-height:16px}
@@ -2693,34 +2691,52 @@ document.addEventListener("click", e => {
 });
 const FIBS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
 /* 4画面チャート：日足・週足・月足・5分足を小さく並べ、押すとその足で大きく開く */
-const G4 = [["D", "日足", 60], ["W", "週足", 52], ["M", "月足", 48], ["5", "5分足", 66]];
+const G4 = [["5", "5分足", 0], ["D", "日足", 50], ["W", "週足", 52], ["M", "月足", 36]];
 function g4HTML() {
-  return `<div class="g4" id="g4">${G4.map(([k, l]) => `<button type="button" class="g4c" data-g4="${k}" aria-label="${l}を大きく開く"><span class="g4l">${l}</span><span class="g4p" id="g4p${k}"></span><svg id="g4s${k}"></svg></button>`).join("")}</div><p class="note g4n">チャートを押すと大きく開きます</p>`;
+  return `<div class="g4" id="g4">${G4.map(([k, l]) => `<button type="button" class="g4c" data-g4="${k}" aria-label="${l}を大きく開く"><span class="g4l">${l}</span><svg id="g4s${k}"></svg></button>`).join("")}</div>`;
 }
+// 目盛りにちょうどいい間隔（1・2・2.5・5 × 10のべき）
+function niceStep(range, n) { const r = range / n, p = Math.pow(10, Math.floor(Math.log10(r))); for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= r) return m * p; return 10 * p; }
 let g4ro = null;
 function drawG4(code) {
   loadCD(code);
   const draw = () => {
     for (const [k, , nb] of G4) {
-      const svg = document.getElementById("g4s" + k), pl = document.getElementById("g4p" + k); if (!svg) continue;
+      const svg = document.getElementById("g4s" + k); if (!svg) continue;
       const W = svg.clientWidth, Hh = svg.clientHeight; if (!W) continue;
       let rows = null; try { rows = seriesFor(code, k); } catch (e) {}
-      if (!rows || rows.length < 2) { svg.innerHTML = `<text x="${W / 2}" y="${Hh / 2}" text-anchor="middle" font-size="11" fill="#9aa3c7">${S.cd[code] === null ? "読み込み中…" : "データなし"}</text>`; if (pl) pl.textContent = ""; continue; }
-      const I = ind(rows), n = rows.length, s0 = Math.max(0, n - nb), N = n - s0, padR = 4, padT = 6, padB = 6, w = W - padR - 2, h = Hh - padT - padB;
+      if (!rows || rows.length < 2) { svg.innerHTML = `<text x="${W / 2}" y="${Hh / 2}" text-anchor="middle" font-size="12" fill="#9aa3c7">${S.cd[code] === null ? "読み込み中…" : "データなし"}</text>`; continue; }
+      const I = ind(rows), n = rows.length;
+      // 5分足は最後の1日、ほかは決まった本数
+      let s0 = Math.max(0, n - nb);
+      if (k === "5") { const d = dayK(rows[n - 1].t); s0 = n - 1; while (s0 > 0 && dayK(rows[s0 - 1].t) === d) s0--; if (n - s0 < 12) s0 = Math.max(0, n - 40); }
+      const N = n - s0, axW = W < 200 ? 40 : 46, padT = 6, padB = 18, w = W - axW - 4, h = Hh - padT - padB;
       let lo = Infinity, hi = -Infinity;
       for (let i = s0; i < n; i++) { lo = Math.min(lo, rows[i].l); hi = Math.max(hi, rows[i].h); }
-      const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
-      const X = i => 2 + (i - s0 + 0.5) * w / N, Y = v => padT + (hi - v) / (hi - lo) * h, bw = Math.max(1, w / N * 0.62);
-      let o = "";
+      const lo0 = lo - (hi - lo) * 0.12, hi0 = hi + (hi - lo) * 0.12;
+      for (const a of [I.ma5, I.ma25, I.ma75]) for (let i = s0; i < n; i++) { const v = a[i]; if (isFinite(v) && v > lo0 && v < hi0) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }
+      if (hi - lo < 1e-9) { hi += 1; lo -= 1; }
+      const st = niceStep(hi - lo, 4); lo = Math.floor(lo / st) * st; hi = Math.ceil(hi / st) * st;
+      const X = i => 4 + (i - s0 + 0.5) * w / N, Y = v => padT + (hi - v) / (hi - lo) * h, bw = Math.max(1, w / N * 0.62);
+      let o = `<rect x="4" y="${padT}" width="${w}" height="${h}" fill="#1a2140"/>`;
+      const dec = st < 1 ? (st < 0.1 ? 2 : 1) : 0;
+      for (let v = lo; v <= hi + st / 2; v += st) { const y = Y(v).toFixed(1); o += `<line x1="4" x2="${4 + w}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.22)" stroke-dasharray="1 3"/><text x="${W - 3}" y="${+y + 4}" text-anchor="end" font-size="11" fill="#dfe3ff">${v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/,/g, v >= 10000 ? "," : "")}</text>`; }
+      // 日付の目盛り：5分足は毎時、日足は月の初め、週足は3か月ごと、月足は1月
+      const tk = i => { const d = new Date((rows[i].t + JST) * 1000); return k === "5" ? d.getUTCHours() : k === "D" ? d.getUTCFullYear() * 12 + d.getUTCMonth() : k === "W" ? d.getUTCFullYear() * 4 + Math.floor(d.getUTCMonth() / 3) : d.getUTCFullYear(); };
+      const tl = i => { const d = new Date((rows[i].t + JST) * 1000), y = String(d.getUTCFullYear()).slice(2), m = String(d.getUTCMonth() + 1).padStart(2, "0"); return k === "5" ? `${d.getUTCHours()}:00` : k === "M" ? String(d.getUTCFullYear()) : `${y}/${m}`; };
+      let lastX = -99;
+      for (let i = s0 + 1; i < n; i++) if (tk(i) !== tk(i - 1)) {
+        const x = X(i) - w / N / 2; o += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${padT}" y2="${padT + h}" stroke="rgba(255,255,255,.16)" stroke-dasharray="1 3"/>`;
+        if (x - lastX > 44 && x > 18 && x < 4 + w - 14) { o += `<text x="${x.toFixed(1)}" y="${Hh - 4}" text-anchor="middle" font-size="11" fill="#dfe3ff">${tl(i)}</text>`; lastX = x; }
+      }
       for (let i = s0; i < n; i++) {
         const b = rows[i], up = b.c >= b.o, c = up ? "#ff8a1c" : "#f4f4f4", x = X(i).toFixed(1), y1 = Y(Math.max(b.o, b.c)), y2 = Y(Math.min(b.o, b.c));
-        o += `<line x1="${x}" x2="${x}" y1="${Y(b.h).toFixed(1)}" y2="${Y(b.l).toFixed(1)}" stroke="${c}" stroke-width=".8"/><rect x="${(X(i) - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(.8, y2 - y1).toFixed(1)}" fill="${c}"/>`;
+        o += `<line x1="${x}" x2="${x}" y1="${Y(b.h).toFixed(1)}" y2="${Y(b.l).toFixed(1)}" stroke="${c}" stroke-width=".9"/><rect x="${(X(i) - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(.9, y2 - y1).toFixed(1)}" fill="${c}"/>`;
       }
-      // 足の範囲から外れた平均線は描かない（データの欠けで飛ぶのを防ぐ）
-      const line = (a, c) => { let d = "", pen = false; for (let i = s0; i < n; i++) { const v = a[i]; if (isFinite(v) && v >= lo && v <= hi) { d += (pen ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); pen = true; } else pen = false; } return d ? `<path d="${d}" fill="none" stroke="${c}" stroke-width="1.1"/>` : ""; };
-      o += line(I.ma5, "#ff3df0") + line(I.ma25, "#35e04a");
+      // 平均線3本（足の範囲の目盛りから外れたところは描かない）
+      const line = (a, c) => { let d = "", pen = false; for (let i = s0; i < n; i++) { const v = a[i]; if (isFinite(v) && v >= lo && v <= hi) { d += (pen ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); pen = true; } else pen = false; } return d ? `<path d="${d}" fill="none" stroke="${c}" stroke-width="1.2"/>` : ""; };
+      o += line(I.ma5, "#ff3df0") + line(I.ma25, "#35e04a") + line(I.ma75, "#7fb0ff");
       svg.innerHTML = o;
-      if (pl) { const c = rows[n - 1].c, p = rows[n - 2].c, ch = (c / p - 1) * 100; pl.innerHTML = `${fp(c)} <b class="${ch >= 0 ? "u" : "d"}">${ch >= 0 ? "+" : ""}${ch.toFixed(2)}%</b>`; }
     }
   };
   draw();
