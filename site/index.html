@@ -356,7 +356,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .u{color:var(--up)}.d{color:var(--dn)}
 /* 一覧の株価は電光掲示板のようなデジタル数字（数字・小数点・マイナスだけをこの字体にし、カンマや＋・％はふだんの字体） */
 @font-face{font-family:"T16Seg";src:url(fonts/DSEG7Classic-BoldItalic.woff2) format("woff2");font-display:swap;unicode-range:U+0030-0039,U+002E,U+002D}
-.dgs,.dgt .dgo{font-family:"T16Seg",var(--num);font-weight:700;font-style:normal;letter-spacing:.02em;text-shadow:0 0 6px color-mix(in srgb,currentColor 55%,transparent)}
+.dgs,.dgt .dgo{font-family:"T16Seg",var(--num);font-weight:700;font-style:normal;letter-spacing:.02em;text-shadow:0 0 5px currentColor}
 /* 横幅はふつうの字体の見えない数字（.dgz）で取り、その上にデジタル数字を重ねる。端末の字体が違っても、社名などの折り返しは前と変わらない */
 .dgt .dg{position:relative;display:inline-block}
 .dgt .dgz{visibility:hidden}
