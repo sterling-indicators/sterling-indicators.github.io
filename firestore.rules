@@ -223,7 +223,7 @@ service cloud.firestore {
     match /watch/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['items', 'th', 'off', 'tabs', 'color', 'ts'])
+        && request.resource.data.keys().hasOnly(['items', 'th', 'off', 'tabs', 'color', 'prefs', 'ts'])
         && (!('items' in request.resource.data) || (request.resource.data.items is list && request.resource.data.items.size() <= 300))
         && (!('th' in request.resource.data) || (request.resource.data.th is map && request.resource.data.th.size() <= 60))
         && (!('off' in request.resource.data) || (request.resource.data.off is list && request.resource.data.off.size() <= 30))
@@ -237,7 +237,9 @@ service cloud.firestore {
           && request.resource.data.color.keys().hasOnly(['bg', 'ac', 'updn'])
           && request.resource.data.color.get('bg', '') is string && request.resource.data.color.get('bg', '').size() <= 12
           && request.resource.data.color.get('ac', '') is string && request.resource.data.color.get('ac', '').size() <= 12
-          && request.resource.data.color.get('updn', '') is string && request.resource.data.color.get('updn', '').size() <= 2));
+          && request.resource.data.color.get('updn', '') is string && request.resource.data.color.get('updn', '').size() <= 2))
+        // そのほかの初期から変えた設定（数字の表示・言語・並び順・チャートの線・保有株・売買ルールなど）。端末の保存値をそのまま写したもの
+        && (!('prefs' in request.resource.data) || (request.resource.data.prefs is map && request.resource.data.prefs.size() <= 40));
     }
     // 通知の登録（端末の受け取り先・見る銘柄・条件）。本人だけが読み書きできる。送信は GitHub Actions がサービスアカウントで読む
     match /push/{uid} {
