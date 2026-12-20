@@ -2,8 +2,8 @@
 // 文面は下の定型文の組み合わせ（AIは使わない）。架空ユーザーの uid は番号から決まる英数字28文字。自己紹介に「テスト用アカウント」と入れる
 //   node scripts/testbots.mjs seed   … 架空ユーザーを作って、書き込み・フォロー・DMをまとめて入れる
 //   node scripts/testbots.mjs more   … 書き込みを少し足し、自分（ME）の書き込みやDMに架空ユーザーが返事する
-//   node scripts/testbots.mjs live   … ずっと動かす（3〜5分ごとに1件書き込み、20分ごとに自分の書き込みやDMに返事）。LIVE_MIN 分で終わる
-// Firestoreの無料枠（1日 読み取り5万・書き込み2万）は本物の利用者と共有。架空ユーザーは1日 書き込み約1,500・読み取り約4,000に抑える
+//   node scripts/testbots.mjs live   … ずっと動かす（3〜5分ごとに1件書き込みと、最近の書き込みへの👍👎、20分ごとに自分の書き込みやDMに返事）。LIVE_MIN 分で終わる
+// Firestoreの無料枠（1日 読み取り5万・書き込み2万）は本物の利用者と共有。架空ユーザーは1日 書き込み約2,100・読み取り約5,000に抑える（liveの👍👎で 書き込み約600・読み取り約900）
 //   node scripts/testbots.mjs clear  … 架空ユーザーに関するものを全部消す（自分の書き込みについた架空ユーザーの👍👎も戻す）
 // 必要なもの：環境変数 FIREBASE_SA（サービスアカウントのJSON）。ME（自分のuid、カンマ区切りで複数可）がなければ admins の全員を「自分」とする
 import crypto from "node:crypto";
@@ -398,11 +398,23 @@ async function backfill(max) {
   return filled;
 }
 
+// 掲示板 code の最近の書き込み（n 番まで）から1件選び、架空ユーザー1〜4人が票を入れる。同じ人が二度入れない・自分の書き込みには入れない
+async function voteRecent(code, n) {
+  const no = RI(Math.max(1, n - 15), n), pp = `boards/${code}/posts/${no}`, post = await get(pp);
+  if (!post) return 0;
+  const cand = shuffle(BOTS).slice(0, RI(1, 4)).filter(b => b !== post.uid), have = await getMany(cand.map(b => `${pp}/votes/${b}`));
+  let up = 0, down = 0;
+  for (const b of cand) { if (have[`${pp}/votes/${b}`]) continue; const v = P(0.9) ? 1 : -1; put(`${pp}/votes/${b}`, { v }); v === 1 ? up++ : down++; }
+  if (up) inc(pp, "up", up); if (down) inc(pp, "down", down);
+  await flush();
+  return up + down;
+}
+
 // ずっと動かす：1〜3分ごとに、どこかの掲示板に1〜2件書く。10分ごとに自分の書き込み・DMを見て返事する
 // GitHub Actions の1回の実行は6時間までなので、LIVE_MIN 分（既定350分）で終わり、次の実行が引き継ぐ。Firestoreの読み取りは控えめにする
 async function live() {
   const ME = await me(), end = Date.now() + (+process.env.LIVE_MIN || 350) * 60e3, done = new Set();
-  let lastCheck = 0, np = 0, nr = 0;
+  let lastCheck = 0, np = 0, nr = 0, nv = 0;
   console.log("live 開始。自分:", ME.join(", "));
   // 自分の登録銘柄（ここに書き込んだら返事が来るように見る）
   const watch = new Set(); for (const m of ME) { const w = await get("watch/" + m); for (const x of (w && w.items) || []) if (x && x.code) watch.add(x.code); }
@@ -422,6 +434,9 @@ async function live() {
         it = { uid: BOT(i), name: NAMES[i], text: answer(tg && tg.text, st), r };
       } else it = { uid: BOT(i), name: NAMES[i], text: st ? sayStock(st) : say() };
       np += (await postBoard(code, [it])).length;
+      // 同じ掲示板の最近の書き込み（本物の人の分も）に、ほかの架空ユーザーが👍（たまに👎）をつける
+      // live では書くだけで票を入れていなかったので、新しい書き込みがずっと0のままだった。1回に読むのは数件だけ
+      if (n > 0 && P(0.7)) nv += await voteRecent(code, n + 1);
       }
       // 自分の書き込みとDMを見る（1時間ごと。1回で20件以上のクエリを使うので、20分ごとだと1日1,500件以上読んでいた）
       if (Date.now() - lastCheck > (process.env.TICK_MS ? 0 : 60 * 60e3)) {
@@ -446,13 +461,13 @@ async function live() {
         // たまにフォロワーが増える
         if (P(0.3)) for (const m of ME) { const b = R(BOTS); if (!await get(`follows/${b}_${m}`)) put(`follows/${b}_${m}`, { from: b, to: m, ts: new Date() }); }
         await flush();
-        console.log(new Date().toISOString(), "書き込み", np, "件・返事", nr, "件");
+        console.log(new Date().toISOString(), "書き込み", np, "件・返事", nr, "件・👍👎", nv, "件");
       }
     } catch (e) { console.log("エラー（続ける）:", e.message); }
     const h = (new Date().getUTCHours() + 9) % 24, slow = h >= 2 && h < 6 ? 2 : 1;
     await new Promise(ok => setTimeout(ok, process.env.TICK_MS ? +process.env.TICK_MS : RI(180, 300) * 1000 * slow));
   }
-  console.log("live 終了。書き込み", np, "件・返事", nr, "件");
+  console.log("live 終了。書き込み", np, "件・返事", nr, "件・👍👎", nv, "件");
 }
 
 if (MODE === "seed") await seed();
