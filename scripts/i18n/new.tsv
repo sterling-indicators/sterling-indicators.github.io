@@ -157,9 +157,7 @@ NE	前日の陰線を丸ごと包む陽線。下げ止まりのサイン	An up c
 NE	陰の包み足	Bearish engulfing	看跌吞没	하락 장악형	Envolvente bajista
 NE	前日の陽線を丸ごと包む陰線。天井のサイン	A down candle that engulfs the previous up candle. A sign of a top	阴线完全包住前一日阳线。见顶信号	전날 양봉을 완전히 감싸는 음봉. 천장 신호	Vela bajista que envuelve la alcista anterior. Señal de techo
 NE	はらみ線（下げの後）	Harami (after a decline)	孕线（下跌后）	잉태형 (하락 후)	Harami (tras una caída)
-NE	大きな陰線の中に小さな足。下げの勢いが止まりかけ	A small candle inside a large down candle. Selling is losing steam	大阴线内的小K线。下跌势头趋缓	큰 음봉 안의 작은 봉. 하락 탄력이 멈추는 중	Vela pequeña dentro de una gran bajista. La caída pierde fuerza
 NE	はらみ線（上げの後）	Harami (after a rally)	孕线（上涨后）	잉태형 (상승 후)	Harami (tras una subida)
-NE	大きな陽線の中に小さな足。上げの勢いが止まりかけ	A small candle inside a large up candle. Buying is losing steam	大阳线内的小K线。上涨势头趋缓	큰 양봉 안의 작은 봉. 상승 탄력이 멈추는 중	Vela pequeña dentro de una gran alcista. La subida pierde fuerza
 NE	明けの明星	Morning star	晨星	샛별형	Estrella de la mañana
 NE	大陰線・小さな足・陽線の3本。底打ちの代表的な形	Large down candle, small candle, up candle. A classic bottom pattern	大阴线、小K线、阳线三根。典型的见底形态	큰 음봉·작은 봉·양봉의 3개. 대표적인 바닥 패턴	Gran vela bajista, vela pequeña y vela alcista. Patrón clásico de suelo
 NE	宵の明星	Evening star	黄昏星	석별형	Estrella del atardecer
@@ -172,7 +170,6 @@ NE	流れ星（上ヒゲの長い足）	Shooting star (long upper shadow)	流星
 NE	高値から大きく押し戻された。上げ止まりのサイン	Pushed back down strongly from the high. A sign the rally is ending	从高点大幅回落。滞涨信号	고점에서 크게 밀려 내려옴. 상승이 멈추는 신호	Fuerte retroceso desde el máximo. Señal de fin de subida
 NE	トンカチ	Inverted hammer	倒锤子线	역망치형	Martillo invertido
 NE	下げの後の長い上ヒゲ。買いが入り始めた可能性	A long upper shadow after a decline. Buyers may be stepping in	下跌后的长上影线。可能开始有买盘	하락 후 긴 위꼬리. 매수가 들어오기 시작했을 가능성	Sombra superior larga tras una caída. Pueden estar entrando compradores
-NE	十字線	Doji	十字星	도지	Doji
 NE	売り買いが拮抗。流れが変わる前触れのことがある	Buyers and sellers are evenly matched. Can come before a turn	多空势均力敌。有时是趋势转变的前兆	매수·매도가 팽팽함. 추세 전환의 전조일 수 있음	Compradores y vendedores igualados. Puede anticipar un giro
 NE	赤三兵	Three white soldiers	红三兵	적삼병	Tres soldados blancos
 NE	陽線が3本続けて切り上げ。上昇の始まりに多い	Three up candles in a row, each higher. Common at the start of a rally	连续三根阳线逐步抬高。常见于上涨初期	양봉 3개가 연속으로 상승. 상승 초입에 많음	Tres velas alcistas seguidas, cada una más alta. Habitual al inicio de una subida
@@ -311,25 +308,10 @@ NE	出来高（直近20日の平均と比べて）	Volume vs 20-day average	成�
 NE	その後の10日	The next 10 days	之后的10日	그 뒤 10일	Los 10 días siguientes
 NE	途中のいちばん高い所	Highest point on the way	期间最高点	도중 가장 높은 곳	Punto más alto
 NE	途中のいちばん安い所	Lowest point on the way	期间最低点	도중 가장 낮은 곳	Punto más bajo
-NE	ローソク足の教科書	Candlestick textbook	K线教科书	캔들 교과서	Manual de velas
-NE	← クイズへ	← Back to quiz	← 返回测验	← 퀴즈로	← Volver al quiz
 NE	教科書を見る	Open the textbook	查看教科书	교과서 보기	Abrir el manual
 NE	図で確かめる	See the diagram	看图确认	그림으로 확인	Ver el diagrama
 NE	クイズで練習する	Practise with the quiz	用测验练习	퀴즈로 연습하기	Practicar con el quiz
-NE	ローソク足の見方	How to read a candle	K线的看法	캔들 보는 법	Cómo leer una vela
-NE	始値	Open	开盘价	시가	Apertura
 NE	終値	Close	收盘价	종가	Cierre
-NE	1本のローソク足は、1日の値動きを4つの値段で表します。始値はその日の最初の値段、終値は最後の値段、高値と安値はその日のいちばん高い値段と安い値段です。	One candle shows a day's trading with four prices: the open is the first price, the close is the last, and the high and low are the day's highest and lowest.	一根K线用四个价格表示一天的走势。开盘价是当日第一个价格，收盘价是最后一个价格，最高价和最低价是当日最高与最低的价格。	캔들 하나는 하루의 움직임을 네 가지 가격으로 나타냅니다. 시가는 그날의 첫 가격, 종가는 마지막 가격, 고가와 저가는 그날 가장 높은 가격과 낮은 가격입니다.	Una vela resume el día con cuatro precios: la apertura es el primero, el cierre es el último, y el máximo y el mínimo son el más alto y el más bajo del día.
-NE	終値が始値より高い日は陽線（オレンジ）、低い日は陰線（白）です。太い部分を実体、上下の細い線をヒゲと呼びます。	If the close is above the open the candle is an up candle (orange); if below, a down candle (white). The thick part is the body and the thin lines are the shadows.	收盘价高于开盘价为阳线（橙色），低于开盘价为阴线（白色）。粗的部分叫实体，上下的细线叫影线。	종가가 시가보다 높으면 양봉(주황), 낮으면 음봉(흰색)입니다. 굵은 부분을 몸통, 위아래의 가는 선을 꼬리라고 합니다.	Si el cierre supera la apertura, la vela es alcista (naranja); si queda por debajo, bajista (blanca). La parte gruesa es el cuerpo y las líneas finas son las mechas.
-NE	1本の形から分かること	What a single candle tells you	从一根K线能看出什么	캔들 하나로 알 수 있는 것	Lo que dice una sola vela
-NE	大きな陽線	Big up candle	大阳线	큰 양봉	Vela alcista grande
-NE	実体が長いほど、その日は買いの勢いが強かったと見ます。	The longer the body, the stronger the buying that day.	实体越长，说明当日买方力量越强。	몸통이 길수록 그날 매수세가 강했다고 봅니다.	Cuanto más largo el cuerpo, más fuerte fue la compra ese día.
-NE	大きな陰線	Big down candle	大阴线	큰 음봉	Vela bajista grande
-NE	実体が長いほど、その日は売りの勢いが強かったと見ます。	The longer the body, the stronger the selling that day.	实体越长，说明当日卖方力量越强。	몸통이 길수록 그날 매도세가 강했다고 봅니다.	Cuanto más largo el cuerpo, más fuerte fue la venta ese día.
-NE	コマ（小さな実体）	Spinning top (small body)	纺锤线（小实体）	팽이형(작은 몸통)	Peonza (cuerpo pequeño)
-NE	買いと売りがつり合い、方向が決まっていない日です。	Buying and selling were balanced; no clear direction.	买卖力量均衡，方向未定的一天。	매수와 매도가 균형을 이뤄 방향이 정해지지 않은 날입니다.	Compra y venta equilibradas: sin dirección clara.
-NE	十字線	Doji	十字星	십자형	Doji
-NE	始値と終値がほぼ同じ日です。大きく動いたあとに出ると、流れが変わる前ぶれと見ることがあります。	The open and close are almost equal. After a big move it is sometimes read as an early sign of a turn.	开盘价与收盘价几乎相同。出现在大幅波动之后时，有时被视为转势的前兆。	시가와 종가가 거의 같은 날입니다. 크게 움직인 뒤에 나오면 흐름이 바뀔 조짐으로 보기도 합니다.	La apertura y el cierre son casi iguales. Tras un gran movimiento, a veces se lee como aviso de giro.
 NE	型を見つけたときの手順	Steps when you spot a pattern	发现形态时的步骤	패턴을 찾았을 때의 순서	Pasos al detectar un patrón
 NE	流れを見る	Check the trend	看趋势	흐름 보기	Mira la tendencia
 NE	25日線が上向きで株価がその上なら上昇、下向きで株価がその下なら下落の流れです。流れと同じ向きの型を優先します。	Price above a rising 25-day average is an uptrend; below a falling one is a downtrend. Favour patterns that point the same way.	25日均线上行且股价在其上为上升趋势，下行且股价在其下为下降趋势。优先考虑与趋势同向的形态。	25일선이 오르고 주가가 그 위면 상승, 내리고 주가가 그 아래면 하락 흐름입니다. 흐름과 같은 방향의 패턴을 우선합니다.	Precio sobre una media de 25 días ascendente: tendencia alcista; bajo una descendente: bajista. Prioriza los patrones en esa dirección.
@@ -339,3 +321,19 @@ NE	出来高を見る	Check the volume	看成交量	거래량 보기	Mira el vol
 NE	ふだんより売買が多い日の型は、少ない日の型より重く見ます。	A pattern on a busy day is given more weight than one on a quiet day.	成交多于平时的形态，比成交清淡时的形态更受重视。	평소보다 거래가 많은 날의 패턴을 적은 날의 패턴보다 무겁게 봅니다.	Un patrón con mucho volumen pesa más que uno con poco.
 NE	やめる値段を決める	Decide your exit price	定好离场价格	그만둘 가격 정하기	Decide el precio de salida
 NE	型はよく外れます。買う前に、どこまで下がったら売るか（損切り）を決めておきます。	Patterns often fail. Before buying, decide how far it can fall before you sell (a stop-loss).	形态经常失效。买入前先决定跌到哪里就卖出（止损）。	패턴은 자주 빗나갑니다. 사기 전에 얼마까지 내리면 팔지(손절) 정해 둡니다.	Los patrones fallan a menudo. Antes de comprar, decide hasta dónde puede caer antes de vender (stop-loss).
+NE	ローソク足	Candlesticks	K线	캔들	Velas
+NE	← ローソク足へ	← Back to candlesticks	← 返回K线	← 캔들로	← Volver a velas
+NE	← クイズへ	← Back to quiz	← 返回测验	← 퀴즈로	← Volver al quiz
+NE	← 目次へ	← Contents	← 返回目录	← 목차로	← Índice
+NE	教科書	Textbook	教科书	교과서	Manual
+NE	クイズ	Quiz	测验	퀴즈	Quiz
+NE	図を見ながら、チャートの読み方を最初から順に学ぶ	Learn to read charts step by step, with diagrams (Japanese only)	看图从头学习如何读图表（仅日语）	그림을 보며 차트 읽는 법을 처음부터 배우기(일본어만)	Aprende a leer gráficos paso a paso, con diagramas (solo en japonés)
+NE	実際のチャートを見て、買いか売りかを答える	Look at a real chart and answer buy or sell	看真实图表，回答买入还是卖出	실제 차트를 보고 매수인지 매도인지 답하기	Mira un gráfico real y responde comprar o vender
+NE	読んだ章	Chapters read	已读章节	읽은 장	Capítulos leídos
+NE	全部で	Total	共	전체	Total
+NE	章	chapters	章	장	capítulos
+NE	まだ答えていません	Not started yet	尚未作答	아직 풀지 않음	Sin empezar
+NE	教科書の文章は、いまのところ日本語だけです。	The textbook is in Japanese only for now.	教科书目前仅有日语版。	교과서는 현재 일본어로만 제공됩니다.	Por ahora el manual solo está en japonés.
+NE	教科書を読み込めませんでした。通信状況を確認してください。	Couldn't load the textbook. Check your connection.	无法加载教科书。请检查网络连接。	교과서를 불러오지 못했습니다. 통신 상태를 확인하세요.	No se pudo cargar el manual. Comprueba tu conexión.
+NE	クイズに挑戦！	Try the quiz!	去挑战测验！	퀴즈에 도전!	¡Prueba el quiz!
+NE	まずは教科書から！	Start with the textbook!	先看教科书吧！	먼저 교과서부터!	¡Empieza por el manual!
