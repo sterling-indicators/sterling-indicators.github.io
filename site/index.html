@@ -709,6 +709,9 @@ html,body,button,a,input,label,select{touch-action:manipulation}
 .menu-ic{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(var(--acc2r),.12);color:var(--acc)}
 .menu-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}.menu-t b{font-size:16px}.menu-t small{color:var(--mute);font-size:12px}
 .menu-i>i{font-style:normal;color:var(--mute);font-size:22px}
+/* メニューを長押しで並び替えているとき */
+.msort .menu-i{transition:transform .18s ease}
+.msort .menu-i.mdrag{position:relative;z-index:2;transition:none;cursor:grabbing;border-color:var(--acc2);box-shadow:0 10px 28px rgba(0,0,0,.55)}
 .pf-ax{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:2px}
 .bt.pf-t>div{grid-template-columns:minmax(0,1fr) 5em 5em 5.2em}.bt.pf-t>div:has(>.pf-yc){grid-template-columns:minmax(0,1fr) 6.2em 6.2em 4.6em}.bt.pf-t .bth span{white-space:nowrap}
 .bt.pf-t .pf-r{cursor:pointer}.bt.pf-t .pf-r span:not(:first-child){font-family:var(--num);font-weight:700}
@@ -1901,9 +1904,24 @@ const MENU_ITEMS = [
   ["earn", "決算カレンダー", '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h2M14 14h2M8 17h2"/>'],
   ["rule", "売買ルール", '<path d="M4 19h16M4 15l4-4 3 3 5-6 4 4"/><circle cx="8" cy="11" r="1.3" fill="currentColor"/><circle cx="16" cy="8" r="1.3" fill="currentColor"/>'],
 ];
+// メニューの並び順（長押しで変えられる）。端末に保存し、ログイン中はアカウントにも保存する（T16Prefs の t16menu）
+// 保存した順番にない項目（あとから増えたもの）は、初期の位置に入れる
+function menuList() {
+  let o = []; try { o = JSON.parse(localStorage.getItem("t16menu") || "[]"); } catch (e) {}
+  const all = MENU_ITEMS.map(x => x[0]);
+  o = (Array.isArray(o) ? o : []).filter((k, i, a) => all.includes(k) && a.indexOf(k) === i);
+  all.forEach((k, i) => { if (!o.includes(k)) o.splice(Math.min(i, o.length), 0, k); });
+  return o.map(k => MENU_ITEMS[all.indexOf(k)]);
+}
+function saveMenu(o) {
+  try { if (o.join() === MENU_ITEMS.map(x => x[0]).join()) localStorage.removeItem("t16menu"); else localStorage.setItem("t16menu", JSON.stringify(o)); } catch (e) {}
+}
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.8.4", d: "2026/12/24", t: [
+    "メニューの項目を、長押ししたまま動かして並び替えられるようにしました。並び順はログイン中はアカウントにも保存されます",
+  ] },
   { v: "1.8.3", d: "2026/12/19", t: [
     "対応する言語に、中国語（簡体字・繁体字）・韓国語・スペイン語を追加しました",
     "設定の「言語」を、アカウント・通知と同じ一行の項目にしました。押すと言語の一覧が開きます",
@@ -2042,7 +2060,7 @@ function infoView() {
   return `<a class="back" href="#set">← 設定へ</a><h2 class="scr-h">お知らせ</h2><div class="info-l">${NEWS.map((n, i) => `<section class="info-c"><div class="info-h"><b>ver.${esc(n.v)}</b>${i === 0 ? `<span class="info-new">最新</span>` : ""}<span class="note">${esc(n.d)}</span></div><ul>${n.t.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>`).join("")}</div>`;
 }
 function menuView() {
-  return `<div class="menu-g">${MENU_ITEMS.map(([h, t, ic]) => `<button type="button" class="menu-i" data-go="#${h}"><span class="menu-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="menu-t"><b>${t}</b></span><i aria-hidden="true">›</i></button>`).join("")}</div>`;
+  return `<div class="menu-g">${menuList().map(([h, t, ic]) => `<button type="button" class="menu-i" data-go="#${h}" data-mi="${h}"><span class="menu-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="menu-t"><b>${t}</b></span><i aria-hidden="true">›</i></button>`).join("")}</div>`;
 }
 const en = (j, e) => { (window.T16DYN = window.T16DYN || {})[j] = e; return j; };
 const scrPaint = () => { const v = document.getElementById("view"); if (location.hash === "#screen" && v) { v.innerHTML = screenView(); dgRun(v); } };
@@ -3325,6 +3343,70 @@ document.addEventListener("change", e => {
   if (!c.checked && t !== TAB_LOCK) hide.push(t);
   setTabs({ order: S.tabs.order, hide });
 });
+// メニューの項目を長押しでつかんで並び替える。スマホの1列でもPCの2列でも、いちばん近い場所に入り、ほかの項目はよける
+{
+  let M = null, just = false;
+  const drop = () => { if (M) { clearTimeout(M.t); cancelAnimationFrame(M.raf); } M = null; };
+  // 位置はページの上からの座標で持つ（端に近づけてスクロールしてもずれないように）
+  const move = () => {
+    const c = M.pos[M.i], one = M.pos.every(p => p.x === c.x);
+    M.dx = one ? 0 : M.x - M.x0; M.dy = M.y + scrollY - M.y0;
+    M.el.style.transform = `translate(${M.dx}px,${M.dy}px) scale(1.03)`;
+    const far = p => Math.hypot(p.x - c.x - M.dx, p.y - c.y - M.dy);
+    M.j = M.pos.reduce((b, p, k) => far(p) < far(M.pos[b]) ? k : b, 0);
+    M.els.forEach((el, k) => {
+      if (k === M.i) return;
+      const n = k > M.i && k <= M.j ? k - 1 : k < M.i && k >= M.j ? k + 1 : k;
+      el.style.transform = n === k ? "" : `translate(${M.pos[n].x - M.pos[k].x}px,${M.pos[n].y - M.pos[k].y}px)`;
+    });
+  };
+  // 画面の上下の端に近づけたら自動でスクロールする（下はタブバーの分だけ広く取る）
+  const auto = () => {
+    if (!M || !M.on) return;
+    const top = 70, bot = innerHeight - 130, v = M.y < top ? (M.y - top) / top : M.y > bot ? (M.y - bot) / 130 : 0;
+    if (v) { const s = scrollY; scrollBy(0, Math.max(-1, Math.min(1, v)) * 8); if (scrollY !== s) move(); }
+    M.raf = requestAnimationFrame(auto);
+  };
+  const start = () => {
+    if (!M || !M.el.isConnected || S.dragging) { drop(); return; }
+    M.els = [...M.el.parentElement.children]; M.i = M.j = M.els.indexOf(M.el);
+    M.pos = M.els.map(el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top + scrollY }; });
+    M.x = M.x0; M.y = M.y0; M.y0 += scrollY; M.on = true; S.dragging = true;
+    M.el.classList.add("mdrag"); M.el.parentElement.classList.add("msort");
+    move(); M.raf = requestAnimationFrame(auto);
+    try { navigator.vibrate && navigator.vibrate(15); } catch (e) {}
+  };
+  document.addEventListener("pointerdown", e => {
+    just = false;
+    const el = e.target.closest && e.target.closest(".menu-g [data-mi]"); if (!el || M || e.button > 0) return;
+    M = { el, id: e.pointerId, x0: e.clientX, y0: e.clientY, t: setTimeout(start, 450) };
+  });
+  document.addEventListener("pointermove", e => {
+    if (!M || e.pointerId !== M.id) return;
+    if (!M.on) { if (Math.hypot(e.clientX - M.x0, e.clientY - M.y0) > 8) drop(); return; }
+    M.x = e.clientX; M.y = e.clientY; move();
+  });
+  const end = e => {
+    if (!M || e.pointerId !== M.id) return;
+    const m = M; drop(); if (!m.on) return;
+    const g = m.el.parentElement, j = e.type === "pointercancel" ? m.i : m.j;
+    g.classList.remove("msort"); m.el.classList.remove("mdrag"); for (const el of m.els) el.style.transform = "";
+    if (j !== m.i) {
+      const o = m.els.slice(); o.splice(m.i, 1); o.splice(j, 0, m.el);
+      g.insertBefore(m.el, o[j + 1] || null); saveMenu(o.map(el => el.dataset.mi));
+    }
+    // 離した場所から、入る場所へすべらせる
+    const x = m.pos[m.i].x + m.dx - m.pos[j].x, y = m.pos[m.i].y + m.dy - m.pos[j].y;
+    if (m.el.animate) m.el.animate([{ transform: `translate(${x}px,${y}px)` }, { transform: "none" }], { duration: 160, easing: "ease-out" });
+    S.dragging = false; just = true; setTimeout(() => { just = false; }, 400);
+    if (S.pend) { S.pend = false; render(); }
+  };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+  document.addEventListener("touchmove", e => { if (M && M.on) e.preventDefault(); }, { passive: false });
+  document.addEventListener("contextmenu", e => { if (M && e.target.closest && e.target.closest(".menu-g")) e.preventDefault(); });
+  // 並び替えて指を離したときに、その項目のページが開かないように
+  document.addEventListener("click", e => { if (just && e.target.closest && e.target.closest(".menu-g")) { just = false; e.preventDefault(); e.stopPropagation(); } }, true);
+}
 // メニューの中のページ（下のタブは「メニュー」を選択中にする）
 const MENU_H = ["#menu", "#screen", "#rank", "#track", "#pf", "#hold", "#earn", "#rule"];
 const tabOf = h => h.startsWith("#rule=") ? "tabmenu" : h === "#free" ? "tabfree" : h === "#set" || h === "#info" || h === "#alert" ? "tabset" : MENU_H.includes(h) ? "tabmenu" : "tabhome";
@@ -3397,7 +3479,7 @@ document.addEventListener("click", e => { const t = e.target.closest(".tabbar .t
     const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
     if (!mode) {
       if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
-      if (Math.abs(dx) < Math.abs(dy) * 1.4 || (typeof LP !== "undefined" && (LP.on || SW.on))) { mode = "v"; return; }
+      if (Math.abs(dx) < Math.abs(dy) * 1.4 || S.dragging || (typeof LP !== "undefined" && (LP.on || SW.on))) { mode = "v"; return; }
       mode = "h"; el = pageEl(); if (el.getAnimations) el.getAnimations().forEach(a => a.finish()); el.style.transition = "none";
       sx = e.touches[0].clientX; // 判定に使った分で飛ばないよう、ここから指について動かす
     }
@@ -5257,7 +5339,7 @@ paint();
   // 端末に保存している値（localStorage の文字列）をそのまま写す。消した（初期に戻した）ものは null で送り、ほかの端末でも消す。
   // ログイン中に変えた設定は「未送信」として端末に覚えておき、送り終わるまでアカウント側の古い値で上書きしない
   const T16Prefs = (() => {
-    const KEYS = new Set(["t16lang", "t16num", "t16sort", "t16iv", "t16rk", "t16qmk", "t16sf", "t16cho", "t16mag", "t16lines", "t16pfsel", "t16hold", "t16alerts", "t16rule", "t16rulec", "t16tap", "t16postok", "t16info"]);
+    const KEYS = new Set(["t16lang", "t16num", "t16sort", "t16iv", "t16rk", "t16qmk", "t16sf", "t16cho", "t16mag", "t16lines", "t16pfsel", "t16hold", "t16alerts", "t16rule", "t16rulec", "t16menu", "t16tap", "t16postok", "t16info"]);
     const DK = "t16prefdirty", RL = "t16prefrl", MAX = 200000, ls = localStorage, set0 = Storage.prototype.setItem, rm0 = Storage.prototype.removeItem;
     let uid = null, timer = 0, quiet = false;
     const dirty = () => { try { const a = JSON.parse(ls.getItem(DK) || "[]"); return new Set(Array.isArray(a) ? a.filter(k => KEYS.has(k)) : []); } catch (e) { return new Set(); } };
