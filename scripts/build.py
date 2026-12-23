@@ -3,7 +3,7 @@
 usage: python3 scripts/build.py  (reads codes.txt, site/)"""
 import json, os, shutil, sys, time, datetime, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from codec import enc
+from codec import dec, enc
 from sym import sym
 
 SETS = [("1m", "30d"), ("5m", "60d"), ("60m", "2y"), ("1d", "max"), ("1wk", "max"), ("1mo", "max")]
@@ -84,6 +84,24 @@ def parse(r):
     return rows
 
 
+def fill_daily(code, rows):
+    """Yahoo の日足は、引け後しばらくたつと当日の終値が空欄に戻ることがある（2026-12-23 など）。
+    引け後に全銘柄を取ったときの日足（cache/all）に残っていれば、抜けた日をそこから補う（直近10日分）。"""
+    alld = os.path.join(ROOT, "cache", "all")
+    try:
+        u = json.load(open(os.path.join(alld, "_meta.json")))["u"]
+        saved = dec(json.load(open(os.path.join(alld, f"{code}.json")))["1d"])
+    except (OSError, KeyError, ValueError):
+        return rows
+    u = datetime.datetime.strptime(u, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc).timestamp()
+    have = {dk(r[0]) for r in rows}
+    # Yahoo は約15分遅れなので、その日の15:50より後に取ったものだけを終値とみなす
+    add = [r for r in saved[-10:] if dk(r[0]) not in have and dk(r[0]) * 86400 - JST + 15 * 3600 + 50 * 60 <= u]
+    if add:
+        print("  filled", code, [str(datetime.date(1970, 1, 1) + datetime.timedelta(days=dk(r[0]))) for r in add])
+    return sorted(rows + add)
+
+
 def build_code(code):
     o = {}
     for iv, rg in SETS:
@@ -112,6 +130,8 @@ def build_code(code):
             rows.append([t, r2(v[0]), r2(v[1]), r2(v[2]), r2(v[3]), int(v[4] or 0)])
         o[iv] = rows
         time.sleep(0.5)
+    if o.get("1d"):
+        o["1d"] = fill_daily(code, o["1d"])
     fix(o)
     return o
 

@@ -56,7 +56,7 @@ def git(*a, cwd):
 
 
 def main():
-    end = sys.argv[1] if len(sys.argv) > 1 else "1535"
+    end = sys.argv[1] if len(sys.argv) > 1 else "1555"
     us = len(sys.argv) > 2 and sys.argv[2] == "us"
     TZ = ZoneInfo("America/New_York") if us else JST
     if us:

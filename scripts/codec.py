@@ -19,3 +19,16 @@ def enc(rows, k=10):
     if k != 10:
         o["k"] = k
     return o
+
+
+def dec(a):
+    """enc の逆。[[t,o,h,l,c,v],...] に戻す"""
+    if not a or isinstance(a, list):
+        return a or []
+    k, vs, p = a.get("k", 10), a.get("vs", 1), a["p"]
+    n = lambda x: int(x // k) if x % k == 0 else x / k
+    out = []; t = c = 0
+    for i, dt in enumerate(a["t"]):
+        t += dt; o = c + p[i * 4 + 1]; c += p[i * 4]  # 始値も前の終値との差
+        out.append([t * 60, n(o), n(max(o, c) + p[i * 4 + 2]), n(min(o, c) - p[i * 4 + 3]), n(c), a["v"][i] * vs])
+    return out
