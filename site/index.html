@@ -716,9 +716,10 @@ html,body,button,a,input,label,select{touch-action:manipulation}
 .menu-ic{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(var(--acc2r),.12);color:var(--acc)}
 .menu-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}.menu-t b{font-size:16px}.menu-t small{color:var(--mute);font-size:12px}
 .menu-i>i{font-style:normal;color:var(--mute);font-size:22px}
-/* メニューを長押しで並び替えているとき */
-.msort .menu-i{transition:transform .18s ease}
-.msort .menu-i.mdrag{position:relative;z-index:2;transition:none;cursor:grabbing;border-color:var(--acc2);box-shadow:0 10px 28px rgba(0,0,0,.55)}
+/* メニューと設定を長押しで並び替えているとき */
+.msort>[data-mi]{transition:transform .18s ease}
+.msort>.mdrag{position:relative;z-index:2;transition:none;cursor:grabbing;border-color:var(--acc2);box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.msort>.mdrag>.seti{border-color:var(--acc2);cursor:grabbing}
 .pf-ax{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:2px}
 .bt.pf-t>div{grid-template-columns:minmax(0,1fr) 5em 5em 5.2em}.bt.pf-t>div:has(>.pf-yc){grid-template-columns:minmax(0,1fr) 6.2em 6.2em 4.6em}.bt.pf-t .bth span{white-space:nowrap}
 .bt.pf-t .pf-r{cursor:pointer}.bt.pf-t .pf-r span:not(:first-child){font-family:var(--num);font-weight:700}
@@ -1951,21 +1952,26 @@ const MENU_ITEMS = [
   ["quiz", "ローソク足クイズ", '<path d="M7 3v3M7 15v4M17 5v4M17 17v4"/><rect x="4.5" y="6" width="5" height="9" rx="1"/><rect x="14.5" y="9" width="5" height="8" rx="1" fill="currentColor"/>'],
   ["book", "ローソク足の教科書", '<path d="M12 6.5C10 5 7 4.5 3.5 4.5v14c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-14C17 4.5 14 5 12 6.5zM12 6.5v14"/>'],
 ];
-// メニューの並び順（長押しで変えられる）。端末に保存し、ログイン中はアカウントにも保存する（T16Prefs の t16menu）
+// メニューと設定の並び順（長押しで変えられる）。端末に保存し、ログイン中はアカウントにも保存する（T16Prefs の t16menu・t16setord）
 // 保存した順番にない項目（あとから増えたもの）は、初期の位置に入れる
-function menuList() {
-  let o = []; try { o = JSON.parse(localStorage.getItem("t16menu") || "[]"); } catch (e) {}
-  const all = MENU_ITEMS.map(x => x[0]);
+const SORT_ALL = { t16menu: MENU_ITEMS.map(x => x[0]), t16setord: ["lang", "acct", "push", "color", "tabs", "info"] };
+function sortOf(key) {
+  let o = []; try { o = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+  const all = SORT_ALL[key];
   o = (Array.isArray(o) ? o : []).filter((k, i, a) => all.includes(k) && a.indexOf(k) === i);
   all.forEach((k, i) => { if (!o.includes(k)) o.splice(Math.min(i, o.length), 0, k); });
-  return o.map(k => MENU_ITEMS[all.indexOf(k)]);
+  return o;
 }
-function saveMenu(o) {
-  try { if (o.join() === MENU_ITEMS.map(x => x[0]).join()) localStorage.removeItem("t16menu"); else localStorage.setItem("t16menu", JSON.stringify(o)); } catch (e) {}
+function saveSort(key, o) {
+  try { if (o.join() === SORT_ALL[key].join()) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(o)); } catch (e) {}
 }
+const menuList = () => sortOf("t16menu").map(k => MENU_ITEMS.find(x => x[0] === k));
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.11.1", d: "2026/12/24", t: [
+    "設定の項目も、メニューと同じように長押しで並び替えられるようにしました",
+  ] },
   { v: "1.11.0", d: "2026/12/24", t: [
     "メニューに「ローソク足の教科書」を追加しました。ローソク足の見方と、クイズに出る12の型、型を見つけたときの手順を図つきで説明します",
     "「ローソク足クイズ」の答え合わせの解説を増やしました。型ごとの確認ポイント、その場面の読み方（25日線・値幅の中の位置・出来高）、その後10日の値動きの振り返りが出ます",
@@ -2117,7 +2123,7 @@ function infoView() {
   return `<a class="back" href="#set">← 設定へ</a><h2 class="scr-h">お知らせ</h2><div class="info-l">${NEWS.map((n, i) => `<section class="info-c"><div class="info-h"><b>ver.${esc(n.v)}</b>${i === 0 ? `<span class="info-new">最新</span>` : ""}<span class="note">${esc(n.d)}</span></div><ul>${n.t.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>`).join("")}</div>`;
 }
 function menuView() {
-  return `<div class="menu-g">${menuList().map(([h, t, ic]) => `<button type="button" class="menu-i" data-go="#${h}" data-mi="${h}"><span class="menu-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="menu-t"><b>${t}</b></span><i aria-hidden="true">›</i></button>`).join("")}</div>`;
+  return `<div class="menu-g" data-sort="t16menu">${menuList().map(([h, t, ic]) => `<button type="button" class="menu-i" data-go="#${h}" data-mi="${h}"><span class="menu-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="menu-t"><b>${t}</b></span><i aria-hidden="true">›</i></button>`).join("")}</div>`;
 }
 const en = (j, e) => { (window.T16DYN = window.T16DYN || {})[j] = e; return j; };
 const scrPaint = () => { const v = document.getElementById("view"); if (location.hash === "#screen" && v) { v.innerHTML = screenView(); dgRun(v); } };
@@ -2508,14 +2514,16 @@ function setView() {
   const A = window.T16Acct, u = A && A.user(), P = window.T16Push, pon = P && P.state().on;
   // メニューと同じ一行の項目。押すとその下に中身を開く（もう一度押すと閉じる）
   const ic = d => `<span class="menu-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></span>`;
-  const card = (id, t, sub, svg, inner) => { const o = S.setOpen === id; return `<section class="setc${o ? " open" : ""}"><button type="button" class="menu-i seti" data-seti="${id}" aria-expanded="${o}">${ic(svg)}<span class="menu-t"><b>${t}</b><small>${sub}</small></span><i aria-hidden="true">›</i></button>${o ? `<div class="secb">${inner}</div>` : ""}</section>`; };
-  return `<div class="setp" id="setp">
-  ${card("lang", "言語", `<span data-notr>${esc(langName())}</span>`, '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>', langBox())}
-  ${card("acct", "アカウント", u ? "ログイン中" : "未ログイン", '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>', acctBox())}
-  ${card("push", "通知", pon ? "オン" : "オフ", '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>', pushBox())}
-  ${card("color", "カラー", colSub(), '<circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/>', colBox())}
-  ${card("tabs", "タブ", tabSub(), '<rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7.5 17.5h.01M12 17.5h.01M16.5 17.5h.01M3 4h18M3 9h18"/>', tabsBox())}
-  <section class="setc"><button type="button" class="menu-i seti" data-go="#info">${ic('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>')}<span class="menu-t"><b>お知らせ</b><small>ver.${esc(NEWS[0].v)}${infoSeen() ? "" : ` <em class="info-dot">NEW</em>`}</small></span><i aria-hidden="true">›</i></button></section></div>`;
+  const card = (id, t, sub, svg, inner) => { const o = S.setOpen === id; return `<section class="setc${o ? " open" : ""}" data-mi="${id}"><button type="button" class="menu-i seti" data-seti="${id}" aria-expanded="${o}">${ic(svg)}<span class="menu-t"><b>${t}</b><small>${sub}</small></span><i aria-hidden="true">›</i></button>${o ? `<div class="secb">${inner}</div>` : ""}</section>`; };
+  const cards = {
+    lang: card("lang", "言語", `<span data-notr>${esc(langName())}</span>`, '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>', langBox()),
+    acct: card("acct", "アカウント", u ? "ログイン中" : "未ログイン", '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>', acctBox()),
+    push: card("push", "通知", pon ? "オン" : "オフ", '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>', pushBox()),
+    color: card("color", "カラー", colSub(), '<circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/>', colBox()),
+    tabs: card("tabs", "タブ", tabSub(), '<rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7.5 17.5h.01M12 17.5h.01M16.5 17.5h.01M3 4h18M3 9h18"/>', tabsBox()),
+    info: `<section class="setc" data-mi="info"><button type="button" class="menu-i seti" data-go="#info">${ic('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>')}<span class="menu-t"><b>お知らせ</b><small>ver.${esc(NEWS[0].v)}${infoSeen() ? "" : ` <em class="info-dot">NEW</em>`}</small></span><i aria-hidden="true">›</i></button></section>`,
+  };
+  return `<div class="setp" id="setp" data-sort="t16setord">${sortOf("t16setord").map(k => cards[k]).join("")}</div>`;
 }
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("[data-seti]"); if (!b) return;
@@ -3401,7 +3409,7 @@ document.addEventListener("change", e => {
   if (!c.checked && t !== TAB_LOCK) hide.push(t);
   setTabs({ order: S.tabs.order, hide });
 });
-// メニューの項目を長押しでつかんで並び替える。スマホの1列でもPCの2列でも、いちばん近い場所に入り、ほかの項目はよける
+// メニューと設定の項目を長押しでつかんで並び替える。スマホの1列でもPCの2列でも、いちばん近い場所に入り、ほかの項目はよける
 {
   let M = null, just = false;
   const drop = () => { if (M) { clearTimeout(M.t); cancelAnimationFrame(M.raf); } M = null; };
@@ -3427,43 +3435,47 @@ document.addEventListener("change", e => {
   };
   const start = () => {
     if (!M || !M.el.isConnected || S.dragging) { drop(); return; }
-    M.els = [...M.el.parentElement.children]; M.i = M.j = M.els.indexOf(M.el);
+    // 設定で開いている項目は閉じてから動かす。閉じて位置がずれても、つかんだ項目は指の下に残す
+    const g = M.el.parentElement, top = M.el.getBoundingClientRect().top;
+    for (const o of g.querySelectorAll(".setc.open")) { o.classList.remove("open"); o.querySelector(".seti").setAttribute("aria-expanded", "false"); o.querySelector(".secb").remove(); S.setOpen = null; }
+    M.y0 -= top - M.el.getBoundingClientRect().top;
+    M.els = [...g.children]; M.i = M.j = M.els.indexOf(M.el);
     M.pos = M.els.map(el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top + scrollY }; });
-    M.x = M.x0; M.y = M.y0; M.y0 += scrollY; M.on = true; S.dragging = true;
-    M.el.classList.add("mdrag"); M.el.parentElement.classList.add("msort");
+    M.x = M.x0; M.y = M.sy; M.y0 += scrollY; M.on = true; S.dragging = true;
+    M.el.classList.add("mdrag"); g.classList.add("msort");
     move(); M.raf = requestAnimationFrame(auto);
     try { navigator.vibrate && navigator.vibrate(15); } catch (e) {}
   };
   document.addEventListener("pointerdown", e => {
     just = false;
-    const el = e.target.closest && e.target.closest(".menu-g [data-mi]"); if (!el || M || e.button > 0) return;
-    M = { el, id: e.pointerId, x0: e.clientX, y0: e.clientY, t: setTimeout(start, 450) };
+    const el = e.target.closest && e.target.closest("[data-sort] > [data-mi]"); if (!el || M || e.button > 0 || e.target.closest(".secb")) return;
+    M = { el, id: e.pointerId, x0: e.clientX, y0: e.clientY, sy: e.clientY, t: setTimeout(start, 450) };
   });
   document.addEventListener("pointermove", e => {
     if (!M || e.pointerId !== M.id) return;
     if (!M.on) { if (Math.hypot(e.clientX - M.x0, e.clientY - M.y0) > 8) drop(); return; }
-    M.x = e.clientX; M.y = e.clientY; move();
+    M.x = e.clientX; M.y = e.clientY; if (Math.hypot(M.x - M.x0, M.y - M.sy) > 8) M.mv = true; move();
   });
   const end = e => {
     if (!M || e.pointerId !== M.id) return;
     const m = M; drop(); if (!m.on) return;
-    const g = m.el.parentElement, j = e.type === "pointercancel" ? m.i : m.j;
+    const g = m.el.parentElement, j = e.type === "pointercancel" || !m.mv ? m.i : m.j;
     g.classList.remove("msort"); m.el.classList.remove("mdrag"); for (const el of m.els) el.style.transform = "";
     if (j !== m.i) {
       const o = m.els.slice(); o.splice(m.i, 1); o.splice(j, 0, m.el);
-      g.insertBefore(m.el, o[j + 1] || null); saveMenu(o.map(el => el.dataset.mi));
+      g.insertBefore(m.el, o[j + 1] || null); saveSort(g.dataset.sort, o.map(el => el.dataset.mi));
     }
     // 離した場所から、入る場所へすべらせる
     const x = m.pos[m.i].x + m.dx - m.pos[j].x, y = m.pos[m.i].y + m.dy - m.pos[j].y;
     if (m.el.animate) m.el.animate([{ transform: `translate(${x}px,${y}px)` }, { transform: "none" }], { duration: 160, easing: "ease-out" });
     S.dragging = false; just = true; setTimeout(() => { just = false; }, 400);
-    if (S.pend) { S.pend = false; render(); }
+    if (S.pend || !g.isConnected) { S.pend = false; render(); }
   };
   document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
   document.addEventListener("touchmove", e => { if (M && M.on) e.preventDefault(); }, { passive: false });
-  document.addEventListener("contextmenu", e => { if (M && e.target.closest && e.target.closest(".menu-g")) e.preventDefault(); });
+  document.addEventListener("contextmenu", e => { if (M && e.target.closest && e.target.closest("[data-sort]")) e.preventDefault(); });
   // 並び替えて指を離したときに、その項目のページが開かないように
-  document.addEventListener("click", e => { if (just && e.target.closest && e.target.closest(".menu-g")) { just = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener("click", e => { if (just && e.target.closest && e.target.closest("[data-sort]")) { just = false; e.preventDefault(); e.stopPropagation(); } }, true);
 }
 // メニューの中のページ（下のタブは「メニュー」を選択中にする）
 const MENU_H = ["#menu", "#sig", "#screen", "#rank", "#track", "#pf", "#hold", "#earn", "#rule", "#quiz", "#book"];
@@ -5596,7 +5608,7 @@ paint();
   // 端末に保存している値（localStorage の文字列）をそのまま写す。消した（初期に戻した）ものは null で送り、ほかの端末でも消す。
   // ログイン中に変えた設定は「未送信」として端末に覚えておき、送り終わるまでアカウント側の古い値で上書きしない
   const T16Prefs = (() => {
-    const KEYS = new Set(["t16lang", "t16num", "t16sort", "t16iv", "t16rk", "t16qmk", "t16sf", "t16cho", "t16mag", "t16lines", "t16pfsel", "t16hold", "t16alerts", "t16rule", "t16rulec", "t16quiz", "t16menu", "t16tap", "t16postok", "t16info"]);
+    const KEYS = new Set(["t16lang", "t16num", "t16sort", "t16iv", "t16rk", "t16qmk", "t16sf", "t16cho", "t16mag", "t16lines", "t16pfsel", "t16hold", "t16alerts", "t16rule", "t16rulec", "t16quiz", "t16menu", "t16setord", "t16tap", "t16postok", "t16info"]);
     const DK = "t16prefdirty", RL = "t16prefrl", MAX = 200000, ls = localStorage, set0 = Storage.prototype.setItem, rm0 = Storage.prototype.removeItem;
     let uid = null, timer = 0, quiet = false;
     const dirty = () => { try { const a = JSON.parse(ls.getItem(DK) || "[]"); return new Set(Array.isArray(a) ? a.filter(k => KEYS.has(k)) : []); } catch (e) { return new Set(); } };
