@@ -235,3 +235,48 @@ NE	過去1年	Past year	过去1年	지난 1년	Último año
 NE	順位は毎日入れ替わります。過去約3年で確かめると、毎日1位の買いサインに従っても、勝率は全体より約1ポイント高いだけでした。過去の成績は将来の結果を約束するものではありません。	The ranking changes daily. Checked over about the past 3 years, following the top buy signal every day beat the overall win rate by only about 1 point. Past results do not guarantee future results.	排名每天都会变化。以过去约3年验证，即使每天跟随第1名买入信号，胜率也只比整体高约1个百分点。过往表现不代表未来结果。	순위는 매일 바뀝니다. 지난 약 3년으로 확인하면 매일 1위 매수 신호를 따라도 승률은 전체보다 약 1포인트 높을 뿐이었습니다. 과거 성적이 미래 결과를 보장하지는 않습니다.	La clasificación cambia a diario. En unos 3 años de prueba, seguir cada día la señal de compra n.º 1 solo superó el acierto general en cerca de 1 punto. Los resultados pasados no garantizan los futuros.
 NE	52週安値を更新	New 52-week low	创52周新低	52주 신저가	Nuevo mínimo de 52 semanas
 NE	もっと見る	Show more	查看更多	더 보기	Ver más
+NE	ローソク足クイズ	Candlestick quiz	K线测验	캔들 퀴즈	Quiz de velas
+NE	実際の日足です。銘柄名は答えたあとに出ます。	Real daily candles. The stock is revealed after you answer.	真实的日K线。作答后会显示股票名称。	실제 일봉입니다. 종목명은 답한 뒤에 나옵니다.	Velas diarias reales. La acción se revela al responder.
+NE	正解率	Accuracy	正确率	정답률	Aciertos
+NE	連続正解	Streak	连续答对	연속 정답	Racha
+NE	最高記録	Best streak	最高纪录	최고 기록	Mejor racha
+NE	問題を読み込めませんでした。通信状況を確認してください。	Couldn't load a question. Check your connection.	无法加载题目。请检查网络连接。	문제를 불러오지 못했습니다. 통신 상태를 확인하세요.	No se pudo cargar la pregunta. Comprueba tu conexión.
+NE	もう一度読み込む	Try again	重新加载	다시 불러오기	Reintentar
+NE	陽線（始値より上）	Closed above open	阳线（高于开盘）	양봉(시가보다 위)	Cierre sobre apertura
+NE	陰線（始値より下）	Closed below open	阴线（低于开盘）	음봉(시가보다 아래)	Cierre bajo apertura
+NE	10日後の株価は？	Where will the price be in 10 trading days?	10个交易日后的股价会怎样？	10거래일 뒤 주가는?	¿Dónde estará el precio en 10 sesiones?
+NE	10日後	10 days on	10日后	10일 뒤	10 días
+NE	10日後の株価	Price after 10 days	10日后的股价	10일 뒤 주가	Precio tras 10 días
+NE	買い（上がる）	Buy (up)	买入（上涨）	매수(오른다)	Comprar (sube)
+NE	売り（下がる）	Sell (down)	卖出（下跌）	매도(내린다)	Vender (baja)
+NE	正解！	Correct!	答对了！	정답!	¡Correcto!
+NE	不正解	Wrong	答错了	오답	Incorrecto
+NE	次の問題	Next question	下一题	다음 문제	Siguiente pregunta
+NE	買いの型	Bullish pattern	看涨形态	매수 패턴	Patrón alcista
+NE	売りの型	Bearish pattern	看跌形态	매도 패턴	Patrón bajista
+NE	この銘柄で同じ型が出たほかの場面で、10日後に上がった割合	Other times this pattern appeared in this stock: share up after 10 days	该股其他同一形态出现后，10日后上涨的比例	이 종목에서 같은 패턴이 나온 다른 때, 10일 뒤 오른 비율	Otras veces que apareció este patrón en esta acción: % al alza tras 10 días
+NE	出題の日	Question date	出题日期	출제 날짜	Fecha de la pregunta
+NE	明けの明星	Morning star	启明星	샛별형	Estrella de la mañana
+NE	下げたあと、大きな陰線・小さなローソク足・大きな陽線が続く形。売りが尽きて、買いが戻ってきたと見ます。	After a fall: a big down candle, a small candle, then a big up candle. Read as sellers running out and buyers returning.	下跌后依次出现大阴线、小K线、大阳线。视为卖盘耗尽、买盘回归。	하락 뒤 큰 음봉, 작은 캔들, 큰 양봉이 이어지는 모양. 매도가 소진되고 매수가 돌아왔다고 봅니다.	Tras una caída: vela bajista grande, vela pequeña y vela alcista grande. Se interpreta como agotamiento vendedor y regreso de compradores.
+NE	宵の明星	Evening star	黄昏星	저녁별형	Estrella del atardecer
+NE	上げたあと、大きな陽線・小さなローソク足・大きな陰線が続く形。買いが尽きて、売りに変わったと見ます。	After a rise: a big up candle, a small candle, then a big down candle. Read as buyers running out and sellers taking over.	上涨后依次出现大阳线、小K线、大阴线。视为买盘耗尽、转为卖盘。	상승 뒤 큰 양봉, 작은 캔들, 큰 음봉이 이어지는 모양. 매수가 소진되고 매도로 바뀌었다고 봅니다.	Tras una subida: vela alcista grande, vela pequeña y vela bajista grande. Se interpreta como agotamiento comprador y giro a ventas.
+NE	赤三兵	Three white soldiers	红三兵	적삼병	Tres soldados blancos
+NE	下げたあと、陽線が3本続けて終値を切り上げる形。買いが続いていて、上昇の始まりと見ます。	After a fall, three up candles in a row with higher closes. Read as steady buying and the start of a rise.	下跌后连续三根阳线，收盘价逐日抬高。视为买盘持续、上涨开始。	하락 뒤 양봉 3개가 연속으로 종가를 높이는 모양. 매수가 이어지며 상승의 시작으로 봅니다.	Tras una caída, tres velas alcistas seguidas con cierres más altos. Se interpreta como compra sostenida e inicio de subida.
+NE	三羽烏	Three black crows	三只乌鸦	흑삼병	Tres cuervos negros
+NE	上げたあと、陰線が3本続けて終値を切り下げる形。売りが続いていて、下落の始まりと見ます。	After a rise, three down candles in a row with lower closes. Read as steady selling and the start of a fall.	上涨后连续三根阴线，收盘价逐日走低。视为卖盘持续、下跌开始。	상승 뒤 음봉 3개가 연속으로 종가를 낮추는 모양. 매도가 이어지며 하락의 시작으로 봅니다.	Tras una subida, tres velas bajistas seguidas con cierres más bajos. Se interpreta como venta sostenida e inicio de caída.
+NE	陽の包み足	Bullish engulfing	看涨吞没	상승 장악형	Envolvente alcista
+NE	下げたあと、前の日の陰線を大きな陽線がすっぽり包む形。買いの勢いが売りを上回ったと見ます。	After a fall, a big up candle fully covers the previous down candle. Read as buyers overpowering sellers.	下跌后，大阳线完全包住前一日的阴线。视为买方力量超过卖方。	하락 뒤 전날 음봉을 큰 양봉이 완전히 감싸는 모양. 매수세가 매도세를 넘어섰다고 봅니다.	Tras una caída, una gran vela alcista cubre por completo la bajista anterior. Se interpreta como dominio comprador.
+NE	陰の包み足	Bearish engulfing	看跌吞没	하락 장악형	Envolvente bajista
+NE	上げたあと、前の日の陽線を大きな陰線がすっぽり包む形。売りの勢いが買いを上回ったと見ます。	After a rise, a big down candle fully covers the previous up candle. Read as sellers overpowering buyers.	上涨后，大阴线完全包住前一日的阳线。视为卖方力量超过买方。	상승 뒤 전날 양봉을 큰 음봉이 완전히 감싸는 모양. 매도세가 매수세를 넘어섰다고 봅니다.	Tras una subida, una gran vela bajista cubre por completo la alcista anterior. Se interpreta como dominio vendedor.
+NE	切り込み線	Piercing line	刺透形态	관통형	Línea penetrante
+NE	前の日の終値より安く始まったのに、前の日の陰線の真ん中より上まで買い戻された形。下げ止まりのサインと見ます。	Opened below the previous close but was bought back above the middle of the previous down candle. Read as the fall ending.	开盘低于前一日收盘，却被买回至前一日阴线中点之上。视为止跌信号。	전날 종가보다 낮게 시작했지만 전날 음봉의 중간 위까지 되산 모양. 하락이 멈추는 신호로 봅니다.	Abrió por debajo del cierre anterior, pero recuperó más de la mitad de la vela bajista previa. Se interpreta como fin de la caída.
+NE	かぶせ線	Dark cloud cover	乌云盖顶	흑운형	Nube oscura
+NE	前の日の終値より高く始まったのに、前の日の陽線の真ん中より下まで売られた形。上げ止まりのサインと見ます。	Opened above the previous close but was sold below the middle of the previous up candle. Read as the rise ending.	开盘高于前一日收盘，却被卖至前一日阳线中点之下。视为滞涨信号。	전날 종가보다 높게 시작했지만 전날 양봉의 중간 아래까지 팔린 모양. 상승이 멈추는 신호로 봅니다.	Abrió por encima del cierre anterior, pero cayó por debajo de la mitad de la vela alcista previa. Se interpreta como fin de la subida.
+NE	陽のはらみ足	Bullish harami	看涨孕线	상승 잉태형	Harami alcista
+NE	下げたあと、大きな陰線の中に次の日の小さなローソク足が収まる形。売りの勢いが弱まったと見ます。	After a fall, a small candle sits inside the previous big down candle. Read as selling losing strength.	下跌后，次日的小K线收在大阴线实体之内。视为卖方力量减弱。	하락 뒤 큰 음봉 안에 다음 날의 작은 캔들이 들어가는 모양. 매도세가 약해졌다고 봅니다.	Tras una caída, una vela pequeña queda dentro de la gran vela bajista anterior. Se interpreta como pérdida de fuerza vendedora.
+NE	陰のはらみ足	Bearish harami	看跌孕线	하락 잉태형	Harami bajista
+NE	上げたあと、大きな陽線の中に次の日の小さなローソク足が収まる形。買いの勢いが弱まったと見ます。	After a rise, a small candle sits inside the previous big up candle. Read as buying losing strength.	上涨后，次日的小K线收在大阳线实体之内。视为买方力量减弱。	상승 뒤 큰 양봉 안에 다음 날의 작은 캔들이 들어가는 모양. 매수세가 약해졌다고 봅니다.	Tras una subida, una vela pequeña queda dentro de la gran vela alcista anterior. Se interpreta como pérdida de fuerza compradora.
+NE	長い下ヒゲ	Long lower shadow	长下影线	긴 아래꼬리	Mecha inferior larga
+NE	下げたあと、大きく売られてから買い戻された形。安い所で買う人が多いと見ます。	After a fall, sold off hard and then bought back. Read as strong demand at low prices.	下跌后，先被大幅卖出再被买回。视为低位买盘较多。	하락 뒤 크게 팔렸다가 되산 모양. 싼 가격에 사려는 사람이 많다고 봅니다.	Tras una caída, se vendió con fuerza y luego se recompró. Se interpreta como mucha demanda a precios bajos.
+NE	長い上ヒゲ	Long upper shadow	长上影线	긴 위꼬리	Mecha superior larga
+NE	上げたあと、大きく買われてから売り戻された形。高い所で売る人が多いと見ます。	After a rise, bought up hard and then sold back. Read as heavy selling at high prices.	上涨后，先被大幅买入再被卖出。视为高位卖盘较多。	상승 뒤 크게 올랐다가 되팔린 모양. 비싼 가격에 팔려는 사람이 많다고 봅니다.	Tras una subida, se compró con fuerza y luego se vendió. Se interpreta como mucha venta a precios altos.
