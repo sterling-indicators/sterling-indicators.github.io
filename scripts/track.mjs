@@ -1,5 +1,7 @@
 // 判定の的中率：全銘柄で過去1年の「総合判定」と組み合わせシグナルを再現し、点灯したあとの値動きを集計して cache/all/_track.json に書く
 // （build.py がサイトの data/track.json に置く。全銘柄データを取り直した日だけ計算し直す）
+// あわせて、日本株の19指標と組み合わせ5つについて、直近60営業日の「同じ日に全銘柄を買った場合」との勝率の差を出して並べ、
+// 上位のサインが最新の営業日に点灯した銘柄も書く（sig。画面の「強いサイン」）
 // 入り＝点灯した翌日の始値、5日後・20日後の終値で比べる（売りシグナルは下がったら的中）。基準値はサイトの初期値
 import fs from "node:fs";
 import os from "node:os";
@@ -9,11 +11,19 @@ import { fileURLToPath } from "node:url";
 import { loadT16, dec, toBars, ROOT } from "./engine.mjs";
 const dir = path.join(ROOT, "cache", "all"), out = path.join(dir, "_track.json");
 const DAYS = 260, HS = [5, 20], KEYS = ["ov", "c0", "c1", "c2", "c3", "c4"], RECENT = 10;
+// sig：SIG_WIN＝直近の集計に使う営業日数、SIG_MIN＝順位に入れる最低の点灯回数、SIG_TOP＝今日の銘柄を載せる順位まで
+const SIG_WIN = 60, SIG_MIN = 200, SIG_TOP = 5, SIG_H = 20;
+const JP_MK = new Set(["P", "S", "G", "N", "H", "F"]);  // ETF・REIT・TOKYO PRO・米国株は入れない
+const cell = (o, k, d) => { const m = (o[k] = o[k] || {}); return (m[d] = m[d] || [0, 0, 0]); };  // [回数, 勝ち, リターンの合計]
 const z = () => Object.fromEntries(HS.map(h => [h, { n: 0, win: 0, sum: 0 }]));
 const add = (s, r) => { s.n++; s.sum += r; if (r > 0) s.win++; };
 
 function work(files) {
+  // 判定の説明文の桁区切りは集計に使わないのに、計算時間のほとんどを占めるので省く
+  Number.prototype.toLocaleString = function () { return String(this); };
   const T16 = loadT16();
+  const jp = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, "site", "stocks.json"), "utf8")).filter(x => JP_MK.has(x[2])).map(x => x[0]));
+  const day = {}, lit = [];  // day[サイン][日付]、lit＝その銘柄の最後の営業日に点灯したサイン
   const st = Object.fromEntries(KEYS.map(k => [k, { 買: z(), 売: z() }])), base = z(), mon = {}, ev = [];
   let last = "", cnt = 0, ng = 0;
   for (const f of files) {
@@ -30,6 +40,17 @@ function work(files) {
       cnt++;
       // シグナルに関係なく、毎日買っていたらどうだったか（比べる基準）
       for (let T = s0 + 1; T < n - 1; T++) { const e = ok(T); if (e) for (const h of HS) if (T + h < n) add(base[h], C[T + h] / e - 1); }
+      if (jp.has(code)) {
+        for (let T = s0 + 1; T + SIG_H < n; T++) {
+          const e = ok(T); if (!e) continue;
+          const g = C[T + SIG_H] / e - 1;
+          const put = (k, x) => { const c = cell(day, k, d[T]); c[0]++; if (x > 0) c[1]++; c[2] += x; };
+          put("up", g); put("dn", -g);
+          for (const k in bt.hist) { if (k === "ov") continue; const a = bt.hist[k]; if (a[T] !== a[T - 1]) { if (a[T] === "買") put(k + "b", g); else if (a[T] === "売") put(k + "s", -g); } }
+        }
+        // 前の日の半分以下・2倍以上になっている銘柄は、株価データの乱れとみなして今日の銘柄に入れない
+        if (C[n - 1] > C[n - 2] * 0.5 && C[n - 1] < C[n - 2] * 2) for (const k in bt.hist) { if (k === "ov") continue; const a = bt.hist[k], v = a[n - 1]; if (v !== a[n - 2] && (v === "買" || v === "売")) lit.push([k + (v === "買" ? "b" : "s"), code, d[n - 1]]); }
+      }
       for (const k of KEYS) {
         const a = bt.hist[k]; if (!a) continue;
         for (let T = s0 + 1; T < n - 1; T++) {
@@ -44,7 +65,26 @@ function work(files) {
       }
     } catch (e) { ng++; }
   }
-  return { st, base, mon, ev, last, cnt, ng };
+  return { st, base, mon, ev, last, cnt, ng, day, lit };
+}
+
+// サインごとに、同じ日・同じ銘柄数で全銘柄を買った（売りは、下がった）場合の勝率と比べる
+function signals(day, lit) {
+  const ds = Object.keys(day.up || {}).sort(); if (!ds.length) return null;
+  const rec = ds.slice(-SIG_WIN);
+  const sum = (k, list) => {
+    const all = day[k.endsWith("b") ? "up" : "dn"]; let n = 0, w = 0, s = 0, bw = 0, bs = 0;
+    for (const d of list) { const c = day[k][d], b = all[d]; if (!c || !b) continue; n += c[0]; w += c[1]; s += c[2]; bw += c[0] * b[1] / b[0]; bs += c[0] * b[2] / b[0]; }
+    return n ? { n, win: +(w / n * 100).toFixed(1), bwin: +(bw / n * 100).toFixed(1), avg: +(s / n * 100).toFixed(2), bavg: +(bs / n * 100).toFixed(2) } : null;
+  };
+  const asof = lit.reduce((a, x) => x[2] > a ? x[2] : a, ""), out = { asof, h: SIG_H, days: rec.length, from: rec[0], to: rec[rec.length - 1], from1y: ds[0] };
+  for (const dir of ["b", "s"]) {
+    const list = Object.keys(day).filter(k => /^[ic]\d+[bs]$/.test(k) && k.endsWith(dir)).map(k => ({ k: k.slice(0, -1), r: sum(k, rec), y: sum(k, ds) })).filter(x => x.r && x.r.n >= SIG_MIN);
+    list.sort((p, q) => (q.r.win - q.r.bwin) - (p.r.win - p.r.bwin) || q.r.n - p.r.n);
+    list.slice(0, SIG_TOP).forEach(x => { x.now = lit.filter(l => l[0] === x.k + dir && l[2] === asof).map(l => l[1]); });
+    out[dir] = list;
+  }
+  return out;
 }
 
 if (!isMainThread) parentPort.postMessage(work(workerData));
@@ -54,14 +94,16 @@ else {
   const W = +process.env.TRACK_W || Math.max(1, Math.min(8, os.availableParallelism ? os.availableParallelism() : os.cpus().length)), parts = Array.from({ length: W }, (_, i) => files.filter((f, j) => j % W === i));
   const rs = await Promise.all(parts.map(p => new Promise((ok, ng) => { const w = new Worker(fileURLToPath(import.meta.url), { workerData: p }); w.once("message", ok); w.once("error", ng); })));
   // 各ワーカーの集計を合わせる
-  const st = Object.fromEntries(KEYS.map(k => [k, { 買: z(), 売: z() }])), base = z(), mon = {}, ev = [];
+  const st = Object.fromEntries(KEYS.map(k => [k, { 買: z(), 売: z() }])), base = z(), mon = {}, ev = [], day = {}, lit = [];
   const mg = (a, b) => { a.n += b.n; a.win += b.win; a.sum += b.sum; };
   let last = "", cnt = 0, ng = 0;
   for (const r of rs) {
     for (const k of KEYS) for (const dr of ["買", "売"]) for (const h of HS) mg(st[k][dr][h], r.st[k][dr][h]);
     for (const h of HS) mg(base[h], r.base[h]);
     for (const m in r.mon) { const o = (mon[m] = mon[m] || { 買: { n: 0, win: 0, sum: 0 }, 売: { n: 0, win: 0, sum: 0 } }); mg(o["買"], r.mon[m]["買"]); mg(o["売"], r.mon[m]["売"]); }
-    ev.push(...r.ev); if (r.last > last) last = r.last; cnt += r.cnt; ng += r.ng;
+    for (const k in r.day) for (const d in r.day[k]) { const c = cell(day, k, d); r.day[k][d].forEach((v, i) => { c[i] += v; }); }
+    lit.push(...r.lit);
+    for (const e of r.ev) ev.push(e); if (r.last > last) last = r.last; cnt += r.cnt; ng += r.ng;
   }
   const fin = s => ({ n: s.n, win: s.n ? +(s.win / s.n * 100).toFixed(1) : null, avg: s.n ? +(s.sum / s.n * 100).toFixed(2) : null });
   const finH = o => Object.fromEntries(HS.map(h => [h, fin(o[h])]));
@@ -74,6 +116,7 @@ else {
     st: Object.fromEntries(KEYS.map(k => [k, { b: finH(st[k]["買"]), s: finH(st[k]["売"]) }])),
     mon: Object.keys(mon).sort().map(m => [m, fin(mon[m]["買"]), fin(mon[m]["売"])]),
     recent: ev.filter(e => keep.has(e[1])),
+    sig: signals(day, lit),
   };
   fs.writeFileSync(out, JSON.stringify(res));
   console.log("track:", cnt, "stocks,", ng, "errors,", ev.length, "signals,", res.recent.length, "recent,", W, "workers,", Date.now() - t0, "ms");
