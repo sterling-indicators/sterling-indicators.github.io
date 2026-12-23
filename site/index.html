@@ -1462,8 +1462,12 @@ function analyze(code) {
     const us = isUS(code), off = us ? (usDST(new Date(lq[0] * 1000)) ? -4 : -5) * 3600 : 9 * 3600; // 米国株はニューヨーク時間
     const t = new Date((lq[0] + off) * 1000), d = t.toISOString().slice(0, 10);
     const b = { d, o: lq[1], h: lq[2], l: lq[3], c: lq[4], v: lq[5] || 0 }, last = bars[bars.length - 1];
-    if (!last || d > last.d) bars.push(b); else if (d === last.d) bars[bars.length - 1] = b;
-    if (!last || d >= last.d) {
+    // 保存してある日足が引け後（遅れを見て20分後）に取ったものなら、引け前で止まった値で上書きしない
+    const close = Date.parse(d + "T00:00:00Z") / 1000 - off + (us ? 16 : 15.5) * 3600;
+    const done = last && d === last.d && lq[0] < close && Date.parse(meta.base) / 1000 >= close + 20 * 60;
+    if (done) { live = meta.live = false; meta.asof = `${t.getUTCMonth() + 1}/${t.getUTCDate()} 終値`; meta.updated = S.live.t; }
+    else if (!last || d > last.d) bars.push(b); else if (d === last.d) bars[bars.length - 1] = b;
+    if (!done && (!last || d >= last.d)) {
       const hm = t.getUTCHours() * 100 + t.getUTCMinutes();
       live = hm < (us ? 1600 : 1530);
       meta.asof = `${t.getUTCMonth() + 1}/${t.getUTCDate()} ` + (live ? `${t.getUTCHours()}:${String(t.getUTCMinutes()).padStart(2, "0")}時点${us ? "（NY時間）" : ""}` : "終値");
@@ -1636,7 +1640,7 @@ function cardHTML(it) {
     <div class="lamps" role="img" aria-label="指標：買い${r.ov.b}・売り${r.ov.s}・中立${r.ov.n}">${lamps}</div>
     <div class="r3"><span class="pill ${pcls}">${esc(r.ov.label)} ${r.ov.sc > 0 ? "+" : ""}${r.ov.sc}</span>
     <span>買${r.ov.b}・売${r.ov.s}・中${r.ov.n}</span><span>一目 ${esc(x.ichi.st)}</span>
-    ${r.live ? `<span>途中経過</span>` : ""}</div>${holeWarn(code)}</div>`;
+    ${r.live ? `<span>途中経過</span>` : !S.live && meta && meta.asof ? `<span>${esc(meta.asof)}</span>` : ""}</div>${holeWarn(code)}</div>`;
 }
 
 
@@ -2452,7 +2456,7 @@ function detailView(key) {
   const backH = it.peek && S.peekFrom && S.peekFrom !== "#s" + code ? S.peekFrom : "#";
   const backA = `<a class="back" href="${esc(backH)}" aria-label="${backH === "#" ? "一覧へ" : "戻る"}">‹</a>`;
   if (!r || r.short !== undefined || r.err) return `<div class="msg" id="msg"></div><div class="dtop">${backA}${delBox}</div><div class="dh"><h2>${name}</h2></div>
-    <div class="empty">${r && r.err ? esc(r.err) : `まだ判定に必要な株価がそろっていません。`}</div>
+    <div class="empty">${r && r.err ? esc(r.err) : !r && code && S.cd[code] === null ? "読み込み中…" : `まだ判定に必要な株価がそろっていません。`}</div>
     <div class="ref">${updArea(code || "all", "この銘柄を更新", `16指標アプリの${code || it.q}を更新して`)}<span class="note">${progInfo() ? "" : statusNote()}</span></div>${progHTML()}`;
   const x = r.x, T = x.T, c = x.C[T], pc = x.C[T - 1], ch = c - pc, up = ch >= 0;
   const pcls = r.ov.sc > 0 ? "b" : r.ov.sc < 0 ? "s" : "n"; S.curOv = pcls;
@@ -2719,12 +2723,17 @@ function usDST(d) {
 function setTZ(code) { JST = isUS(code) ? (usDST(new Date()) ? -4 : -5) * 3600 : 9 * 3600; }
 S.iv = (() => { try { return localStorage.getItem("t16iv") || "D"; } catch (e) { return "D"; } })();
 S.cd = {}; S.zoom = { n: 90, end: 0 };
+// 開いてすぐ保存分の古い株価が見えないよう、最初の最新値が届くまで待つ（届かなければ6秒で保存分を出す）
+const liveReady = new Promise(ok => { S.liveOk = ok; setTimeout(ok, 6000); });
 const defN = iv => iv === "D" ? 90 : iv === "W" ? 104 : iv === "M" ? 120 : 120;
 S.zoom.n = defN(S.iv);
 async function loadCD(code) {
   if (S.cd[code] !== undefined) return;
   S.cd[code] = null;
-  try { const r = await fetch(S.detail && S.detail.has(code) ? `data/${code}.json` : `data/d/${code}.json`, { cache: "no-cache" }); S.cd[code] = r.ok ? await r.json() : false; } catch (e) { S.cd[code] = false; }
+  let f = false;
+  try { const r = await fetch(S.detail && S.detail.has(code) ? `data/${code}.json` : `data/d/${code}.json`, { cache: "no-cache" }); if (r.ok) f = await r.json(); } catch (e) {}
+  await liveReady;
+  S.cd[code] = f;
   analyze(code); render();
 }
 function dec(a) {
@@ -3938,6 +3947,9 @@ setInterval(() => { fetch("data/index.json", { cache: "no-cache" }).then(r => r.
 const GH = (() => { const m = location.hostname.match(/^([^.]+)\.github\.io$/), r = location.pathname.split("/")[1]; return m ? `${m[1]}/${r || location.hostname}` : "sterling-indicators/sterling-indicators.github.io"; })();
 async function pollLive() {
   if (document.hidden) return;
+  try { await pollLive0(); } finally { S.liveOk(); }
+}
+async function pollLive0() {
   try {
     let sha = null;
     try { const r = await fetch(`https://api.github.com/repos/${GH}/branches/live`, { cache: "no-cache" }); if (r.ok) sha = (await r.json()).commit.sha; } catch (e) {}
@@ -3959,19 +3971,20 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { S.
 function applyIndex(ix) {
   S.seenAt = new Date().toISOString();
   S.ixu = ix.u; S.ix = ix; S.meta = {}; S.detail = new Set(Object.keys(ix.codes || {}));
-  if (ix.all && S.list) { const miss = new Set(ix.all.miss || []); const mc = ix.all.mcap || {}, tv = ix.all.tv || {}; for (const x of S.list) if (!miss.has(x[0])) S.meta[x[0]] = { name: x[1], market: x[2], sector: x[3], asof: ix.all.asof, updated: ix.all.u, mcap: mc[x[0]] || 0, tv: tv[x[0]] || 0 }; }
+  if (ix.all && S.list) { const miss = new Set(ix.all.miss || []); const mc = ix.all.mcap || {}, tv = ix.all.tv || {}; for (const x of S.list) if (!miss.has(x[0])) S.meta[x[0]] = { name: x[1], market: x[2], sector: x[3], asof: ix.all.asof, updated: ix.all.u, base: ix.all.u, mcap: mc[x[0]] || 0, tv: tv[x[0]] || 0 }; }
   S.hasMcap = !!(ix.all && ix.all.mcap && Object.keys(ix.all.mcap).length > 100);
-  for (const [c, m] of Object.entries(ix.codes || {})) S.meta[c] = { ...(S.meta[c] || {}), ...m, updated: ix.u };
+  for (const [c, m] of Object.entries(ix.codes || {})) S.meta[c] = { ...(S.meta[c] || {}), ...m, updated: ix.u, base: ix.u };
   S.loaded = true;
   for (const i of S.items) if (i.code && S.meta[i.code]) watchCode(i.code);
   render();
 }
 (async () => {
+  pollLive();
   try {
     const ix = await (await fetch("data/index.json", { cache: "no-cache" })).json();
     let saved = null; try { saved = JSON.parse(localStorage.getItem("t16watch") || "null"); } catch (e) {}
     S.items = Array.isArray(saved) ? saved : [{ id: "7203", q: "7203", code: "7203", name: "トヨタ自動車", added: ix.u }];
-    applyIndex(ix); pollLive();
+    applyIndex(ix);
   } catch (e) { S.loaded = true; render(); say("データを読み込めませんでした。通信状況を確認してください", true); }
 })();
 /* ===== 保有株・自分で決める通知・決算カレンダー・売買ルール（メニューから開く4つのページ） ===== */
