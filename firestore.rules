@@ -241,6 +241,34 @@ service cloud.firestore {
         // そのほかの初期から変えた設定（数字の表示・言語・並び順・チャートの線・保有株・売買ルールなど）。端末の保存値をそのまま写したもの
         && (!('prefs' in request.resource.data) || (request.resource.data.prefs is map && request.resource.data.prefs.size() <= 40));
     }
+    // クイズのランキング。b は「all」（これまで）か、その週の月曜日（日本時間）の 20261221 の形。参加した人だけが自分の成績を書く。
+    // n=答えた数、ok=正解、p=正解−不正解、st=いまの連続正解、best=最高の連続正解。答えの速さより多くは増やせない（1問2秒、1回20問まで）
+    function qzNow() { return request.time + duration.value(9, 'h'); }
+    function qzMon(b) { return timestamp.date(int(b[0:4]), int(b[4:6]), int(b[6:8])); }
+    function qzBoard(b) {
+      return b == 'all' || (b.matches('^20[0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])$')
+        && qzMon(b).dayOfWeek() == 1
+        && qzNow() >= qzMon(b) && qzNow() < qzMon(b) + duration.value(170, 'h'));  // 週が終わって2時間までは、送り遅れた分を受け取る
+    }
+    function qzOk(d, n0, ok0, st0, best0) {
+      let dn = d.n - n0; let dk = d.ok - ok0;
+      return d.keys().hasOnly(['n', 'ok', 'p', 'st', 'best', 'ts'])
+        && d.n is int && d.ok is int && d.p is int && d.st is int && d.best is int
+        && dn >= 1 && dn <= 20 && dk >= 0 && dk <= dn
+        && d.p == 2 * d.ok - d.n
+        && d.st >= 0 && d.st <= (dk == dn ? st0 + dk : dk)
+        && (dk < dn || d.st == st0 + dk)
+        && d.best >= best0 && d.best >= d.st && (d.best == best0 || d.best <= st0 + dk)
+        && d.ts == request.time;
+    }
+    match /quiz/{b}/u/{uid} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == uid && qzBoard(b) && qzOk(request.resource.data, 0, 0, 0, 0);
+      allow update: if request.auth != null && request.auth.uid == uid && qzBoard(b)
+        && qzOk(request.resource.data, resource.data.n, resource.data.ok, resource.data.st, resource.data.best)
+        && request.time >= resource.data.ts + duration.value((request.resource.data.n - resource.data.n) * 2, 's');
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
     // 通知の登録（端末の受け取り先・見る銘柄・条件）。本人だけが読み書きできる。送信は GitHub Actions がサービスアカウントで読む
     match /push/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
