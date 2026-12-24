@@ -1,5 +1,5 @@
 // テスト用の架空ユーザー（1500人）で、広場と銘柄の掲示板の書き込み・返信・引用・👍👎・フォロー・DM・クイズの成績を本番のFirestoreに入れる／消す
-// 文面は下の定型文の組み合わせ（AIは使わない）。架空ユーザーの uid は番号から決まる英数字28文字。自己紹介に「テスト用アカウント」と入れる
+// 文面は下の定型文の組み合わせ（AIは使わない）。架空ユーザーの uid は番号から決まる英数字28文字
 //   node scripts/testbots.mjs seed   … 架空ユーザーを作って、書き込み・フォロー・DMをまとめて入れる
 //   node scripts/testbots.mjs more   … 書き込みを少し足し、自分（ME）の書き込みやDMに架空ユーザーが返事する
 //   node scripts/testbots.mjs live   … ずっと動かす（3〜5分ごとに1件書き込みと、最近の書き込みへの👍👎、20分ごとに自分の書き込みやDMに返事）。LIVE_MIN 分で終わる
@@ -271,14 +271,23 @@ function sendDm(from, to, text, t) {
 
 // 架空ユーザー全員のプロフィール（名前・自己紹介・アイコン）を書く
 async function putProfiles() {
-  for (let i = 0; i < NB; i++) { const bio = R(BIOS), icon = makeIcon(i); put("profiles/" + BOT(i), { name: NAMES[i], bio: (bio ? bio : "") + "（テスト用アカウント）", ...(icon ? { icon } : {}), ts: new Date() }); if (i % 100 === 99) await flush(); }
+  for (let i = 0; i < NB; i++) { const bio = R(BIOS), icon = makeIcon(i); put("profiles/" + BOT(i), { name: NAMES[i], bio, ...(icon ? { icon } : {}), ts: new Date() }); if (i % 100 === 99) await flush(); }
   await flush(); console.log("プロフィール", NB, "人");
 }
 // 前の版で作ったプロフィールに、アイコンなしの人や消えた人がいたら全員分を書き直す（1回だけ。以後は見本の数人を読むだけ）
 async function fixProfiles() {
   if (!jpeg) return;
   const probe = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19].map(BOT), got = await Promise.all(probe.map(b => get("profiles/" + b)));
-  if (got.every(p => p && p.name && p.icon)) return;
+  if (got.every(p => p && p.name && p.icon)) {
+    // 前の版で自己紹介の最後につけていた「（テスト用アカウント）」を消す（1回だけ。名前とアイコンはそのまま）
+    const old = "（テスト用アカウント）"; if (!got.some(p => (p.bio || "").includes(old))) return;
+    let n = 0; for (let i = NB - 300; i >= 0; i -= 300) {  // 見本の20人は最後に直す（途中で止まっても、次の回が続きを直せる）
+      const m = await getMany(BOTS.slice(i, i + 300).map(b => "profiles/" + b));
+      for (const k in m) if (m[k] && (m[k].bio || "").includes(old)) { put(k, { ...m[k], bio: m[k].bio.replace(old, "") }); n++; }
+      await flush();
+    }
+    console.log("自己紹介を直した", n, "人"); return;
+  }
   console.log("名前かアイコンのない架空ユーザーがいるので、プロフィールを全員分書き直す"); await putProfiles();
 }
 
