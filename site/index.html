@@ -364,9 +364,9 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .card .chg{font-size:13px;line-height:1.6}
 .dh .chg.dgs{font-size:13.5px;letter-spacing:-.03em;margin-top:4px}
 .dh .big.dgt{line-height:1.3}
-/* 線を少し太らせて、小さい数字でも地の色に溶けて薄く見えないようにする。消えている部分の「8」は出さない */
-.dgs,.dgo .dgf{-webkit-text-stroke:.5px currentColor}.card .px .dgf,.dh .big .dgf{-webkit-text-stroke-width:.8px}
-.dgo .dgb{display:none}
+/* 線を少し太らせて、小さい数字でも地の色に溶けて薄く見えないようにする。消えている部分の「8」も同じ太さで、薄く後ろに出す */
+.dgs,.dgo .dgf,.dgo .dgb{-webkit-text-stroke:.5px currentColor}.card .px :is(.dgf,.dgb),.dh .big :is(.dgf,.dgb){-webkit-text-stroke-width:.8px}
+.dgo .dgb{position:absolute;right:0;top:0;opacity:.17;text-shadow:none;pointer-events:none}
 .dgo .dgf{position:relative}
 .dgo .dgp{font-style:normal;margin-left:.1em}
 /* 設定 → カラー →「数字の表示」で「ふつう」を選んだときは、デジタル数字を出さずに前の字体に戻す */
@@ -2102,6 +2102,9 @@ const menuList = () => sortOf("t16menu").map(k => MENU_ITEMS.find(x => x[0] === 
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.15.3", d: "2026/12/24", t: [
+    "デジタル数字の後ろに薄く見える「8」を元に戻しました",
+  ] },
   { v: "1.15.2", d: "2026/12/24", t: [
     "株価のデジタル数字を濃く太くして、はっきり読めるようにしました",
   ] },
