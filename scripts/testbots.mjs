@@ -1,9 +1,10 @@
-// テスト用の架空ユーザー（1500人）で、広場と銘柄の掲示板の書き込み・返信・引用・👍👎・フォロー・DMを本番のFirestoreに入れる／消す
+// テスト用の架空ユーザー（1500人）で、広場と銘柄の掲示板の書き込み・返信・引用・👍👎・フォロー・DM・クイズの成績を本番のFirestoreに入れる／消す
 // 文面は下の定型文の組み合わせ（AIは使わない）。架空ユーザーの uid は番号から決まる英数字28文字。自己紹介に「テスト用アカウント」と入れる
 //   node scripts/testbots.mjs seed   … 架空ユーザーを作って、書き込み・フォロー・DMをまとめて入れる
 //   node scripts/testbots.mjs more   … 書き込みを少し足し、自分（ME）の書き込みやDMに架空ユーザーが返事する
 //   node scripts/testbots.mjs live   … ずっと動かす（3〜5分ごとに1件書き込みと、最近の書き込みへの👍👎、20分ごとに自分の書き込みやDMに返事）。LIVE_MIN 分で終わる
 // Firestoreの無料枠（1日 読み取り5万・書き込み2万）は本物の利用者と共有。架空ユーザーは1日 書き込み約2,100・読み取り約5,000に抑える（liveの👍👎で 書き込み約600・読み取り約900）
+//   node scripts/testbots.mjs quiz   … クイズに1回だけ答える（live の中でも約20分ごとに1人が答える。1日 書き込み約150・読み取り約150）
 //   node scripts/testbots.mjs clear  … 架空ユーザーに関するものを全部消す（自分の書き込みについた架空ユーザーの👍👎も戻す）
 // 必要なもの：環境変数 FIREBASE_SA（サービスアカウントのJSON）。ME（自分のuid、カンマ区切りで複数可）がなければ admins の全員を「自分」とする
 import crypto from "node:crypto";
@@ -374,6 +375,9 @@ async function clear() {
     if (!(c.members || []).some(isBot)) continue;
     for (const x of await list(`chats/${c.id}/msgs`)) del(`chats/${c.id}/msgs/${x.id}`); del("chats/" + c.id); nc++;
   }
+  // クイズの成績（参加が始まった週から今週まで）
+  for (let t = Date.UTC(2026, 11, 21), w = +qzWeek(); ; t += 7 * 864e5) { const b = new Date(t).toISOString().slice(0, 10).replace(/-/g, ""); if (+b > w) break; for (const i of QZB) del(`quiz/${b}/u/${BOT(i)}`); }
+  for (const i of QZB) del(`quiz/all/u/${BOT(i)}`);
   // プロフィール
   for (const b of BOTS) del("profiles/" + b);
   await flush(); console.log("フォロー", fs.size, "件・DM", nc, "件・プロフィール", NB, "人を削除");
@@ -410,11 +414,51 @@ async function voteRecent(code, n) {
   return up + down;
 }
 
+// ===== ローソク足クイズに答える =====
+// アプリのクイズと同じ問題を同じ手順で作り（site/index.html の関数をそのまま使う）、番号ごとに決まった考え方で「買い・売り」を答えて、結果どおりに成績を足す。
+// 答える前に、その後の値動きは見ない。書き込みは1回（5〜15問）につき2件、1日に約70回
+const QZN = 60, QZB = Array.from({ length: QZN }, (_, k) => k * 23 + 5);  // クイズに参加する架空ユーザーの番号
+let QZ = null;
+function quizFns() {
+  if (QZ) return QZ;
+  const h = fsys.readFileSync(new URL("../site/index.html", import.meta.url), "utf8"), g = re => { const m = h.match(re); if (!m) throw new Error("クイズの関数が見つからない: " + re); return m[0]; };
+  return QZ = new Function([/^const QZ_N = .*$/m, /^function dec\(a\) \{[\s\S]*?\n\}/m, /^const toB = .*$/m, /^function qzMatch\(rows, i\) \{[\s\S]*?\n\}/m, /^const qzMove = .*$/m, /^function qzMake\(code, rows\) \{[\s\S]*?\n\}/m].map(g).join("\n") + "\nreturn { toB, qzMake, T: QZ_N + 24 };")();
+}
+// 答え方。型どおり・25日線の流れに乗る・直近5日の動きの逆・気分
+const QZ_HOW = [q => q.sg, (q, c) => { const a = c.slice(-25).reduce((s, v) => s + v, 0) / 25; return c.at(-1) > a ? 1 : -1; }, (q, c) => c.at(-1) > c.at(-6) ? -1 : 1, () => P(0.5) ? 1 : -1];
+const qzWeek = () => { const j = new Date(Date.now() + 9 * 36e5); j.setUTCDate(j.getUTCDate() - (j.getUTCDay() + 6) % 7); return j.toISOString().slice(0, 10).replace(/-/g, ""); };
+async function playQuiz(i) {
+  const { toB, qzMake, T } = quizFns(), pool = ALL.filter(s => s.mk === "P"), res = [], n = RI(5, 15);
+  for (let t = 0; t < 8 && res.length < n; t++) {
+    const s = R(pool), r = await fetch(`https://sterling-indicators.github.io/data/d/${s.code}.json`).catch(() => null); if (!r || !r.ok) continue;
+    const rows = toB((await r.json())["1d"]).filter(b => b.o > 0 && b.c > 0);
+    for (let k = RI(2, 4); k > 0 && res.length < n; k--) {
+      const q = qzMake(s.code, rows); if (!q) break;
+      const how = QZ_HOW[P(0.8) ? i % 4 : 3], a = how({ sg: q.sg }, q.rows.slice(0, T + 1).map(b => b.c));
+      res.push(q.mv > 0 === a > 0 ? 1 : 0);
+    }
+  }
+  if (!res.length) return 0;
+  const w = qzWeek(), ps = ["all", w].map(b => `quiz/${b}/u/${BOT(i)}`), have = await getMany(ps);
+  for (const p of ps) {
+    const d = have[p] || { n: 0, ok: 0, st: 0, best: 0 }; let { n: c, ok, st, best } = d;
+    for (const x of res) { c++; ok += x; st = x ? st + 1 : 0; best = Math.max(best, st); }
+    const wk = p !== ps[0] ? {} : (d.lw || 0) < +w ? { wk: (d.wk || 0) + 1, lw: +w } : { wk: d.wk, lw: d.lw };
+    put(p, { n: c, ok, p: 2 * ok - c, st, best, ts: new Date(), ...wk });
+  }
+  await flush(); return res.length;
+}
+// 週の始めなど、今週まだ10人も答えていなければ、12人が続けて答える
+async function startQuiz() {
+  const a = await query("quiz/" + qzWeek(), "u", null, { limit: 10 }); if (a.length >= 10) return 0;
+  let n = 0; for (const i of shuffle(QZB).slice(0, 12)) n += await playQuiz(i); return n;
+}
+
 // ずっと動かす：1〜3分ごとに、どこかの掲示板に1〜2件書く。10分ごとに自分の書き込み・DMを見て返事する
 // GitHub Actions の1回の実行は6時間までなので、LIVE_MIN 分（既定350分）で終わり、次の実行が引き継ぐ。Firestoreの読み取りは控えめにする
 async function live() {
   const ME = await me(), end = Date.now() + (+process.env.LIVE_MIN || 350) * 60e3, done = new Set();
-  let lastCheck = 0, np = 0, nr = 0, nv = 0;
+  let lastCheck = 0, np = 0, nr = 0, nv = 0, nq = 0, nextQuiz = 0;
   console.log("live 開始。自分:", ME.join(", "));
   // 自分の登録銘柄（ここに書き込んだら返事が来るように見る）
   const watch = new Set(); for (const m of ME) { const w = await get("watch/" + m); for (const x of (w && w.items) || []) if (x && x.code) watch.add(x.code); }
@@ -437,6 +481,11 @@ async function live() {
       // 同じ掲示板の最近の書き込み（本物の人の分も）に、ほかの架空ユーザーが👍（たまに👎）をつける
       // live では書くだけで票を入れていなかったので、新しい書き込みがずっと0のままだった。1回に読むのは数件だけ
       if (n > 0 && P(0.7)) nv += await voteRecent(code, n + 1);
+      }
+      // クイズに答える（約20分ごとに1人）。クイズだけ失敗しても、書き込みは続ける
+      if (Date.now() >= nextQuiz) {
+        nextQuiz = Date.now() + RI(15, 25) * 60e3;
+        try { nq += await startQuiz() || await playQuiz(R(QZB)); } catch (e) { console.log("クイズのエラー（続ける）:", e.message); }
       }
       // 自分の書き込みとDMを見る（1時間ごと。1回で20件以上のクエリを使うので、20分ごとだと1日1,500件以上読んでいた）
       if (Date.now() - lastCheck > (process.env.TICK_MS ? 0 : 60 * 60e3)) {
@@ -461,7 +510,7 @@ async function live() {
         // たまにフォロワーが増える
         if (P(0.3)) for (const m of ME) { const b = R(BOTS); if (!await get(`follows/${b}_${m}`)) put(`follows/${b}_${m}`, { from: b, to: m, ts: new Date() }); }
         await flush();
-        console.log(new Date().toISOString(), "書き込み", np, "件・返事", nr, "件・👍👎", nv, "件");
+        console.log(new Date().toISOString(), "書き込み", np, "件・返事", nr, "件・👍👎", nv, "件・クイズ", nq, "問");
       }
     } catch (e) { console.log("エラー（続ける）:", e.message); }
     const h = (new Date().getUTCHours() + 9) % 24, slow = h >= 2 && h < 6 ? 2 : 1;
@@ -472,6 +521,7 @@ async function live() {
 
 if (MODE === "seed") await seed();
 else if (MODE === "clear") await clear();
+else if (MODE === "quiz") console.log("クイズ", await startQuiz() || await playQuiz(R(QZB)), "問");
 else if (!await get("profiles/" + BOT(0))) { console.log("架空ユーザーがまだいないので seed から"); await seed(); if (MODE === "live") await live(); }
 else if (MODE === "live") { await fixProfiles(); await live(); }
 else { await fixProfiles(); await more(); }
