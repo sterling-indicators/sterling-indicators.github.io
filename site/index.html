@@ -693,8 +693,8 @@ html,body,button,a,input,label,select{touch-action:manipulation}
 .x-row2{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0 8px}.x-row2 .pf-qty input{width:6.4em;min-height:44px}.x-row2 .x-cost input{width:8.4em}
 .x-warn{margin:10px 0;padding:10px 12px;border:1px solid rgba(245,196,81,.55);border-radius:12px;background:rgba(245,196,81,.08);font-size:13px;line-height:1.7}.x-warn b{color:#f5c451}.x-warn a{color:var(--ink)}.x-warn div+div{margin-top:4px}
 .x-ok{margin:8px 0;color:var(--acc)}
-.x-pw{display:grid;grid-template-columns:minmax(120px,42%) minmax(0,1fr);gap:16px;align-items:center;max-width:560px;margin:0 3px;padding:14px;border:2px solid #fff;border-radius:6px;background:var(--card)}.x-pie{display:block;width:100%;height:auto}.x-pie text{fill:var(--ink);font:700 22px var(--num);text-anchor:middle;dominant-baseline:central}html:not([lang=ja]) .x-pie text{font-size:17px}
-.x-pw ul{margin:0;padding:0;list-style:none}.x-pw li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 0;font-size:13px;color:var(--ink)}.x-pw li i{width:12px;height:12px;border-radius:3px}.x-pw li span{overflow-wrap:anywhere;line-height:1.35;font-weight:700}.x-pw li b{font-family:var(--num)}@media(max-width:350px){.x-pw{grid-template-columns:minmax(0,1fr)}.x-pie{max-width:180px;margin:0 auto}}
+.x-pw{max-width:560px;margin:0 3px;padding:18px 14px 6px;border:3px solid var(--gl);border-radius:6px;background:#fff;color:#1b1f45;box-shadow:0 0 0 2px #fff}.x-pie{display:block;width:min(100%,216px);height:auto;margin:0 auto 12px}.x-pie text{text-anchor:middle;dominant-baseline:central;font-family:var(--num);fill:#1b1f45}.x-pie .k{font-size:12px;font-weight:600;fill:#565c7c}.x-pie .v{font-weight:800}
+.x-pw ul{margin:0;padding:0;list-style:none}.x-pw li{display:grid;grid-template-columns:12px minmax(0,1fr) auto minmax(6.6em,auto);gap:10px;align-items:center;padding:11px 2px;border-top:1px solid #e1e5ef;font-size:14px}.x-pw li i{width:12px;height:12px;border-radius:50%}.x-pw li span{overflow-wrap:anywhere;line-height:1.35;font-weight:700}.x-pw li em{font:600 13px var(--num);color:#565c7c}.x-pw li b{font-family:var(--num);text-align:right;white-space:nowrap}
 .x-hr .scr-n small{white-space:normal}.x-hr .sig{margin:0 2px;padding:0 6px;width:auto;font-style:normal}
 .x-al{align-items:center;cursor:default}.x-al .scr-n{border:0;background:none;color:inherit;text-align:left;padding:0;font:inherit;cursor:pointer}.x-al.hit{background:rgba(var(--accr),.08)}.x-hit{color:var(--acc)!important;font-weight:700}
 .x-alf{grid-template-columns:minmax(0,1fr) auto;align-items:end;margin:8px 0}.x-alf select{width:100%}.x-alf .pf-qty{flex-direction:row}
@@ -4084,13 +4084,13 @@ function hdAdd(code) {
   S.hdp = ""; xEnsure(code, true); xRepaint();
   say(`${pfName(code)}(${code})を${qty.toLocaleString()}株${c ? `・取得単価${hdYen(c)}円` : ""}で追加しました`);
 }
-const HD_COL = ["#eef3ff", "#b7c8fb", "#86a2f2", "#5f80e6", "#4463cc", "#364fa8", "#6b7299"];
-// 円グラフ（輪の形）。parts は [名前, 値, 色] で、12時から時計回りに並べる。mid は真ん中の文字
+const HD_COL = ["#3b8fe0", "#f5a623", "#5cc3e8", "#ec6a7c", "#8b7bd0", "#35b58a", "#b4bac8"];  // 隣どうしが、色の見え方に関係なく見分けられる順番
+// 円グラフ（輪の形）。parts は [名前, 値, 色] で、12時から時計回りに並べる。mid は真ん中の文字 [見出し, 数字]
 function pieSvg(parts, sum, mid) {
-  const R = 78, C = 2 * Math.PI * R, gap = parts.length > 1 ? 3 : 0;
+  const R = 84, C = 2 * Math.PI * R, gap = parts.length > 1 ? 3 : 0;
   let f = 0;
   const arc = parts.map(([, v, c]) => { const w = v / sum * C, o = f; f += w; return `<circle cx="100" cy="100" r="${R}" stroke="${c}" stroke-dasharray="${Math.max(1, w - gap).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-o - gap / 2).toFixed(2)}"/>`; }).join("");
-  return `<svg class="x-pie" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke-width="34" transform="rotate(-90 100 100)">${arc}</g><text x="100" y="101">${mid}</text></svg>`;
+  return `<svg class="x-pie" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke-width="28" transform="rotate(-90 100 100)">${arc}</g><text x="100" y="84" class="k">${mid[0]}</text><text x="100" y="107" class="v" style="font-size:${Math.min(23, 190 / mid[1].length).toFixed(1)}px">${mid[1]}</text></svg>`;
 }
 function holdView() {
   const head = `<a class="back" href="#menu">← メニューへ</a><h2 class="scr-h">保有株</h2>`;
@@ -4118,7 +4118,7 @@ function holdView() {
   // 構成比（評価額の大きい順に6つと、その他）
   const by = ok.slice().sort((p, q) => q.val - p.val), top = by.slice(0, 6), rest = by.slice(6).reduce((s, r) => s + r.val, 0);
   const parts = top.map((r, i) => [pfName(r.code), r.val, HD_COL[i]]).concat(rest > 0 ? [["その他", rest, HD_COL[6]]] : []);
-  const alloc = val > 0 ? `<h4 class="scr-sh">構成比</h4><div class="x-pw">${pieSvg(parts, val, ok.length + "銘柄")}<ul>${parts.map(p => `<li><i style="background:${p[2]}"></i><span>${esc(p[0])}</span><b>${(p[1] / val * 100).toFixed(1)}%</b></li>`).join("")}</ul></div>` : "";
+  const alloc = val > 0 ? `<h4 class="scr-sh">構成比</h4><div class="x-pw">${pieSvg(parts, val, ["評価額", Math.round(val).toLocaleString() + "円"])}<ul>${parts.map(p => `<li><i style="background:${p[2]}"></i><span>${esc(p[0])}</span><em>${(p[1] / val * 100).toFixed(1)}%</em><b>${Math.round(p[1]).toLocaleString()}円</b></li>`).join("")}</ul></div>` : "";
   const list = by.concat(rows.filter(r => !r.n)).map(r => {
     const n = r.n, sig = n && n.ov ? (n.ov.sc >= th ? "買" : n.ov.sc <= -th ? "売" : "中") : "";
     return `<button type="button" class="scr-r x-hr" data-open="${esc(r.code)}"><span class="scr-n"><b>${esc(pfName(r.code))}</b><small>${esc(r.code)}・${r.qty.toLocaleString()}株・取得${hdYen(r.cost)}${n ? ` → ${fp(n.px)}（今日${pctX(n.chg, 2)}）` : "・読み込み中"}</small><small>${n && n.ov ? `判定 <i class="sig ${cls(sig)}">${esc(n.ov.label)}</i>` : ""}${r.div ? `　配当 ${Math.round(r.div).toLocaleString()}円/年` : ""}${r.e && r.e[0] >= today ? `　決算 ${fd(r.e[0])}` : ""}</small></span>
