@@ -339,7 +339,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 @keyframes taphint{0%,100%{opacity:.2;transform:translate(4px,6px) rotate(-28deg) scale(1)}50%{opacity:.9;transform:translate(0,0) rotate(-28deg) scale(.94)}}
 @media (prefers-reduced-motion:reduce){.taphint{animation:none;opacity:.6;transform:rotate(-28deg)}}
 .sw{position:relative;overflow:hidden;transition:transform .15s;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.swdel{position:absolute;right:0;top:0;bottom:0;width:88px;border:0;background:#a52a22;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.swdel{position:absolute;right:0;top:0;bottom:0;width:88px;border:0;background:#b8181f;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
 .sw.open .card{transform:translateX(-88px)}
 .rows .sw.drag{z-index:2;transition:none;box-shadow:0 10px 28px rgba(0,0,0,.6)}
 .rows .sw.drag .card{background:#2c2e33}
@@ -364,12 +364,14 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .card .chg{font-size:13px;line-height:1.6}
 .dh .chg.dgs{font-size:13.5px;letter-spacing:-.03em;margin-top:4px}
 .dh .big.dgt{line-height:1.3}
-.dgo .dgb{position:absolute;right:0;top:0;opacity:.05;text-shadow:none;pointer-events:none}
+/* 線を少し太らせて、小さい数字でも地の色に溶けて薄く見えないようにする。消えている部分の「8」は出さない */
+.dgs,.dgo .dgf{-webkit-text-stroke:.5px currentColor}.card .px .dgf,.dh .big .dgf{-webkit-text-stroke-width:.8px}
+.dgo .dgb{display:none}
 .dgo .dgf{position:relative}
 .dgo .dgp{font-style:normal;margin-left:.1em}
 /* 設定 → カラー →「数字の表示」で「ふつう」を選んだときは、デジタル数字を出さずに前の字体に戻す */
 html[data-num=p] .dgt .dgz{visibility:visible}html[data-num=p] .dgt .dgo{display:none}
-html[data-num=p] .dgs{font-family:var(--num);letter-spacing:normal}
+html[data-num=p] .dgs{-webkit-text-stroke:0;font-family:var(--num);letter-spacing:normal}
 html[data-num=p] .card .chg{font-size:15px;line-height:1.25}
 html[data-num=p] .dh .chg.dgs{font-size:15px;margin-top:0}html[data-num=p] .dh .big.dgt{line-height:1.05}
 .colnum{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -851,9 +853,9 @@ body.gm .tb-t th{background:#e9edfa}body.gm .bk-i.on{outline:4px solid #ffb300;o
 /* 色の役割：金＝押す所と選んでいるもの、青みの銀＝細い枠、赤と緑＝上げ下げと売買の判定、宝石の色（青・緑・紫・琥珀・ピンク）＝メニューや見出しの色分け。
    --up/--dn は暗い地に置く文字とランプ用の明るい色、--upf/--dnf は白い文字を乗せる塗り用の濃い色。--btn はボタンの塗り */
 :root{--gl:#04070f;--bd:linear-gradient(90deg,#1f3f8f,#172a5c);--fr:#7f8db3;--h2:linear-gradient(90deg,#6d3fa8,#4b2d80);--h2l:#b795e6;--ht:#fff;--btn:linear-gradient(180deg,#ffe07a,#f0b93a);--tabac:var(--btn);--plot2:#0a1020;
- --up:#f2685a;--dn:#4fcb8d;--upa:rgba(242,104,90,.16);--dna:rgba(79,203,141,.15);--upf:#a52a22;--dnf:#17633f}
+ --up:#ff3333;--dn:#12d869;--upa:rgba(255,51,51,.16);--dna:rgba(18,216,105,.15);--upf:#b8181f;--dnf:#17633f}
 html[data-ac]{--btn:var(--acc)}
-html[data-updn=g]{--up:#4fcb8d;--dn:#f2685a;--upa:rgba(79,203,141,.15);--dna:rgba(242,104,90,.16);--upf:#17633f;--dnf:#a52a22}
+html[data-updn=g]{--up:#12d869;--dn:#ff3333;--upa:rgba(18,216,105,.15);--dna:rgba(255,51,51,.16);--upf:#17633f;--dnf:#b8181f}
 html[data-bg]:not([data-bg=navy]){--gl:#000;--bd:var(--chip);--h2:var(--chip);--h2l:var(--mute);--ht:var(--ink);--plot2:var(--plot)}
 html:not([data-bg]) body.gx,html[data-bg=navy] body.gx{--ink:#f4f6fb;--card:#0d1528;--mute:#aeb6c8;--line:#26314d;--ntbg:#1d2843;--nt:#3a4768;--pop:#0f1930;--chip:#1d2843;--bar:rgba(8,12,24,.96);color:var(--ink)}
 .tabbar{background:#0d1528;border:1px solid var(--fr);-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -2100,6 +2102,9 @@ const menuList = () => sortOf("t16menu").map(k => MENU_ITEMS.find(x => x[0] === 
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.15.2", d: "2026/12/24", t: [
+    "株価のデジタル数字を濃く太くして、はっきり読めるようにしました",
+  ] },
   { v: "1.15.1", d: "2026/12/24", t: [
     "画面が黄ばんで見えないように、文字の白と枠の色を直しました",
   ] },
