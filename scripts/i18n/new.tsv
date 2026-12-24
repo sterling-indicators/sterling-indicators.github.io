@@ -367,3 +367,4 @@ NE	ログインできませんでした。もう一度お試しください。	C
 NE	保存できませんでした。通信状況を確認してください。	Couldn't save. Check your connection.	无法保存。请检查网络连接。	저장하지 못했습니다. 통신 상태를 확인하세요.	No se pudo guardar. Comprueba tu conexión.
 NR	^([+−]?\d+)点$	$1 pts	$1分	$1점	$1 pts
 NR	^(\d+)問連続$	$1 in a row	连续$1题	$1문제 연속	$1 seguidas
+NE	下のタブの色と枠を、「ローソク足」「教科書」「クイズ」のページでもほかのページと同じにしました	The tab bar now looks the same on the candlestick, textbook and quiz pages as everywhere else	K线、教科书和测验页面底部的标签栏现在与其他页面一致	캔들·교과서·퀴즈 페이지의 하단 탭도 다른 페이지와 같은 색과 테두리로 맞췄습니다	La barra inferior ahora se ve igual en las páginas de velas, manual y quiz que en las demás
