@@ -369,3 +369,24 @@ NR	^([+−]?\d+)点$	$1 pts	$1分	$1점	$1 pts
 NR	^(\d+)問連続$	$1 in a row	连续$1题	$1문제 연속	$1 seguidas
 NE	下のタブの色と枠を、「ローソク足」「教科書」「クイズ」のページでもほかのページと同じにしました	The tab bar now looks the same on the candlestick, textbook and quiz pages as everywhere else	K线、教科书和测验页面底部的标签栏现在与其他页面一致	캔들·교과서·퀴즈 페이지의 하단 탭도 다른 페이지와 같은 색과 테두리로 맞췄습니다	La barra inferior ahora se ve igual en las páginas de velas, manual y quiz que en las demás
 NE	クイズの「買い」「売り」ボタンを赤と緑にしました。設定のカラーで上昇・下落の色を入れ替えると、ボタンの色も入れ替わります	The Buy and Sell buttons in the quiz are now red and green. If you swap the up/down colors in Settings → Colors, the buttons swap too.	测验的“买入”“卖出”按钮改为红色和绿色。在设置的“颜色”中互换上涨与下跌的颜色后，按钮颜色也会一起互换	퀴즈의 「매수」「매도」 버튼을 빨강과 초록으로 바꿨습니다. 설정의 색상에서 상승·하락 색을 서로 바꾸면 버튼 색도 함께 바뀝니다	Los botones de compra y venta del quiz ahora son rojo y verde. Si intercambias los colores de subida y bajada en Ajustes, los botones también cambian
+NE	これまでの問題	Past questions	做过的题	지난 문제	Preguntas anteriores
+NE	← これまでの問題へ	← Past questions	← 返回做过的题	← 지난 문제로	← Preguntas anteriores
+NE	クイズの振り返り	Quiz review	测验回顾	퀴즈 다시 보기	Repaso del quiz
+NE	押すと、チャートと解説をもう一度見られます。	Tap one to see its chart and explanation again.	点按即可再次查看图表和解说。	누르면 차트와 해설을 다시 볼 수 있습니다.	Toca una para volver a ver el gráfico y la explicación.
+NE	まちがえた	Wrong	答错的	틀린 문제	Falladas
+NE	保存した	Saved	已保存	저장한 문제	Guardadas
+NE	保存ずみ	Saved	已保存	저장됨	Guardada
+NE	この問題を保存する	Save this question	保存这道题	이 문제 저장	Guardar esta pregunta
+NE	保存ずみ（押すとはずす）	Saved (tap to remove)	已保存（点按取消）	저장됨(누르면 해제)	Guardada (toca para quitar)
+NE	保存できるのは100問までです。	You can save up to 100 questions.	最多可保存100道题。	최대 100문제까지 저장할 수 있습니다.	Puedes guardar hasta 100 preguntas.
+NE	この問題の記録は残っていません。	There is no record of this question.	没有这道题的记录。	이 문제의 기록이 남아 있지 않습니다.	No queda registro de esta pregunta.
+NE	あなたの答え	Your answer	你的回答	내 답	Tu respuesta
+NE	← 新しい問題	← Newer	← 较新的题	← 더 최근 문제	← Más reciente
+NE	前に解いた問題 →	Older →	较早的题 →	더 이전 문제 →	Más antigua →
+NE	この日の株価は古くなり、チャートを出せません。解いた端末で開くと見られます。	The prices for this day are too old to load, so the chart is unavailable. Open it on the device where you answered to see it.	这一天的股价数据太旧，无法显示图表。请在答题时使用的设备上查看。	이 날의 주가는 오래되어 차트를 표시할 수 없습니다. 문제를 푼 기기에서 열면 볼 수 있습니다.	Los precios de ese día son demasiado antiguos y no se puede mostrar el gráfico. Ábrela en el dispositivo donde respondiste.
+NE	保存した問題はまだありません。答えたあとに「この問題を保存する」を押すと、ここに並びます。	No saved questions yet. After answering, tap “Save this question” and it will appear here.	还没有保存的题。答题后点按“保存这道题”，就会显示在这里。	저장한 문제가 아직 없습니다. 답한 뒤 「이 문제 저장」을 누르면 여기에 표시됩니다.	Aún no hay preguntas guardadas. Después de responder, toca «Guardar esta pregunta» y aparecerá aquí.
+NE	まちがえた問題はありません。	No wrong answers.	没有答错的题。	틀린 문제가 없습니다.	No hay preguntas falladas.
+NE	まだ記録がありません。クイズに答えると、ここに残ります。	No record yet. Questions you answer will be kept here.	还没有记录。答题后会保留在这里。	아직 기록이 없습니다. 퀴즈에 답하면 여기에 남습니다.	Aún no hay registro. Las preguntas que respondas quedarán aquí.
+NE	新しい順に200問まで残ります。保存した問題はこの数に入りません（100問まで）。	The latest 200 questions are kept. Saved questions do not count toward this (up to 100).	保留最近的200道题。已保存的题不计入此数（最多100道）。	최근 200문제까지 남습니다. 저장한 문제는 이 수에 포함되지 않습니다(최대 100문제).	Se conservan las últimas 200 preguntas. Las guardadas no cuentan (hasta 100).
+NE	クイズで解いた問題を、あとから見直せるようにしました。「これまでの問題」から、チャートと解説をもう一度開けます	You can now review quiz questions you have answered. Open “Past questions” to see the chart and explanation again	现在可以回顾做过的测验题。在“做过的题”中可再次打开图表和解说	퀴즈에서 푼 문제를 나중에 다시 볼 수 있습니다. 「지난 문제」에서 차트와 해설을 다시 열 수 있습니다	Ahora puedes repasar las preguntas del quiz que ya respondiste. Abre «Preguntas anteriores» para ver de nuevo el gráfico y la explicación
+NE	クイズの問題を保存できるようにしました。保存した問題だけを並べて見られます	You can now save quiz questions and list only the saved ones	现在可以保存测验题，并只查看已保存的题	퀴즈 문제를 저장할 수 있습니다. 저장한 문제만 모아 볼 수 있습니다	Ahora puedes guardar preguntas del quiz y ver solo las guardadas
