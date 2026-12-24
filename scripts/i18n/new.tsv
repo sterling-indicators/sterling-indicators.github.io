@@ -340,3 +340,30 @@ NE	まずは教科書から！	Start with the textbook!	先看教科书吧！	�
 NE	「テクニカル分析の教科書」を全39章に増やしました。ダウ理論・酒田五法・エリオット波動・信用取引・注文の出し方・検証のしかた・資金管理などを、図つきで説明します	The technical analysis textbook now has 39 chapters, with figures: Dow theory, Sakata's five methods, Elliott waves, margin trading, placing orders, backtesting, money management and more	技术分析教科书增加到39章，配图讲解道氏理论、酒田五法、艾略特波浪、信用交易、下单方法、回测方法和资金管理等	기술적 분석 교과서를 39장으로 늘렸습니다. 다우 이론, 사카타 오법, 엘리엇 파동, 신용거래, 주문 방법, 검증 방법, 자금 관리 등을 그림과 함께 설명합니다	El manual de análisis técnico ahora tiene 39 capítulos con gráficos: teoría de Dow, métodos de Sakata, ondas de Elliott, operaciones a crédito, órdenes, backtesting, gestión del capital y más
 NE	ローソク足の型と有名な合図の成績を、日本株515銘柄・約10年分で数えた結果を教科書に載せました	The textbook now includes measured results for candlestick patterns and well-known signals, from 515 Japanese stocks over about 10 years	教科书收录了用515只日本股票、约10年数据统计的K线形态和常见信号的成绩	일본 주식 515종목, 약 10년치로 집계한 캔들 패턴과 유명한 신호의 성적을 교과서에 실었습니다	El manual incluye los resultados medidos de patrones de velas y señales conocidas en 515 acciones japonesas durante unos 10 años
 NE	教科書の最後に、チャートを読む総合問題と用語集を加えました	Added chart-reading exercises and a glossary at the end of the textbook	教科书末尾新增了读图综合练习和术语表	교과서 끝에 차트 읽기 종합 문제와 용어집을 추가했습니다	Se añadieron ejercicios de lectura de gráficos y un glosario al final del manual
+NE	ローソク足クイズにランキングを付けました。参加した人どうしで、今週の得点と、最高の連続正解を比べられます	The candlestick quiz now has a leaderboard. Players who join can compare this week's points and their longest streaks	K线测验新增排行榜。参加者可以比较本周得分和最长连续答对记录	캔들 퀴즈에 랭킹을 추가했습니다. 참가한 사람끼리 이번 주 점수와 최고 연속 정답을 비교할 수 있습니다	El quiz de velas ahora tiene clasificación. Quienes participen pueden comparar los puntos de la semana y su mejor racha
+NE	ランキングを見る	See the leaderboard	查看排行榜	랭킹 보기	Ver la clasificación
+NE	クイズのランキング	Quiz leaderboard	测验排行榜	퀴즈 랭킹	Clasificación del quiz
+NE	今週の得点	This week's points	本周得分	이번 주 점수	Puntos de la semana
+NE	最高の連続正解	Longest streak	最长连续答对	최고 연속 정답	Mejor racha
+NE	正解で+1点、不正解で−1点です。月曜日の0時（日本時間）に0点へ戻ります。	+1 point for a correct answer, −1 for a wrong one. Scores reset to 0 every Monday at midnight Japan time.	答对+1分，答错−1分。每周一0点（日本时间）归零。	정답은 +1점, 오답은 −1점입니다. 매주 월요일 0시(일본 시간)에 0점으로 돌아갑니다.	+1 punto por acierto y −1 por fallo. Se reinicia a 0 cada lunes a medianoche (hora de Japón).
+NE	続けて正解した数の、いちばん長い記録です。	The longest run of correct answers in a row.	连续答对题数的最长记录。	연속으로 맞힌 문제 수의 최고 기록입니다.	La serie más larga de aciertos seguidos.
+NE	ランキングを見るには、Googleでログインしてください。	Sign in with Google to see the leaderboard.	请用Google登录后查看排行榜。	랭킹을 보려면 Google로 로그인하세요.	Inicia sesión con Google para ver la clasificación.
+NE	ランキングに参加する	Join the leaderboard	参加排行榜	랭킹에 참가하기	Unirse a la clasificación
+NE	参加すると、名前・アイコンとクイズの成績が、ログインしている人に見えるようになります。参加したあとに答えた分から数えます。	If you join, your name, icon and quiz results are visible to signed-in users. Only answers after you join are counted.	参加后，已登录的用户可以看到你的名字、头像和测验成绩。只统计参加之后的答题。	참가하면 이름, 아이콘, 퀴즈 성적이 로그인한 사용자에게 보입니다. 참가한 뒤에 답한 것부터 집계합니다.	Si te unes, tu nombre, icono y resultados serán visibles para los usuarios con sesión iniciada. Solo cuentan las respuestas posteriores.
+NE	ニックネーム（20文字まで）	Nickname (up to 20 characters)	昵称（最多20字）	닉네임(20자까지)	Apodo (hasta 20 caracteres)
+NE	参加する	Join	参加	참가하기	Unirse
+NE	ニックネームを入れてください	Enter a nickname	请输入昵称	닉네임을 입력하세요	Introduce un apodo
+NE	ランキングはまだ準備中です。	The leaderboard isn't ready yet.	排行榜尚在准备中。	랭킹은 아직 준비 중입니다.	La clasificación aún no está lista.
+NE	ランキングを読み込めませんでした。通信状況を確認してください。	Couldn't load the leaderboard. Check your connection.	无法加载排行榜。请检查网络连接。	랭킹을 불러오지 못했습니다. 통신 상태를 확인하세요.	No se pudo cargar la clasificación. Comprueba tu conexión.
+NE	まだだれもいません。最初の1人になれます。	No one here yet. You can be the first.	还没有人。你可以成为第一个。	아직 아무도 없습니다. 첫 번째가 될 수 있습니다.	Aún no hay nadie. Puedes ser la primera persona.
+NE	あなたの順位	Your rank	你的排名	내 순위	Tu posición
+NE	あなた	You	你	나	Tú
+NE	クイズに答えると、ここに載ります。	Answer a quiz question to appear here.	答题后会显示在这里。	퀴즈에 답하면 여기에 표시됩니다.	Responde al quiz para aparecer aquí.
+NE	クイズに答える	Answer the quiz	去答题	퀴즈 풀기	Responder al quiz
+NE	ランキングに載せるのをやめる	Leave the leaderboard	退出排行榜	랭킹에서 나가기	Salir de la clasificación
+NE	ランキングの成績が消えます。	Your leaderboard results will be deleted.	排行榜上的成绩将被删除。	랭킹 성적이 삭제됩니다.	Se borrarán tus resultados de la clasificación.
+NE	成績を消してやめる	Delete results and leave	删除成绩并退出	성적을 지우고 나가기	Borrar resultados y salir
+NE	ログインできませんでした。もう一度お試しください。	Couldn't sign in. Please try again.	无法登录，请重试。	로그인하지 못했습니다. 다시 시도해 주세요.	No se pudo iniciar sesión. Inténtalo de nuevo.
+NE	保存できませんでした。通信状況を確認してください。	Couldn't save. Check your connection.	无法保存。请检查网络连接。	저장하지 못했습니다. 통신 상태를 확인하세요.	No se pudo guardar. Comprueba tu conexión.
+NR	^([+−]?\d+)点$	$1 pts	$1分	$1점	$1 pts
+NR	^(\d+)問連続$	$1 in a row	连续$1题	$1문제 연속	$1 seguidas
