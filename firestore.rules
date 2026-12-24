@@ -243,6 +243,7 @@ service cloud.firestore {
     }
     // クイズのランキング。b は「all」（これまで）か、その週の月曜日（日本時間）の 20261221 の形。参加した人だけが自分の成績を書く。
     // n=答えた数、ok=正解、p=正解−不正解、st=いまの連続正解、best=最高の連続正解。答えの速さより多くは増やせない（1問2秒、1回20問まで）
+    // 「all」だけは wk=参加した週の数、lw=最後に数えた週（20261221 の形の数）も持てる。増やせるのは1週に1つだけ（称号に使う）
     function qzNow() { return request.time + duration.value(9, 'h'); }
     function qzMon(b) { return timestamp.date(int(b[0:4]), int(b[4:6]), int(b[6:8])); }
     function qzBoard(b) {
@@ -250,9 +251,17 @@ service cloud.firestore {
         && qzMon(b).dayOfWeek() == 1
         && qzNow() >= qzMon(b) && qzNow() < qzMon(b) + duration.value(170, 'h'));  // 週が終わって2時間までは、送り遅れた分を受け取る
     }
+    function qzCur() {
+      let t = qzNow().date() - duration.value(qzNow().dayOfWeek() - 1, 'd');
+      return t.year() * 10000 + t.month() * 100 + t.day();
+    }
+    function qzWk(b, d, wk0, lw0) {
+      return (d.get('wk', 0) == wk0 && d.get('lw', 0) == lw0)
+        || (b == 'all' && d.wk is int && d.lw is int && lw0 < qzCur() && d.lw == qzCur() && d.wk == wk0 + 1);
+    }
     function qzOk(d, n0, ok0, st0, best0) {
       let dn = d.n - n0; let dk = d.ok - ok0;
-      return d.keys().hasOnly(['n', 'ok', 'p', 'st', 'best', 'ts'])
+      return d.keys().hasOnly(['n', 'ok', 'p', 'st', 'best', 'ts', 'wk', 'lw'])
         && d.n is int && d.ok is int && d.p is int && d.st is int && d.best is int
         && dn >= 1 && dn <= 20 && dk >= 0 && dk <= dn
         && d.p == 2 * d.ok - d.n
@@ -263,9 +272,11 @@ service cloud.firestore {
     }
     match /quiz/{b}/u/{uid} {
       allow read: if request.auth != null;
-      allow create: if request.auth != null && request.auth.uid == uid && qzBoard(b) && qzOk(request.resource.data, 0, 0, 0, 0);
+      allow create: if request.auth != null && request.auth.uid == uid && qzBoard(b) && qzOk(request.resource.data, 0, 0, 0, 0)
+        && qzWk(b, request.resource.data, 0, 0);
       allow update: if request.auth != null && request.auth.uid == uid && qzBoard(b)
         && qzOk(request.resource.data, resource.data.n, resource.data.ok, resource.data.st, resource.data.best)
+        && qzWk(b, request.resource.data, resource.data.get('wk', 0), resource.data.get('lw', 0))
         && request.time >= resource.data.ts + duration.value((request.resource.data.n - resource.data.n) * 2, 's');
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
