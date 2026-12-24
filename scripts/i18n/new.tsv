@@ -368,3 +368,4 @@ NE	保存できませんでした。通信状況を確認してください。	C
 NR	^([+−]?\d+)点$	$1 pts	$1分	$1점	$1 pts
 NR	^(\d+)問連続$	$1 in a row	连续$1题	$1문제 연속	$1 seguidas
 NE	下のタブの色と枠を、「ローソク足」「教科書」「クイズ」のページでもほかのページと同じにしました	The tab bar now looks the same on the candlestick, textbook and quiz pages as everywhere else	K线、教科书和测验页面底部的标签栏现在与其他页面一致	캔들·교과서·퀴즈 페이지의 하단 탭도 다른 페이지와 같은 색과 테두리로 맞췄습니다	La barra inferior ahora se ve igual en las páginas de velas, manual y quiz que en las demás
+NE	クイズの「買い」「売り」ボタンを赤と緑にしました。設定のカラーで上昇・下落の色を入れ替えると、ボタンの色も入れ替わります	The Buy and Sell buttons in the quiz are now red and green. If you swap the up/down colors in Settings → Colors, the buttons swap too.	测验的“买入”“卖出”按钮改为红色和绿色。在设置的“颜色”中互换上涨与下跌的颜色后，按钮颜色也会一起互换	퀴즈의 「매수」「매도」 버튼을 빨강과 초록으로 바꿨습니다. 설정의 색상에서 상승·하락 색을 서로 바꾸면 버튼 색도 함께 바뀝니다	Los botones de compra y venta del quiz ahora son rojo y verde. Si intercambias los colores de subida y bajada en Ajustes, los botones también cambian
