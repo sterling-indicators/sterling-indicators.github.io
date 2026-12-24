@@ -22,7 +22,7 @@
    COLOUR/TYPE: 白地に墨、赤（上昇・買い）と緑（下落・売り）。夜は黒に近い墨地。日本語のシステム書体、数字は等幅
    LAYOUT: スマホ1列。上に追加欄、下に銘柄カード。詳細は同じページで切り替え */
 :root{color-scheme:dark;--num:-apple-system,BlinkMacSystemFont,"Hiragino Sans",Roboto,"Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;--bg:#161719;--card:#1f2023;--ink:#f1f2f4;--mute:#9a9fa6;--line:#34363a;
- --up:#ff3b2f;--upbg:#45201d;--dn:#3ad14a;--dnbg:#173a1d;--nt:#4a4e55;--ntbg:#2c2e32;--acc:#dcc07c;--acc2:#dcc07c;--accr:220,192,124;--acc2r:220,192,124;--upa:rgba(255,59,47,.15);--dna:rgba(58,209,74,.15)}
+ --up:#ff3b2f;--upbg:#45201d;--dn:#3ad14a;--dnbg:#173a1d;--nt:#4a4e55;--ntbg:#2c2e32;--acc:#ffd35c;--acc2:#ffd35c;--accr:255,211,92;--acc2r:255,211,92;--upa:rgba(255,59,47,.15);--dna:rgba(58,209,74,.15)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",Roboto,"Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
 .wrap{max-width:720px;margin:0 auto;padding:0 max(16px,4vw) 48px}
@@ -719,37 +719,37 @@ html,body,button,a,input,label,select{touch-action:manipulation}
 .tb-c{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:12px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.tb-c i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(var(--accr),.14);color:var(--acc);font-style:normal;font-weight:700;font-size:14px}.tb-c.ok i{background:var(--acc);color:#0a0c0f}.tb-c b{display:block;font-size:15px}.tb-c small{display:block;font-size:12px;line-height:1.5;color:var(--mute)}
 @media(min-width:1100px){.cd-g{grid-template-columns:1fr 1fr}}
 /* ローソク足・教科書・クイズだけの、ゲーム風の見た目（body.gm）。色は変数を差し替えて変える。教科書の本文は白い紙（.tb-pg） */
-body.gm{--card:#0d1528;--ink:#f7f4ec;--mute:#b7bfd0;--line:#26314d;--ntbg:#1d2843;--acc:#dcc07c;--accr:220,192,124;--plot:#0a1020;color:var(--ink)}
+body.gm{--card:#0d1528;--ink:#f7f9ff;--mute:#b7bfd0;--line:#26314d;--ntbg:#1d2843;--acc:#ffd35c;--accr:255,211,92;--plot:#0a1020;color:var(--ink)}
 body.gm header.top,body.gm .foot{display:none}
 body.gm .wrap{padding-top:calc(8px + env(safe-area-inset-top))}
 body.gm .back{min-height:38px;padding:0 14px;border:1px solid var(--fr);border-radius:10px;background:#17795a;color:#fff;font-size:13px;font-weight:800}
 body.gm .scr-h{margin:14px 0 10px;padding:7px 24px 7px 18px;background:var(--bd);border:1px solid var(--fr);font-size:19px;font-weight:800;letter-spacing:.04em;color:var(--ht)}
 body.gm .note{color:#fff;font-weight:600;text-shadow:0 1px 3px rgba(0,20,60,.75)}
-body.gm .pf-go{border:0;border-radius:12px;background:linear-gradient(180deg,#ecd395,#c6a157);color:#141a2c;transition:transform .08s}
+body.gm .pf-go{border:0;border-radius:12px;background:linear-gradient(180deg,#ffe07a,#f0b93a);color:#141a2c;transition:transform .08s}
 body.gm .pf-go.tb-w{border:1px solid var(--fr);background:var(--card);color:var(--ink)}
 body.gm .pf-go:active,body.gm .qz-b button:active,body.gm .tb-c:active{transform:translateY(4px)}
 body.gm .chip{border:1px solid var(--fr);background:var(--card);color:#fff;font-weight:800}
-body.gm .tabbar{background:#0d1528;border:1px solid var(--fr);-webkit-backdrop-filter:none;backdrop-filter:none}body.gm .tabbar .tab{color:#c3cada}body.gm .tabbar .tab.on{color:#15183f}body.gm .tabbar::before{background:linear-gradient(180deg,#ecd395,#c6a157);box-shadow:none}
+body.gm .tabbar{background:#0d1528;border:1px solid var(--fr);-webkit-backdrop-filter:none;backdrop-filter:none}body.gm .tabbar .tab{color:#c3cada}body.gm .tabbar .tab.on{color:#15183f}body.gm .tabbar::before{background:linear-gradient(180deg,#ffe07a,#f0b93a);box-shadow:none}
 /* 白い文字に太い縁 */
 .gm-t{color:#fff;font-weight:900;-webkit-text-stroke:9px var(--tc,#141f47);paint-order:stroke fill;stroke-linejoin:round;line-height:1.15}
 /* 入り口 */
 .gm-w{display:flex;flex-direction:column;align-items:stretch;max-width:560px;min-height:calc(100dvh - 112px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:0 auto}.gm-w>.back{align-self:flex-start}.gm-st{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 14px;padding:0 6px}.gm-st>span{display:flex;align-items:baseline;justify-content:space-between;gap:6px;border-bottom:1px solid var(--fr);font-size:12px;font-weight:700;white-space:nowrap;text-shadow:0 1px 3px rgba(0,30,60,.8)}.gm-st b{font:italic 900 20px/1.3 var(--num)}
 .gm-m{display:grid;grid-template-columns:44% 56%;align-items:end;margin:auto 0;padding-top:10px}.gm-l{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}.gm-l svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(6px 6px 0 rgba(38,54,104,.5))}
-.gm-sp{position:relative;z-index:1;margin:0 4px 12px 0;padding:10px 12px;background:#1f3f8f;border:1px solid #c9a961;border-radius:6px;color:#fff;font-size:14px;font-weight:800;line-height:1.5;text-align:center}.gm-sp::after{content:"";position:absolute;left:46%;bottom:-17px;width:20px;height:17px;background:#c9a961;clip-path:polygon(0 0,100% 0,30% 100%)}
+.gm-sp{position:relative;z-index:1;margin:0 4px 12px 0;padding:10px 12px;background:#1f3f8f;border:1px solid #aab6d6;border-radius:6px;color:#fff;font-size:14px;font-weight:800;line-height:1.5;text-align:center}.gm-sp::after{content:"";position:absolute;left:46%;bottom:-17px;width:20px;height:17px;background:#aab6d6;clip-path:polygon(0 0,100% 0,30% 100%)}
 .gm-b{position:relative;display:block;width:100%;padding:0;border:0;background:none;color:#fff;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s}.gm-b+.gm-b{margin-top:6px}.gm-b:active{transform:scale(.95)}.gm-b svg{display:block;width:100%;height:auto;overflow:visible}.gm-b .gm-t{position:absolute;left:0;right:0;top:8.5%;font-size:clamp(28px,10vw,46px);letter-spacing:-.02em}html:not([lang=ja]) .gm-b .gm-t{top:11%;font-size:clamp(22px,7vw,34px)}.gm-b small{position:absolute;left:0;right:0;bottom:6.5%;font-size:clamp(9.5px,3vw,12px);font-weight:800;text-shadow:0 0 3px #000}.gm-b small b{font:italic 900 clamp(13px,4.3vw,17px)/1 var(--num)}
 /* クイズ */
 body.gm .qz-sc div{padding:5px 12px;border:1px solid var(--fr);border-radius:0}body.gm .qz-sc span{font-weight:700}body.gm .qz-sc b{font-style:italic;font-weight:900}
 body.gm .qz-ch{border:1px solid var(--fr);border-radius:6px;margin:14px 0 12px}
 body.gm .qz-lg{color:var(--ink);font-weight:600}
-.qz-ask{display:grid;grid-template-columns:74px minmax(0,1fr);gap:16px;align-items:end;margin:8px 0 16px}.qz-ask svg,.qz-r>svg{display:block}.qz-ask .qz-q{position:relative;margin:0 6px 10px 0;padding:12px;background:#1f3f8f;border:1px solid #c9a961;border-radius:6px;font-size:18px;font-weight:900}.qz-ask .qz-q::before{content:"";position:absolute;left:-17px;bottom:12px;width:17px;height:18px;background:#c9a961;clip-path:polygon(100% 0,100% 100%,0 70%)}
-body.gm .qz-b{gap:14px;padding:0 4px}body.gm .qz-b button{min-height:66px;border:3px solid var(--gl);border-radius:8px;background:linear-gradient(180deg,#cf7f22,#a35f12);color:#fff;box-shadow:0 0 0 1px var(--fr);font-weight:900;text-shadow:0 0 3px #6b2400,0 1px 2px #6b2400}body.gm .qz-b button.d{border-color:var(--gl);background:linear-gradient(180deg,#7c50c6,#5a3799);text-shadow:0 0 3px #2a0a63,0 1px 2px #2a0a63}
+.qz-ask{display:grid;grid-template-columns:74px minmax(0,1fr);gap:16px;align-items:end;margin:8px 0 16px}.qz-ask svg,.qz-r>svg{display:block}.qz-ask .qz-q{position:relative;margin:0 6px 10px 0;padding:12px;background:#1f3f8f;border:1px solid #aab6d6;border-radius:6px;font-size:18px;font-weight:900}.qz-ask .qz-q::before{content:"";position:absolute;left:-17px;bottom:12px;width:17px;height:18px;background:#aab6d6;clip-path:polygon(100% 0,100% 100%,0 70%)}
+body.gm .qz-b{gap:14px;padding:0 4px}body.gm .qz-b button{min-height:66px;border:3px solid var(--gl);border-radius:8px;background:linear-gradient(180deg,#cf5f22,#a8460f);color:#fff;box-shadow:0 0 0 1px var(--fr);font-weight:900;text-shadow:0 0 3px #6b2400,0 1px 2px #6b2400}body.gm .qz-b button.d{border-color:var(--gl);background:linear-gradient(180deg,#7c50c6,#5a3799);text-shadow:0 0 3px #2a0a63,0 1px 2px #2a0a63}
 body.gm .qz-r{margin-top:40px;border:1px solid var(--fr);border-radius:6px}body.gm .qz-r>b{color:#fff;font-size:32px;font-style:italic;--tc:#4a5080}body.gm .qz-r.ok>b{--tc:#ff5a00}.qz-r>svg{flex:none;margin:-30px 0 -10px}.qz-r>span{margin-left:auto}body.gm .qz-r>b,.qz-r>span{white-space:nowrap}@media(max-width:360px){body.gm .qz-r{gap:6px;padding:10px}body.gm .qz-r>b{font-size:24px}body.gm .qz-sc div{padding:5px 8px}.qz-sc small{margin-left:3px!important;font-size:11px}}
 body.gm .qz-p,body.gm .scr-list{border:1px solid var(--fr);border-radius:6px}
 /* 教科書 */
 body.gm .tb-p{height:14px;border:1px solid var(--fr);border-radius:0;margin:14px 4px 10px}
 .tb-pt{display:table;margin:26px 0 10px;padding:4px 20px;background:var(--pc);border:1px solid var(--fr);color:#fff;font-size:16px;font-weight:900;text-shadow:0 0 3px rgba(10,14,50,.95),0 1px 2px rgba(10,14,50,.95)}
 body.gm .tb-c{margin:0 0 11px;padding:0 12px 0 0;min-height:64px;overflow:hidden;border:1px solid var(--fr);border-radius:6px;background:var(--card);color:var(--ink)}body.gm .tb-c small{color:var(--mute)}body.gm .tb-c i{align-self:stretch;width:56px;height:auto;border-radius:0;background:var(--pc);color:#fff;font:italic 900 22px/1 var(--num);text-shadow:0 0 3px rgba(10,14,50,.95),0 1px 2px rgba(10,14,50,.95)}.tb-c span{flex:1;min-width:0;padding:8px 0}.tb-c em{flex:none;padding:3px 7px;border:1.5px solid var(--acc);border-radius:4px;color:var(--acc);font-style:normal;font-size:12px;font-weight:900}
-body.gm .tb-pg{--card:#fff;--ink:#23263d;--mute:#5a6078;--line:#cfd5e4;--ntbg:#e3e8f4;--acc:#c94c00;--up:#d92316;--dn:#138a34;margin-top:14px;padding:8px 16px 16px;border:1px solid var(--fr);border-radius:6px;background:#fbf9f3;color:var(--ink);color-scheme:light}
+body.gm .tb-pg{--card:#fff;--ink:#23263d;--mute:#5a6078;--line:#cfd5e4;--ntbg:#e3e8f4;--acc:#c94c00;--up:#d92316;--dn:#138a34;margin-top:14px;padding:8px 16px 16px;border:1px solid var(--fr);border-radius:6px;background:#fff;color:var(--ink);color-scheme:light}
 html[data-updn=g] body.gm .tb-pg{--up:#138a34;--dn:#d92316}
 body.gm .tb-pg .tb-h{display:table;padding:0 8px 1px 2px;color:var(--ink);background:linear-gradient(transparent 62%,#ffd84a 62%);font-weight:900}
 body.gm .tb-t th{background:#e9edfa}body.gm .bk-i.on{outline:4px solid #ffb300;outline-offset:4px}
@@ -846,16 +846,16 @@ body.gm .tb-t th{background:#e9edfa}body.gm .bk-i.on{outline:4px solid #ffb300;o
 .pushbtn{margin-top:8px;min-height:42px;padding:0 18px;border:0;border-radius:10px;background:var(--acc2);color:#0b1715;font-weight:700;font-size:14px;cursor:pointer}
 .pushbtn.on{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .pmsg{margin-top:6px}
-/* ===== アプリ全体の見た目（「ローソク足」ページと同じ、濃い紺の地に金の細い枠と金のボタン）=====
+/* ===== アプリ全体の見た目（「ローソク足」ページと同じ、濃い紺の地に銀の細い枠と金のボタン）=====
    body.gx はローソク足・教科書・クイズ（body.gm）以外の全部の画面に付く。背景の色を設定で変えているときは、紺の代わりにその色を使う */
-/* 色の役割：金＝押す所・選んでいるもの・細い枠、赤と緑＝上げ下げと売買の判定、宝石の色（青・緑・紫・琥珀・ピンク）＝メニューや見出しの色分け。
+/* 色の役割：金＝押す所と選んでいるもの、青みの銀＝細い枠、赤と緑＝上げ下げと売買の判定、宝石の色（青・緑・紫・琥珀・ピンク）＝メニューや見出しの色分け。
    --up/--dn は暗い地に置く文字とランプ用の明るい色、--upf/--dnf は白い文字を乗せる塗り用の濃い色。--btn はボタンの塗り */
-:root{--gl:#04070f;--bd:linear-gradient(90deg,#1f3f8f,#172a5c);--fr:#8d7b52;--h2:linear-gradient(90deg,#6d3fa8,#4b2d80);--h2l:#b795e6;--ht:#f0dfb2;--btn:linear-gradient(180deg,#ecd395,#c6a157);--tabac:var(--btn);--plot2:#0a1020;
+:root{--gl:#04070f;--bd:linear-gradient(90deg,#1f3f8f,#172a5c);--fr:#7f8db3;--h2:linear-gradient(90deg,#6d3fa8,#4b2d80);--h2l:#b795e6;--ht:#fff;--btn:linear-gradient(180deg,#ffe07a,#f0b93a);--tabac:var(--btn);--plot2:#0a1020;
  --up:#f2685a;--dn:#4fcb8d;--upa:rgba(242,104,90,.16);--dna:rgba(79,203,141,.15);--upf:#a52a22;--dnf:#17633f}
 html[data-ac]{--btn:var(--acc)}
 html[data-updn=g]{--up:#4fcb8d;--dn:#f2685a;--upa:rgba(79,203,141,.15);--dna:rgba(242,104,90,.16);--upf:#17633f;--dnf:#a52a22}
 html[data-bg]:not([data-bg=navy]){--gl:#000;--bd:var(--chip);--h2:var(--chip);--h2l:var(--mute);--ht:var(--ink);--plot2:var(--plot)}
-html:not([data-bg]) body.gx,html[data-bg=navy] body.gx{--ink:#f3f0e8;--card:#0d1528;--mute:#aeb6c8;--line:#26314d;--ntbg:#1d2843;--nt:#3a4768;--pop:#0f1930;--chip:#1d2843;--bar:rgba(8,12,24,.96);color:var(--ink)}
+html:not([data-bg]) body.gx,html[data-bg=navy] body.gx{--ink:#f4f6fb;--card:#0d1528;--mute:#aeb6c8;--line:#26314d;--ntbg:#1d2843;--nt:#3a4768;--pop:#0f1930;--chip:#1d2843;--bar:rgba(8,12,24,.96);color:var(--ink)}
 .tabbar{background:#0d1528;border:1px solid var(--fr);-webkit-backdrop-filter:none;backdrop-filter:none}
 html[data-bg]:not([data-bg=navy]) body.gx .tabbar{background:var(--pop)}
 .tabbar .tab{color:#c3cada}.tabbar .tab.on,body.gm .tabbar .tab.on{color:#15183f}
@@ -894,10 +894,10 @@ html[data-bg]:not([data-bg=navy]) body.gx .tabbar{background:var(--pop)}
 /* 囲み */
 .gx .scr-list,.gx .sum,.gx .ind,.gx .kv,.gx .ftw,.gx .bt:not(.bpost .bt),.gx .pf-ch,.gx .lv>div,.gx .olk,.gx .snt,.gx .info-c,.gx .empty,.gx .prog,.gx .aff,.gx .thbox,.gx .bpost,.gx .ovnote{border:1px solid var(--fr);border-radius:6px;background:var(--card)}
 .gx .scr-r,.gx .ind>div,.gx .kv>div,.gx .bt>div{border-top-color:var(--line)}
-.gx .tk-g{gap:12px;margin-left:4px;margin-right:4px}.gx .tk-c{padding:8px 12px;border:1px solid var(--fr);border-radius:0}.gx .tk-l{color:var(--acc);font-size:13px;font-weight:700}
-.gx .tk-c:nth-child(4n+1){border-color:#5f93dd}.gx .tk-c:nth-child(4n+2){border-color:#c78f3a}.gx .tk-c:nth-child(4n+3){border-color:#a07ad6}.gx .tk-c:nth-child(4n+4){border-color:#3fa884}
+.gx .tk-g{gap:12px;margin-left:4px;margin-right:4px}.gx .tk-c{padding:8px 12px;border:1px solid var(--fr);border-radius:0}.gx .tk-l{color:var(--mute);font-size:13px;font-weight:700}
+.gx .tk-c:nth-child(4n+1){border-color:#5f93dd}.gx .tk-c:nth-child(4n+2){border-color:#e0834f}.gx .tk-c:nth-child(4n+3){border-color:#a07ad6}.gx .tk-c:nth-child(4n+4){border-color:#3fa884}
 .tk-n.pf-yen{font-size:clamp(16px,5.6vw,23px)}
-.gx .x-warn{margin:14px 2px;border:0;border-radius:6px;background:linear-gradient(180deg,#ecd395,#cfab61);color:#141a2c;font-weight:600}.gx .x-warn b,.gx .x-warn a{color:#141a2c}
+.gx .x-warn{margin:14px 2px;border:0;border-radius:6px;background:linear-gradient(180deg,#ffe07a,#f0b93a);color:#141a2c;font-weight:600}.gx .x-warn b,.gx .x-warn a{color:#141a2c}
 .gx .x-alloc{height:18px;margin:0 5px;border:1px solid var(--fr);border-radius:0}.x-lg b{border-radius:1px}
 .gx .x-hr .sig{margin:0;padding:0 7px}.gx .x-hr .scr-n small{overflow-wrap:anywhere}.gx .x-hr{column-gap:6px}.gx .x-hr .scr-n small:last-child{letter-spacing:-.02em}
 .gx .x-desc{border-left:5px solid var(--acc);border-radius:0}
@@ -936,7 +936,7 @@ html[data-bg]:not([data-bg=navy]) body.gx .tabbar{background:var(--pop)}
 .side .card{padding:7px 10px 6px 14px}
 .side .card .nm{font-size:15px}
 .side .card .px{font-size:22px}
-.side .card.cur{background:rgba(var(--acc2r),.14);box-shadow:inset 0 0 0 1px rgba(var(--acc2r),.55)}
+.side .card.cur{background:rgba(95,147,221,.18);box-shadow:inset 0 0 0 1px rgba(var(--acc2r),.55)}
 .side .legend{display:none}
 .main{min-width:0}
 .main .back{visibility:hidden}
@@ -2100,6 +2100,9 @@ const menuList = () => sortOf("t16menu").map(k => MENU_ITEMS.find(x => x[0] === 
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.15.1", d: "2026/12/24", t: [
+    "画面が黄ばんで見えないように、文字の白と枠の色を直しました",
+  ] },
   { v: "1.15.0", d: "2026/12/24", t: [
     "アプリ全体の色を、濃い紺と金に変えました。メニューや見出しは、青・緑・紫などの深い色で色分けしています",
     "ボタンの最初の色をシャンパンゴールドにしました。設定の「カラー」でほかの色にも変えられます",
@@ -2277,10 +2280,10 @@ function infoView() {
   return `<div class="phd"><a class="back" href="#set" aria-label="設定へ">‹</a><h2 class="scr-h">お知らせ</h2></div><div class="info-l">${NEWS.map((n, i) => `<section class="info-c"><div class="info-h"><b>ver.${esc(n.v)}</b>${i === 0 ? `<span class="info-new">最新</span>` : ""}<span class="note">${esc(n.d)}</span></div><ul>${n.t.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>`).join("")}</div>`;
 }
 // 項目の色。探す＝橙、試す＝水色、持ち株＝緑、学ぶ＝紫
-const MI_C = { sig: "#b8741a", screen: "#b8741a", rank: "#b8741a", track: "#b8741a", pf: "#2563b8", rule: "#2563b8", hold: "#17795a", earn: "#17795a", candle: "#6d46b3",
-  lang: "#2563b8", acct: "#17795a", push: "#b8741a", color: "#b03a78", tabs: "#6d46b3", info: "#94731c" };
+const MI_C = { sig: "#d0602a", screen: "#d0602a", rank: "#d0602a", track: "#d0602a", pf: "#2563b8", rule: "#2563b8", hold: "#17795a", earn: "#17795a", candle: "#6d46b3",
+  lang: "#2563b8", acct: "#17795a", push: "#d0602a", color: "#b03a78", tabs: "#6d46b3", info: "#1c7f86" };
 function menuView() {
-  return `<h2 class="scr-h">メニュー</h2><div class="menu-g" data-sort="t16menu">${menuList().map(([h, t, ic]) => `<button type="button" class="menu-i" data-go="#${h}" data-mi="${h}" style="--pc:${MI_C[h] || "#94731c"}"><span class="menu-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="menu-t"><b>${t}</b></span><i aria-hidden="true">›</i></button>`).join("")}</div>`;
+  return `<h2 class="scr-h">メニュー</h2><div class="menu-g" data-sort="t16menu">${menuList().map(([h, t, ic]) => `<button type="button" class="menu-i" data-go="#${h}" data-mi="${h}" style="--pc:${MI_C[h] || "#1c7f86"}"><span class="menu-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="menu-t"><b>${t}</b></span><i aria-hidden="true">›</i></button>`).join("")}</div>`;
 }
 const en = (j, e) => { (window.T16DYN = window.T16DYN || {})[j] = e; return j; };
 const scrPaint = () => { const v = document.getElementById("view"); if (location.hash === "#screen" && v) { v.innerHTML = screenView(); dgRun(v); } };
@@ -2914,7 +2917,7 @@ function choSub() {
   return `<div class="drawbar chopt" id="choSub"><span>下段</span>${SUBS.map(([k, l]) => `<button type="button" data-chosub="${k}"${CHO.sub === k ? ' class="on"' : ""}>${l}</button>`).join("")}</div>`;
 }
 function lgMain() {
-  return `<div class="lg" id="lg1"><span><b style="background:#e0a04a;height:8px"></b>陽線</span><span><b style="background:#efece4;height:8px"></b>陰線</span><span><b style="background:#e58fb4"></b>5本線</span><span><b style="background:#6cc6d8"></b>25本線</span><span><b style="background:#a99be0"></b>75本線</span><span><b style="background:rgba(255,59,47,.35);height:8px"></b>陽雲</span><span><b style="background:rgba(58,209,74,.3);height:8px"></b>陰雲</span><span><b style="background:#d9a21b;height:8px"></b>出来高</span>`
+  return `<div class="lg" id="lg1"><span><b style="background:#ff9a3d;height:8px"></b>陽線</span><span><b style="background:#f4f6fb;height:8px"></b>陰線</span><span><b style="background:#e58fb4"></b>5本線</span><span><b style="background:#6cc6d8"></b>25本線</span><span><b style="background:#a99be0"></b>75本線</span><span><b style="background:rgba(255,59,47,.35);height:8px"></b>陽雲</span><span><b style="background:rgba(58,209,74,.3);height:8px"></b>陰雲</span><span><b style="background:#d9a21b;height:8px"></b>出来高</span>`
     + (CHO.bb ? `<span><b style="background:#c8a2ff"></b>ボリンジャー±2σ</span>` : "") + (CHO.sar ? `<span><b style="background:#00e5c3;width:6px;height:6px;border-radius:50%"></b>パラボリック</span>` : "") + `</div>`;
 }
 function lgSub() {
@@ -3000,7 +3003,7 @@ function drawG4(code) {
         if (x - lastX > 44 && x > 18 && x < 4 + w - 14) { o += `<text x="${x.toFixed(1)}" y="${Hh - 4}" text-anchor="middle" font-size="11" fill="#dfe3ff">${tl(i)}</text>`; lastX = x; }
       }
       for (let i = s0; i < n; i++) {
-        const b = rows[i], up = b.c >= b.o, c = up ? "#e0a04a" : "#efece4", x = X(i).toFixed(1), y1 = Y(Math.max(b.o, b.c)), y2 = Y(Math.min(b.o, b.c));
+        const b = rows[i], up = b.c >= b.o, c = up ? "#ff9a3d" : "#f4f6fb", x = X(i).toFixed(1), y1 = Y(Math.max(b.o, b.c)), y2 = Y(Math.min(b.o, b.c));
         o += `<line x1="${x}" x2="${x}" y1="${Y(b.h).toFixed(1)}" y2="${Y(b.l).toFixed(1)}" stroke="${c}" stroke-width=".9"/><rect x="${(X(i) - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(.9, y2 - y1).toFixed(1)}" fill="${c}"/>`;
       }
       // 平均線3本（足の範囲の目盛りから外れたところは描かない）
@@ -3061,7 +3064,7 @@ function drawCharts(code) {
     for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); o += `<line x1="6" x2="${6 + w}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.2)" stroke-dasharray="1 3"/><text x="${W - 4}" y="${y + 4}" text-anchor="end" font-size="11" fill="#dfe3ff">${(hi - lo < 50 ? v.toFixed(1) : Math.round(v).toLocaleString())}</text>`; }
     o += `<line x1="6" x2="${6 + w}" y1="${vy0 - vh - 2}" y2="${vy0 - vh - 2}" stroke="rgba(255,255,255,.15)"/>`;
     for (let i = s0; i <= e; i++) {
-      const b = rows[i], up = b.c >= b.o, c = up ? "#e0a04a" : "#efece4", xx = X(i);
+      const b = rows[i], up = b.c >= b.o, c = up ? "#ff9a3d" : "#f4f6fb", xx = X(i);
       const y1 = Y(Math.max(b.o, b.c)), y2 = Y(Math.min(b.o, b.c));
       o += `<line x1="${xx}" x2="${xx}" y1="${Y(b.h)}" y2="${Y(b.l)}" stroke="${c}"/><rect x="${xx - bw / 2}" y="${y1}" width="${bw}" height="${Math.max(1, y2 - y1)}" fill="${c}"/>`;
       if (b.v) o += `<rect x="${xx - bw / 2}" y="${VY(b.v)}" width="${bw}" height="${vy0 - VY(b.v)}" fill="#d9a21b" opacity=".75"/>`;
@@ -3107,10 +3110,10 @@ function drawCharts(code) {
     const padR = W < 520 ? 44 : 56, w = W - padR - 6, h = Hh - 16;
     if (CHO.sub !== "macd") {
       const th = T16.getTH(), sub = CHO.sub;
-      const cfg = sub === "rsi" ? { lo: 0, hi: 100, g: [th.rsiS, 50, th.rsiB], ls: [[I.rsi, "#efece4"]] }
-        : sub === "st" ? { lo: 0, hi: 100, g: [th.stS, th.stB], ls: [[I.stD, "#efece4"], [I.stS, "#e58fb4"]] }
-        : sub === "rci" ? { lo: -100, hi: 100, g: [th.rciS, 0, th.rciB], ls: [[I.rciS, "#efece4"], [I.rciL, "#e58fb4"]] }
-        : { lo: 0, hi: 0, g: [th.adx], ls: [[I.pdi, col("--up")], [I.mdi, col("--dn")], [I.adx, "#efece4"]] };
+      const cfg = sub === "rsi" ? { lo: 0, hi: 100, g: [th.rsiS, 50, th.rsiB], ls: [[I.rsi, "#f4f6fb"]] }
+        : sub === "st" ? { lo: 0, hi: 100, g: [th.stS, th.stB], ls: [[I.stD, "#f4f6fb"], [I.stS, "#e58fb4"]] }
+        : sub === "rci" ? { lo: -100, hi: 100, g: [th.rciS, 0, th.rciB], ls: [[I.rciS, "#f4f6fb"], [I.rciL, "#e58fb4"]] }
+        : { lo: 0, hi: 0, g: [th.adx], ls: [[I.pdi, col("--up")], [I.mdi, col("--dn")], [I.adx, "#f4f6fb"]] };
       if (sub === "dmi") { let mx = 0; for (let i = s0; i <= e; i++) for (const [a] of cfg.ls) if (isFinite(a[i])) mx = Math.max(mx, a[i]); cfg.hi = Math.ceil((mx || 50) / 10) * 10 + 5; }
       const X = i => 6 + (i - s0 + 0.5) * w / (N + F), Y = v => 8 + (cfg.hi - v) / (cfg.hi - cfg.lo) * h;
       let o = `<rect x="6" y="0" width="${w}" height="${Hh}" fill="${col("--plot")}"/>`;
@@ -3125,7 +3128,7 @@ function drawCharts(code) {
     let o = `<rect x="6" y="0" width="${w}" height="${Hh}" fill="${col("--plot")}"/><line x1="6" x2="${6 + w}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(255,255,255,.25)"/><text x="${W - 4}" y="${Y(0) + 4}" text-anchor="end" font-size="11" fill="${col("--mute")}">0</text>`;
     for (let i = s0; i <= e; i++) { const v = I.hist[i]; o += `<rect x="${X(i) - bw / 2}" y="${Math.min(Y(v), Y(0))}" width="${bw}" height="${Math.abs(Y(v) - Y(0))}" fill="${v >= 0 ? col("--up") : col("--dn")}" opacity=".45"/>`; }
     const line = (arr, c) => { let p = ""; for (let i = s0; i <= e; i++) p += (p ? "L" : "M") + X(i).toFixed(1) + " " + Y(arr[i]).toFixed(1); return `<path d="${p}" fill="none" stroke="${c}" stroke-width="1.5"/>`; };
-    o += line(I.macd, "#efece4") + line(I.sig, "#e58fb4");
+    o += line(I.macd, "#f4f6fb") + line(I.sig, "#e58fb4");
     svg2.innerHTML = o;
   };
   const redraw = () => { if (rafQ) return; rafQ = requestAnimationFrame(() => { rafQ = 0; draw1(); draw2(); }); };
@@ -3284,7 +3287,7 @@ function drawChartsOld(code) {
     for (let k = 0; k <= ticks; k++) { const v = lo + (hi - lo) * k / ticks, y = Y(v); o += `<line x1="6" x2="${6 + w}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.2)" stroke-dasharray="1 3"/><text x="${W - 4}" y="${y + 4}" text-anchor="end" font-size="11" fill="#dfe3ff">${Math.round(v).toLocaleString()}</text>`; }
     o += `<line x1="${X(N - 0.5)}" x2="${X(N - 0.5)}" y1="${padT}" y2="${padT + h}" stroke="${col("--mute")}" stroke-dasharray="2 3"/>`;
     for (let i = 0; i < N; i++) {
-      const j = s0 + i, up = x.C[j] >= x.O[j], c = up ? "#e0a04a" : "#efece4", xx = X(i);
+      const j = s0 + i, up = x.C[j] >= x.O[j], c = up ? "#ff9a3d" : "#f4f6fb", xx = X(i);
       const y1 = Y(Math.max(x.O[j], x.C[j])), y2 = Y(Math.min(x.O[j], x.C[j]));
       o += `<line x1="${xx}" x2="${xx}" y1="${Y(x.H[j])}" y2="${Y(x.L[j])}" stroke="${c}"/><rect x="${xx - bw / 2}" y="${y1}" width="${bw}" height="${Math.max(1, y2 - y1)}" fill="${c}"/>`;
     }
@@ -3304,7 +3307,7 @@ function drawChartsOld(code) {
     let o = `<rect x="6" y="0" width="${w}" height="${H}" fill="${col("--plot")}"/><line x1="6" x2="${6 + w}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(255,255,255,.25)"/><text x="${W - 4}" y="${Y(0) + 4}" text-anchor="end" font-size="11" fill="${col("--mute")}">0</text>`;
     for (let i = 0; i < N; i++) { const v = x.hist[s0 + i]; o += `<rect x="${X(i) - bw / 2}" y="${Math.min(Y(v), Y(0))}" width="${bw}" height="${Math.abs(Y(v) - Y(0))}" fill="${v >= 0 ? col("--up") : col("--dn")}" opacity=".45"/>`; }
     const line = (arr, c) => { let p = ""; for (let i = 0; i < N; i++) p += (p ? "L" : "M") + X(i).toFixed(1) + " " + Y(arr[s0 + i]).toFixed(1); return `<path d="${p}" fill="none" stroke="${c}" stroke-width="1.5"/>`; };
-    o += line(x.macd, "#efece4") + line(x.sig, "#e58fb4");
+    o += line(x.macd, "#f4f6fb") + line(x.sig, "#e58fb4");
     svg2.innerHTML = o;
   };
   ro1 && ro1.disconnect(); ro2 && ro2.disconnect();
@@ -3479,7 +3482,7 @@ function tabsBox() {
 // カラー設定（設定 → カラー）：背景・アクセント・上昇と下落の色。端末に保存し、ログイン中はアカウントにも保存する
 const COL_BG = [["star", "星空", "#060914"], ["navy", "ネイビー", "#060914"], ["gray", "グレー", "#161719"], ["black", "ブラック", "#000000"], ["wine", "ワイン", "#14070b"], ["forest", "フォレスト", "#06110c"], ["violet", "深紫", "#0e0818"], ["brown", "ブラウン", "#120d08"]];
 // 前の初期の色 "teal" は一覧にないので、保存されていても今の初期の色（"yellow"、シャンパンゴールド）になる。選び直したティールは "tl"
-const COL_AC = [["yellow", "シャンパンゴールド", "#dcc07c"], ["tl", "ティール", "#3ecfb2"], ["blue", "ブルー", "#5aa9ff"], ["purple", "パープル", "#b58cff"], ["pink", "ピンク", "#ff7eb6"], ["orange", "オレンジ", "#ff9f43"], ["gold", "ゴールド", "#f5c451"], ["silver", "シルバー", "#c9d1dc"], ["red", "レッド", "#ff5a5f"], ["coral", "コーラル", "#ff8a70"], ["lime", "ライム", "#a6e22e"], ["green", "グリーン", "#3ddc84"], ["cyan", "シアン", "#4dd2ff"], ["white", "ホワイト", "#f2f4f8"]];
+const COL_AC = [["yellow", "シャンパンゴールド", "#ffd35c"], ["tl", "ティール", "#3ecfb2"], ["blue", "ブルー", "#5aa9ff"], ["purple", "パープル", "#b58cff"], ["pink", "ピンク", "#ff7eb6"], ["orange", "オレンジ", "#ff9f43"], ["gold", "ゴールド", "#f5c451"], ["silver", "シルバー", "#c9d1dc"], ["red", "レッド", "#ff5a5f"], ["coral", "コーラル", "#ff8a70"], ["lime", "ライム", "#a6e22e"], ["green", "グリーン", "#3ddc84"], ["cyan", "シアン", "#4dd2ff"], ["white", "ホワイト", "#f2f4f8"]];
 const colOf = c => { c = c && typeof c === "object" ? c : {}; return { bg: COL_BG.some(x => x[0] === c.bg) ? c.bg : "star", ac: COL_AC.some(x => x[0] === c.ac) ? c.ac : "yellow", updn: c.updn === "g" ? "g" : "r" }; };
 const colKey = c => JSON.stringify(colOf(c));
 S.col = colOf((() => { try { return JSON.parse(localStorage.getItem("t16color") || "{}"); } catch (e) { return {}; } })());
@@ -4102,7 +4105,7 @@ function hdAdd(code) {
   S.hdp = ""; xEnsure(code, true); xRepaint();
   say(`${pfName(code)}(${code})を${qty.toLocaleString()}株${c ? `・取得単価${hdYen(c)}円` : ""}で追加しました`);
 }
-const HD_COL = ["#dcb45c", "#4c86d9", "#9a6fd6", "#3fa884", "#c9588f", "#e8e3d6", "#66708a"];
+const HD_COL = ["#f2c14e", "#4c86d9", "#9a6fd6", "#3fa884", "#c9588f", "#e6eaf4", "#66708a"];
 function holdView() {
   const head = `<div class="phd"><a class="back" href="#menu" aria-label="メニューへ">‹</a><h2 class="scr-h">保有株</h2></div>`;
   if (!S.loaded) return head + `<p class="note">読み込み中…</p>`;
@@ -4434,8 +4437,8 @@ function candleView() {
   if (!S.loaded) return back + `<h2 class="scr-h">ローソク足</h2><p class="note">読み込み中…</p>`;
   const q = qzScore(), n = bkRead().length, o = `stroke="#0b0f3a" stroke-width="4" stroke-linejoin="round"`;
   // 六角形の台・金色の看板・絵・進み具合の棒
-  const btn = (go, t, c, art, w, st) => `<button type="button" class="gm-b" data-go="${go}"><svg viewBox="0 0 200 208" aria-hidden="true"><path d="M30 44H170L198 122L164 204H36L2 122z" fill="#c9a961" stroke="#c9a961" stroke-width="5" stroke-linejoin="round"/><path d="M30 44H170L198 122L164 204H36L2 122z" fill="${c[0]}" ${o}/><path d="M112 46H169L195 122L162 202H132z" fill="${c[1]}"/><path d="M26 104l4 -10l4 10l10 4l-10 4l-4 10l-4 -10l-10 -4zM172 84l3 -8l3 8l8 3l-8 3l-3 8l-3 -8l-8 -3z" fill="#fff" opacity=".7"/>${art}<path d="M40 160H163V170H40z" fill="#070b16" stroke="#c9a961" stroke-width="1.5"/><path d="M42 162H${42 + 119 * w}v6H42z" fill="#dcc07c"/>
-    <path d="M2 10H198V64H112L100 75L88 64H2z" fill="#0d1528" stroke="#c9a961" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 16H192V58H8z" fill="#e6cb88"/><path d="M8 47H192V58H8z" fill="#c29a4e"/></svg><b class="gm-t">${t}</b><small>${st}</small></button>`;
+  const btn = (go, t, c, art, w, st) => `<button type="button" class="gm-b" data-go="${go}"><svg viewBox="0 0 200 208" aria-hidden="true"><path d="M30 44H170L198 122L164 204H36L2 122z" fill="#aab6d6" stroke="#aab6d6" stroke-width="5" stroke-linejoin="round"/><path d="M30 44H170L198 122L164 204H36L2 122z" fill="${c[0]}" ${o}/><path d="M112 46H169L195 122L162 202H132z" fill="${c[1]}"/><path d="M26 104l4 -10l4 10l10 4l-10 4l-4 10l-4 -10l-10 -4zM172 84l3 -8l3 8l8 3l-8 3l-3 8l-3 -8l-8 -3z" fill="#fff" opacity=".7"/>${art}<path d="M40 160H163V170H40z" fill="#070b16" stroke="#aab6d6" stroke-width="1.5"/><path d="M42 162H${42 + 119 * w}v6H42z" fill="#ffd35c"/>
+    <path d="M2 10H198V64H112L100 75L88 64H2z" fill="#0d1528" stroke="#aab6d6" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 16H192V58H8z" fill="#ffd968"/><path d="M8 47H192V58H8z" fill="#eeb238"/></svg><b class="gm-t">${t}</b><small>${st}</small></button>`;
   const book = `<g transform="translate(100 98)"><path d="M0 4q-26 -17 -58 -9v50q32 -8 58 9q26 -17 58 -9v-50q-32 -8 -58 9z" fill="#e23a2e" ${o}/><path d="M0 0q-24 -15 -51 -9v46q27 -6 51 9q24 -15 51 -9v-46q-27 -6 -51 9z" fill="#fff" ${o}/><path d="M0 0v46" ${o}/><path d="M-40 4q17 -2 30 5M-40 14q17 -2 30 5M-40 24q17 -2 30 5" fill="none" stroke="#8d95c4" stroke-width="3.5" stroke-linecap="round"/><path d="M15 30V12M27 24V4M39 18V-3" stroke="#0b0f3a" stroke-width="2.500"/><path d="M11 16h8v10h-8zM23 9h8v11h-8zM35 2h8v11h-8z" fill="#ff8a1c" stroke="#0b0f3a" stroke-width="2.500"/></g>`.replace(/2\.500/g, "2.5");
   const quiz = `<g transform="translate(100 112)"><rect x="-60" y="-32" width="120" height="68" rx="5" fill="#0b1030" stroke="#fff" stroke-width="4"/><path d="M-44 -4V24M-26 -14V14M-8 -2V26M10 -18V12" stroke="#fff" stroke-width="2.5"/><path d="M-50 4h12v14h-12zM-14 4h12v15h-12z" fill="#fff"/><path d="M-32 -8h12v15h-12zM4 -12h12v18h-12z" fill="#ff8a1c"/></g><text x="141" y="133" text-anchor="middle" font-size="58" font-weight="900" font-family="sans-serif" fill="#ffd21f" stroke="#0b0f3a" stroke-width="9" paint-order="stroke" stroke-linejoin="round" transform="rotate(8 141 120)">?</text>`;
   return `<div class="gm-w">${back}<h2 class="scr-h">ローソク足</h2>
@@ -4487,7 +4490,7 @@ function bookView(h) {
     if (S.bk !== "err") bkLoad();
     return back("#candle", "ローソク足へ") + (S.bk === "err" ? `<p class="note">教科書を読み込めませんでした。通信状況を確認してください。</p><button type="button" class="pf-go" data-bkretry>もう一度読み込む</button>` : `<p class="note">読み込み中…</p>`);
   }
-  const pc = t => ["#94731c", "#b03a78", "#17795a", "#2563b8", "#6d46b3", "#b8741a", "#1c7f86"][+t[1] - 1] || "#94731c";  // 部ごとの色
+  const pc = t => ["#1c7f86", "#b03a78", "#17795a", "#2563b8", "#6d46b3", "#d0602a", "#4a6fa5"][+t[1] - 1] || "#1c7f86";  // 部ごとの色
   const L = T16Book.list, k = L.findIndex(c => c.id === id), rd = new Set(bkRead());
   const ja = document.documentElement.lang === "ja" ? "" : `<p class="note">教科書の文章は、いまのところ日本語だけです。</p>`;
   if (k < 0) {
