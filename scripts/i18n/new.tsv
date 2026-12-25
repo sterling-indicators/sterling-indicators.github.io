@@ -420,4 +420,10 @@ NE	含み損益	Unrealized gain/loss	浮动盈亏	평가손익	Ganancia latente
 NE	今日の損益	Today's gain/loss	今日盈亏	오늘 손익	Ganancia de hoy
 NE	構成比	Breakdown	构成比	구성비	Composición
 NE	設定・お知らせ・自分で決める通知のページも、メニューと同じ見た目にしました	Settings, news and custom alerts now match the look of the menu	设置、公告和自定义通知页面也已与菜单外观统一	설정, 공지, 직접 정하는 알림 페이지도 메뉴와 같은 모습으로 바꿨습니다	Ajustes, novedades y alertas propias ahora tienen el mismo aspecto que el menú
+NE	通算	All time	累计	통산	Total
+NE	今週	This week	本周	이번 주	Esta semana
+NE	参加してから今までの合計です。正解で+1点、不正解で−1点です。	Your total since joining: +1 for a correct answer, −1 for a wrong one.	参加以来的总分。答对+1分，答错−1分。	참가한 뒤 지금까지의 합계입니다. 정답은 +1점, 오답은 −1점입니다.	Total desde que participas: +1 por acierto y −1 por fallo.
+NE	クイズのランキングに「通算」を足しました。今週・通算・連続正解を切り替えて見られます	Added an all-time quiz ranking. Switch between this week, all time and streak	测验排行榜新增“累计”，可切换本周、累计和连续答对	퀴즈 랭킹에 '통산'을 추가했습니다. 이번 주, 통산, 연속 정답을 바꿔 볼 수 있습니다	Nueva clasificación total del quiz. Cambia entre esta semana, total y racha
+NE	ローソク足のページに、教科書・クイズと並べて「ランキング」のボタンを置きました	The Candlesticks page now has a Ranking button next to the textbook and quiz	K线页面在教科书和测验旁新增了“排行榜”按钮	캔들 페이지에 교과서·퀴즈와 나란히 '랭킹' 버튼을 두었습니다	La página de velas tiene ahora un botón de clasificación junto al manual y el quiz
+NE	今週・通算	Weekly / all time	本周・累计	이번 주·통산	Semana y total
 NE	ランキングをメニューから検索画面に移しました。検索欄の下の並び順で「ランキング」を選ぶと見られます	Rankings moved from the menu to the search screen. Choose "Rankings" in the sort options below the search box	排行榜已从菜单移到搜索页面。在搜索框下方的排序中选择“排行榜”即可查看	랭킹을 메뉴에서 검색 화면으로 옮겼습니다. 검색창 아래 정렬에서 '랭킹'을 선택하면 볼 수 있습니다	Los rankings pasaron del menú a la pantalla de búsqueda. Elige «Rankings» en el orden bajo el buscador
