@@ -546,7 +546,9 @@ html.hcen.hme .tme:not([hidden]){display:block;grid-column:1;justify-self:start}
 /* 運営バッジ：文字ロゴの左に小さくマーク（高さは文字の上端〜下端） */
 .badmk{height:1.02em;vertical-align:-.17em;margin-right:.37em;display:inline-block;position:relative}.badmk img{display:block;height:100%;width:auto}
 /* 運営バッジの Official：ロゴと同じ書体・サイズ・メタリック。ffi の合字をやめて i を2つとも金の点にする */
-.badof{font-variant-ligatures:none;font-feature-settings:"liga" 0}
+.badof{font-variant-ligatures:none;font-feature-settings:"liga" 0;white-space:nowrap}
+/* 運営が名前を変えたときのバッジ：長い名前は折り返し、メタリックの柄は1行ごとに付ける */
+.badmt.cu{min-width:0;white-space:normal;overflow-wrap:anywhere;background-size:250% 100%,100% 1.1em;background-repeat:no-repeat,repeat-y}.bu:has(>.badmt){min-width:0;max-width:100%}.bu>i{flex:none}
 .upd{font-size:12px}
 /* 検索欄の×ボタン */
 .qw{position:relative;flex:1;display:flex}
@@ -5368,7 +5370,14 @@ async function flipTitle(d, k) {
     } catch (x) { tiWant = undefined; await read().catch(() => {}); show(); throw x; }
   });
 }
-const tag = uid => admins.has(uid) ? `<b class="badmt" title="${ADMIN_TAG}" aria-label="${ADMIN_TAG}" data-notr><span class="badmk"><img src="mark.svg" alt=""></span>Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators <span class="badof">Off<span class="gi">i</span>c<span class="gi">i</span>al</span></b>${emblem(uid)}` : `${emblem(uid)}<span class="note">#${esc(String(uid || "").slice(0, 4))}</span>`;
+const ADMIN_NAME = "Sterling Indicators";
+// 運営が自分で付けた名前。付けていなければ ""（バッジはロゴの文字のまま）
+const admName = uid => { const p = getProf(uid), n = (p && p.name) || ""; return n === ADMIN_TAG || n === ADMIN_NAME ? "" : n; };
+const badge = uid => { const n = admName(uid); return `<b class="badmt${n ? " cu" : ""}" title="${ADMIN_TAG}" aria-label="${esc(n ? n + " " : "")}${ADMIN_TAG}" data-notr><span class="badmk"><img src="mark.svg" alt=""></span>${n ? esc(n) : `Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators`} <span class="badof">Off<span class="gi">i</span>c<span class="gi">i</span>al</span></b>`; };
+const idTag = uid => `<span class="note">#${esc(String(uid || "").slice(0, 4))}</span>`;
+const tag = uid => (admins.has(uid) ? badge(uid) : "") + emblem(uid) + idTag(uid);
+// 名前と印。運営はバッジの中に名前が入っているので、名前を二重に出さない
+const nameTag = (uid, name) => (admins.has(uid) ? "" : `<b>${esc(name)}</b>`) + tag(uid);
 let fb = null, cur = null, unsub = null, posts = [], user = null, prof = null, err = "", busy = false, last = 0, editName = false, rep = null, done = new Set(), admin = false, delAsk = null, quote = null, reply = null, openR = new Set(), qcache = {};
 const REASONS = ["誹謗中傷", "個人情報", "根拠のない噂・なりすまし", "宣伝・スパム", "その他"];
 Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Googleでログイン": "Sign in with Google", "ログアウト": "Sign out", "投稿": "Post", "確認しました": "Got it", "総合の判定": "Overall judgment",
@@ -5437,7 +5446,7 @@ function paint() {
   const rootOf = x => { let c = x, g = 0; while (c.r && byNo[c.r] && g++ < 50) c = byNo[c.r]; return c; };
   const kids = {}, roots = [];
   for (const x of vis || []) { const r = x.r ? rootOf(x) : x; if (r !== x) (kids[r.no] = kids[r.no] || []).push(x); else roots.push(x); }
-  const card = (p, sub, rootNo) => `<div class="${sub ? "bpost bsub" : "bpost"}" id="bp${p.no || ""}"><div class="bh">${p.no ? `<span class="bno">${p.no}</span>` : ""}${admins.has(p.uid) ? `<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="運営">${avatar(p.uid, "運")}${tag(p.uid)}</button>` : `<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="${esc(p.name || "")}">${avatar(p.uid, p.name)}<b>${esc(p.name || "名無し")}</b></button>${tag(p.uid)}`}<span class="note bts">${when(p.ts)}</span>${admin ? (delAsk === p.id ? `<button type="button" class="badel on" data-id="${esc(p.id)}">本当に削除</button>` : `<button type="button" class="badel" data-id="${esc(p.id)}">削除</button>`) : ""}${user && p.uid !== user.uid ? (done.has(p.id) ? `<span class="note">通報しました</span>` : `<button type="button" class="brep" data-id="${esc(p.id)}">通報</button>`) + `<button type="button" class="bblock" data-uid="${esc(p.uid)}" data-name="${esc(p.name)}">ブロック</button>` : ""}</div>${p.r && (!sub || p.r !== rootNo) ? `<a class="brl" data-jump="${p.r}">&gt;&gt;${p.r}</a>` : ""}<div class="bt">${esc(p.text).replace(/#rule=([A-Za-z0-9_-]{4,600})/g, '<a class="brule" href="#rule=$1">▶ このルールを試す</a>')}</div>${p.q ? qbox(p.q) : ""}${user && p.no ? `<div class="bfoot">${voteBtns(p)}<span class="bsp"></span>${prof && prof.name ? `<button type="button" class="breply" data-no="${p.no}">返信</button><button type="button" class="bquote" data-no="${p.no}">引用する</button>` : ""}</div>` : ""}${rep === p.id ? `<div class="brr"><span class="note">通報の理由：</span>${REASONS.map((r, i) => `<button type="button" class="brs" data-id="${esc(p.id)}" data-r="${i}">${r}</button>`).join("")}<button type="button" class="brx">やめる</button></div>` : ""}</div>`;
+  const card = (p, sub, rootNo) => `<div class="${sub ? "bpost bsub" : "bpost"}" id="bp${p.no || ""}"><div class="bh">${p.no ? `<span class="bno">${p.no}</span>` : ""}${admins.has(p.uid) ? `<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="運営">${avatar(p.uid, "運")}${badge(p.uid)}</button>${emblem(p.uid)}${idTag(p.uid)}` : `<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="${esc(p.name || "")}">${avatar(p.uid, p.name)}<b>${esc(p.name || "名無し")}</b></button>${tag(p.uid)}`}<span class="note bts">${when(p.ts)}</span>${admin ? (delAsk === p.id ? `<button type="button" class="badel on" data-id="${esc(p.id)}">本当に削除</button>` : `<button type="button" class="badel" data-id="${esc(p.id)}">削除</button>`) : ""}${user && p.uid !== user.uid ? (done.has(p.id) ? `<span class="note">通報しました</span>` : `<button type="button" class="brep" data-id="${esc(p.id)}">通報</button>`) + `<button type="button" class="bblock" data-uid="${esc(p.uid)}" data-name="${esc(p.name)}">ブロック</button>` : ""}</div>${p.r && (!sub || p.r !== rootNo) ? `<a class="brl" data-jump="${p.r}">&gt;&gt;${p.r}</a>` : ""}<div class="bt">${esc(p.text).replace(/#rule=([A-Za-z0-9_-]{4,600})/g, '<a class="brule" href="#rule=$1">▶ このルールを試す</a>')}</div>${p.q ? qbox(p.q) : ""}${user && p.no ? `<div class="bfoot">${voteBtns(p)}<span class="bsp"></span>${prof && prof.name ? `<button type="button" class="breply" data-no="${p.no}">返信</button><button type="button" class="bquote" data-no="${p.no}">引用する</button>` : ""}</div>` : ""}${rep === p.id ? `<div class="brr"><span class="note">通報の理由：</span>${REASONS.map((r, i) => `<button type="button" class="brs" data-id="${esc(p.id)}" data-r="${i}">${r}</button>`).join("")}<button type="button" class="brx">やめる</button></div>` : ""}</div>`;
   if (!user) { list.innerHTML = ""; blk.innerHTML = ""; return; }
   list.innerHTML = vis === null ? `<p class="note">読み込み中…</p>` : roots.length ? roots.map(p => `<div class="bthread">${card(p, false)}${kids[p.no] ? `<div class="btree">${kids[p.no].slice().sort((a, b) => a.no - b.no).map(x => card(x, true, p.no)).join("")}</div>` : ""}</div>`).join("") : `<p class="note">${onlyF ? "フォロー中の人の書き込みはまだありません。" : "まだ書き込みはありません。"}</p>`;
   const bn = (prof && prof.bnames) || {};
@@ -5707,7 +5716,7 @@ function pvPost(x, nm, o) {
   const adm = admins.has(x.uid), p = profC[x.uid], name = x.name || nm || "名無し";
   const st = (cls, ico, n, lb) => n === undefined ? "" : `<span class="${cls}" title="${lb}" aria-label="${lb} ${n}">${ico}<b>${n}</b></span>`;
   const av = p && okIcon(p.icon) ? `<i><img src="${p.icon}" alt=""></i>` : adm ? `<i class="adm"><img src="mark.svg" alt=""></i>` : `<i>${esc(name.slice(0, 1))}</i>`;
-  const who = adm ? tag(x.uid) : `<b data-notr>${esc(name)}</b>${emblem(x.uid)}`;
+  const who = adm ? badge(x.uid) + emblem(x.uid) : `<b data-notr>${esc(name)}</b>${emblem(x.uid)}`;
   const q = o.q && (o.q.gone ? `<div class="bq"><span class="note">この書き込みは削除されました</span></div>` : `<div class="bq"><div class="bqh">${admins.has(o.q.uid) ? "" : `<b data-notr>${esc(o.q.name || "名無し")}</b>`}${tag(o.q.uid)}</div><div class="bqt" data-notr>${esc(o.q.text)}</div></div>`);
   return `<div class="bpp${o.cur ? " cur" : ""}"${o.th && x.no ? ` data-th="${x.no}" role="button" tabindex="0"` : ""}>${av}<div style="flex:1;min-width:0"><div class="bpph">${o.th ? who : `<button type="button" class="bu" data-uid="${esc(x.uid)}" data-name="${esc(adm ? ADMIN_TAG : x.name || "")}">${who}</button>`}<span class="note">${when(x.ts)}</span></div>${o.to ? `<span class="note" data-notr>&gt;&gt; ${esc(o.to)}</span>` : ""}<div class="bppt" data-notr>${esc(x.text)}</div>${q || ""}<div class="bpps">${st("", ICO.rep, o.rc, "返信")}${st("", ICO.quo, o.qc, "引用")}${st("u", thumb(), x.up || 0, "いいね")}${st("d", thumb(), x.down || 0, "よくないね")}</div></div></div>`;
 }
@@ -5716,7 +5725,7 @@ function pvThreadHtml(nm) {
   const rc = {}; for (const x of kids || []) rc[x.r] = (rc[x.r] || 0) + 1;
   const quoted = x => x.q && x.q !== no && th.refs[x.q] && ok(th.refs[x.q]) ? th.refs[x.q] : null;
   // 返信への返信には、だれへの返信かを付ける
-  const to = x => { const t = x.r !== no && th.refs[x.r]; return t && ok(t) ? (admins.has(t.uid) ? "Sterling Indicators" : t.name || "名無し") : ""; };
+  const to = x => { const t = x.r !== no && th.refs[x.r]; return t && ok(t) ? (admins.has(t.uid) ? admName(t.uid) || ADMIN_NAME : t.name || "名無し") : ""; };
   const card = (x, o) => x.gone ? `<p class="note">この書き込みは削除されました</p>` : pvPost(x, "", { q: quoted(x), ...o });
   return `<div class="bpthh">書き込み</div><div class="bpbody"><div class="bpposts">${th.up.filter(ok).map(x => card(x, {})).join("")}${pvPost(th.post, nm, { cur: true, q: quoted(th.post), rc: kids ? rc[no] || 0 : "…", qc: kids ? quo.length : "…" })}
     <div class="bpths">返信</div>${th.err ? `<p class="note">返信を読み込めませんでした</p>` : !kids ? `<p class="note">読み込み中…</p>` : kids.length ? kids.map(x => card(x, { rc: rc[x.no] || 0, to: to(x) })).join("") : `<p class="note">返信はまだありません。</p>`}
@@ -5735,10 +5744,10 @@ function pvPaint() {
     const hd = pv.head !== undefined ? pv.head : head;
     const b0 = p && okBirth(p.birth) ? p.birth : "";
     const bd = val("bd", b0 ? (b0.startsWith("--") ? "2000-" + b0.slice(2) : b0) : ""), by = val("by", b0.startsWith("--") ? "md" : "ymd");
-    // 運営は名前の表示がロゴで固定なので、名前は編集しない。アイコンは選べる（消すとロゴに戻る）
+    // 運営は、アイコンを消すとロゴに、名前を空にすると「Sterling Indicators」に戻る
     body = `<form class="bpve"><div class="bphd bpedhd">${hd ? `<img src="${hd}" alt="">` : ""}<div class="bpcam"><label>ヘッダー画像を選ぶ<input type="file" accept="image/*" hidden class="bpvhf"></label>${hd ? `<button type="button" class="bpvhrm">消す</button>` : ""}</div></div>
       <div class="bpbody"><div class="bpedav">${bigOf(ic)}<div class="bpavb"><label class="bpavcam">アイコンを選ぶ<input type="file" accept="image/*" hidden class="bpvf"></label>${okIcon(ic) ? `<button type="button" class="bpavcam bpvrm">アイコンを消す</button>` : ""}</div></div>
-      ${adm ? "" : `<label>名前（20文字まで）</label><input type="text" class="bpvnm" maxlength="20" value="${esc(val("name", (p && p.name) || (prof && prof.name) || ""))}">`}
+      <label>名前（20文字まで）</label><input type="text" class="bpvnm" maxlength="20"${adm ? ` placeholder="${ADMIN_NAME}"` : ""} value="${esc(val("name", adm ? admName(pv.uid) : (p && p.name) || (prof && prof.name) || ""))}">
       ${adm ? `<label>自己紹介・日本語（160文字まで）</label><textarea class="bpvbi" maxlength="160" rows="4">${esc(val("bio", (p && p.bio) || ADMIN_BIO_JA))}</textarea>
       <label>自己紹介・英語（300文字まで）</label><textarea class="bpvbe" maxlength="300" rows="5">${esc(val("bioEn", (p && p.bioEn) || ADMIN_BIO_EN))}</textarea>` : `<label>自己紹介（160文字まで）</label><textarea class="bpvbi" maxlength="160" rows="4">${esc(val("bio", (p && p.bio) || ""))}</textarea>`}
       <label>場所（30文字まで）</label><input type="text" class="bpvloc" maxlength="30" value="${esc(val("loc", (p && p.loc) || ""))}">
@@ -5750,7 +5759,7 @@ function pvPaint() {
   } else if (pv.th) body = pvThreadHtml(nm);
   else {
     const n = v => v == null ? "…" : v.toLocaleString();
-    const rows = pv.list ? (pv.rows === null ? `<p class="note">読み込み中…</p>` : pv.rows.length ? pv.rows.map(u => { const q = profC[u]; return `<button type="button" class="bu" data-uid="${esc(u)}" data-name="${esc((q && q.name) || "")}">${avatar(u, (q && q.name) || "?")}<b>${esc(profName(u))}</b>${tag(u)}</button>`; }).join("") : `<p class="note">まだいません。</p>`) : "";
+    const rows = pv.list ? (pv.rows === null ? `<p class="note">読み込み中…</p>` : pv.rows.length ? pv.rows.map(u => { const q = profC[u]; return `<button type="button" class="bu" data-uid="${esc(u)}" data-name="${esc((q && q.name) || "")}">${avatar(u, (q && q.name) || "?")}${nameTag(u, profName(u))}</button>`; }).join("") : `<p class="note">まだいません。</p>`) : "";
     const since = p && okSince(p.since) ? p.since : me && user.metadata && user.metadata.creationTime ? new Date(user.metadata.creationTime).toISOString().slice(0, 7) : "";
     const meta = [
       p && p.loc ? `<span>${ICO.loc}<span data-notr>${esc(p.loc)}</span></span>` : "",
@@ -5762,7 +5771,7 @@ function pvPaint() {
     const tiBtn = me && pv.qz ? `<button type="button" class="chip bptw" aria-expanded="${!!pv.ti}">${pv.ti ? "閉じる" : "称号を選ぶ"}</button>` : "";
     body = `<div class="bphd">${head ? `<img src="${head}" alt="">` : ""}</div>
       <div class="bpbody"><div class="bptop">${bigOf(p && p.icon)}</div>
-      ${adm ? `<div class="bpvn bpvo">${tag(pv.uid)}${tiAll}</div>${tiBtn ? `<div class="bpid">${tiBtn}</div>` : ""}` : `<div class="bpvn"><span data-notr>${esc(nm)}</span>${tiAll}</div><div class="bpid">${tag(pv.uid)}${tiBtn}</div>`}
+      ${adm ? `<div class="bpvn bpvo">${badge(pv.uid)}${tiAll}</div><div class="bpid">${idTag(pv.uid)}${tiBtn}</div>` : `<div class="bpvn"><span data-notr>${esc(nm)}</span>${tiAll}</div><div class="bpid">${tag(pv.uid)}${tiBtn}</div>`}
       ${me && pv.qz && pv.ti ? window.T16Qr.pick(pv.qz, p && p.ti) : ""}
       ${p && p.bio && p.bioEn ? `<div class="bpvbio bio-ja" data-notr>${esc(p.bio)}</div><div class="bpvbio bio-en" data-notr>${esc(p.bioEn)}</div>` : p && p.bio ? `<div class="bpvbio" data-notr>${esc(p.bio)}</div>` : ""}
       ${meta ? `<div class="bpmeta">${meta}</div>` : ""}
@@ -5853,8 +5862,8 @@ pvEl.addEventListener("change", async e => {
 pvEl.addEventListener("submit", async e => {
   e.preventDefault(); if (!pv || !user || pv.busy) return;
   pvKeep();
-  const d = pv.d, p0 = profC[pv.uid];
-  const nm = d.name !== undefined ? d.name.trim().slice(0, 20) : ((p0 && p0.name) || "運営"), bi = (d.bio || "").trim().slice(0, 160);
+  const d = pv.d;
+  const nm = (d.name || "").trim().slice(0, 20) || (admins.has(pv.uid) ? ADMIN_TAG : ""), bi = (d.bio || "").trim().slice(0, 160);
   if (!nm) { pv.err = "名前を入れてください"; pvPaint(); return; }
   let url = (d.url || "").trim();
   if (url && !/^https?:\/\//i.test(url)) url = "https://" + url;
@@ -6304,8 +6313,8 @@ function chBody() {
     const hitMsg = c => { if (!q) return null; const a = chText[c.id]; const m = a && a.msgs.slice().reverse().find(x => (x.text || "").toLowerCase().includes(q)); return m || null; };
     const list = inbox.filter(c => chHit(c.members.find(m => m !== user.uid)) || hitMsg(c));
     const rows = list.map(c => { const u = c.members.find(m => m !== user.uid), un = unread(c), hm0 = !chHit(u) && hitMsg(c);
-      if (hm0) return `<button type="button" class="chrow" data-chat="${esc(u)}">${chAv(u)}<span class="chrt"><span class="chrh"><b>${esc(nm(u))}</b>${tag(u)}<span class="note chago">${ago(hm0.ts)}</span></span><span class="chrl">${hm0.uid === user.uid ? `<span>あなた：</span>` : ""}<span>${chMark(hm0.text, q)}</span></span></span></button>`;
-      return `<button type="button" class="chrow${un ? " un" : ""}" data-chat="${esc(u)}">${chAv(u)}<span class="chrt"><span class="chrh"><b>${esc(nm(u))}</b>${tag(u)}<span class="note chago">${ago(c.lastTs)}</span></span><span class="chrl">${c.lastBy === user.uid ? `<span>あなた：</span>` : ""}<span>${esc(c.last || "")}</span></span></span>${un ? `<span class="chdot"></span>` : ""}</button>`; }).join("");
+      if (hm0) return `<button type="button" class="chrow" data-chat="${esc(u)}">${chAv(u)}<span class="chrt"><span class="chrh">${nameTag(u, nm(u))}<span class="note chago">${ago(hm0.ts)}</span></span><span class="chrl">${hm0.uid === user.uid ? `<span>あなた：</span>` : ""}<span>${chMark(hm0.text, q)}</span></span></span></button>`;
+      return `<button type="button" class="chrow${un ? " un" : ""}" data-chat="${esc(u)}">${chAv(u)}<span class="chrt"><span class="chrh">${nameTag(u, nm(u))}<span class="note chago">${ago(c.lastTs)}</span></span><span class="chrl">${c.lastBy === user.uid ? `<span>あなた：</span>` : ""}<span>${esc(c.last || "")}</span></span></span>${un ? `<span class="chdot"></span>` : ""}</button>`; }).join("");
     body = `<div class="chtop"><button type="button" class="chme" aria-label="自分のプロフィール">${chAv(user.uid)}</button><div class="top chbrand">${(document.querySelector("header.top .brand") || {}).outerHTML || ""}</div><span></span></div>
       ${search}
       <div class="chres">${rows || (inbox.length ? `<p class="note chnone">見つかりませんでした。</p>` : `<p class="note chnone">まだメッセージはありません。<br>右下のボタンから、お互いにフォローしている人に送れます。</p>`)}</div>
@@ -6315,7 +6324,7 @@ function chBody() {
     const ppl = (mutualC || []).filter(chHit);
     body = `<div class="chtop"><button type="button" class="chback" aria-label="戻る">‹</button><h2 class="chttl">新しいメッセージ</h2><span></span></div>
       ${search}
-      <div class="chres">${mutualC === null ? `<p class="note chnone">読み込み中…</p>` : ppl.length ? ppl.map(u => `<button type="button" class="chrow" data-chat="${esc(u)}">${chAv(u)}<span class="chrt"><span class="chrh"><b>${esc(nm(u))}</b>${tag(u)}</span><span class="chrl note">メッセージを送る</span></span></button>`).join("") : `<p class="note chnone">${mutualC.length ? "見つかりませんでした。" : "お互いにフォローしている人がまだいません。"}</p>`}</div>
+      <div class="chres">${mutualC === null ? `<p class="note chnone">読み込み中…</p>` : ppl.length ? ppl.map(u => `<button type="button" class="chrow" data-chat="${esc(u)}">${chAv(u)}<span class="chrt"><span class="chrh">${nameTag(u, nm(u))}</span><span class="chrl note">メッセージを送る</span></span></button>`).join("") : `<p class="note chnone">${mutualC.length ? "見つかりませんでした。" : "お互いにフォローしている人がまだいません。"}</p>`}</div>
       <p class="note chhint">チャットできるのは、お互いにフォローしている人どうしだけです。</p>
       <div class="note berr">${esc(ch.err || "")}</div>`;
   } else {
@@ -6327,7 +6336,7 @@ function chBody() {
       return `<div class="chm${me ? " me" : ""}" data-mid="${esc(m.id)}">${okImg(m.img) ? `<img class="chimg" src="${m.img}" alt="写真">` : ""}${m.text ? `<div class="chtx">${esc(m.text)}</div>` : ""}<span class="chts note">${me && rd && tsMs(m.ts) <= rd ? `<b class="chrd">既読</b>` : ""}${hm(m.ts)}${me && ch.del === m.id ? ` <button type="button" class="chdel on" data-mid="${esc(m.id)}">送信を取り消す</button>` : ""}</span></div>`;
     }).join("") : `<p class="note chempty">${ch.ok === false ? "" : "最初のメッセージを送ってみましょう。"}</p>`;
     const can = ch.ok === true;
-    body = `<div class="chhead"><button type="button" class="chback" aria-label="戻る">‹</button><button type="button" class="bu" data-uid="${esc(u)}">${avatar(u, nm(u))}<b>${esc(nm(u))}</b>${tag(u)}</button></div>
+    body = `<div class="chhead"><button type="button" class="chback" aria-label="戻る">‹</button><button type="button" class="bu" data-uid="${esc(u)}">${avatar(u, nm(u))}${nameTag(u, nm(u))}</button></div>
       <div class="chmsgs">${msgs}<div class="chtyp" role="status"${typOn ? "" : " hidden"}><i aria-hidden="true"><b></b></i><span>入力中</span></div></div>
       ${ch.ok === false ? `<p class="note chlock">お互いにフォローするとメッセージを送れます。</p>` : ""}
       <div class="note berr">${esc(ch.err || "")}</div>
@@ -6620,7 +6629,7 @@ paint();
       return tiSrc(uid, mineC.d);
     },
     face: uid => avatar(uid, profName(uid)) || "",
-    name: uid => admins.has(uid) ? ADMIN_TAG : profName(uid),
+    name: uid => admins.has(uid) ? admName(uid) || ADMIN_TAG : profName(uid),
     emblem: uid => emblem(uid),
     sel() { const p = user && getProf(user.uid); return p && p !== "loading" ? p.ti : undefined; },
     async flip(k) { const d = this.mine(); if (d) await flipTitle(d, k); },
