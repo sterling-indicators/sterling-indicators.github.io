@@ -5446,8 +5446,14 @@ const profErr = {};
 function getProf(uid) {
   if (!uid || profC[uid] !== undefined || !fb || !user || Date.now() - (profErr[uid] || 0) < 60e3) return profC[uid];
   profC[uid] = "loading";
-  fb.fs.getDoc(fb.fs.doc(fb.D, "profiles", uid)).then(d => { profC[uid] = d.exists() ? d.data() : null; profAt[uid] = Date.now(); saveProfCache(); paint(); if (pv && pv.uid === uid) pvPaint(); if (ch) chPaint(); }).catch(() => { delete profC[uid]; profErr[uid] = Date.now(); });
+  fb.fs.getDoc(fb.fs.doc(fb.D, "profiles", uid)).then(d => { profC[uid] = d.exists() ? d.data() : null; profAt[uid] = Date.now(); saveProfCache(); paint(); if (pv && pv.uid === uid) pvPaint(); else pvRowSoon(uid); if (ch) chPaint(); }).catch(() => { delete profC[uid]; profErr[uid] = Date.now(); setTimeout(pvRowSoon, 61e3, uid); });
   return "loading";
+}
+// フォロー・フォロワーの一覧に出ている人のプロフィールが届いたら一覧を描き直す（「?」「…」のまま残さない）。続けて届く分は1回にまとめる
+let pvRowT = 0;
+function pvRowSoon(uid) {
+  if (pvRowT || !pv || !pv.list || !pv.rows || !pv.rows.includes(uid)) return;
+  pvRowT = setTimeout(() => { pvRowT = 0; if (pv && pv.list && !pv.edit) pvPaint(); }, 80);
 }
 // 名前の表示。プロフィールが無いと分かった人だけ「名無し」、まだ読めていない人は「…」
 const profName = (uid, fallback) => { const p = getProf(uid); return (p && p.name) || fallback || (p === null ? "名無し" : "…"); };
