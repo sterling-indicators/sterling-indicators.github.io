@@ -71,15 +71,16 @@ class Relief:  # 高さの地図を重ねて、最後にまとめて光を当て
         a = s.on.astype(F4); f = S // OUTPX; bx = lambda z: z.reshape(OUTPX, f, OUTPX, f, -1).mean((1, 3)); aa = bx(a); c = bx(rgb * a[..., None]); dr = np.roll(G(aa[..., 0], 5), (5, 2), (0, 1)) * .55  # 地に落ちる影
         A = aa[..., 0] + (1 - aa[..., 0]) * dr; c = (c / np.maximum(A, 1e-4)[..., None]) ** (1 / 2.2); return Image.fromarray((np.clip(np.dstack([c, A]), 0, 1) * 255 + .5).astype(np.uint8), "RGBA")
 # ---------- 部品 ----------
-def rays(A, n, k, L, w, mat, z, dip=.10, a0=0, r0=.2, seq=None):  # 細い光の筋の束。n 方向に k 本ずつ、真ん中が長い
-    P = [[], []]
+def burst(A, n, f, w, mat, z, off=0, r0=.2):  # 外へ広がる光の筋を n 本。f(角度) が長さで、外側の輪郭を決める
+    P = [[], [], [], []]
     for i in range(n):
-        for j in range(k):
-            t = (j - (k - 1) / 2) / ((k - 1) / 2 if k > 1 else 1); a = a0 + (i + (t * .5 * (k - 1) / k)) * 2 * math.pi / n; l = L * (1 - dip * abs(t) ** 1.25); h = math.pi / (n * k) * w
-            P[(i * k + j) % 2 if seq is None else 0].append(tf([(-math.sin(h) * r0, -math.cos(h) * r0), (-math.sin(h) * l * .90, -math.cos(h) * l * .90), (0, -l), (math.sin(h) * l * .90, -math.cos(h) * l * .90), (math.sin(h) * r0, -math.cos(h) * r0)], 0, 0, a))
-    for i, p in enumerate(P):
-        if p:
-            for q in (p[::2], p[1::2]): A.metal(poly(*q), mat, z=z + i * 5, roof=60, slope=.62)
+        a = (i + off) * 2 * math.pi / n; l = f(a); h = math.pi / n * w; b = l - 1.5 * h * l
+        P[i % 2 * 2 + i // 2 % 2].append(tf([(-math.sin(h) * r0, -math.cos(h) * r0), (-math.sin(h) * b, -math.cos(h) * b), (0, -l), (math.sin(h) * b, -math.cos(h) * b), (math.sin(h) * r0, -math.cos(h) * r0)], 0, 0, a))
+    for i, p in enumerate(P): A.metal(poly(*p), mat, z=z + i // 2 * 5, roof=60, slope=.62)
+def near(a, n): h = math.pi / n; return abs((a + h) % (2 * h) - h)  # いちばん近い腕からの角度
+F_CROSS = lambda a: float(np.interp(math.degrees(near(a, 4)), (0, 18, 27, 36, 45), (.945, .975, .80, .64, .60)))
+F_FLOWER = lambda a: .93 if round(a * 30 / math.pi) % 2 else .87
+F_STAR = lambda a: (lambda t, R, r, h: R * r * math.sin(h) / (R * math.sin(t) + r * math.sin(h - t)))(near(a, 5), .985, .61, math.pi / 5)
 def rim(A, r0, r1, mat, z, w=9): A.metal((RR > r0) & (RR < r1), mat, w, z=z)
 def beads(A, r, n, q, mat, z):
     a = (AN % (2 * math.pi / n)) - math.pi / n; x, y = RR * np.sin(a), RR * np.cos(a) - r; d = np.hypot(x, y) / q; A._put(d < 1, z + q * S / 2 * np.sqrt(np.clip(1 - d * d, 0, 1)), C(MET[mat][0]), 1, MET[mat][1])
@@ -98,18 +99,20 @@ guil = lambda n, k=.22: 1 - k + k * np.cos(AN * n + np.sin(RR * 60) * 1.2) * 1.0
 WHT, CRM, NAV, GRN, VIO, SKY, BLK, WIN = "e9e6dc", "7a0a18", "0b1e4e", "0a4030", "32145e", "1a5a90", "0c0c12", "5a0a2c"
 def medal(kind, tier, col, motif):  # kind で形が決まる（0 十字、1 花、2 星）。tier は同じ形のまま材質だけ上げる
     A = Relief(); mt = ("bronze", "silver", "silver", "gold", "gold")[tier]; g2 = "gold" if tier > 1 else mt; rm = ("bronze", "silver", "silver", "gold", "silver")[tier]
-    n, P, s, k = ((4, MALT, 1.0, 5), (6, PET, 1.0, 5), (5, SPEAR, 1.0, 5))[kind]; hp = math.pi / n
-    rays(A, n * 2, k, .975, .98, rm, 2, .30)  # 外へ広がる光の筋
-    if tier == 4: rays(A, n, 5, .90, .60, "gold", 22, .20, hp)
+    n, P, s, N, F = ((4, MALT, 1.0, 40, F_CROSS), (6, PET, 1.10, 60, F_FLOWER), (5, SPEAR, 1.0, 50, F_STAR))[kind]; hp = math.pi / n
+    burst(A, N, F, .98, rm, 2)
+    if tier == 4: burst(A, N // 2, lambda a: F(a) * .88, .62, "gold", 20, .5)
     if tier > 1: arms(A, P, n, "gold", WHT if tier == 3 else col, 46, g=None if tier == 3 else guil(90), s=s)
     else:  # 銅と銀は、七宝のかわりに地金を彫る
         m = poly(*[tf(P, 0, 0, i * 2 * hp, s) for i in range(n)]); A.metal(m, mt, 9, z=46, slope=.9); A.metal(DT(m) > 15, mt, 4, z=44, roof=200, slope=.32, max_=False)
-    if tier == 4: A.z = 44; [A.stones([(math.sin(hp + i * 2 * hp) * r, -math.cos(hp + i * 2 * hp) * r) for r in (.60, .685, .755)], .036) for i in range(n)]
+    if tier == 4: A.z = 44; [A.stones([(math.sin(hp + i * 2 * hp) * r, -math.cos(hp + i * 2 * hp) * r) for r in ((.535,), (.60, .685, .755), (.535,))[kind]], (.046, .036, .046)[kind]) for i in range(n)]
     q = {0: ((-.27, -.80), (.27, -.80)), 1: ((0, -.725),), 2: ((0, -.87),)}[kind]
     for i in range(n):  # 腕の先の玉
         for p in q: x, y = tf([p], 0, 0, i * 2 * hp, s)[0]; d = np.hypot(U - x, V - y) / .032; A._put(d < 1, 44 + 26 * np.sqrt(np.clip(1 - d * d, 0, 1)), C(MET[g2][0]), 1, .14)
     z = 56; rc = .33; A.metal(RR < .475, g2, 14, z=z)
-    if tier > 1: A.enamel((RR < .452) & (RR > .352), WHT if tier == 4 else col, z + 8, None, 6); A.z = z + 12; wreath(A, .402, "gold", z + 12, 15, .062, .2)
+    if tier > 1: A.enamel((RR < .452) & (RR > .352), col, z + 8, None, 6); A.z = z + 12
+    if tier == 4: A.stones([(math.sin(i * math.pi / 14) * .403, -math.cos(i * math.pi / 14) * .403) for i in range(28)], .034)  # 宝石の輪
+    elif tier > 1: wreath(A, .402, "gold", z + 12, 15, .062, .2)
     else: A.metal(RR < .45, g2, 4, z=z + 2, slope=.01, max_=False); wreath(A, .40, g2, z + 3, 14, .075, .2)
     beads(A, .468, 88, .0095, g2, z + 9); rim(A, rc - .002, rc + .022, g2, z + 9, 8)
     if tier: A.enamel(RR < rc, col, z + 5, guil(72, .30), 14)
