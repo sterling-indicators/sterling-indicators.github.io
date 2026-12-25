@@ -101,10 +101,10 @@ def laurel(A, mat, r=.80, n=9, a0=.42, a1=2.0, size=.2, cy=.06):
         a = a0 + (a1 - a0) * (i + .3) / n; x, y = math.sin(a) * r, cy + math.cos(a) * r
         for sd in (1, -1):
             F = tf(leaf, x, y, math.pi - a - math.pi / 2 - math.pi / 2 * 0 + sd * .62 + math.pi * 0 + .0, size * (1 - .35 * i / n), size * .62 * (1 - .3 * i / n)); F = tf(leaf, x, y, (math.pi / 2 - a) + sd * .6 , size * (1 - .3 * i / n), size * .6 * (1 - .3 * i / n)); A.metal(poly(F, mir(F)), mat, 5, ridge=True, sh=.7, tint=.05)
-def crown(A, y, s, mat="gold", gem=("40000c", "c00020", "ff6070", "ffe0e0")):
-    b = tf([(-.5, .22), (-.62, -.3), (-.33, -.02), (-.2, -.46), (0, -.08), (.2, -.46), (.33, -.02), (.62, -.3), (.5, .22)], 0, y, 0, s); A.metal(poly(b), mat, 8, ridge=False); bd = tf(path("M-.52 .16 Q0 .30 .52 .16 L.5 .34 Q0 .48 -.5 .34 Z"), 0, y, 0, s); A.metal(poly(bd), mat, 6)
-    for px, py in ((-.62, -.33), (-.2, -.5), (.2, -.5), (.62, -.33)): A.metal(disc(px * s, y + py * s, .065 * s), mat, 9, ridge=True)
-    A.gem(poly(tf([(0, -.2), (.11, .0), (0, .2), (-.11, 0)], 0, y + .02 * s, 0, s)), gem); [A.gem(disc(px * s, y + .29 * s, .05 * s), gem) for px in (-.3, .3)]; A.gem(disc(0, y + .33 * s, .055 * s), gem)
+def crown(A, y, s, mat="gold", gem=("40000c", "c00020", "ff6070", "ffe0e0"), cx=0):
+    b = tf([(-.5, .22), (-.62, -.3), (-.33, -.02), (-.2, -.46), (0, -.08), (.2, -.46), (.33, -.02), (.62, -.3), (.5, .22)], cx, y, 0, s); A.metal(poly(b), mat, 8, ridge=False); bd = tf(path("M-.52 .16 Q0 .30 .52 .16 L.5 .34 Q0 .48 -.5 .34 Z"), cx, y, 0, s); A.metal(poly(bd), mat, 6)
+    for px, py in ((-.62, -.33), (-.2, -.5), (.2, -.5), (.62, -.33)): A.metal(disc(cx + px * s, y + py * s, .065 * s), mat, 9, ridge=True)
+    A.gem(poly(tf([(0, -.2), (.11, .0), (0, .2), (-.11, 0)], cx, y + .02 * s, 0, s)), gem); [A.gem(disc(cx + px * s, y + .29 * s, .05 * s), gem) for px in (-.3, .3)]; A.gem(disc(cx, y + .33 * s, .055 * s), gem)
 def bolt(r, x0, y0, x1, y1, w=.02):
     p = [(x0, y0), (x1, y1)]; d = math.hypot(x1 - x0, y1 - y0) * .22; L = []
     for _ in range(5):
@@ -220,8 +220,71 @@ def phoenix(r):
         for x in (-.06, 0, .06): A.metal(poly(tf(leaf, x, y - .05, math.pi, .10, .07)), "ice", 5, ridge=True, sh=.5)
     bk = path("M.12 -.545 C.24 -.56 .33 -.50 .32 -.37 C.28 -.43 .22 -.44 .14 -.43 Z"); A.metal(poly(bk), "gold", 8, ridge=True, sh=.6); br = path("M-.01 -.545 L.15 -.515 L.14 -.49 L.0 -.51 Z"); A.metal(poly(br), "gold", 4, ridge=True, sh=.8); A.light(poly([(.04, -.497), (.125, -.482), (.07, -.462)]), "20a0ff", .8, "ffffff", (2, 6)); A.gem(poly(tf([(0, -.12), (.075, 0), (0, .12), (-.075, 0)], 0, -.02)), BLU, k=1.3)
     sp = sum(disc(*(r.random(2) * 1.8 - .9), .003 + .007 * r.random()) for _ in range(55)); A.light(sp, "30a0ff", .8, "e0ffff", (3, 8)); A.aura("1a80ff", .45); return A.out()
-F = [("triple", triple, 3), ("blaze", blaze, 5), ("eye", eye, 7), ("thunder", thunder, 11), ("king", king, 13), ("rookie", rookie, 4), ("katana", katana, 8), ("star", starr, 9), ("diamond", diamond, 21), ("phoenix", phoenix, 2)]
-ZOOM = {"triple": 1.12, "blaze": 1.0, "eye": .98, "thunder": .87, "king": .85, "rookie": 1.12, "katana": 1.12, "star": 1.0, "diamond": .92, "phoenix": .87}
+# ---------- 週間ランキングの順位 ----------
+def mosa(r):  # 10位以内：角のついた兜と斧
+    A = Art(); ax = path("M.02 -.60 C.20 -.66 .34 -.76 .40 -.88 C.50 -.66 .50 -.42 .40 -.20 C.34 -.32 .20 -.42 .02 -.48 Z")
+    for q in (lambda P: tf(P, 0, .22, .72, .98), lambda P: mir(tf(P, 0, .22, .72, .98))):
+        A.metal(poly(q([(-.032, -.92), (.032, -.92), (.032, .72), (-.032, .72)])), "bronze", 8, ridge=True); A.metal(poly(q(ax)), "steel", 20); A.metal(poly(q(tf(mir(ax), 0, 0, 0, .72))), "steel", 14); A.metal(poly(q(star(4, .10, .05, 0, 0, -.96))), "gold", 8, ridge=True); A.metal(poly(q([(-.05, .68), (.05, .68), (.03, .80), (-.03, .80)])), "gold", 6)
+    m = disc(0, .08, .60); bg = ramp(noise(r, 5) * 1.2 - .2, ["080402", "2c1208", "7a3414"]) * .8 + (np.exp(-np.hypot(U, V - .1) * 2.4))[..., None] * C("ff8030") * .35; framed(A, m, "bronze", bg, 44, "silver", 10)
+    for i in range(16): a = (i + .5) * math.pi / 8; A.metal(disc(math.sin(a) * .54, .08 - math.cos(a) * .54, .024), "gold", 7, ridge=True, sh=.4)
+    hn = path("M.24 -.06 C.46 -.04 .62 -.20 .60 -.52 C.78 -.24 .72 .14 .28 .16 Z"); A.metal(poly(hn, mir(hn)), "plat", 18, ridge=True, shade=.9); hb = path("M.23 -.10 L.35 -.09 L.37 .17 L.25 .19 Z"); A.metal(poly(hb, mir(hb)), "gold", 7)
+    dm = path("M-.30 .16 C-.32 -.22 -.16 -.40 0 -.42 C.16 -.40 .32 -.22 .30 .16 Z"); A.metal(poly(dm), "steel", 40); A.metal(poly(path("M-.035 .10 L-.05 -.42 L0 -.52 L.05 -.42 L.035 .10 Z")), "gold", 7, ridge=True)
+    fc = path("M-.33 .08 Q0 .0 .33 .08 L.32 .30 C.30 .46 .20 .56 .10 .62 L.05 .36 L-.05 .36 L-.10 .62 C-.20 .56 -.30 .46 -.32 .30 Z"); ho = path("M.07 .20 C.14 .15 .22 .15 .27 .18 C.24 .27 .14 .31 .07 .27 Z"); A.metal(poly(fc), "silver", 16); A.over(ramp(V * 0, ["050101", "050101"]), poly(ho, mir(ho)))
+    ey = tf(ho, .045, .06, 0, .72); A.light(poly(ey, mir(ey)), "ff5a10", .55, "fff0b0", (3, 9)); A.metal(poly(path("M-.35 .06 Q0 -.02 .35 .06 L.35 .13 Q0 .05 -.35 .13 Z")), "gold", 7); A.gem(poly(tf([(0, -.07), (.05, 0), (0, .07), (-.05, 0)], 0, .06)), AMB, k=1.2)
+    A.aura("ff8030", .4); return A.out()
+def sanketsu(r):  # 3位以内：三本の剣と三つの冠
+    A = Art(); laurel(A, "silver", .80, 10, .30, 2.2, .24, 0)
+    for a in (.58, -.58, 0): x, y = (-.46 if a > 0 else .46 if a < 0 else 0), .62; sword(A, a, x, y, 1.62 if a else 1.55, .085, "ice" if a == 0 else "silver")
+    m = poly(fit(SHIELD, .74, .14)); bg = ramp(noise(r, 5) * 1.3 - .25, ["01040e", "08245c", "2470d0"]) * .8 + (rays(16, 0, .12, .7) * np.exp(-np.hypot(U, V - .12) * 2))[..., None] * C("70c0ff") * .5; framed(A, m, "silver", bg, 34, "gold", 10)
+    for x, y, s, t in ((-.19, .30, .27, "bronze"), (.19, .30, .27, "silver"), (0, -.02, .40, "gold")): crown(A, y, s, t, BLU, x)
+    A.metal(poly(star(4, .13, .05, 0, 0, .58)), "gold", 8, ridge=True); A.gem(disc(0, .58, .035), BLU, k=1.3); A.aura("50a0ff", .5); return A.out()
+def tenka(r):  # 1位：金の鍬形の兜
+    A = Art(); A.metal(poly(star(24, .92, .66)), "gold", 9, ridge=True, shade=.85); m = disc(0, 0, .72); sun = np.exp(-np.hypot(U, V + .05) * 1.5)[..., None]; bg = ramp(noise(r, 4) * 1.2 - .2, ["100002", "5a0410", "b81420"]) * .8 + sun * C("ff5020") * .6 + (rays(16, 0, 0, .8) * .5)[..., None] * C("ff8030") * .4; framed(A, m, "gold", bg, 34, "crimson", 10)
+    for j in range(4):  # しころ
+        y = .02 + j * .115; w = .40 + j * .055; F = path(f"M.18 {y} C.30 {y} {w - .04} {y + .03} {w} {y + .10} L{w + .02} {y + .21} C{w - .10} {y + .16} .30 {y + .14} .20 {y + .15} Z"); A.metal(poly(F, mir(F)), "crimson" if j % 2 == 0 else "dark", 8); L = [(w + .02, y + .205), (w - .09, y + .155), (.22, y + .14)]; A.metal(line((L, .012), (mir(L), .012)), "gold", 4, sh=.3)
+    ku = path("M.05 -.20 C.16 -.24 .26 -.38 .25 -.62 C.25 -.78 .30 -.90 .42 -.98 C.40 -.90 .41 -.84 .47 -.80 C.53 -.56 .40 -.22 .08 -.08 Z"); A.metal(poly(ku, mir(ku)), "gold", 16, ridge=True)
+    A.metal(poly(path("M-.31 .06 C-.34 -.24 -.18 -.40 0 -.41 C.18 -.40 .34 -.24 .31 .06 Z")), "dark", 40, cut=line(*[([(x * .25, -.40), (x, .06)], .008) for x in (-.24, -.16, -.08, .08, .16, .24)]))
+    for x in (-.20, -.10, 0, .10, .20):
+        for t in (.35, .6, .85): A.metal(disc(x * (.3 + .8 * t), -.40 + .44 * t, .013), "gold", 5, ridge=True, sh=.3)
+    A.metal(poly(path("M-.40 .10 C-.24 -.06 .24 -.06 .40 .10 C.24 .05 -.24 .05 -.40 .10 Z")), "gold", 8)
+    mk = path("M-.22 .20 C-.12 .26 -.07 .22 0 .20 C.07 .22 .12 .26 .22 .20 C.24 .36 .16 .50 .08 .56 L0 .60 L-.08 .56 C-.16 .50 -.24 .36 -.22 .20 Z"); A.over(ramp(V * 0, ["040103", "040103"]), poly(path("M-.23 .05 L.23 .05 L.22 .26 L-.22 .26 Z"))); e = path("M.045 .15 L.17 .10 L.15 .155 Z"); A.light(poly(e, mir(e)), "ff3010", .6, "ffe0a0", (3, 9))
+    A.metal(poly(mk), "steel", 16); A.metal(poly(path("M-.05 .19 L0 .10 L.05 .19 L.045 .28 L-.045 .28 Z")), "steel", 9, ridge=True); A.over(ramp(V * 0, ["040103", "040103"]), poly(path("M-.09 .37 Q0 .33 .09 .37 Q0 .42 -.09 .37 Z")))
+    for sd in (1, -1): F = path("M.02 .32 C.08 .29 .14 .31 .18 .38 C.12 .36 .07 .35 .02 .345 Z"); A.metal(poly(F if sd > 0 else mir(F)), "plat", 5, ridge=True, sh=.4)
+    A.metal(disc(0, -.18, .125), "gold", 12); A.metal(poly(star(8, .10, .055, 0, 0, -.18)), "crimson", 6, ridge=True, sh=.4); A.gem(disc(0, -.18, .04), RED, k=1.3)
+    sp = sum(disc(*(r.random(2) * 1.7 - .85), .004 + .007 * r.random()) for _ in range(35)); A.light(sp, "ffa020", .8, "fff0c0", (3, 8)); A.aura("ff6018", .6); return A.out()
+def musou(r):  # 1位を3回：鬼の面と交差した刀
+    A = Art(); f = fire(r, ["000000", "14043a", "4a10b0", "9a40ff", "f0c8ff"], 1.15, .95) * (np.clip(1 - np.hypot(U, V - .05) / .98, 0, 1) ** 1.1)[..., None]; A.glow += f * .8
+    for a in (.86, -.86): sword(A, a, -.60 if a > 0 else .60, .56, 1.80, .095, kat=True)
+    for i in range(7):  # たてがみ
+        a = -1.9 + i * .633; 
+        if abs(a) < .2: continue
+        F = path("M-.5 0 C-.6 -.4 -.2 -.6 .1 -1 C.3 -.6 .6 -.35 .5 0 Z"); A.metal(poly(tf(F if a > 0 else mir(F), .22 * math.sin(a), .10 - .2 * math.cos(a), a, .56, .24)), "violet", 9, ridge=True)
+    hn = path("M.12 -.26 C.22 -.42 .24 -.62 .16 -.92 C.42 -.74 .50 -.40 .34 -.16 Z"); A.metal(poly(hn, mir(hn)), "gold", 20, ridge=True, cut=line(*[([(.10, y), (.44, y - .06)], .008) for y in (-.32, -.40, -.48, -.56, -.64)], *[([(-.10, y), (-.44, y - .06)], .008) for y in (-.32, -.40, -.48, -.56, -.64)]))
+    fc = path("M0 -.34 C.16 -.36 .32 -.30 .38 -.14 C.44 .02 .42 .20 .36 .36 C.30 .54 .16 .68 0 .72 C-.16 .68 -.30 .54 -.36 .36 C-.42 .20 -.44 .02 -.38 -.14 C-.32 -.30 -.16 -.36 0 -.34 Z"); A.metal(poly(fc), "crimson", 46)
+    so = path("M.05 .0 C.14 -.10 .28 -.12 .37 -.06 C.38 .05 .28 .14 .12 .11 Z"); A.over(ramp(V * 0, ["0a0006", "0a0006"]), poly(so, mir(so)))
+    ey = path("M.09 .055 C.16 -.02 .26 -.045 .33 -.02 C.29 .07 .19 .10 .09 .055 Z"); A.metal(poly(ey, mir(ey)), "gold", 10); A.gem(poly(tf([(0, -.045), (.022, 0), (0, .045), (-.022, 0)], .215, .025), tf([(0, -.045), (.022, 0), (0, .045), (-.022, 0)], -.215, .025)), RED); A.light(poly(tf(ey, .02, 0, 0, .9), mir(tf(ey, .02, 0, 0, .9))), "ffb020", .16, "ffe080", (4, 12))
+    bw = path("M.02 .05 C.08 -.10 .24 -.20 .43 -.20 C.40 -.12 .34 -.09 .28 -.08 C.18 -.06 .10 .0 .05 .09 Z"); A.metal(poly(bw, mir(bw)), "gold", 11, ridge=True); ns = path("M0 .02 C.05 .06 .05 .14 .13 .20 C.12 .28 .05 .29 0 .27 C-.05 .29 -.12 .28 -.13 .20 C-.05 .14 -.05 .06 0 .02 Z"); A.metal(poly(ns), "crimson", 16)
+    mo = path("M-.25 .36 C-.12 .30 .12 .30 .25 .36 C.24 .52 .12 .60 0 .61 C-.12 .60 -.24 .52 -.25 .36 Z"); A.metal(poly(tf(mo, 0, -.045, 0, 1.1)), "gold", 9); A.over(ramp(V * 0, ["120004", "120004"]), poly(mo)); T = [[(x - .028, .335), (x + .028, .335), (x + .022, .41), (x - .022, .41)] for x in (-.09, -.03, .03, .09)] + [[(x - .026, .59 - abs(x) * .3), (x + .026, .59 - abs(x) * .3), (x + .02, .51), (x - .02, .51)] for x in (-.055, 0, .055)]; A.metal(poly(*T), "plat", 7, sh=.3)
+    fg = path("M.13 .32 L.215 .34 C.21 .43 .19 .49 .165 .53 C.14 .47 .13 .40 .13 .32 Z"); fu = path("M.09 .60 L.17 .55 C.185 .48 .18 .42 .165 .36 C.12 .42 .09 .50 .09 .60 Z"); A.metal(poly(fg, mir(fg)), "plat", 10, ridge=True); A.metal(poly(tf([(0, -.13), (.07, 0), (0, .13), (-.07, 0)], 0, -.20)), "gold", 9); A.gem(poly(tf([(0, -.09), (.045, 0), (0, .09), (-.045, 0)], 0, -.20)), VIO, k=1.4)
+    sp = sum(disc(*(r.random(2) * 1.8 - .9), .003 + .007 * r.random()) for _ in range(45)); A.light(sp, "a050ff", .8, "f0e0ff", (3, 8)); A.aura("8030ff", .8); return A.out()
+def shinwa(r):  # 1位を10回：翼と光輪の大杯
+    A = Art(); ry = rays(24, 0, -.12, .45) * np.exp(-np.hypot(U, V + .12) * 1.1) * np.clip(1 - np.hypot(U, V + .1) / .98, 0, 1); A.add(ry, "ffc040", 1.1)
+    wing(A, ["plat", "ice", "plat"], (10, 8, 6), .26, .26, .98, .10, 1.78, .15, (1, .72, .45)); h = disc(0, -.14, .54); A.metal(ring(h, 1, 26), "gold", 10)
+    for i in range(20): a = (i + .5) * math.pi / 10; A.metal(poly(tf([(-.035, 0), (0, -.17 if i % 2 else -.11), (.035, 0)], math.sin(a) * .53, -.14 - math.cos(a) * .53, a)), "gold", 6, ridge=True, sh=.4)
+    for i in range(10): a = i * math.pi / 5; A.gem(disc(math.sin(a) * .505, -.14 - math.cos(a) * .505, .028), (RED, BLU, GRN, VIO, AMB)[i % 5], k=1.3)
+    for y, w, hh in ((.74, .34, .12), (.64, .26, .11)): A.metal(poly(path(f"M{-w} {y + hh} L{-w * .86} {y} Q0 {y - .04} {w * .86} {y} L{w} {y + hh} Q0 {y + hh + .06} {-w} {y + hh} Z")), "gold", 12)
+    A.metal(poly(path("M-.06 .30 C-.04 .44 -.07 .54 -.19 .65 L.19 .65 C.07 .54 .04 .44 .06 .30 Z")), "gold", 16); A.metal(poly(path("M-.11 .42 Q0 .36 .11 .42 L.10 .50 Q0 .55 -.10 .50 Z")), "gold", 14)
+    hd = path("M.33 -.26 C.52 -.36 .62 -.20 .54 -.02 C.47 .13 .34 .19 .22 .22 L.23 .15 C.34 .10 .42 .03 .46 -.08 C.50 -.20 .44 -.25 .34 -.17 Z"); A.metal(poly(hd, mir(hd)), "gold", 9, ridge=True)
+    bw = path("M-.38 -.34 C-.37 .02 -.24 .26 -.06 .36 L.06 .36 C.24 .26 .37 .02 .38 -.34 Z"); A.metal(poly(bw), "gold", 60)
+    for i in range(7): F = tf(leaf, (i - 3) * .062, .32 - abs(i - 3) * .022, (i - 3) * .22, .28, .11); A.metal(poly(F), "gold", 7, ridge=True, sh=.6)
+    A.over(ramp(.5 + (V + .36) * 5, ["1c0a00", "5c2c00", "ffd050"]), draw(lambda d, q: [d.ellipse(q([(-.36, -.41), (.36, -.29)])[0] + q([(-.36, -.41), (.36, -.29)])[1], fill=255)])); A.metal(poly(path("M-.41 -.36 Q0 -.22 .41 -.36 L.40 -.27 Q0 -.13 -.40 -.27 Z")), "plat", 8)
+    P = star(5, .20, .085, 0, 0, -.02); A.metal(poly(star(5, .245, .11, 0, 0, -.02)), "gold", 8); A.gem(poly(P), ("0a1060", "4040e0", "60c0ff", "ffe0ff"), rays(5, 0, -.02, 1.4) * .25, k=1.0); A.glow *= (1 - A.a * .85)[..., None]
+    crown(A, -.68, .42, "gold", RED)
+    for x, y, s in ((-.33, -.30, .7), (.10, -.12, .45)): A.add(np.exp(-abs(V - y) / .006) * np.exp(-abs(U - x) * 8 / s) + np.exp(-abs(U - x) / .006) * np.exp(-abs(V - y) * 8 / s), "ffffff", 1.4)
+    sp = sum(disc(*(r.random(2) * 1.8 - .9), .003 + .008 * r.random()) for _ in range(60)); A.light(sp, "ffd060", .8, "ffffff", (3, 8)); A.aura("ffb030", .55); return A.out()
+F = [("triple", triple, 3), ("blaze", blaze, 5), ("eye", eye, 7), ("thunder", thunder, 11), ("king", king, 13), ("rookie", rookie, 4), ("katana", katana, 8), ("star", starr, 9), ("diamond", diamond, 21), ("phoenix", phoenix, 2),
+     ("mosa", mosa, 6), ("sanketsu", sanketsu, 10), ("tenka", tenka, 12), ("musou", musou, 14), ("shinwa", shinwa, 15)]
+ZOOM = {"triple": 1.12, "blaze": 1.0, "eye": .98, "thunder": .87, "king": .85, "rookie": 1.12, "katana": 1.12, "star": 1.0, "diamond": .92, "phoenix": .87, "mosa": 1.0, "sanketsu": .95, "tenka": .98, "musou": .98, "shinwa": .81}
 OUT = Path(__file__).resolve().parent.parent / "site" / "title"
 def small(im):  # 名前の横に出す小さい版。まわりの光を落として、絵を枠いっぱいに寄せる
     a = np.asarray(im).copy(); a[..., 3] = np.clip((a[..., 3].astype(np.float32) - 120) * 1.9, 0, 255).astype(np.uint8); im = Image.fromarray(a, "RGBA"); x0, y0, x1, y1 = im.getbbox(); w = max(x1 - x0, y1 - y0); q = Image.new("RGBA", (w, w)); q.paste(im.crop((x0, y0, x1, y1)), ((w - x1 + x0) // 2, (w - y1 + y0) // 2)); return q.resize((96, 96), Image.LANCZOS)

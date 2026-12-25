@@ -394,7 +394,6 @@ NE	初めて答える	Answer for the first time	首次答题	처음 답하기	Re
 NE	あなたの称号	Your titles	你的称号	내 칭호	Tus títulos
 NE	もらえる称号	Titles you can earn	可获得的称号	받을 수 있는 칭호	Títulos que puedes ganar
 NE	クイズの称号	Quiz titles	测验称号	퀴즈 칭호	Títulos del quiz
-NE	今週の1〜3位になると、広場やプロフィールの名前の横に王冠がつきます。続けて正解したり、毎週参加したりすると、プロフィールに残る称号がもらえます。	The top 3 of the week get a crown next to their name on the board and their profile. Answer correctly in a row or join every week to earn titles that stay on your profile.	进入本周前3名后，广场和个人资料的名字旁会显示王冠。连续答对或每周参加，可获得保留在个人资料中的称号。	이번 주 1~3위가 되면 광장과 프로필의 이름 옆에 왕관이 붙습니다. 연속으로 맞히거나 매주 참가하면 프로필에 남는 칭호를 받을 수 있습니다.	Los 3 primeros de la semana llevan una corona junto a su nombre en la plaza y en su perfil. Acierta seguido o participa cada semana para ganar títulos que quedan en tu perfil.
 NE	クイズのランキングで今週の1〜3位になると、広場やプロフィールの名前の横に、金・銀・銅の王冠がつくようになりました	The top 3 of the weekly quiz leaderboard now get a gold, silver or bronze crown next to their name on the board and their profile	测验排行榜本周前3名的名字旁，现在会在广场和个人资料中显示金、银、铜王冠	퀴즈 랭킹 이번 주 1~3위에게 광장과 프로필의 이름 옆에 금·은·동 왕관이 붙습니다	Los 3 primeros de la clasificación semanal del quiz llevan ahora una corona de oro, plata o bronce junto a su nombre
 NE	クイズの称号を10個作りました。続けて正解したり、毎週参加したりするともらえて、プロフィールに残ります	Added 10 quiz titles. Earn them with correct streaks or by joining every week, and they stay on your profile	新增10个测验称号。连续答对或每周参加即可获得，并保留在个人资料中	퀴즈 칭호 10개를 추가했습니다. 연속으로 맞히거나 매주 참가하면 받을 수 있고 프로필에 남습니다	Hay 10 títulos nuevos del quiz. Se ganan con rachas de aciertos o participando cada semana, y quedan en tu perfil
 NR	^(\d+)問続けて正解$	$1 correct in a row	连续答对$1题	$1문제 연속 정답	$1 aciertos seguidos
@@ -444,3 +443,16 @@ NE	称号を付けない	Wear no title	不佩戴称号	칭호 달지 않기	No l
 NE	称号を付けていません	No title worn	未佩戴称号	칭호를 달지 않았습니다	Sin título
 NE	称号を選ぶ	Choose title	选择称号	칭호 고르기	Elegir título
 NE	付ける称号	Title to wear	佩戴的称号	달 칭호	Título que llevas
+NE	今週の1〜3位になると、広場やプロフィールの名前の横に王冠がつきます。続けて正解したり、毎週参加したり、週間の順位で上位に入ったりすると、名前の横に付けられる称号がもらえます。	The top 3 of the week get a crown next to their name on the board and in their profile. Answer correctly in a row, take part every week or finish near the top of the weekly ranking to earn titles you can wear next to your name.	本周前3名会在广场和个人资料的名字旁获得皇冠。连续答对、每周参加或进入每周排行榜前列，即可获得可显示在名字旁的称号。	이번 주 1~3위가 되면 광장과 프로필의 이름 옆에 왕관이 붙습니다. 연속으로 맞히거나 매주 참가하거나 주간 순위 상위에 들면 이름 옆에 달 수 있는 칭호를 받습니다.	Los 3 primeros de la semana llevan una corona junto a su nombre en la plaza y en su perfil. Acierta seguidas, participa cada semana o acaba entre los primeros para ganar títulos que puedes llevar junto a tu nombre.
+NE	順位の称号は、毎週月曜日に前の週の結果で付きます。	Weekly rank titles are awarded every Monday from the previous week's results.	每周排名称号于每周一根据上一周的结果颁发。	주간 순위 칭호는 매주 월요일에 지난주 결과로 정해집니다.	Los títulos por puesto semanal se dan cada lunes según la semana anterior.
+NE	クイズの週間ランキングの順位でもらえる称号を5つ足しました。毎週月曜日に、前の週の10位以内の人に付きます	Five new quiz titles for weekly ranking results, awarded every Monday to the previous week's top 10	新增5个按测验每周排名颁发的称号，每周一授予上一周前10名	퀴즈 주간 랭킹 순위로 받는 칭호 5개를 추가했습니다. 매주 월요일에 지난주 10위 이내에게 붙습니다	Cinco títulos nuevos por la clasificación semanal del quiz; cada lunes para los 10 primeros de la semana anterior
+NE	猛者	Contender	猛者	맹자	Guerrero
+NE	三傑	Top Three	三杰	삼걸	Podio
+NE	天下人	Champion	天下人	천하인	Campeón
+NE	無双	Unrivaled	无双	무쌍	Invicto
+NE	神話	Myth	神话	신화	Mito
+NE	週間10位以内	Weekly top 10	周榜前10名	주간 10위 이내	Top 10 semanal
+NE	週間3位以内	Weekly top 3	周榜前3名	주간 3위 이내	Top 3 semanal
+NE	週間1位	Weekly No. 1	周榜第1名	주간 1위	1.º semanal
+NE	週間1位を3回	Weekly No. 1, 3 times	3次周榜第1名	주간 1위 3회	1.º semanal, 3 veces
+NE	週間1位を10回	Weekly No. 1, 10 times	10次周榜第1名	주간 1위 10회	1.º semanal, 10 veces
