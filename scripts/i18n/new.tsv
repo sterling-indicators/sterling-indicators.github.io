@@ -426,3 +426,8 @@ NE	参加してから今までの合計です。正解で+1点、不正解で−
 NE	クイズのランキングに「通算」を足しました。今週・通算・連続正解を切り替えて見られます	Added an all-time quiz ranking. Switch between this week, all time and streak	测验排行榜新增“累计”，可切换本周、累计和连续答对	퀴즈 랭킹에 '통산'을 추가했습니다. 이번 주, 통산, 연속 정답을 바꿔 볼 수 있습니다	Nueva clasificación total del quiz. Cambia entre esta semana, total y racha
 NE	ローソク足のページに、教科書・クイズと並べて「ランキング」のボタンを置きました	The Candlesticks page now has a Ranking button next to the textbook and quiz	K线页面在教科书和测验旁新增了“排行榜”按钮	캔들 페이지에 교과서·퀴즈와 나란히 '랭킹' 버튼을 두었습니다	La página de velas tiene ahora un botón de clasificación junto al manual y el quiz
 NE	今週・通算	Weekly / all time	本周・累计	이번 주·통산	Semana y total
+NE	クイズのランキングに表彰台を作りました。上位3人のアイコンと点が大きく出ます	The quiz ranking now has a podium with large icons and scores for the top three	测验排行榜新增领奖台，大图显示前三名的头像和得分	퀴즈 랭킹에 시상대를 만들었습니다. 상위 3명의 아이콘과 점수가 크게 나옵니다	La clasificación del quiz tiene ahora un podio con los iconos y puntos de los tres primeros
+NE	自分の順位と、1つ上の人までの差がすぐわかるようにしました	You can see your rank and the gap to the next player at a glance	可一眼看到自己的排名及与上一名的差距	내 순위와 바로 위 사람과의 차이를 한눈에 볼 수 있습니다	Verás de un vistazo tu puesto y la distancia con el siguiente
+NE	1つ上まで	To next rank:	距上一名	한 계단 위까지	Al siguiente puesto:
+NR	あと(\d+)点	$1 pt	还差$1分	$1점	$1 pts
+NR	あと(\d+)問	$1 more	还差$1题	$1문제	$1 más
