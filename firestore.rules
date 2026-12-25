@@ -207,6 +207,15 @@ service cloud.firestore {
       allow update: if false;
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
     }
+    // チャットの「入力中」。書いているか（on）と時刻だけ。見られるのは2人だけ、書けるのは自分の分だけ
+    match /chats/{cid}/typing/{uid} {
+      allow get: if inChat(cid);
+      allow create, update: if inChat(cid) && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['on', 'ts'])
+        && request.resource.data.on is bool
+        && request.resource.data.ts == request.time;
+      allow delete: if false;
+    }
     // ニックネームとブロック一覧。本人だけが読み書きできる
     match /users/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
