@@ -550,3 +550,4 @@ NE	ほかの人が使っている@は使えません。空にすると、自動�
 NE	この@は、ほかの人が使っています	Someone else is already using this @	此 @ 已被他人使用	다른 사람이 이미 쓰고 있는 @입니다	Otra persona ya usa este @
 NE	@は、英数字と _ で5〜20文字にしてください	Use 5–20 letters, numbers or _ for your @	@ 请使用5–20位字母、数字或 _	@는 영문, 숫자, _로 5~20자로 정해 주세요	Usa entre 5 y 20 letras, números o _ para tu @
 NE	この@は、運営と間違えやすいため使えません	This @ isn't available because it could be mistaken for the official account	此 @ 容易与官方混淆，无法使用	운영자로 오해하기 쉬운 @라서 쓸 수 없습니다	Este @ no está disponible porque podría confundirse con la cuenta oficial
+NE	検索・広場・メッセージのページを、メニューや設定のページと同じ見た目にしました	Search, Plaza and Messages now have the same look as the Menu and Settings pages	搜索、广场和消息页面已与菜单、设置页面外观统一	검색·광장·메시지 페이지를 메뉴·설정 페이지와 같은 모습으로 바꿨습니다	Buscar, Plaza y Mensajes ahora tienen el mismo aspecto que Menú y Ajustes
