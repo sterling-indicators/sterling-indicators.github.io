@@ -160,6 +160,8 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .chtop{position:sticky;top:0;z-index:2;flex:none;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;margin:0 -16px;padding:calc(10px + env(safe-area-inset-top)) 16px 8px;background:var(--bar);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .chttl{margin:0;text-align:center;font-size:18px;font-weight:700}
 .chme{width:38px;height:38px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--ink)}.chme>i,.chav{width:38px;height:38px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-style:normal;font-weight:700;overflow:hidden}.chme img,.chav img{width:100%;height:100%;object-fit:cover}.chav.adm img{width:70%;height:70%;object-fit:contain}
+/* 運営のロゴは四角い絵なので、丸の中に全部入る大きさにする（いっぱいに広げると端が切れる） */
+.bprof .bbig.adm img,.bpposts .bpp>i.adm img{width:70%;height:70%;object-fit:contain}
 .chtop .chback{justify-self:start}
 .chrl mark{background:rgba(var(--accr),.28);color:var(--ink);border-radius:3px;padding:0 1px}
 .chq{display:flex;align-items:center;gap:8px;flex:none;height:42px;margin:4px 0 6px;padding:0 16px;border-radius:999px;background:#151c33;color:var(--mute)}.chq input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
@@ -5563,7 +5565,7 @@ const profName = (uid, fallback) => { const p = getProf(uid); return (p && p.nam
 const okIcon = v => typeof v === "string" && /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
 function avatar(uid, name, cls) {
   const p = profC[uid];
-  if (admins.has(uid)) return "";  // 運営はアイコンを出さない（ロゴのバッジだけ）
+  if (admins.has(uid) && !(p && okIcon(p.icon))) return "";  // 運営は、アイコンを選んでいなければ出さない（ロゴのバッジだけ）
   return p && okIcon(p.icon) ? `<i class="bav ${cls || ""}"><img src="${p.icon}" alt=""></i>` : `<i class="${cls || ""}">${esc(((p && p.name) || name || "?").slice(0, 1))}</i>`;
 }
 const pvEl = document.createElement("div"); pvEl.className = "bpv bprof"; pvEl.hidden = true; document.body.appendChild(pvEl);
@@ -5704,7 +5706,7 @@ function pvKeep() {
 function pvPost(x, nm, o) {
   const adm = admins.has(x.uid), p = profC[x.uid], name = x.name || nm || "名無し";
   const st = (cls, ico, n, lb) => n === undefined ? "" : `<span class="${cls}" title="${lb}" aria-label="${lb} ${n}">${ico}<b>${n}</b></span>`;
-  const av = adm ? `<i><img src="mark.svg" alt=""></i>` : p && okIcon(p.icon) ? `<i><img src="${p.icon}" alt=""></i>` : `<i>${esc(name.slice(0, 1))}</i>`;
+  const av = p && okIcon(p.icon) ? `<i><img src="${p.icon}" alt=""></i>` : adm ? `<i class="adm"><img src="mark.svg" alt=""></i>` : `<i>${esc(name.slice(0, 1))}</i>`;
   const who = adm ? tag(x.uid) : `<b data-notr>${esc(name)}</b>${emblem(x.uid)}`;
   const q = o.q && (o.q.gone ? `<div class="bq"><span class="note">この書き込みは削除されました</span></div>` : `<div class="bq"><div class="bqh">${admins.has(o.q.uid) ? "" : `<b data-notr>${esc(o.q.name || "名無し")}</b>`}${tag(o.q.uid)}</div><div class="bqt" data-notr>${esc(o.q.text)}</div></div>`);
   return `<div class="bpp${o.cur ? " cur" : ""}"${o.th && x.no ? ` data-th="${x.no}" role="button" tabindex="0"` : ""}>${av}<div style="flex:1;min-width:0"><div class="bpph">${o.th ? who : `<button type="button" class="bu" data-uid="${esc(x.uid)}" data-name="${esc(adm ? ADMIN_TAG : x.name || "")}">${who}</button>`}<span class="note">${when(x.ts)}</span></div>${o.to ? `<span class="note" data-notr>&gt;&gt; ${esc(o.to)}</span>` : ""}<div class="bppt" data-notr>${esc(x.text)}</div>${q || ""}<div class="bpps">${st("", ICO.rep, o.rc, "返信")}${st("", ICO.quo, o.qc, "引用")}${st("u", thumb(), x.up || 0, "いいね")}${st("d", thumb(), x.down || 0, "よくないね")}</div></div></div>`;
@@ -5725,7 +5727,7 @@ function pvPaint() {
   if (!pv) { pvEl.hidden = true; pvEl.innerHTML = ""; return; }
   const p0 = profC[pv.uid], p = p0 && p0 !== "loading" ? p0 : null, me = user && pv.uid === user.uid, adm = admins.has(pv.uid), nm = (p && p.name) || pv.name || "名無し";
   const head = getHead(pv.uid);
-  const bigOf = ic => adm ? `<i class="bbig"><img src="mark.svg" alt=""></i>` : okIcon(ic) ? `<i class="bbig"><img src="${ic}" alt=""></i>` : `<i class="bbig">${esc(nm.slice(0, 1))}</i>`;
+  const bigOf = ic => okIcon(ic) ? `<i class="bbig"><img src="${ic}" alt=""></i>` : adm ? `<i class="bbig adm"><img src="mark.svg" alt=""></i>` : `<i class="bbig">${esc(nm.slice(0, 1))}</i>`;
   let body;
   if (pv.edit) {
     const d = pv.d || {}, val = (k, def) => d[k] !== undefined ? d[k] : def;
@@ -5733,9 +5735,9 @@ function pvPaint() {
     const hd = pv.head !== undefined ? pv.head : head;
     const b0 = p && okBirth(p.birth) ? p.birth : "";
     const bd = val("bd", b0 ? (b0.startsWith("--") ? "2000-" + b0.slice(2) : b0) : ""), by = val("by", b0.startsWith("--") ? "md" : "ymd");
-    // 運営は表示がロゴで固定なので、アイコンと名前は編集しない
+    // 運営は名前の表示がロゴで固定なので、名前は編集しない。アイコンは選べる（消すとロゴに戻る）
     body = `<form class="bpve"><div class="bphd bpedhd">${hd ? `<img src="${hd}" alt="">` : ""}<div class="bpcam"><label>ヘッダー画像を選ぶ<input type="file" accept="image/*" hidden class="bpvhf"></label>${hd ? `<button type="button" class="bpvhrm">消す</button>` : ""}</div></div>
-      <div class="bpbody"><div class="bpedav">${bigOf(ic)}${adm ? "" : `<div class="bpavb"><label class="bpavcam">アイコンを選ぶ<input type="file" accept="image/*" hidden class="bpvf"></label>${okIcon(ic) ? `<button type="button" class="bpavcam bpvrm">アイコンを消す</button>` : ""}</div>`}</div>
+      <div class="bpbody"><div class="bpedav">${bigOf(ic)}<div class="bpavb"><label class="bpavcam">アイコンを選ぶ<input type="file" accept="image/*" hidden class="bpvf"></label>${okIcon(ic) ? `<button type="button" class="bpavcam bpvrm">アイコンを消す</button>` : ""}</div></div>
       ${adm ? "" : `<label>名前（20文字まで）</label><input type="text" class="bpvnm" maxlength="20" value="${esc(val("name", (p && p.name) || (prof && prof.name) || ""))}">`}
       ${adm ? `<label>自己紹介・日本語（160文字まで）</label><textarea class="bpvbi" maxlength="160" rows="4">${esc(val("bio", (p && p.bio) || ADMIN_BIO_JA))}</textarea>
       <label>自己紹介・英語（300文字まで）</label><textarea class="bpvbe" maxlength="300" rows="5">${esc(val("bioEn", (p && p.bioEn) || ADMIN_BIO_EN))}</textarea>` : `<label>自己紹介（160文字まで）</label><textarea class="bpvbi" maxlength="160" rows="4">${esc(val("bio", (p && p.bio) || ""))}</textarea>`}
@@ -6250,7 +6252,7 @@ const nm = uid => { const p = profC[uid]; return admins.has(uid) && !(p && p.nam
 const hm = t => { const d = new Date(tsMs(t)), n = new Date(); const o = { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit" }; if (d.toDateString() !== n.toDateString()) Object.assign(o, { month: "numeric", day: "numeric" }); return d.toLocaleString("ja-JP", o); };
 // 「3分」「5時間」「6日」「2週間」のような経過時間
 const ago = t => { const s = Math.max(0, (Date.now() - tsMs(t)) / 1000); return s < 60 ? "今" : s < 3600 ? Math.floor(s / 60) + "分" : s < 86400 ? Math.floor(s / 3600) + "時間" : s < 604800 ? Math.floor(s / 86400) + "日" : Math.floor(s / 604800) + "週間"; };
-const chAv = u => admins.has(u) ? `<i class="chav adm"><img src="mark.svg" alt=""></i>` : avatar(u, nm(u)) || "<i></i>";
+const chAv = u => avatar(u, nm(u)) || `<i class="chav adm"><img src="mark.svg" alt=""></i>`;
 // 上のヘッダー左の自分のアイコン（検索以外のページ）。押すとマイプロフィール
 const hdrMe = () => { const b = document.getElementById("tme"); if (!b) return; b.hidden = !user; if (user) { const h = chAv(user.uid); if (b.innerHTML !== h) b.innerHTML = h; } };
 window.T16HdrMe = hdrMe; hdrMe();
