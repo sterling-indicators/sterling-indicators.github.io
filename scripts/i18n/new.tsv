@@ -427,3 +427,7 @@ NE	クイズのランキングに「通算」を足しました。今週・通�
 NE	ローソク足のページに、教科書・クイズと並べて「ランキング」のボタンを置きました	The Candlesticks page now has a Ranking button next to the textbook and quiz	K线页面在教科书和测验旁新增了“排行榜”按钮	캔들 페이지에 교과서·퀴즈와 나란히 '랭킹' 버튼을 두었습니다	La página de velas tiene ahora un botón de clasificación junto al manual y el quiz
 NE	今週・通算	Weekly / all time	本周・累计	이번 주·통산	Semana y total
 NE	ランキングをメニューから検索画面に移しました。検索欄の下の並び順で「ランキング」を選ぶと見られます	Rankings moved from the menu to the search screen. Choose "Rankings" in the sort options below the search box	排行榜已从菜单移到搜索页面。在搜索框下方的排序中选择“排行榜”即可查看	랭킹을 메뉴에서 검색 화면으로 옮겼습니다. 검색창 아래 정렬에서 '랭킹'을 선택하면 볼 수 있습니다	Los rankings pasaron del menú a la pantalla de búsqueda. Elige «Rankings» en el orden bajo el buscador
+NE	銘柄を探す	Find stocks	寻找股票	종목 찾기	Buscar acciones
+NE	売買を試す	Try trading	模拟买卖	매매 해보기	Probar operaciones
+NE	保有株・決算	Holdings & earnings	持仓与财报	보유 주식·실적	Cartera y resultados
+NE	メニューの項目を4つにまとめました。「銘柄を探す」などを開くと、ページの上のボタンで強いサイン・条件検索・的中率を切り替えられます	The menu is now grouped into 4 items. Open one, such as Find stocks, and use the buttons at the top to switch between top signals, screener and hit rate	菜单已合并为4项。打开“寻找股票”等项目后，可用页面上方的按钮切换强势信号、条件选股和命中率	메뉴를 4개로 묶었습니다. '종목 찾기' 등을 열면 페이지 위의 버튼으로 강한 신호, 조건 검색, 적중률을 바꿔 볼 수 있습니다	El menú ahora tiene 4 grupos. Abre uno, como Buscar acciones, y usa los botones de arriba para cambiar entre señales, filtro y tasa de acierto
