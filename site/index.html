@@ -162,7 +162,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .chttl{margin:0;text-align:center;font-size:18px;font-weight:700}
 .chme{width:38px;height:38px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--ink)}.chme>i,.chav{width:38px;height:38px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-style:normal;font-weight:700;overflow:hidden}.chme img,.chav img{width:100%;height:100%;object-fit:cover}.chav.adm img{width:70%;height:70%;object-fit:contain}
 /* 運営のロゴは四角い絵なので、丸の中に全部入る大きさにする（いっぱいに広げると端が切れる） */
-.bprof .bbig.adm img,.bpposts .bpp>i.adm img{width:70%;height:70%;object-fit:contain}
+.bav.adm img,.bprof .bbig.adm img,.bpposts .bpp>i.adm img{width:70%;height:70%;object-fit:contain}
 .chtop .chback{justify-self:start}
 .chrl mark{background:rgba(var(--accr),.28);color:var(--ink);border-radius:3px;padding:0 1px}
 .chq{display:flex;align-items:center;gap:8px;flex:none;height:42px;margin:4px 0 6px;padding:0 16px;border-radius:999px;background:#151c33;color:var(--mute)}.chq input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
@@ -197,20 +197,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .bthread{display:flex;flex-direction:column;gap:6px}.btree{margin-left:18px;padding-left:12px;border-left:2px solid rgba(var(--acc2r),.45);display:flex;flex-direction:column;gap:6px}.bpost.bsub{padding:8px 10px}.bfoot button{min-height:0;padding:3px 12px;font-size:12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
 .bqw{position:relative;margin-bottom:8px}.bqw .bq{margin-top:0;padding-right:34px}.bqx{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1}
 .bpost.flash{animation:flashc 2s ease}.buid{flex-basis:100%;font-size:12px;word-break:break-all}.buid code{font-size:12px}.buid button{min-height:0!important;padding:2px 10px!important;font-size:12px}.badm{margin-left:8px;color:var(--acc2)}.useall{margin:2px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line)}.usewarn{margin:0 0 10px;color:#ff8a80;font-size:13px}
-.badmt{position:relative;display:inline-flex;align-items:center;gap:3px;padding:1px 8px 1px 9px;border-radius:4px;overflow:hidden;vertical-align:middle;
- background:linear-gradient(180deg,#ffffff 0%,#e4e8ee 28%,#9aa3ad 55%,#e9edf2 75%,#b6bec8 100%);color:#141a2c;border:1px solid rgba(255,255,255,.85);
- box-shadow:0 0 0 1px rgba(20,26,44,.9),0 0 10px rgba(210,225,255,.45);font-family:"ITC Fenice","Didot","Bodoni 72","Bodoni Moda",serif;font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1.6}
-.badmt::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-20deg);animation:badsh 3.6s ease-in-out infinite}
-@keyframes badsh{0%,60%{left:-60%}100%{left:130%}}
-/* 運営バッジは左上のロゴと同じ見た目（書体・メタリック・金のiの点） */
-.badmt{display:inline-block;padding:.05em 0 .15em;border:0;border-radius:0;box-shadow:none;overflow:visible;font-family:"Cormorant Garamond","Didot","Bodoni 72",serif;font-size:15px;font-weight:700;letter-spacing:.01em;line-height:1.1;white-space:nowrap;
- background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 120% 0/250% 100% no-repeat,linear-gradient(180deg,#ffffff 0%,#eef1f4 30%,#d3d9df 52%,#5d6670 56%,#9aa3ad 64%,#e9edf1 82%,#ffffff 90%,#b8c0c9 100%);
- -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7));animation:t16shine 7s ease-in-out infinite}
-.badmt::after{display:none}
-.bpvh .badmt{font-size:min(24px,5.6vw)}
-.badmt .gi{--cut:.3em;background:linear-gradient(180deg,#fff6d0 0%,#f3cf6a 35%,#c8952f 70%,#f7dc84 100%) 0 0/100% var(--cut) no-repeat,linear-gradient(180deg,#ffffff 0%,#eef1f4 30%,#d3d9df 52%,#5d6670 56%,#9aa3ad 64%,#e9edf1 82%,#ffffff 90%,#b8c0c9 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-@media (prefers-reduced-motion:reduce){.badmt{animation:none}}
-@media (prefers-reduced-motion:reduce){.badmt::after{animation:none;display:none}}.brr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.brr button,.bh .brep{min-height:0;padding:3px 10px;font-size:12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.bh .brep{color:#e5484d;border-color:rgba(229,72,77,.5);margin-left:0}.bh .badel{min-height:0;padding:3px 10px;font-size:12px;border-radius:999px;border:1px solid #e5484d;background:none;color:#e5484d;cursor:pointer}.bh .badel.on{background:#e5484d;color:#fff;font-weight:700}.bblk .brow{margin:6px 0}
+.brr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.brr button,.bh .brep{min-height:0;padding:3px 10px;font-size:12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.bh .brep{color:#e5484d;border-color:rgba(229,72,77,.5);margin-left:0}.bh .badel{min-height:0;padding:3px 10px;font-size:12px;border-radius:999px;border:1px solid #e5484d;background:none;color:#e5484d;cursor:pointer}.bh .badel.on{background:#e5484d;color:#fff;font-weight:700}.bblk .brow{margin:6px 0}
 .bform textarea{width:100%;box-sizing:border-box;min-height:80px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;resize:vertical}
 .bwarn{display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04)}.bwarn[hidden]{display:none}.bwarn .note{flex:1;margin:0}.bwarn .bwok{flex:none;min-height:36px;padding:0 16px;border-radius:999px;border:0;background:var(--acc);color:#0a0c0f;font-weight:800;cursor:pointer}
 .brow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px}
@@ -541,16 +528,7 @@ html.hcen.hme .tme:not([hidden]){display:block;grid-column:1;justify-self:start}
 /* マークも文字と同じ光の帯で光らせる。帯の大きさ・角度・動きは文字（h1）と同じで、マークの位置（文字の左 1.29em、上 0.025em）だけずらす */
 .brandmk::after{content:"";position:absolute;inset:0;-webkit-mask:url(mark.svg) 0 0/100% 100% no-repeat;mask:url(mark.svg) 0 0/100% 100% no-repeat;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat;background-size:19.01em 1.349em;background-position:-12.4em -.025em;animation:t16mkshine 7s ease-in-out infinite}
 @keyframes t16mkshine{0%,70%{background-position:-12.4em -.025em}100%{background-position:3.57em -.025em}}@media (prefers-reduced-motion:reduce){.brandmk::after{animation:none}}
-/* 運営バッジのマークも同じ。バッジの幅 11.32em（マーク＋文字＋Official）、マークは左端・上 0.067em */
-.badmk::after{content:"";position:absolute;inset:0;-webkit-mask:url(mark.svg) 0 0/100% 100% no-repeat;mask:url(mark.svg) 0 0/100% 100% no-repeat;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat;background-size:28.31em 1.3em;background-position:-20.38em -.067em;animation:t16bmshine 7s ease-in-out infinite}
-@keyframes t16bmshine{0%,70%{background-position:-20.38em -.067em}100%{background-position:3.4em -.067em}}@media (prefers-reduced-motion:reduce){.badmk::after{animation:none}}
-/* 運営バッジ：文字ロゴの左に小さくマーク（高さは文字の上端〜下端） */
-.badmk{height:1.02em;vertical-align:-.17em;margin-right:.37em;display:inline-block;position:relative}.badmk img{display:block;height:100%;width:auto}
-/* 運営バッジの Official：ロゴと同じ書体・サイズ・メタリック。ffi の合字をやめて i を2つとも金の点にする */
 .atid{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.badof{font-variant-ligatures:none;font-feature-settings:"liga" 0;white-space:nowrap}
-/* 運営が名前を変えたときのバッジ：長い名前は折り返し、メタリックの柄は1行ごとに付ける */
-.badmt.cu{min-width:0;white-space:normal;overflow-wrap:anywhere;background-size:250% 100%,100% 1.1em;background-repeat:no-repeat,repeat-y}.bu:has(>.badmt){min-width:0;max-width:100%}.bu>i{flex:none}
 .upd{font-size:12px}
 /* 検索欄の×ボタン */
 .qw{position:relative;flex:1;display:flex}
@@ -844,7 +822,7 @@ body.gm .tb-t th{background:#e9edfa}body.gm .bk-i.on{outline:4px solid #ffb300;o
 .bt.pf-t .sig{margin:0;white-space:nowrap;width:auto;padding:1px 6px}.bt.pf-t small{font-weight:400}
 .bar:has(.scrbs){flex-wrap:wrap;gap:8px}.bar .scrbs~.seg{margin-left:auto}
 .rk-r{grid-template-columns:1.6em minmax(0,1fr) auto!important;align-items:center}
-.qms{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;flex:none;max-width:100%;margin:0 0 0 -4px;vertical-align:middle}.qmi{flex:none;width:21px;height:21px;object-fit:contain}.qmb{all:unset;cursor:pointer;line-height:0;border-radius:50%}.qmb:focus-visible{outline:2px solid var(--acc)}.ti-tip{position:absolute;z-index:3;max-width:min(260px,calc(100% - 24px));padding:9px 13px;border-radius:12px;background:#fff;color:#15183f;font-size:13px;line-height:1.5;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.5);pointer-events:none}.ti-tip:before{content:"";position:absolute;top:-6px;left:var(--x);margin-left:-7px;border:7px solid transparent;border-top:0;border-bottom-color:#fff}.qp-s .qms{margin:0}.bh>.qms{margin-left:-10px}.bpph .qms{align-self:center;margin:-4px 0 -4px -3px}.qp-s{--e:26px}.qp-1{--e:32px}.qp-s .qmi{width:var(--e);height:var(--e);margin:2px 0 0}.bpid .qms,.bpvo .badmt+.qms:not(:last-child),.qp-s .qmi~.qmi,.qr-n .qmi~.qmi{display:none}.bpvn .qms{margin:0 0 0 6px;vertical-align:-5px}.bpvn .qmi{width:28px;height:28px}.qr-ti{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 4px;max-width:460px;margin:8px 0 18px;padding:0}.qr-ti li{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}.qr-ti img{display:block;width:100%;height:auto}
+.qms{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;flex:none;max-width:100%;margin:0 0 0 -4px;vertical-align:middle}.qmi{flex:none;width:21px;height:21px;object-fit:contain}.qmb{all:unset;cursor:pointer;line-height:0;border-radius:50%}.qmb:focus-visible{outline:2px solid var(--acc)}.ti-tip{position:absolute;z-index:3;max-width:min(260px,calc(100% - 24px));padding:9px 13px;border-radius:12px;background:#fff;color:#15183f;font-size:13px;line-height:1.5;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.5);pointer-events:none}.ti-tip:before{content:"";position:absolute;top:-6px;left:var(--x);margin-left:-7px;border:7px solid transparent;border-top:0;border-bottom-color:#fff}.qp-s .qms{margin:0}.bh>.qms{margin-left:-10px}.bpph .qms{align-self:center;margin:-4px 0 -4px -3px}.qp-s{--e:26px}.qp-1{--e:32px}.qp-s .qmi{width:var(--e);height:var(--e);margin:2px 0 0}.bpid .qms,.qp-s .qmi~.qmi,.qr-n .qmi~.qmi{display:none}.bpvn .qms{margin:0 0 0 6px;vertical-align:-5px}.bpvn .qmi{width:28px;height:28px}.qr-ti{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 4px;max-width:460px;margin:8px 0 18px;padding:0}.qr-ti li{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}.qr-ti img{display:block;width:100%;height:auto}
 .qr-ti b{font:400 min(17px,4.4vw)/1.3 "T16Mincho",serif;letter-spacing:.06em;margin-right:-.06em;color:#ffe3a0;white-space:nowrap}html:not([lang=ja]) .qr-ti b{font-size:min(12.5px,3vw);letter-spacing:0;margin-right:0;white-space:normal}html[lang=ko] .qr-ti b,html[lang^=zh] .qr-ti b{font-family:inherit;font-weight:900}.qr-ti small{font-size:9.5px;line-height:1.3;font-weight:600;color:var(--ink)}html[lang=ja] .qr-ti small{font-size:min(9px,2.2vw);letter-spacing:-.05em;white-space:nowrap}
 .qr-sp{display:flex;justify-content:center;gap:4px;margin-bottom:12px}.qr-sp li{width:calc((100% - 16px)/5)}html[lang=ja] .qr-ti .qr-lg{font-size:min(11px,2.75vw);line-height:calc(min(17px,4.4vw)*1.3);letter-spacing:-.03em;margin-right:0}.qr-ti .off img{filter:grayscale(1) brightness(.36)}.qr-ti .off b{color:#737ca3}.qr-ti .off small{color:var(--mute)}.qr-ti button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;width:100%;padding:2px 0 5px;border-radius:12px;cursor:pointer}.qr-ti [aria-pressed=true]{background:rgba(255,210,30,.14);box-shadow:inset 0 0 0 2px #ffd21e}.qr-ti button:focus-visible,.ti-p button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .ti-p{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.ti-p button{width:52px;height:52px;padding:3px;border:0;border-radius:12px;background:var(--chip);color:var(--ink);font:inherit;font-size:12px;cursor:pointer}.ti-p [aria-pressed=true]{box-shadow:0 0 0 2px #ffd21e}.ti-p .ti-a{width:auto;padding:3px 12px}.ti-p [aria-pressed=false] img{filter:grayscale(1) brightness(.45)}.ti-p img{display:block;width:100%;height:100%;object-fit:contain}.bptw{margin-left:8px;vertical-align:middle}.bptw:first-child{margin:6px 0 0}
@@ -3867,7 +3845,7 @@ async function saveItems(items) {
 }
 // ロゴの i の点の位置を測って、金色にする範囲を決める（フォントが端末ごとに違うため）
 function goldDots() {
-  for (const g of document.querySelectorAll(".top h1 .gi,.badmt .gi")) {
+  for (const g of document.querySelectorAll(".top h1 .gi")) {
     const m = document.createElement("span"); m.style.cssText = "display:inline-block;width:0;height:0"; g.appendChild(m);
     const x = document.createElement("span"); x.style.cssText = "display:inline-block;width:0;height:1ex;vertical-align:baseline"; g.appendChild(x);
     const top = g.getBoundingClientRect().top, base = m.getBoundingClientRect().bottom, ex = x.getBoundingClientRect().height, em = parseFloat(getComputedStyle(g).fontSize) || 16;
@@ -5310,7 +5288,7 @@ const FB_CONFIG = {
 const FB_VERS = ["13.4.0", "12.6.0", "11.10.0", "10.14.1"];
 const el = document.getElementById("board");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const ADMIN_TAG = "運営";
+const ADMIN_TAG = "運営";  // 前に名前の代わりに保存していた文字
 // 運営の自己紹介の初期値（表示言語で日英を切り替える）
 const ADMIN_BIO_JA = "Sterling Indicatorsの公式アカウントです。お知らせや機能の更新をお伝えします。表示されるシグナルは投資判断の参考情報であり、売買を勧めるものではありません。";
 const ADMIN_BIO_EN = "This is the official account of Sterling Indicators. We share announcements and feature updates. Signals shown in the app are for reference only and are not a recommendation to buy or sell.";
@@ -5386,16 +5364,16 @@ async function flipTitle(d, k) {
   });
 }
 const ADMIN_NAME = "Sterling Indicators";
-// 運営が自分で付けた名前。付けていなければ ""（バッジはロゴの文字のまま）
-const admName = uid => { const p = getProf(uid), n = (p && p.name) || ""; return n === ADMIN_TAG || n === ADMIN_NAME ? "" : n; };
-const badge = uid => { const n = admName(uid); return `<b class="badmt${n ? " cu" : ""}" title="${ADMIN_TAG}" aria-label="${esc(n ? n + " " : "")}${ADMIN_TAG}" data-notr><span class="badmk"><img src="mark.svg" alt=""></span>${n ? esc(n) : `Sterl<span class="gi">i</span>ng Ind<span class="gi">i</span>cators`} <span class="badof">Off<span class="gi">i</span>c<span class="gi">i</span>al</span></b>`; };
+// 運営の名前。付けていなければ ADMIN_NAME。書き込みに残った「運営」ではなく、いつも今の名前を出す
+const admName = uid => { const p = getProf(uid), n = (p && p.name) || ""; return n && n !== ADMIN_TAG ? n : ADMIN_NAME; };
+const whoName = (uid, name) => admins.has(uid) ? admName(uid) : name || "名無し";
 // 名前の横の @。自分で決めた人はその文字、決めていない人は ID の頭4文字（自分で決める方は5文字からなので、重ならない）
 const okAt = v => typeof v === "string" && /^[a-z0-9_]{5,20}$/.test(v);
 const atOf = uid => { const p = getProf(uid); return p && okAt(p.at) ? p.at : String(uid || "").slice(0, 4); };
 const idTag = uid => `<span class="note atid" data-notr>@${esc(atOf(uid))}</span>`;
-const tag = uid => (admins.has(uid) ? badge(uid) : "") + emblem(uid) + idTag(uid);
-// 名前と印。運営はバッジの中に名前が入っているので、名前を二重に出さない
-const nameTag = (uid, name) => (admins.has(uid) ? "" : `<b>${esc(name)}</b>`) + tag(uid);
+const tag = uid => emblem(uid) + idTag(uid);
+const myName = () => admin ? admName(user.uid) : (prof && prof.name) || "";
+const nameTag = (uid, name) => `<b>${esc(name)}</b>` + tag(uid);
 let fb = null, cur = null, unsub = null, posts = [], user = null, prof = null, err = "", busy = false, last = 0, editName = false, rep = null, done = new Set(), admin = false, delAsk = null, quote = null, reply = null, openR = new Set(), qcache = {};
 const REASONS = ["誹謗中傷", "個人情報", "根拠のない噂・なりすまし", "宣伝・スパム", "その他"];
 Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Googleでログイン": "Sign in with Google", "ログアウト": "Sign out", "投稿": "Post", "確認しました": "Got it", "総合の判定": "Overall judgment",
@@ -5434,13 +5412,13 @@ function qbox(no, cls) {
   const q = findNo(no);
   if (!q) { needQuote(no); return `<div class="bq ${cls || ""}" data-jump="${no}"><span class="note">${no} 読み込み中…</span></div>`; }
   if (q.gone) return `<div class="bq ${cls || ""}"><span class="note">${no} この書き込みは削除されました</span></div>`;
-  return `<div class="bq ${cls || ""}" data-jump="${no}"><div class="bqh">${admins.has(q.uid) ? "" : `<b>${esc(q.name || "名無し")}</b>`}${tag(q.uid)}<span class="note">${no}</span></div><div class="bqt">${esc(q.text)}</div></div>`;
+  return `<div class="bq ${cls || ""}" data-jump="${no}"><div class="bqh"><b>${esc(whoName(q.uid, q.name))}</b>${tag(q.uid)}<span class="note">${no}</span></div><div class="bqt">${esc(q.text)}</div></div>`;
 }
 function paint() {
   const tb = document.querySelector("#tabmsg .chbadge"); if (tb) { const n = user ? unreadN() : 0; tb.hidden = !n; tb.textContent = n || ""; }
   const hasName = !!(prof && prof.name) || admin;
-  // ログアウトは設定の「アカウント」、自分のプロフィールは名前（運営は「プロフィール」）から開く。同じボタンを二つ並べない
-  bar.innerHTML = user ? (admin ? `<span class="bme"><button type="button" class="bme-p" data-uid="${esc(user.uid)}">プロフィール</button></span>` : hasName ? `<span class="bme"><button type="button" class="bu" data-uid="${esc(user.uid)}" data-name="${esc(prof.name)}">${avatar(user.uid, prof.name)}<b>${esc(prof.name)}</b></button>${tag(user.uid)}</span>` : "")
+  // ログアウトは設定の「アカウント」、自分のプロフィールは名前から開く。同じボタンを二つ並べない
+  bar.innerHTML = user ? (hasName ? `<span class="bme"><button type="button" class="bu" data-uid="${esc(user.uid)}" data-name="${esc(myName())}">${avatar(user.uid, myName())}<b>${esc(myName())}</b></button>${tag(user.uid)}</span>` : "")
     : `<span class="note">掲示板を見る・書き込むには、Googleでログインしてください。</span><button type="button" class="bin">Googleでログイン</button>`;
   bar.hidden = !!user && (cur === FREE || !hasName);  // 広場では出さない（左上のアイコンから見られる）
   if (window.T16HdrMe) window.T16HdrMe();
@@ -5449,7 +5427,7 @@ function paint() {
   form.hidden = !user || !hasName || editName;
   errEl.textContent = err;
   const rp = reply && findNo(reply);
-  qprev.innerHTML = (reply ? `<div class="brw"><span><span class="brl">&gt;&gt;${reply}</span> ${rp && !rp.gone ? (admins.has(rp.uid) ? "運営への返信" : esc(rp.name || "名無し") + " さんへの返信") : "への返信"}</span><button type="button" class="brxx" aria-label="返信をやめる">×</button></div>` : "")
+  qprev.innerHTML = (reply ? `<div class="brw"><span><span class="brl">&gt;&gt;${reply}</span> ${rp && !rp.gone ? esc(whoName(rp.uid, rp.name)) + " さんへの返信" : "への返信"}</span><button type="button" class="brxx" aria-label="返信をやめる">×</button></div>` : "")
     + (quote ? `<div class="bqw">${qbox(quote)}<button type="button" class="bqx" aria-label="引用をやめる">×</button></div>` : "");
   ta.placeholder = (window.T16TR || (t => t))(reply ? "返信を書く（500文字まで）" : cur === FREE ? "なんでも自由に書き込む（500文字まで）" : "この銘柄について書き込む（500文字まで）");
   const isFree = cur === FREE;
@@ -5464,7 +5442,7 @@ function paint() {
   const rootOf = x => { let c = x, g = 0; while (c.r && byNo[c.r] && g++ < 50) c = byNo[c.r]; return c; };
   const kids = {}, roots = [];
   for (const x of vis || []) { const r = x.r ? rootOf(x) : x; if (r !== x) (kids[r.no] = kids[r.no] || []).push(x); else roots.push(x); }
-  const card = (p, sub, rootNo) => `<div class="${sub ? "bpost bsub" : "bpost"}" id="bp${p.no || ""}"><div class="bh">${p.no ? `<span class="bno">${p.no}</span>` : ""}${admins.has(p.uid) ? `<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="運営">${avatar(p.uid, "運")}${badge(p.uid)}</button>${emblem(p.uid)}${idTag(p.uid)}` : `<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="${esc(p.name || "")}">${avatar(p.uid, p.name)}<b>${esc(p.name || "名無し")}</b></button>${tag(p.uid)}`}<span class="note bts">${when(p.ts)}</span>${admin ? (delAsk === p.id ? `<button type="button" class="badel on" data-id="${esc(p.id)}">本当に削除</button>` : `<button type="button" class="badel" data-id="${esc(p.id)}">削除</button>`) : ""}${user && p.uid !== user.uid ? (done.has(p.id) ? `<span class="note">通報しました</span>` : `<button type="button" class="brep" data-id="${esc(p.id)}">通報</button>`) + `<button type="button" class="bblock" data-uid="${esc(p.uid)}" data-name="${esc(p.name)}">ブロック</button>` : ""}</div>${p.r && (!sub || p.r !== rootNo) ? `<a class="brl" data-jump="${p.r}">&gt;&gt;${p.r}</a>` : ""}<div class="bt">${esc(p.text).replace(/#rule=([A-Za-z0-9_-]{4,600})/g, '<a class="brule" href="#rule=$1">▶ このルールを試す</a>')}</div>${p.q ? qbox(p.q) : ""}${user && p.no ? `<div class="bfoot">${voteBtns(p)}<span class="bsp"></span>${prof && prof.name ? `<button type="button" class="breply" data-no="${p.no}">返信</button><button type="button" class="bquote" data-no="${p.no}">引用する</button>` : ""}</div>` : ""}${rep === p.id ? `<div class="brr"><span class="note">通報の理由：</span>${REASONS.map((r, i) => `<button type="button" class="brs" data-id="${esc(p.id)}" data-r="${i}">${r}</button>`).join("")}<button type="button" class="brx">やめる</button></div>` : ""}</div>`;
+  const card = (p, sub, rootNo) => `<div class="${sub ? "bpost bsub" : "bpost"}" id="bp${p.no || ""}"><div class="bh">${p.no ? `<span class="bno">${p.no}</span>` : ""}<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="${esc(whoName(p.uid, p.name))}">${avatar(p.uid, p.name)}<b>${esc(whoName(p.uid, p.name))}</b></button>${tag(p.uid)}<span class="note bts">${when(p.ts)}</span>${admin ? (delAsk === p.id ? `<button type="button" class="badel on" data-id="${esc(p.id)}">本当に削除</button>` : `<button type="button" class="badel" data-id="${esc(p.id)}">削除</button>`) : ""}${user && p.uid !== user.uid ? (done.has(p.id) ? `<span class="note">通報しました</span>` : `<button type="button" class="brep" data-id="${esc(p.id)}">通報</button>`) + `<button type="button" class="bblock" data-uid="${esc(p.uid)}" data-name="${esc(p.name)}">ブロック</button>` : ""}</div>${p.r && (!sub || p.r !== rootNo) ? `<a class="brl" data-jump="${p.r}">&gt;&gt;${p.r}</a>` : ""}<div class="bt">${esc(p.text).replace(/#rule=([A-Za-z0-9_-]{4,600})/g, '<a class="brule" href="#rule=$1">▶ このルールを試す</a>')}</div>${p.q ? qbox(p.q) : ""}${user && p.no ? `<div class="bfoot">${voteBtns(p)}<span class="bsp"></span>${prof && prof.name ? `<button type="button" class="breply" data-no="${p.no}">返信</button><button type="button" class="bquote" data-no="${p.no}">引用する</button>` : ""}</div>` : ""}${rep === p.id ? `<div class="brr"><span class="note">通報の理由：</span>${REASONS.map((r, i) => `<button type="button" class="brs" data-id="${esc(p.id)}" data-r="${i}">${r}</button>`).join("")}<button type="button" class="brx">やめる</button></div>` : ""}</div>`;
   if (!user) { list.innerHTML = ""; blk.innerHTML = ""; return; }
   list.innerHTML = vis === null ? `<p class="note">読み込み中…</p>` : roots.length ? roots.map(p => `<div class="bthread">${card(p, false)}${kids[p.no] ? `<div class="btree">${kids[p.no].slice().sort((a, b) => a.no - b.no).map(x => card(x, true, p.no)).join("")}</div>` : ""}</div>`).join("") : `<p class="note">${onlyF ? "フォロー中の人の書き込みはまだありません。" : "まだ書き込みはありません。"}</p>`;
   const bn = (prof && prof.bnames) || {};
@@ -5592,7 +5570,7 @@ const profName = (uid, fallback) => { const p = getProf(uid); return (p && p.nam
 const okIcon = v => typeof v === "string" && /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
 function avatar(uid, name, cls) {
   const p = profC[uid];
-  if (admins.has(uid) && !(p && okIcon(p.icon))) return "";  // 運営は、アイコンを選んでいなければ出さない（ロゴのバッジだけ）
+  if (admins.has(uid) && !(p && okIcon(p.icon))) return `<i class="bav adm ${cls || ""}"><img src="mark.svg" alt=""></i>`;  // 運営は、アイコンを選んでいなければロゴ
   return p && okIcon(p.icon) ? `<i class="bav ${cls || ""}"><img src="${p.icon}" alt=""></i>` : `<i class="${cls || ""}">${esc(((p && p.name) || name || "?").slice(0, 1))}</i>`;
 }
 const pvEl = document.createElement("div"); pvEl.className = "bpv bprof"; pvEl.hidden = true; document.body.appendChild(pvEl);
@@ -5731,19 +5709,19 @@ function pvKeep() {
 }
 // プロフィールに出す書き込み1件。o.th：押すと返信を開く、o.cur：開いている書き込み、o.rc・o.qc：返信・引用の数（無ければ出さない）
 function pvPost(x, nm, o) {
-  const adm = admins.has(x.uid), p = profC[x.uid], name = x.name || nm || "名無し";
+  const adm = admins.has(x.uid), p = profC[x.uid], name = whoName(x.uid, x.name || nm);
   const st = (cls, ico, n, lb) => n === undefined ? "" : `<span class="${cls}" title="${lb}" aria-label="${lb} ${n}">${ico}<b>${n}</b></span>`;
   const av = p && okIcon(p.icon) ? `<i><img src="${p.icon}" alt=""></i>` : adm ? `<i class="adm"><img src="mark.svg" alt=""></i>` : `<i>${esc(name.slice(0, 1))}</i>`;
-  const who = adm ? badge(x.uid) + emblem(x.uid) : `<b data-notr>${esc(name)}</b>${emblem(x.uid)}`;
-  const q = o.q && (o.q.gone ? `<div class="bq"><span class="note">この書き込みは削除されました</span></div>` : `<div class="bq"><div class="bqh">${admins.has(o.q.uid) ? "" : `<b data-notr>${esc(o.q.name || "名無し")}</b>`}${tag(o.q.uid)}</div><div class="bqt" data-notr>${esc(o.q.text)}</div></div>`);
-  return `<div class="bpp${o.cur ? " cur" : ""}"${o.th && x.no ? ` data-th="${x.no}" role="button" tabindex="0"` : ""}>${av}<div style="flex:1;min-width:0"><div class="bpph">${o.th ? who : `<button type="button" class="bu" data-uid="${esc(x.uid)}" data-name="${esc(adm ? ADMIN_TAG : x.name || "")}">${who}</button>`}<span class="note">${when(x.ts)}</span></div>${o.to ? `<span class="note" data-notr>&gt;&gt; ${esc(o.to)}</span>` : ""}<div class="bppt" data-notr>${esc(x.text)}</div>${q || ""}<div class="bpps">${st("", ICO.rep, o.rc, "返信")}${st("", ICO.quo, o.qc, "引用")}${st("u", thumb(), x.up || 0, "いいね")}${st("d", thumb(), x.down || 0, "よくないね")}</div></div></div>`;
+  const who = `<b data-notr>${esc(name)}</b>${emblem(x.uid)}`;
+  const q = o.q && (o.q.gone ? `<div class="bq"><span class="note">この書き込みは削除されました</span></div>` : `<div class="bq"><div class="bqh"><b data-notr>${esc(whoName(o.q.uid, o.q.name))}</b>${tag(o.q.uid)}</div><div class="bqt" data-notr>${esc(o.q.text)}</div></div>`);
+  return `<div class="bpp${o.cur ? " cur" : ""}"${o.th && x.no ? ` data-th="${x.no}" role="button" tabindex="0"` : ""}>${av}<div style="flex:1;min-width:0"><div class="bpph">${o.th ? who : `<button type="button" class="bu" data-uid="${esc(x.uid)}" data-name="${esc(name)}">${who}</button>`}<span class="note">${when(x.ts)}</span></div>${o.to ? `<span class="note" data-notr>&gt;&gt; ${esc(o.to)}</span>` : ""}<div class="bppt" data-notr>${esc(x.text)}</div>${q || ""}<div class="bpps">${st("", ICO.rep, o.rc, "返信")}${st("", ICO.quo, o.qc, "引用")}${st("u", thumb(), x.up || 0, "いいね")}${st("d", thumb(), x.down || 0, "よくないね")}</div></div></div>`;
 }
 function pvThreadHtml(nm) {
   const th = pv.th, bl = blocked(), ok = x => !bl.has(x.uid), no = th.post.no, kids = th.kids && th.kids.filter(ok), quo = th.quo.filter(ok);
   const rc = {}; for (const x of kids || []) rc[x.r] = (rc[x.r] || 0) + 1;
   const quoted = x => x.q && x.q !== no && th.refs[x.q] && ok(th.refs[x.q]) ? th.refs[x.q] : null;
   // 返信への返信には、だれへの返信かを付ける
-  const to = x => { const t = x.r !== no && th.refs[x.r]; return t && ok(t) ? (admins.has(t.uid) ? admName(t.uid) || ADMIN_NAME : t.name || "名無し") : ""; };
+  const to = x => { const t = x.r !== no && th.refs[x.r]; return t && ok(t) ? whoName(t.uid, t.name) : ""; };
   const card = (x, o) => x.gone ? `<p class="note">この書き込みは削除されました</p>` : pvPost(x, "", { q: quoted(x), ...o });
   return `<div class="bpthh">書き込み</div><div class="bpbody"><div class="bpposts">${th.up.filter(ok).map(x => card(x, {})).join("")}${pvPost(th.post, nm, { cur: true, q: quoted(th.post), rc: kids ? rc[no] || 0 : "…", qc: kids ? quo.length : "…" })}
     <div class="bpths">返信</div>${th.err ? `<p class="note">返信を読み込めませんでした</p>` : !kids ? `<p class="note">読み込み中…</p>` : kids.length ? kids.map(x => card(x, { rc: rc[x.no] || 0, to: to(x) })).join("") : `<p class="note">返信はまだありません。</p>`}
@@ -5752,7 +5730,7 @@ function pvThreadHtml(nm) {
 function pvPaint() {
   requestAnimationFrame(() => window.goldDots && window.goldDots());
   if (!pv) { pvEl.hidden = true; pvEl.innerHTML = ""; return; }
-  const p0 = profC[pv.uid], p = p0 && p0 !== "loading" ? p0 : null, me = user && pv.uid === user.uid, adm = admins.has(pv.uid), nm = (p && p.name) || pv.name || "名無し";
+  const p0 = profC[pv.uid], p = p0 && p0 !== "loading" ? p0 : null, me = user && pv.uid === user.uid, adm = admins.has(pv.uid), nm = whoName(pv.uid, (p && p.name) || pv.name);
   const head = getHead(pv.uid);
   const bigOf = ic => okIcon(ic) ? `<i class="bbig"><img src="${ic}" alt=""></i>` : adm ? `<i class="bbig adm"><img src="mark.svg" alt=""></i>` : `<i class="bbig">${esc(nm.slice(0, 1))}</i>`;
   let body;
@@ -5765,7 +5743,7 @@ function pvPaint() {
     // 運営は、アイコンを消すとロゴに、名前を空にすると「Sterling Indicators」に戻る
     body = `<form class="bpve"><div class="bphd bpedhd">${hd ? `<img src="${hd}" alt="">` : ""}<div class="bpcam"><label>ヘッダー画像を選ぶ<input type="file" accept="image/*" hidden class="bpvhf"></label>${hd ? `<button type="button" class="bpvhrm">消す</button>` : ""}</div></div>
       <div class="bpbody"><div class="bpedav">${bigOf(ic)}<div class="bpavb"><label class="bpavcam">アイコンを選ぶ<input type="file" accept="image/*" hidden class="bpvf"></label>${okIcon(ic) ? `<button type="button" class="bpavcam bpvrm">アイコンを消す</button>` : ""}</div></div>
-      <label>名前（20文字まで）</label><input type="text" class="bpvnm" maxlength="20"${adm ? ` placeholder="${ADMIN_NAME}"` : ""} value="${esc(val("name", adm ? admName(pv.uid) : (p && p.name) || (prof && prof.name) || ""))}">
+      <label>名前（20文字まで）</label><input type="text" class="bpvnm" maxlength="20"${adm ? ` placeholder="${ADMIN_NAME}"` : ""} value="${esc(val("name", adm ? (admName(pv.uid) === ADMIN_NAME ? "" : admName(pv.uid)) : (p && p.name) || (prof && prof.name) || ""))}">
       <label>@（英数字と _ で5〜20文字）</label><div class="bpat"><span aria-hidden="true">@</span><input type="text" class="bpvat" maxlength="21" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="@（英数字と _ で5〜20文字）" placeholder="${esc(pv.uid.slice(0, 4))}" value="${esc(val("at", (p && p.at) || ""))}"></div>
       <div class="bph">ほかの人が使っている@は使えません。空にすると、自動で付いた4文字に戻ります。</div>
       ${adm ? `<label>自己紹介・日本語（160文字まで）</label><textarea class="bpvbi" maxlength="160" rows="4">${esc(val("bio", (p && p.bio) || ADMIN_BIO_JA))}</textarea>
@@ -5791,7 +5769,7 @@ function pvPaint() {
     const tiBtn = me && pv.qz ? `<button type="button" class="chip bptw" aria-expanded="${!!pv.ti}">${pv.ti ? "閉じる" : "称号を選ぶ"}</button>` : "";
     body = `<div class="bphd">${head ? `<img src="${head}" alt="">` : ""}</div>
       <div class="bpbody"><div class="bptop">${bigOf(p && p.icon)}</div>
-      ${adm ? `<div class="bpvn bpvo">${badge(pv.uid)}${tiAll}</div><div class="bpid">${idTag(pv.uid)}${tiBtn}</div>` : `<div class="bpvn"><span data-notr>${esc(nm)}</span>${tiAll}</div><div class="bpid">${tag(pv.uid)}${tiBtn}</div>`}
+      <div class="bpvn"><span data-notr>${esc(nm)}</span>${tiAll}</div><div class="bpid">${idTag(pv.uid)}${tiBtn}</div>
       ${me && pv.qz && pv.ti ? window.T16Qr.pick(pv.qz, p && p.ti) : ""}
       ${p && p.bio && p.bioEn ? `<div class="bpvbio bio-ja" data-notr>${esc(p.bio)}</div><div class="bpvbio bio-en" data-notr>${esc(p.bioEn)}</div>` : p && p.bio ? `<div class="bpvbio" data-notr>${esc(p.bio)}</div>` : ""}
       ${meta ? `<div class="bpmeta">${meta}</div>` : ""}
@@ -5909,7 +5887,7 @@ pvEl.addEventListener("submit", async e => {
   e.preventDefault(); if (!pv || !user || pv.busy) return;
   pvKeep();
   const d = pv.d;
-  const nm = (d.name || "").trim().slice(0, 20) || (admins.has(pv.uid) ? ADMIN_TAG : ""), bi = (d.bio || "").trim().slice(0, 160);
+  const nm = (d.name || "").trim().slice(0, 20) || (admins.has(pv.uid) ? ADMIN_NAME : ""), bi = (d.bio || "").trim().slice(0, 160);
   if (!nm) { pv.err = "名前を入れてください"; pvPaint(); return; }
   const at = (d.at || "").normalize("NFKC").trim().replace(/^@/, "").toLowerCase();
   if (at && !okAt(at)) { pv.err = "@は、英数字と _ で5〜20文字にしてください"; pvPaint(); return; }
@@ -6148,7 +6126,6 @@ el.addEventListener("click", async e => {
     else if (t.closest(".bvote")) { const b = t.closest(".bvote"); if (b.disabled) return; b.disabled = true; await vote(b.dataset.id, +b.dataset.v); }
     else if (t.closest(".bu")) { const b = t.closest(".bu"); await pvOpen(b.dataset.uid, b.dataset.name); }
     else if (t.closest(".bme-m")) chatOpen();
-    else if (t.closest(".bme-p")) { await pvOpen(user.uid, admin ? "運営" : prof && prof.name); }
     else if (t.closest(".bren")) { editName = true; nin.value = prof.name || ""; paint(); nin.focus(); }
     else if (t.closest(".bblock")) {
       const b = t.closest(".bblock"), bl = blocked(); bl.add(b.dataset.uid);
@@ -6174,7 +6151,7 @@ form.addEventListener("submit", async e => {
       const bref = fs.doc(D, "boards", code), b = await tx.get(bref);
       const n = (b.exists() ? b.data().n : 0) + 1;
       tx.set(bref, { n });
-      const d = { uid: user.uid, name: admin ? "運営" : prof.name, text: t.slice(0, 500), ts: fs.serverTimestamp(), no: n };
+      const d = { uid: user.uid, name: myName(), text: t.slice(0, 500), ts: fs.serverTimestamp(), no: n };
       if (q && q < n) d.q = q;
       if (r && r < n) d.r = r;
       tx.set(fs.doc(D, "boards", code, "posts", String(n)), d);
@@ -6306,15 +6283,15 @@ function seen(uid) {
   const k = c.id + user.uid, t = tsMs(c.lastTs); if (seenAt[k] === t) return; seenAt[k] = t;
   fb.fs.updateDoc(fb.fs.doc(fb.D, "chats", c.id), { ["seen." + user.uid]: fb.fs.serverTimestamp() }).catch(x => { delete seenAt[k]; console.warn("seen", x); });
 }
-const nm = uid => { const p = profC[uid]; return admins.has(uid) && !(p && p.name) ? "運営" : profName(uid); };
+const nm = uid => admins.has(uid) ? admName(uid) : profName(uid);
 const hm = t => { const d = new Date(tsMs(t)), n = new Date(); const o = { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit" }; if (d.toDateString() !== n.toDateString()) Object.assign(o, { month: "numeric", day: "numeric" }); return d.toLocaleString("ja-JP", o); };
 // 「3分」「5時間」「6日」「2週間」のような経過時間
 const ago = t => { const s = Math.max(0, (Date.now() - tsMs(t)) / 1000); return s < 60 ? "今" : s < 3600 ? Math.floor(s / 60) + "分" : s < 86400 ? Math.floor(s / 3600) + "時間" : s < 604800 ? Math.floor(s / 86400) + "日" : Math.floor(s / 604800) + "週間"; };
-const chAv = u => avatar(u, nm(u)) || `<i class="chav adm"><img src="mark.svg" alt=""></i>`;
+const chAv = u => avatar(u, nm(u));
 // 上のヘッダー左の自分のアイコン（検索以外のページ）。押すとマイプロフィール
 const hdrMe = () => { const b = document.getElementById("tme"); if (!b) return; b.hidden = !user; if (user) { const h = chAv(user.uid); if (b.innerHTML !== h) b.innerHTML = h; } };
 window.T16HdrMe = hdrMe; hdrMe();
-document.getElementById("tme").addEventListener("click", () => { if (user) pvOpen(user.uid, admin ? "運営" : prof && prof.name); });
+document.getElementById("tme").addEventListener("click", () => { if (user) pvOpen(user.uid, myName()); });
 // メッセージの文章の検索用に、各チャットの全部のメッセージを読んでおく（検索欄に文字を入れたときに一度だけ。新しいメッセージが来たら読み直す）
 const chText = {};
 function chTextLoad() {
@@ -6678,12 +6655,12 @@ paint();
       return tiSrc(uid, mineC.d);
     },
     face: uid => avatar(uid, profName(uid)) || "",
-    name: uid => admins.has(uid) ? admName(uid) || ADMIN_TAG : profName(uid),
+    name: uid => admins.has(uid) ? admName(uid) : profName(uid),
     emblem: uid => emblem(uid),
     sel() { const p = user && getProf(user.uid); return p && p !== "loading" ? p.ti : undefined; },
     async flip(k) { const d = this.mine(); if (d) await flipTitle(d, k); },
     hidden: uid => blocked().has(uid),
-    open(uid) { pvOpen(uid, admins.has(uid) ? ADMIN_TAG : profName(uid)); },
+    open(uid) { pvOpen(uid, admins.has(uid) ? admName(uid) : profName(uid)); },
     login: gLogin,
     async join(name) {
       if (!admin && !(prof && prof.name)) { const n = name.slice(0, 20); await saveProf({ name: n }); await saveProfile({ name: n }); }
