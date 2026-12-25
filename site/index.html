@@ -4651,9 +4651,9 @@ function quizRankView() {
   const join = me.join ? "" : `<div class="qz-p"><h3>ランキングに参加する</h3><p>参加すると、名前・アイコンとクイズの成績が、ログインしている人に見えるようになります。参加したあとに答えた分から数えます。</p><p>続けて正解したり、毎週参加したり、週間の順位で上位に入ったりすると、名前の横に付けられる称号がもらえます。</p>${me.named ? "" : `<label class="qr-nm"><span>ニックネーム（20文字まで）</span><input id="qrnm" maxlength="20" autocomplete="off" value="${esc(S.qrNm || "")}" data-qrnm></label>`}<button type="button" class="pf-go" data-qrjoin${S.qrBusy ? " disabled" : ""}>参加する</button></div>`;
   const err = S.qrErr ? `<p class="note pf-stale" role="alert">${esc(S.qrErr)}</p>` : "";
   if (tab === "ti") return head + tabs + err + ti + join + (me.join ? `<button type="button" class="pf-go" data-go="#quiz">クイズに答える</button>` : "");
+  if (R.st === "load") return head + tabs + err + qrPodium(null) + `<p class="note">読み込み中…</p>`;  // 台だけ先に出す。下の説明やボタンまで出すと、一覧が来たときに一瞬見えて動く
   let body;
-  if (R.st === "load") body = `<p class="note">読み込み中…</p>`;
-  else if (R.st === "off") body = `<p class="note">ランキングはまだ準備中です。</p>`;
+  if (R.st === "off") body = `<p class="note">ランキングはまだ準備中です。</p>`;
   else if (R.st === "err") body = `<p class="note">ランキングを読み込めませんでした。通信状況を確認してください。</p><button type="button" class="pf-go" data-qrre>もう一度読み込む</button>`;
   else {
     // 同じ成績は同じ順位にする
