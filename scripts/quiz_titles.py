@@ -76,7 +76,7 @@ def rays(A, n, k, L, w, mat, z, dip=.10, a0=0, r0=.2, seq=None):  # 細い光の
     for i in range(n):
         for j in range(k):
             t = (j - (k - 1) / 2) / ((k - 1) / 2 if k > 1 else 1); a = a0 + (i + (t * .5 * (k - 1) / k)) * 2 * math.pi / n; l = L * (1 - dip * abs(t) ** 1.25); h = math.pi / (n * k) * w
-            P[(i * k + j) % 2 if seq is None else 0].append(tf([(-math.sin(h) * r0, -math.cos(h) * r0), (-math.sin(h) * l * .93, -math.cos(h) * l * .93), (0, -l), (math.sin(h) * l * .93, -math.cos(h) * l * .93), (math.sin(h) * r0, -math.cos(h) * r0)], 0, 0, a))
+            P[(i * k + j) % 2 if seq is None else 0].append(tf([(-math.sin(h) * r0, -math.cos(h) * r0), (-math.sin(h) * l * .90, -math.cos(h) * l * .90), (0, -l), (math.sin(h) * l * .90, -math.cos(h) * l * .90), (math.sin(h) * r0, -math.cos(h) * r0)], 0, 0, a))
     for i, p in enumerate(P):
         if p:
             for q in (p[::2], p[1::2]): A.metal(poly(*q), mat, z=z + i * 5, roof=60, slope=.62)
@@ -98,9 +98,9 @@ guil = lambda n, k=.22: 1 - k + k * np.cos(AN * n + np.sin(RR * 60) * 1.2) * 1.0
 WHT, CRM, NAV, GRN, VIO, SKY, BLK, WIN = "e9e6dc", "7a0a18", "0b1e4e", "0a4030", "32145e", "1a5a90", "0c0c12", "5a0a2c"
 def medal(kind, tier, col, motif):  # kind で形が決まる（0 十字、1 花、2 星）。tier は同じ形のまま材質だけ上げる
     A = Relief(); mt = ("bronze", "silver", "silver", "gold", "gold")[tier]; g2 = "gold" if tier > 1 else mt; rm = ("bronze", "silver", "silver", "gold", "silver")[tier]
-    n, P, s, k = ((4, MALT, 1.0, 9), (6, PET, 1.0, 7), (5, SPEAR, 1.0, 9))[kind]; hp = math.pi / n
-    rays(A, n * 2, k, .975, .98, rm, 2, .24)  # 外へ広がる光の筋
-    if tier == 4: rays(A, n, 7, .90, .60, "gold", 22, .20, hp)
+    n, P, s, k = ((4, MALT, 1.0, 5), (6, PET, 1.0, 5), (5, SPEAR, 1.0, 5))[kind]; hp = math.pi / n
+    rays(A, n * 2, k, .975, .98, rm, 2, .30)  # 外へ広がる光の筋
+    if tier == 4: rays(A, n, 5, .90, .60, "gold", 22, .20, hp)
     if tier > 1: arms(A, P, n, "gold", WHT if tier == 3 else col, 46, g=None if tier == 3 else guil(90), s=s)
     else:  # 銅と銀は、七宝のかわりに地金を彫る
         m = poly(*[tf(P, 0, 0, i * 2 * hp, s) for i in range(n)]); A.metal(m, mt, 9, z=46, slope=.9); A.metal(DT(m) > 15, mt, 4, z=44, roof=200, slope=.32, max_=False)
