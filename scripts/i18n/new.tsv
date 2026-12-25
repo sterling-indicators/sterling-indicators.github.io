@@ -390,16 +390,6 @@ NE	まだ記録がありません。クイズに答えると、ここに残り�
 NE	新しい順に200問まで残ります。保存した問題はこの数に入りません（100問まで）。	The latest 200 questions are kept. Saved questions do not count toward this (up to 100).	保留最近的200道题。已保存的题不计入此数（最多100道）。	최근 200문제까지 남습니다. 저장한 문제는 이 수에 포함되지 않습니다(최대 100문제).	Se conservan las últimas 200 preguntas. Las guardadas no cuentan (hasta 100).
 NE	クイズで解いた問題を、あとから見直せるようにしました。「これまでの問題」から、チャートと解説をもう一度開けます	You can now review quiz questions you have answered. Open “Past questions” to see the chart and explanation again	现在可以回顾做过的测验题。在“做过的题”中可再次打开图表和解说	퀴즈에서 푼 문제를 나중에 다시 볼 수 있습니다. 「지난 문제」에서 차트와 해설을 다시 열 수 있습니다	Ahora puedes repasar las preguntas del quiz que ya respondiste. Abre «Preguntas anteriores» para ver de nuevo el gráfico y la explicación
 NE	クイズの問題を保存できるようにしました。保存した問題だけを並べて見られます	You can now save quiz questions and list only the saved ones	现在可以保存测验题，并只查看已保存的题	퀴즈 문제를 저장할 수 있습니다. 저장한 문제만 모아 볼 수 있습니다	Ahora puedes guardar preguntas del quiz y ver solo las guardadas
-NE	赤三兵	Three White Soldiers	红三兵	적삼병	Tres soldados
-NE	上昇気流	Updraft	上升气流	상승 기류	Corriente ascendente
-NE	連騰	Winning Run	连涨	연속 상승	Racha alcista
-NE	青天井	Sky's the Limit	涨势无顶	천장 없음	Sin techo
-NE	相場師	Market Master	股市高手	시세의 달인	Maestro del mercado
-NE	新入り	Newcomer	新人	신입	Recién llegado
-NE	常連	Regular	常客	단골	Habitual
-NE	古株	Old Hand	老手	고참	Veterano
-NE	番頭	Head Clerk	大掌柜	지배인	Encargado
-NE	大番頭	Grand Steward	总掌柜	총지배인	Gran encargado
 NE	初めて答える	Answer for the first time	首次答题	처음 답하기	Responde por primera vez
 NE	あなたの称号	Your titles	你的称号	내 칭호	Tus títulos
 NE	もらえる称号	Titles you can earn	可获得的称号	받을 수 있는 칭호	Títulos que puedes ganar
@@ -436,3 +426,14 @@ NE	銘柄を探す	Find stocks	寻找股票	종목 찾기	Buscar acciones
 NE	売買を試す	Try trading	模拟买卖	매매 해보기	Probar operaciones
 NE	保有株・決算	Holdings & earnings	持仓与财报	보유 주식·실적	Cartera y resultados
 NE	メニューの項目を4つにまとめました。「銘柄を探す」などを開くと、ページの上のボタンで強いサイン・条件検索・的中率を切り替えられます	The menu is now grouped into 4 items. Open one, such as Find stocks, and use the buttons at the top to switch between top signals, screener and hit rate	菜单已合并为4项。打开“寻找股票”等项目后，可用页面上方的按钮切换强势信号、条件选股和命中率	메뉴를 4개로 묶었습니다. '종목 찾기' 등을 열면 페이지 위의 버튼으로 강한 신호, 조건 검색, 적중률을 바꿔 볼 수 있습니다	El menú ahora tiene 4 grupos. Abre uno, como Buscar acciones, y usa los botones de arriba para cambiar entre señales, filtro y tasa de acierto
+NE	三連撃	Triple	三连击	삼연격	Triple
+NE	烈火	Blaze	烈火	열화	Llamarada
+NE	千里眼	Eagle Eye	千里眼	천리안	Ojo de águila
+NE	雷神	Thunder	雷神	뇌신	Trueno
+NE	覇王	Legend	霸王	패왕	Leyenda
+NE	挑戦者	Rookie	挑战者	도전자	Novato
+NE	剣客	Fighter	剑客	검객	Espadachín
+NE	一番星	Star	启明星	샛별	Estrella
+NE	金剛	Diamond	金刚	금강	Diamante
+NE	不滅	Eternal	不灭	불멸	Eterno
+NE	クイズの称号を作り直しました。名前を新しくして、10個それぞれに形の違う紋章を付けています	Quiz titles have been redone: new names and a different emblem for each of the 10	测验称号全新改版：名称更新，10个称号各有不同的徽章	퀴즈 칭호를 새로 만들었습니다. 이름을 바꾸고 10개 모두 모양이 다른 문장을 붙였습니다	Títulos del quiz renovados: nombres nuevos y un emblema distinto para cada uno de los 10
