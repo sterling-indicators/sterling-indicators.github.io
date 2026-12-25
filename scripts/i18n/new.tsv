@@ -525,3 +525,4 @@ NE	クイズのランキングに「称号」のタブを作り、付ける称�
 NE	称号をもらうには、Googleでログインしてください。	Sign in with Google to earn titles.	要获得称号，请使用 Google 登录。	칭호를 받으려면 Google로 로그인하세요.	Inicia sesión con Google para conseguir títulos.
 NE	称号	Titles	称号	칭호	Títulos
 NE	クイズのランキングは、50位までを載せるようにしました	The quiz ranking now lists the top 50	测验排行榜现在显示前50名	퀴즈 랭킹은 이제 50위까지 보여 줍니다	El ranking del quiz muestra ahora los 50 primeros
+NE	名前の横に出るIDの4文字を、# から @ に変えました	The four-character ID next to names now starts with @ instead of #	名字旁的4位ID，开头由 # 改为 @	이름 옆에 나오는 ID 네 글자의 앞 기호를 #에서 @로 바꿨습니다	El ID de cuatro caracteres junto al nombre ahora empieza con @ en lugar de #
