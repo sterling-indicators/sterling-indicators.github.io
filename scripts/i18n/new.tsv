@@ -521,3 +521,7 @@ NE	身分証の画像を選んでください	Choose an image of your ID	请选�
 NE	身分証の画像を送るには、同意のチェックが要ります	Tick the consent box to send your ID image	发送证件图片需要勾选同意	신분증 이미지를 보내려면 동의에 체크해야 합니다	Marca la casilla de consentimiento para enviar la imagen
 NE	公に活動している人が、自分のプロフィールからクリエイターの勲章を申請できるようにしました	People with a public presence can now apply for the Creator medal from their profile	公开活动的人士现在可以从自己的个人资料申请创作者勋章	공개적으로 활동하는 사람이 자신의 프로필에서 크리에이터 훈장을 신청할 수 있게 했습니다	Las personas con actividad pública ya pueden solicitar la medalla de creador desde su perfil
 NE	クリエイターの勲章	Creator medal	创作者勋章	크리에이터 훈장	Medalla de creador
+NE	クイズのランキングに「称号」のタブを作り、付ける称号をそこで選べるようにしました	The quiz ranking has a new Titles tab where you choose which titles to wear	测验排行榜新增“称号”标签，可在那里选择要佩戴的称号	퀴즈 랭킹에 「칭호」 탭을 만들어 달 칭호를 거기서 고를 수 있습니다	El ranking del quiz tiene una pestaña de títulos donde eliges cuáles llevar
+NE	称号をもらうには、Googleでログインしてください。	Sign in with Google to earn titles.	要获得称号，请使用 Google 登录。	칭호를 받으려면 Google로 로그인하세요.	Inicia sesión con Google para conseguir títulos.
+NE	称号	Titles	称号	칭호	Títulos
+NE	クイズのランキングは、50位までを載せるようにしました	The quiz ranking now lists the top 50	测验排行榜现在显示前50名	퀴즈 랭킹은 이제 50위까지 보여 줍니다	El ranking del quiz muestra ahora los 50 primeros
