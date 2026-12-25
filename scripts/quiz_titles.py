@@ -174,12 +174,52 @@ def m_musou(A, t, k):  # 月桂樹に立つ一本の剣
 def m_shinwa(A, t, k):  # 大きなダイヤと星
     M(A, t, [star(8, .30, .17)], 9, 0, 60, .5); M(A, t, [star(8, .235, .17, math.pi / 8)], 9, 0, 60, .5); A.metal(RR < .175, t, 10, z=A.z + 12); z0 = A.z + 24; f = lambda n, o=0: (np.floor(((AN + o) % (2 * math.pi)) / (2 * math.pi / n)) + .5) * 2 * math.pi / n - o
     q = RR / .155; e8 = q * np.cos(AN - f(8)); e16 = q * np.cos(AN - f(16)); h = z0 + 60 * np.minimum(np.minimum(1.02 - e16 * .92, (1.0 - e8) * .72 + .28), .50); A._put(q < 1, h, C("eaf4ff"), 3, .02)
+def burst(A, n, f, w, mat, z, off=0, r0=.2):  # 外へ広がる光の筋を n 本。f(角度) が長さで、外側の輪郭を決める
+    P = [[], [], [], []]
+    for i in range(n):
+        a = (i + off) * 2 * math.pi / n; l = f(a); h = math.pi / n * w; b = l - 1.5 * h * l
+        P[i % 2 * 2 + i // 2 % 2].append(tf([(-math.sin(h) * r0, -math.cos(h) * r0), (-math.sin(h) * b, -math.cos(h) * b), (0, -l), (math.sin(h) * b, -math.cos(h) * b), (math.sin(h) * r0, -math.cos(h) * r0)], 0, 0, a))
+    for i, p in enumerate(P): A.metal(poly(*p), mat, z=z + i // 2 * 5, roof=60, slope=.62)
+def near(a, n): h = math.pi / n; return abs((a + h) % (2 * h) - h)  # いちばん近い腕からの角度
+def m_admin(A, t, k):  # アプリのロゴ：右上がりのローソク足4本と星
+    for i in range(4):
+        x, y, h = -.168 + i * .100, .095 - i * .055, .052 + i * .010; A.metal(line([[(x, y - h - .042), (x, y + h + .038)]], .0085), "silver", 5, z=A.z)
+        M(A, "silver", [[(x - .036, y - h), (x + .036, y - h), (x + .036, y + h), (x - .036, y + h)]], 14, 3)
+    M(A, "gold", [star(4, .078, .022, 0, .045, -.200)], 6, 6, 30, .8); M(A, "gold", [[(-.205, .204), (.205, .204), (.205, .222), (-.205, .222)]], 6)
+def admin(kind, tier, col, motif):  # 運営だけの勲章：八方へ伸びる光の筋、月桂樹の輪、宝石の輪
+    A = Relief(); f = lambda a: float(np.interp(math.degrees(near(a, 8)), (0, 5, 10, 15, 22.5), (.985, .87, .78, .71, .66) if near(a, 4) < .4 else (.93, .85, .77, .71, .66)))
+    burst(A, 72, f, .98, "silver", 2); burst(A, 40, lambda a: f(a) * .86, .66, "gold", 20); A.z = 44
+    for i in range(8): a = i * math.pi / 4; A.stones([(math.sin(a) * r, -math.cos(a) * r) for r in (.635, .705, .770)], .033)
+    for g in (0, 1):  # 月桂樹の輪
+        L = []
+        for i in range(g, 32, 2):
+            a = .10 + (math.pi - .16) * i / 32
+            for q in (.6, -.6): F = tf(leaf, math.sin(a) * .487, math.cos(a) * .487, math.pi / 2 - a + q, .125, .066); L += [F, mir(F)]
+        A.metal(poly(*L), "gold", z=44 + g * 6, roof=22, slope=.65)
+    z = 62; A.metal(RR < .425, "gold", 16, z=z); A.enamel((RR < .403) & (RR > .318), CRM, z + 8, None, 6); A.z = z + 12; A.stones([(math.sin(i * math.pi / 14) * .361, -math.cos(i * math.pi / 14) * .361) for i in range(28)], .0315)
+    beads(A, .418, 80, .0095, "gold", z + 9); rim(A, .296, .320, "gold", z + 9, 8); A.enamel(RR < .298, col, z + 5, guil(72, .30), 14); A.z = z + 18; motif(A, "gold", tier); return A.render()
+def m_creator(A, t, k):  # ペン先と月桂樹
+    for sd in (1, -1):
+        L = []
+        for i in range(8):
+            a = .55 + 1.75 * i / 8
+            for o in (.6, -.6): L.append(tf(leaf, math.sin(a) * .215 * sd, .010 + math.cos(a) * .215, (math.pi / 2 - a + o) * sd, .078, .042))
+        M(A, "gold", L[::2], 6, 0, 14, .7); M(A, "gold", L[1::2], 6, 3, 14, .7)
+    nib = path("M-.052 -.225 L.052 -.225 L.060 -.120 C.100 -.060 .108 .000 .088 .055 C.066 .120 .024 .170 0 .225 C-.024 .170 -.066 .120 -.088 .055 C-.108 .000 -.100 -.060 -.060 -.120 Z")
+    M(A, "silver", [nib], 12, 10, 60, .55); M(A, "gold", [[(-.066, -.150), (.066, -.150), (.066, -.118), (-.066, -.118)]], 8, 34); m = line([[(0, .010), (0, .215)]], .0065) | disc(0, .0, .024); A._put(m, A.z + 6, C("0a0c12"), 2, .3)
+def creator(kind, tier, col, motif):  # クリエイターの勲章：六方へ伸びる金の筋、細い七宝の腕、白い輪
+    A = Relief(); f = lambda a: float(np.interp(math.degrees(near(a, 6)), (0, 6, 12, 20, 30), (.985, .87, .79, .74, .76)))
+    burst(A, 72, f, .98, "gold", 2); burst(A, 36, lambda a: f(a) * .84, .60, "silver", 20); arms(A, path("M-.115 -.2 L0 -.80 L.115 -.2 Z"), 6, "gold", col, 44, 8); A.z = 40
+    for i in range(6): a = math.pi / 6 + i * math.pi / 3; A.stones([(math.sin(a) * r, -math.cos(a) * r) for r in (.545, .610)], .033)
+    z = 58; A.metal(RR < .465, "gold", 16, z=z); A.enamel((RR < .442) & (RR > .350), WHT, z + 8, None, 6); A.z = z + 12; wreath(A, .396, "gold", z + 12, 15, .062, .2)
+    beads(A, .458, 88, .0095, "gold", z + 9); rim(A, .326, .350, "gold", z + 9, 8); A.enamel(RR < .328, col, z + 5, guil(72, .30), 14); A.z = z + 18; motif(A, "gold", tier); return A.render()
 FM = [("triple", 0, 0, CRM, m_triple), ("blaze", 0, 1, CRM, m_blaze), ("eye", 0, 2, GRN, m_eye), ("thunder", 0, 3, VIO, m_thunder), ("king", 0, 4, CRM, m_king),
       ("rookie", 1, 0, NAV, m_rookie), ("katana", 1, 1, NAV, m_katana), ("star", 1, 2, NAV, m_star), ("diamond", 1, 3, WIN, m_diamond), ("phoenix", 1, 4, SKY, m_phoenix),
-      ("mosa", 2, 0, NAV, m_mosa), ("sanketsu", 2, 1, NAV, m_sanketsu), ("tenka", 2, 2, CRM, m_tenka), ("musou", 2, 3, BLK, m_musou), ("shinwa", 2, 4, NAV, m_shinwa)]
+      ("mosa", 2, 0, NAV, m_mosa), ("sanketsu", 2, 1, NAV, m_sanketsu), ("tenka", 2, 2, CRM, m_tenka), ("musou", 2, 3, BLK, m_musou), ("shinwa", 2, 4, NAV, m_shinwa),
+      ("admin", 3, 4, NAV, m_admin), ("creator", 3, 4, "0a4a55", m_creator)]
 OUT = Path(__file__).resolve().parent.parent / "site" / "title"
 def small(im): x0, y0, x1, y1 = im.split()[3].point(lambda v: 255 * (v > 150)).getbbox(); w = max(x1 - x0, y1 - y0); cx, cy = (x0 + x1) // 2, (y0 + y1) // 2; return im.crop((cx - w // 2, cy - w // 2, cx - w // 2 + w, cy - w // 2 + w)).resize((96, 96), Image.LANCZOS)
-def run(x): im = medal(*x[1:]); im.save(OUT / f"{x[0]}.webp", quality=86, method=6); small(im).save(OUT / "s" / f"{x[0]}.webp", quality=88, method=6)
+def run(x): im = {"admin": admin, "creator": creator}.get(x[0], medal)(*x[1:]); im.save(OUT / f"{x[0]}.webp", quality=86, method=6); small(im).save(OUT / "s" / f"{x[0]}.webp", quality=88, method=6)
 if __name__ == "__main__":
     (OUT / "s").mkdir(parents=True, exist_ok=True)
     with Pool(4) as p: p.map(run, [x for x in FM if len(sys.argv) < 2 or x[0] in sys.argv[1:]], chunksize=1)
