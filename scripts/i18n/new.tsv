@@ -321,7 +321,7 @@ NE	出来高を見る	Check the volume	看成交量	거래량 보기	Mira el vol
 NE	ふだんより売買が多い日の型は、少ない日の型より重く見ます。	A pattern on a busy day is given more weight than one on a quiet day.	成交多于平时的形态，比成交清淡时的形态更受重视。	평소보다 거래가 많은 날의 패턴을 적은 날의 패턴보다 무겁게 봅니다.	Un patrón con mucho volumen pesa más que uno con poco.
 NE	やめる値段を決める	Decide your exit price	定好离场价格	그만둘 가격 정하기	Decide el precio de salida
 NE	型はよく外れます。買う前に、どこまで下がったら売るか（損切り）を決めておきます。	Patterns often fail. Before buying, decide how far it can fall before you sell (a stop-loss).	形态经常失效。买入前先决定跌到哪里就卖出（止损）。	패턴은 자주 빗나갑니다. 사기 전에 얼마까지 내리면 팔지(손절) 정해 둡니다.	Los patrones fallan a menudo. Antes de comprar, decide hasta dónde puede caer antes de vender (stop-loss).
-NE	ローソク足	Candlesticks	K线	캔들	Velas
+NE	ローソク足	Candles	K线	캔들	Velas
 NE	← ローソク足へ	← Back to candlesticks	← 返回K线	← 캔들로	← Volver a velas
 NE	← クイズへ	← Back to quiz	← 返回测验	← 퀴즈로	← Volver al quiz
 NE	← 目次へ	← Contents	← 返回目录	← 목차로	← Índice
@@ -437,3 +437,5 @@ NE	一番星	Star	启明星	샛별	Estrella
 NE	金剛	Diamond	金刚	금강	Diamante
 NE	不滅	Eternal	不灭	불멸	Eterno
 NE	クイズの称号を作り直しました。名前を新しくして、10個それぞれに形の違う紋章を付けています	Quiz titles have been redone: new names and a different emblem for each of the 10	测验称号全新改版：名称更新，10个称号各有不同的徽章	퀴즈 칭호를 새로 만들었습니다. 이름을 바꾸고 10개 모두 모양이 다른 문장을 붙였습니다	Títulos del quiz renovados: nombres nuevos y un emblema distinto para cada uno de los 10
+NE	広場やランキングの名前の横に、クイズの称号の紋章が付くようにしました。もらった中でいちばん上のものが出ます	Quiz title emblems now appear next to names on the board and in the ranking, showing the highest one earned	广场和排行榜的名字旁现在会显示测验称号徽章，展示已获得的最高称号	광장과 랭킹의 이름 옆에 퀴즈 칭호 문장이 표시됩니다. 받은 것 중 가장 높은 것이 나옵니다	Los emblemas del quiz aparecen junto a los nombres en la plaza y la clasificación, con el más alto conseguido
+NE	「ローソク足」をメニューから下のタブに移しました。教科書・クイズ・ランキングをすぐ開けます	Candles moved from the menu to the tab bar, so the textbook, quiz and ranking are one tap away	“K线”已从菜单移至底部标签栏，可直接打开教科书、测验和排行榜	'캔들'을 메뉴에서 아래 탭으로 옮겼습니다. 교과서·퀴즈·랭킹을 바로 열 수 있습니다	Velas pasa del menú a la barra inferior: manual, quiz y clasificación a un toque
