@@ -1,0 +1,28 @@
+name: クイズの週間順位の称号
+
+# 前の週の順位を数える。答えの締め切り（月曜 2:00 JST）の後に動かす。2回目は、1回目が失敗したときの予備（数えた週は飛ばす）
+on:
+  schedule:
+    - cron: "30 17 * * 0"  # 月曜 2:30 JST
+    - cron: "0 9 * * 1"    # 月曜 18:00 JST（Firestoreの1日の上限が戻った後）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quizrank
+  cancel-in-progress: false
+
+jobs:
+  rank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node scripts/quizrank.mjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}

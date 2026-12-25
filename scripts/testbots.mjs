@@ -386,7 +386,7 @@ async function clear() {
   }
   // クイズの成績（参加が始まった週から今週まで）
   for (let t = Date.UTC(2026, 11, 21), w = +qzWeek(); ; t += 7 * 864e5) { const b = new Date(t).toISOString().slice(0, 10).replace(/-/g, ""); if (+b > w) break; for (const i of QZB) del(`quiz/${b}/u/${BOT(i)}`); }
-  for (const i of QZB) del(`quiz/all/u/${BOT(i)}`);
+  for (const i of QZB) { del(`quiz/all/u/${BOT(i)}`); del(`quiz/rank/u/${BOT(i)}`); }
   // プロフィール
   for (const b of BOTS) del("profiles/" + b);
   await flush(); console.log("フォロー", fs.size, "件・DM", nc, "件・プロフィール", NB, "人を削除");
