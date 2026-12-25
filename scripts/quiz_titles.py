@@ -223,7 +223,9 @@ def phoenix(r):
 F = [("triple", triple, 3), ("blaze", blaze, 5), ("eye", eye, 7), ("thunder", thunder, 11), ("king", king, 13), ("rookie", rookie, 4), ("katana", katana, 8), ("star", starr, 9), ("diamond", diamond, 21), ("phoenix", phoenix, 2)]
 ZOOM = {"triple": 1.12, "blaze": 1.0, "eye": .98, "thunder": .87, "king": .85, "rookie": 1.12, "katana": 1.12, "star": 1.0, "diamond": .92, "phoenix": .87}
 OUT = Path(__file__).resolve().parent.parent / "site" / "title"
-def run(a): n, f, s = a; view(ZOOM[n]); f(np.random.default_rng(s)).save(OUT / f"{n}.webp", quality=82, method=6)
+def small(im):  # 名前の横に出す小さい版。まわりの光を落として、絵を枠いっぱいに寄せる
+    a = np.asarray(im).copy(); a[..., 3] = np.clip((a[..., 3].astype(np.float32) - 120) * 1.9, 0, 255).astype(np.uint8); im = Image.fromarray(a, "RGBA"); x0, y0, x1, y1 = im.getbbox(); w = max(x1 - x0, y1 - y0); q = Image.new("RGBA", (w, w)); q.paste(im.crop((x0, y0, x1, y1)), ((w - x1 + x0) // 2, (w - y1 + y0) // 2)); return q.resize((96, 96), Image.LANCZOS)
+def run(a): n, f, s = a; view(ZOOM[n]); im = f(np.random.default_rng(s)); im.save(OUT / f"{n}.webp", quality=82, method=6); small(im).save(OUT / "s" / f"{n}.webp", quality=84, method=6)
 if __name__ == "__main__":
-    OUT.mkdir(exist_ok=True)
+    (OUT / "s").mkdir(parents=True, exist_ok=True)
     with Pool() as p: p.map(run, [x for x in F if len(sys.argv) < 2 or x[0] in sys.argv[1:]], chunksize=1)
