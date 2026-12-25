@@ -30,7 +30,7 @@ async function list(coll, mask) {
   return out;
 }
 const boards = await list("boards", ["n"]), sent = await list("sent", ["up", "down"]);
-delete boards.free; delete sent.free;
+delete boards.free; delete boards["HONOR."]; delete sent.free;
 // 毎日の書き込み番号を記録（14日分）して、7日前（なければいちばん古い日）との差を出す
 const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), hf = path.join(dir, "_boards.json");
 let hist = {}; try { hist = JSON.parse(fs.readFileSync(hf, "utf8")); } catch (e) {}
