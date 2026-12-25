@@ -525,6 +525,7 @@ NE	クイズのランキングに「称号」のタブを作り、付ける称�
 NE	称号をもらうには、Googleでログインしてください。	Sign in with Google to earn titles.	要获得称号，请使用 Google 登录。	칭호를 받으려면 Google로 로그인하세요.	Inicia sesión con Google para conseguir títulos.
 NE	称号	Titles	称号	칭호	Títulos
 NE	クイズのランキングは、50位までを載せるようにしました	The quiz ranking now lists the top 50	测验排行榜现在显示前50名	퀴즈 랭킹은 이제 50위까지 보여 줍니다	El ranking del quiz muestra ahora los 50 primeros
+NE	名前の横に出るIDの4文字を、# から @ に変えました	The four-character ID next to names now starts with @ instead of #	名字旁的4位ID，开头由 # 改为 @	이름 옆에 나오는 ID 네 글자의 앞 기호를 #에서 @로 바꿨습니다	El ID de cuatro caracteres junto al nombre ahora empieza con @ en lugar de #
 NE	管理人だけが持っている勲章です。	Only the admin has this medal.	只有管理员拥有的勋章。	관리자만 가진 훈장입니다.	Solo el administrador tiene esta medalla.
 NE	運営が認めたクリエイターに付く勲章です。	Given to creators recognized by the team.	授予官方认可的创作者的勋章。	운영진이 인정한 크리에이터에게 붙는 훈장입니다.	Se otorga a creadores reconocidos por el equipo.
 NE	クイズに初めて答えるともらえます。	Earned by answering the quiz for the first time.	首次回答测验即可获得。	퀴즈에 처음 답하면 받을 수 있습니다.	Se consigue al responder al quiz por primera vez.
