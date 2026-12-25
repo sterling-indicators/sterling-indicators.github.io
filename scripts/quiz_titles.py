@@ -96,29 +96,25 @@ MALT = path("M-.05 -.12 Q-.09 -.50 -.27 -.80 L0 -.68 L.27 -.80 Q.09 -.50 .05 -.1
 PET = path("M-.05 -.14 C-.23 -.36 -.27 -.66 -.13 -.79 L0 -.71 L.13 -.79 C.27 -.66 .23 -.36 .05 -.14 Z"); SPEAR = path("M-.21 -.2 L0 -.86 L.21 -.2 Z")
 guil = lambda n, k=.22: 1 - k + k * np.cos(AN * n + np.sin(RR * 60) * 1.2) * 1.0
 WHT, CRM, NAV, GRN, VIO, SKY, BLK, WIN = "e9e6dc", "7a0a18", "0b1e4e", "0a4030", "32145e", "1a5a90", "0c0c12", "5a0a2c"
-def medal(kind, tier, col, motif):
-    A = Relief(); mt = ("bronze", "silver", "silver", "gold", "gold")[tier]; n = (4, 6, 5)[kind]; P = (MALT, PET, SPEAR)[kind]; hp = math.pi / n; g2 = "gold" if tier > 1 else mt
-    if tier == 0:
-        o = RR < .90 if kind == 0 else RR < .875 + .03 * np.cos(AN * 12) if kind == 1 else poly(star(10, .94, .83))
-        A.metal(o, mt, 26, z=0); A.metal(DT(o) > 58, mt, 6, z=12, slope=.01, max_=False); rim(A, .70, .725, mt, 12, 6); beads(A, .765, 72, .013, mt, 12); wreath(A, .59, mt, 12, 15, .12); rc = .44
-        A.metal(RR < rc, mt, 10, z=14); A.metal(RR < rc - .03, mt, 4, z=12, slope=.01, max_=False); A.z = 13
-    else:
-        if tier == 1: rays(A, n * 2, 5, .93, .98, mt, 4, .34)
-        if tier == 2: rays(A, n * 2, 7, .94, .98, "silver", 4, .30); arms(A, P, n, "gold", col, 40, g=guil(90))
-        if tier == 3: rays(A, n * 2, 7, .96, .98, "gold", 4, .24); arms(A, P, n, "gold", WHT, 44)
-        if tier == 4:
-            rays(A, n * 2, 9, .97, .98, "silver", 2, .22); rays(A, n, 7, .90, .60, "gold", 22, .20, hp); arms(A, P, n, "gold", col, 50, g=guil(90)); A.z = 40
-            for i in range(n): a = hp + i * 2 * hp; A.stones([(math.sin(a) * r, -math.cos(a) * r) for r in (.60, .685, .755)], .036)
-        if tier > 1:  # 腕の先の玉
-            q = {0: ((-.27, -.80), (.27, -.80)), 1: ((0, -.725),), 2: ((0, -.87),)}[kind]
-            for i in range(n):
-                for p in q: x, y = tf([p], 0, 0, i * 2 * hp)[0]; d = np.hypot(U - x, V - y) / .030; A._put(d < 1, 44 + 24 * np.sqrt(np.clip(1 - d * d, 0, 1)), C(MET["gold"][0]), 1, .14)
-        z = 56 if tier > 1 else 34; rc = .33; A.metal(RR < .475, g2, 14, z=z); 
-        if tier > 1: A.enamel((RR < .452) & (RR > .352), col if tier == 3 else WHT if tier == 4 else col, z + 8, None, 6); A.z = z + 12; wreath(A, .402, "gold", z + 12, 15, .062, .2)
-        else: A.metal(RR < .45, g2, 4, z=z + 2, slope=.01, max_=False); wreath(A, .40, g2, z + 3, 14, .075, .2)
-        beads(A, .468, 88, .0095, g2, z + 9); rim(A, rc - .002, rc + .022, g2, z + 9, 8); A.enamel(RR < rc, col, z + 5, guil(72, .30), 14)
-        A.z = z + 18
-        if tier == 4: beads(A, rc + .010, 40, .0135, "silver", z + 12); 
+def medal(kind, tier, col, motif):  # kind で形が決まる（0 十字、1 花、2 星）。tier は同じ形のまま材質だけ上げる
+    A = Relief(); mt = ("bronze", "silver", "silver", "gold", "gold")[tier]; g2 = "gold" if tier > 1 else mt; rm = ("bronze", "silver", "silver", "gold", "silver")[tier]
+    n, P, s, L, k = ((4, MALT, 1.15, .80, 11), (6, PET, 1.17, .84, 7), (5, SPEAR, 1.10, .74, 9))[kind]; hp = math.pi / n
+    rays(A, n, k, L, .98, rm, 4, .20, hp)
+    if tier == 4: rays(A, n, (5, 3, 5)[kind], L * .93, .5 if kind != 1 else .42, "gold", 24, .16, hp)
+    if tier > 1: arms(A, P, n, "gold", WHT if tier == 3 else col, 46, g=None if tier == 3 else guil(90), s=s)
+    else:  # 銅と銀は、七宝のかわりに地金を彫る
+        m = poly(*[tf(P, 0, 0, i * 2 * hp, s) for i in range(n)]); A.metal(m, mt, 9, z=46, slope=.9); A.metal(DT(m) > 15, mt, 4, z=44, roof=200, slope=.32, max_=False)
+    if tier == 4: A.z = 44; [A.stones([(math.sin(hp + i * 2 * hp) * r, -math.cos(hp + i * 2 * hp) * r) for r in (.545, .625, .70)[:2 if kind == 2 else 3]], .036) for i in range(n)]
+    q = {0: ((-.27, -.80), (.27, -.80)), 1: ((0, -.725),), 2: ((0, -.87),)}[kind]
+    for i in range(n):  # 腕の先の玉
+        for p in q: x, y = tf([p], 0, 0, i * 2 * hp, s)[0]; d = np.hypot(U - x, V - y) / .032; A._put(d < 1, 44 + 26 * np.sqrt(np.clip(1 - d * d, 0, 1)), C(MET[g2][0]), 1, .14)
+    z = 56; rc = .33; A.metal(RR < .475, g2, 14, z=z)
+    if tier > 1: A.enamel((RR < .452) & (RR > .352), WHT if tier == 4 else col, z + 8, None, 6); A.z = z + 12; wreath(A, .402, "gold", z + 12, 15, .062, .2)
+    else: A.metal(RR < .45, g2, 4, z=z + 2, slope=.01, max_=False); wreath(A, .40, g2, z + 3, 14, .075, .2)
+    beads(A, .468, 88, .0095, g2, z + 9); rim(A, rc - .002, rc + .022, g2, z + 9, 8)
+    if tier: A.enamel(RR < rc, col, z + 5, guil(72, .30), 14)
+    A.z = z + (18 if tier else 5)
+    if tier == 4: beads(A, rc + .010, 40, .0135, "silver", z + 12)
     motif(A, mt if tier < 2 else "gold", tier); return A.render()
 M = lambda A, t, L, w=9, dz=0, roof=0, sl=.8: A.metal(poly(*L), t, w, z=A.z + dz, roof=roof, slope=sl)
 q_ = lambda P, s=1, x=0, y=0, a=0: tf(P, x, y, a, s)
@@ -126,9 +122,19 @@ def m_triple(A, t, k):
     for i, x in enumerate((-.15, 0, .15)): y = .09 - i * .07; A.metal(line([[(x, y - .20), (x, y + .18)]], .010), t, 6, z=A.z); M(A, t, [q_([(-.052, -.125), (.052, -.125), (.052, .11), (-.052, .11)], 1, x, y)], 12, 2)
 def m_blaze(A, t, k):
     f = path("M.02 -.50 C.10 -.24 .33 -.12 .33 .16 C.33 .38 .18 .52 0 .52 C-.18 .52 -.33 .38 -.33 .16 C-.33 -.02 -.23 -.10 -.20 -.28 C-.11 -.22 -.07 -.14 -.06 -.05 C.03 -.16 .06 -.32 .02 -.50 Z"); M(A, t, [q_(f, .54)], 30); g = path("M.01 -.02 C.05 .12 .16 .2 .16 .30 C.16 .40 .08 .46 0 .46 C-.08 .46 -.16 .40 -.16 .30 C-.16 .2 -.03 .14 .01 -.02 Z"); M(A, t, [q_(g, .52)], 22, 24)
-def m_eye(A, t, k):
-    M(A, t, [q_([(-.014, -.15), (0, -.285 if i % 2 else -.24), (.014, -.15)], 1, 0, 0, i * math.pi / 12) for i in range(24)], 6, 0, 12, .7); e = path("M-.25 0 Q0 -.23 .25 0 Q0 .23 -.25 0 Z"); M(A, t, [e], 12, 6); A.enamel(poly(q_(e, .82)), "050805", A.z + 6, None, 5); A.metal(disc(0, 0, .085), t, 9, z=A.z + 9); A.enamel(disc(0, 0, .066), GRN, A.z + 12, guil(40, .4), 18)
-def m_thunder(A, t, k): M(A, t, [q_(path("M.16 -.56 L-.27 .08 L-.03 .08 L-.17 .62 L.29 -.10 L.05 -.10 L.24 -.56 Z"), .47)], 9, 0, 40, .75)
+def m_eye(A, t, k):  # 羅針盤
+    A.metal((RR > .232) & (RR < .252), t, 6, z=A.z); M(A, t, [tf([(-.005, -.262), (.005, -.262), (.005, -.285), (-.005, -.285)], 0, 0, i * math.pi / 16) for i in range(32)], 4)
+    M(A, t, [star(4, .205, .062, math.pi / 4)], 9, 4, 60, .55); M(A, t, [star(4, .30, .058)], 9, 16, 60, .75); A.metal(disc(0, 0, .044), t, 8, z=A.z + 46); A.enamel(disc(0, 0, .031), CRM, A.z + 50, None, 14)
+def m_thunder(A, t, k):  # 稲妻をつかんだ鷲
+    bolt = path("M-.30 -.012 L-.10 -.040 L-.115 -.008 L.02 -.030 L.0 .004 L.10 -.012 L.30 .012 L.10 .040 L.115 .008 L-.02 .030 L.0 -.004 L-.10 .012 Z")
+    for i in range(9):  # 翼：外の羽ほど長く、上へ開く
+        a = 2.25 - i * .205; F = q_(feather, .155 + .0135 * i, .055 + .004 * i, -.035 - .004 * i, a); M(A, t, [F, mir(F)], 6, 2 + (i % 2) * 5, 14, .6)
+    for i in range(6): a = 2.1 - i * .25; F = q_(feather, .10 + .008 * i, .045, -.045 - .004 * i, a); M(A, t, [F, mir(F)], 6, 12 + (i % 2) * 4, 12, .6)
+    M(A, t, [q_(feather, .17 - abs(i) * .012, i * .008, .06, math.pi - i * .21) for i in range(-2, 3)], 6, 2, 14, .6)
+    M(A, t, [path("M-.062 -.09 C-.075 -.02 -.055 .07 0 .115 C.055 .07 .075 -.02 .062 -.09 C.05 -.13 .042 -.15 .045 -.185 C.04 -.235 -.02 -.245 -.045 -.215 C-.07 -.212 -.098 -.200 -.100 -.168 C-.085 -.180 -.065 -.180 -.045 -.172 C-.043 -.145 -.052 -.12 -.062 -.09 Z")], 22, 16)
+    for j in range(6): y = .075 - j * .032; w = (.030, .040, .046, .048, .046, .040)[j]; M(A, t, [q_(leaf, .042, x * w, y - .03, math.pi) for x in ((-.5, .5) if j % 2 else (-.85, 0, .85))], 5, 34 + j, 10, .5)  # 胸の羽
+    A._put(disc(-.038, -.200, .0075), A.z + 30, C("1a1006"), 2, .3)
+    M(A, t, [tf(bolt, 0, .135, sd * .30) for sd in (1, -1)], 7, 22, 14, .8); M(A, t, [q_(leaf, .06, x, .10, math.pi) for x in (-.07, .07)], 9, 36)
 def m_king(A, t, k):  # 星と交差した剣
     for j, sd in enumerate((1, -1)): sword(A, t, lambda P: [(p[0] * sd, p[1]) for p in tf(P, -.165, .165, .785, 1.02)], j * 12, .50)
     M(A, t, [star(5, .105, .042, 0, 0, -.185)], 9, 8, 50, .62)
