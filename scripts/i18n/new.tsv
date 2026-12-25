@@ -470,3 +470,7 @@ NE	運営が認めた人の勲章	Awarded by the team	由官方授予的勋章	�
 NE	クリエイターの勲章を渡す	Give the Creator medal	授予创作者勋章	크리에이터 훈장 주기	Dar la medalla de Creador
 NE	クリエイターの勲章を取り消す	Take back the Creator medal	收回创作者勋章	크리에이터 훈장 취소	Retirar la medalla de Creador
 NE	運営が認めた人に、クリエイターの勲章が付くようになりました	People recognized by the team now carry a Creator medal	获官方认可的用户现在会带有创作者勋章	운영진이 인정한 사람에게 크리에이터 훈장이 붙습니다	Las personas reconocidas por el equipo ahora llevan la medalla de Creador
+NE	クイズのランキングに「称号」のタブを作り、付ける称号をそこで選べるようにしました	The quiz ranking has a new Titles tab where you choose which titles to wear	测验排行榜新增“称号”标签，可在那里选择要佩戴的称号	퀴즈 랭킹에 「칭호」 탭을 만들어 달 칭호를 거기서 고를 수 있습니다	El ranking del quiz tiene una pestaña de títulos donde eliges cuáles llevar
+NE	称号をもらうには、Googleでログインしてください。	Sign in with Google to earn titles.	要获得称号，请使用 Google 登录。	칭호를 받으려면 Google로 로그인하세요.	Inicia sesión con Google para conseguir títulos.
+NE	称号	Titles	称号	칭호	Títulos
+NE	クイズのランキングは、50位までを載せるようにしました	The quiz ranking now lists the top 50	测验排行榜现在显示前50名	퀴즈 랭킹은 이제 50위까지 보여 줍니다	El ranking del quiz muestra ahora los 50 primeros
