@@ -98,13 +98,13 @@ guil = lambda n, k=.22: 1 - k + k * np.cos(AN * n + np.sin(RR * 60) * 1.2) * 1.0
 WHT, CRM, NAV, GRN, VIO, SKY, BLK, WIN = "e9e6dc", "7a0a18", "0b1e4e", "0a4030", "32145e", "1a5a90", "0c0c12", "5a0a2c"
 def medal(kind, tier, col, motif):  # kind で形が決まる（0 十字、1 花、2 星）。tier は同じ形のまま材質だけ上げる
     A = Relief(); mt = ("bronze", "silver", "silver", "gold", "gold")[tier]; g2 = "gold" if tier > 1 else mt; rm = ("bronze", "silver", "silver", "gold", "silver")[tier]
-    n, P, s, L, k = ((4, MALT, 1.15, .80, 11), (6, PET, 1.17, .84, 7), (5, SPEAR, 1.10, .74, 9))[kind]; hp = math.pi / n
-    rays(A, n, k, L, .98, rm, 4, .20, hp)
-    if tier == 4: rays(A, n, (5, 3, 5)[kind], L * .93, .5 if kind != 1 else .42, "gold", 24, .16, hp)
+    n, P, s, k = ((4, MALT, 1.0, 9), (6, PET, 1.0, 7), (5, SPEAR, 1.0, 9))[kind]; hp = math.pi / n
+    rays(A, n * 2, k, .975, .98, rm, 2, .24)  # 外へ広がる光の筋
+    if tier == 4: rays(A, n, 7, .90, .60, "gold", 22, .20, hp)
     if tier > 1: arms(A, P, n, "gold", WHT if tier == 3 else col, 46, g=None if tier == 3 else guil(90), s=s)
     else:  # 銅と銀は、七宝のかわりに地金を彫る
         m = poly(*[tf(P, 0, 0, i * 2 * hp, s) for i in range(n)]); A.metal(m, mt, 9, z=46, slope=.9); A.metal(DT(m) > 15, mt, 4, z=44, roof=200, slope=.32, max_=False)
-    if tier == 4: A.z = 44; [A.stones([(math.sin(hp + i * 2 * hp) * r, -math.cos(hp + i * 2 * hp) * r) for r in (.545, .625, .70)[:2 if kind == 2 else 3]], .036) for i in range(n)]
+    if tier == 4: A.z = 44; [A.stones([(math.sin(hp + i * 2 * hp) * r, -math.cos(hp + i * 2 * hp) * r) for r in (.60, .685, .755)], .036) for i in range(n)]
     q = {0: ((-.27, -.80), (.27, -.80)), 1: ((0, -.725),), 2: ((0, -.87),)}[kind]
     for i in range(n):  # 腕の先の玉
         for p in q: x, y = tf([p], 0, 0, i * 2 * hp, s)[0]; d = np.hypot(U - x, V - y) / .032; A._put(d < 1, 44 + 26 * np.sqrt(np.clip(1 - d * d, 0, 1)), C(MET[g2][0]), 1, .14)
