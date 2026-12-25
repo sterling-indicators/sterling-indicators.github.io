@@ -1,0 +1,27 @@
+name: 身分証の画像を30日で消す
+
+# クリエイターの勲章の申請に付いた身分証の画像のうち、審査が終わらないまま30日たったものを消す
+on:
+  schedule:
+    - cron: "10 18 * * *"  # 毎日 3:10 JST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: idpurge
+  cancel-in-progress: false
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node scripts/idpurge.mjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
