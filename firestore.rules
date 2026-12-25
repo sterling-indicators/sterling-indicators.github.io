@@ -117,10 +117,15 @@ service cloud.firestore {
         && request.resource.data.ts == request.time;
     }
     // 公開プロフィール（名前・自己紹介・アイコン）。ログインした人が読める。書けるのは本人だけ
+    // at は自分で決めた @。handles/{@} に自分の登録があるときだけ入れられる。変える・消すときは、前の @ の登録も同時に消す
+    function handlePath(h) { return /databases/$(database)/documents/handles/$(h); }
+    function atOk(uid) { return !('at' in request.resource.data) || (request.resource.data.at is string && request.resource.data.at.matches('^[a-z0-9_]{5,20}$') && getAfter(handlePath(request.resource.data.at)).data.uid == uid); }
+    function oldAtFreed(now) { return resource == null || !('at' in resource.data) || resource.data.at == now || !existsAfter(handlePath(resource.data.at)); }
     match /profiles/{uid} {
       allow read: if request.auth != null;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'bio', 'bioEn', 'icon', 'loc', 'url', 'birth', 'since', 'hd', 'ti', 'ts'])
+        && request.resource.data.keys().hasOnly(['name', 'bio', 'bioEn', 'icon', 'loc', 'url', 'birth', 'since', 'hd', 'ti', 'at', 'ts'])
+        && atOk(uid) && oldAtFreed(request.resource.data.get('at', ''))
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 20
         && (!('bio' in request.resource.data) || (request.resource.data.bio is string && request.resource.data.bio.size() <= 160))
@@ -138,7 +143,24 @@ service cloud.firestore {
         // 名前の横に付けるクイズの称号（絵の名前。none は付けない）
         && (!('ti' in request.resource.data) || (request.resource.data.ti is string && request.resource.data.ti.matches('^[a-z]{1,12}$')))
         && request.resource.data.ts == request.time;
-      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow delete: if request.auth != null && request.auth.uid == uid && oldAtFreed('');
+    }
+    // 自分で決めた @ の登録。文書の名前が @ の文字なので、同じ @ は1人しか使えない。プロフィールの at と同時に作る・消す
+    // 運営と間違えやすい @ は、運営者だけが使える
+    match /handles/{h} {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null
+        && h.matches('^[a-z0-9_]{5,20}$')
+        && (!h.matches('^(.*(official|sterling|indicators|moderator).*|(.*_)?(admin|support|unei|staff|system).*)$')
+            || exists(/databases/$(database)/documents/admins/$(request.auth.uid)))
+        && request.resource.data.keys().hasOnly(['uid', 'ts'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.ts == request.time
+        && getAfter(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.at == h;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid
+        && (!existsAfter(/databases/$(database)/documents/profiles/$(request.auth.uid))
+            || getAfter(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.get('at', '') != h);
+      allow update: if false;
     }
     // プロフィールのヘッダー画像（大きいので別の文書）。ログインした人が読める。書けるのは本人だけ
     match /heads/{uid} {

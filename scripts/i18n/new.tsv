@@ -544,3 +544,9 @@ NE	クイズの週間ランキングで3位以内に入るともらえます。	
 NE	クイズの週間ランキングで1位に3回なるともらえます。	Earned by finishing No. 1 in the weekly quiz ranking 3 times.	在测验周榜获得3次第1名即可获得。	퀴즈 주간 랭킹에서 1위를 3번 하면 받을 수 있습니다.	Se consigue al quedar 1.º 3 veces en el ranking semanal del quiz.
 NE	クイズの週間ランキングで1位に10回なるともらえます。	Earned by finishing No. 1 in the weekly quiz ranking 10 times.	在测验周榜获得10次第1名即可获得。	퀴즈 주간 랭킹에서 1위를 10번 하면 받을 수 있습니다.	Se consigue al quedar 1.º 10 veces en el ranking semanal del quiz.
 NE	プロフィールの勲章を押すと、もらえる条件が出るようにしました	Tap a medal on a profile to see how it is earned	点击个人资料中的勋章即可查看获得条件	프로필의 훈장을 누르면 받는 조건이 나옵니다	Toca una medalla en un perfil para ver cómo se consigue
+NE	名前の横の@を、プロフィールの編集で自分の好きな文字に決められるようにしました	You can now choose your own @ next to your name when editing your profile	现在可以在编辑个人资料时，自定名字旁的 @	프로필 편집에서 이름 옆의 @를 원하는 글자로 정할 수 있게 했습니다	Ahora puedes elegir tu propio @ junto al nombre al editar tu perfil
+NE	@（英数字と _ で5〜20文字）	@ (5–20 letters, numbers or _)	@（5–20 位字母、数字或 _）	@(영문, 숫자, _ 5~20자)	@ (5-20 letras, números o _)
+NE	ほかの人が使っている@は使えません。空にすると、自動で付いた4文字に戻ります。	You can't use an @ that someone else has. Leave it empty to go back to your automatic four characters.	不能使用他人已用的 @。留空则恢复为自动分配的4位字符。	다른 사람이 쓰는 @는 쓸 수 없습니다. 비워 두면 자동으로 붙은 네 글자로 돌아갑니다.	No puedes usar un @ que ya tenga otra persona. Déjalo vacío para volver a tus cuatro caracteres automáticos.
+NE	この@は、ほかの人が使っています	Someone else is already using this @	此 @ 已被他人使用	다른 사람이 이미 쓰고 있는 @입니다	Otra persona ya usa este @
+NE	@は、英数字と _ で5〜20文字にしてください	Use 5–20 letters, numbers or _ for your @	@ 请使用5–20位字母、数字或 _	@는 영문, 숫자, _로 5~20자로 정해 주세요	Usa entre 5 y 20 letras, números o _ para tu @
+NE	この@は、運営と間違えやすいため使えません	This @ isn't available because it could be mistaken for the official account	此 @ 容易与官方混淆，无法使用	운영자로 오해하기 쉬운 @라서 쓸 수 없습니다	Este @ no está disponible porque podría confundirse con la cuenta oficial
