@@ -291,6 +291,47 @@ service cloud.firestore {
         && request.time >= resource.data.ts + duration.value((request.resource.data.n - resource.data.n) * 2, 's');
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
+    // クリエイターの勲章の申請。読めるのは本人と運営者だけ。出し直すと審査待ちに戻る（勲章は別の記録なので、消えない）
+    // name=活動名、act=活動の内容、url=公式アカウント、msg=ひとこと、idk=送った身分証の種類（画像が無ければ空）、st=wait・ok・ng、why=断った理由、dt=決めた時刻
+    // idk が空でないのは、身分証の画像（capplyid）があるときだけ。認める・断るは、画像を同時に消さないとできない
+    function capAdm() { return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function capId(uid) { return existsAfter(/databases/$(database)/documents/capplyid/$(uid)); }
+    function capOk(uid, d) {
+      return d.keys().hasOnly(['name', 'act', 'url', 'msg', 'idk', 'st', 'ts'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 40
+        && d.act is string && d.act.size() > 0 && d.act.size() <= 200
+        && d.url is string && d.url.size() <= 200 && d.url.matches('^https?://\\S+$')
+        && d.msg is string && d.msg.size() <= 500
+        && d.idk in ['', 'lic', 'pass', 'mn', 'other']
+        && (d.idk != '') == capId(uid)
+        && d.st == 'wait' && d.ts == request.time;
+    }
+    match /capply/{uid} {
+      allow get: if (request.auth != null && request.auth.uid == uid) || capAdm();
+      allow list: if capAdm();
+      allow create: if request.auth != null && request.auth.uid == uid && capOk(uid, request.resource.data);
+      allow update: if (request.auth != null && request.auth.uid == uid && capOk(uid, request.resource.data))
+        || (capAdm() && resource.data.st == 'wait'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st', 'why', 'dt', 'idk'])
+          && request.resource.data.st in ['ok', 'ng']
+          && request.resource.data.why is string && request.resource.data.why.size() <= 200
+          && request.resource.data.dt == request.time
+          && request.resource.data.idk == '' && !capId(uid));
+      allow delete: if request.auth != null && request.auth.uid == uid && !capId(uid);
+    }
+    // 申請に付けた身分証の画像。見られるのは運営者だけ（送った本人も読み直せない）。審査が終わると消え、30日たったものは scripts/idpurge.mjs が消す
+    match /capplyid/{uid} {
+      allow get: if capAdm();
+      allow list: if false;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['img', 'ts'])
+        && request.resource.data.img is string && request.resource.data.img.size() <= 460000
+        && request.resource.data.img.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$')
+        && request.resource.data.ts == request.time
+        && getAfter(/databases/$(database)/documents/capply/$(uid)).data.st == 'wait'
+        && getAfter(/databases/$(database)/documents/capply/$(uid)).data.ts == request.time;
+      allow delete: if (request.auth != null && request.auth.uid == uid) || capAdm();
+    }
     // 通知の登録（端末の受け取り先・見る銘柄・条件）。本人だけが読み書きできる。送信は GitHub Actions がサービスアカウントで読む
     match /push/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
