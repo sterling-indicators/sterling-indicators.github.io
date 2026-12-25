@@ -120,7 +120,7 @@ service cloud.firestore {
     match /profiles/{uid} {
       allow read: if request.auth != null;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'bio', 'bioEn', 'icon', 'loc', 'url', 'birth', 'since', 'hd', 'ts'])
+        && request.resource.data.keys().hasOnly(['name', 'bio', 'bioEn', 'icon', 'loc', 'url', 'birth', 'since', 'hd', 'ti', 'ts'])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 20
         && (!('bio' in request.resource.data) || (request.resource.data.bio is string && request.resource.data.bio.size() <= 160))
@@ -135,6 +135,8 @@ service cloud.firestore {
         && (!('since' in request.resource.data) || (request.resource.data.since is string
             && request.resource.data.since.matches('^[0-9]{4}-(0[1-9]|1[0-2])$')))
         && (!('hd' in request.resource.data) || request.resource.data.hd is int)
+        // 名前の横に付けるクイズの称号（絵の名前。none は付けない）
+        && (!('ti' in request.resource.data) || (request.resource.data.ti is string && request.resource.data.ti.matches('^[a-z]{1,12}$')))
         && request.resource.data.ts == request.time;
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
