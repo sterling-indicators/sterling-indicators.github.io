@@ -284,7 +284,7 @@ def shinwa(r):  # 1位を10回：翼と光輪の大杯
     sp = sum(disc(*(r.random(2) * 1.8 - .9), .003 + .008 * r.random()) for _ in range(60)); A.light(sp, "ffd060", .8, "ffffff", (3, 8)); A.aura("ffb030", .55); return A.out()
 F = [("triple", triple, 3), ("blaze", blaze, 5), ("eye", eye, 7), ("thunder", thunder, 11), ("king", king, 13), ("rookie", rookie, 4), ("katana", katana, 8), ("star", starr, 9), ("diamond", diamond, 21), ("phoenix", phoenix, 2),
      ("mosa", mosa, 6), ("sanketsu", sanketsu, 10), ("tenka", tenka, 12), ("musou", musou, 14), ("shinwa", shinwa, 15)]
-ZOOM = {"triple": 1.12, "blaze": 1.0, "eye": .98, "thunder": .87, "king": .85, "rookie": 1.12, "katana": 1.12, "star": 1.0, "diamond": .92, "phoenix": .87, "mosa": 1.0, "sanketsu": .95, "tenka": .98, "musou": .98, "shinwa": .90}
+ZOOM = {"triple": 1.12, "blaze": 1.0, "eye": .98, "thunder": .87, "king": .85, "rookie": 1.12, "katana": 1.12, "star": 1.0, "diamond": .92, "phoenix": .87, "mosa": 1.0, "sanketsu": .95, "tenka": .98, "musou": .98, "shinwa": .81}
 OUT = Path(__file__).resolve().parent.parent / "site" / "title"
 def small(im):  # 名前の横に出す小さい版。まわりの光を落として、絵を枠いっぱいに寄せる
     a = np.asarray(im).copy(); a[..., 3] = np.clip((a[..., 3].astype(np.float32) - 120) * 1.9, 0, 255).astype(np.uint8); im = Image.fromarray(a, "RGBA"); x0, y0, x1, y1 = im.getbbox(); w = max(x1 - x0, y1 - y0); q = Image.new("RGBA", (w, w)); q.paste(im.crop((x0, y0, x1, y1)), ((w - x1 + x0) // 2, (w - y1 + y0) // 2)); return q.resize((96, 96), Image.LANCZOS)
