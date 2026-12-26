@@ -770,34 +770,35 @@ body.gm .menu-g .menu-ic{align-self:stretch;width:58px;height:auto;border-radius
 /* 検索（.pg-home）・広場（body.pg-free）・メッセージ（.bch）：メニューと設定に揃えた見た目。
    前の見た目に戻すときは、この下の「ここまで」までの CSS と、render() の pg-home / pg-free、広場とメッセージの見出し（.scr-h）を外す */
 .pg-home,.bch{--gl:#0b0f3a;--card:#111a66;--ink:#fff;--mute:#c3ccf5;--line:#3a49a8;--ntbg:#26348f;--acc:#ffd21f;--accr:255,210,31;--up:#ff6a5e;color:var(--ink)}.bch{--acc2:#ffd21f;--acc2r:255,210,31}html[data-updn=g] .pg-home,html[data-updn=g] .bch{--up:#3ad14a;--dn:#ff6a5e}
-/* 白い札（書き込み・メッセージの行）と、その中の文字の色 */
-.pg-free .bpost,.pg-free .bform,.pg-free .bname,.pg-free .bbar,.pg-free .bblk details,.bch .chrow,.bch .chlogin{--card:#fff;--ink:#1b1f45;--mute:#565c7c;--line:#cfd5e4;--ntbg:#e3e8f4;--chip:#1d2bb0;--acc:#1d2bb0;--accr:29,43,176;--acc2:#1d2bb0;--acc2r:29,43,176;--up:#d92316;--dn:#138a34;--upa:rgba(217,35,22,.12);--dna:rgba(19,138,52,.12);border:3px solid var(--gl);border-radius:6px;background:#fff;color:var(--ink);box-shadow:0 0 0 2px #fff;color-scheme:light}
-html[data-updn=g] .pg-free .bpost{--up:#138a34;--dn:#d92316;--upa:rgba(19,138,52,.12);--dna:rgba(217,35,22,.12)}
+/* 書き込み・メッセージの行は紺の札と青い枠。白は、字・見出しの枠・入力欄の枠・未読だけに使う */
+.pg-home,.pg-free,.bch{--fr:#4656bd}
+.pg-free .bpost,.pg-free .bform,.pg-free .bname,.pg-free .bbar,.pg-free .bblk details,.bch .chrow,.bch .chlogin{--chip:#2c3cc4;--acc2:#ffd21f;--acc2r:255,210,31;--up:#ff6a5e;--upa:rgba(255,106,94,.16);--dna:rgba(58,209,74,.16);border:2px solid var(--fr);border-radius:6px;background:var(--card);color:var(--ink)}
+html[data-updn=g] .pg-free .bpost{--up:#3ad14a;--dn:#ff6a5e;--upa:rgba(58,209,74,.16);--dna:rgba(255,106,94,.16)}
 .pg-free #board .note,.bch .chrow .note,.bch .chlogin .note{color:var(--mute);font-weight:500;text-shadow:none}
-.pg-free #board .blist>.note,.pg-free #board .berr{color:#fff;font-weight:600}
 /* 検索 */
 body.pg-home header.top{display:flex;padding-top:10px}
-.pg-home .add{margin-top:14px}.pg-home .add .qw .qmkb{border-left:2px solid #fff;border-radius:0 6px 6px 0;color:#fff}.pg-home .add .qw .qmkb.on{color:var(--acc)}
-.pg-home .sug,.pg-home .qmkp{border:3px solid #fff;border-radius:6px;background:#111a66}.pg-home .sug:empty{border:0}
-.pg-home .cfgr{gap:8px;margin:0 0 12px}.pg-home .cfgr .scrb{min-height:38px;border:2px solid #fff;border-radius:6px;background:#1d2bb0;font-weight:800}.pg-home .cfgr .scrb small{color:var(--acc)}
-.pg-home .bar{margin:0 0 14px}.pg-home .bar .seg{flex:1}.pg-home .bar .seg button{flex:1 1 auto;min-height:42px;padding:6px 4px;border-left:2px solid rgba(255,255,255,.35)}.pg-home .bar .seg button:first-child{border-left:0}
-.pg-home .rows{margin-left:calc(9px - max(16px,4vw));margin-right:calc(9px - max(16px,4vw));border:3px solid #fff;border-radius:6px;background:var(--card);box-shadow:0 0 0 3px var(--gl)}.pg-home .rows .lh{background:#1d2bb0;color:#fff;font-weight:900;border-bottom:2px solid #fff}.pg-home .rows .card{background:var(--card)}.pg-home .rows .card,.pg-home .rows .lh{padding-left:12px;padding-right:8px}.pg-home .rows .r1,.pg-home .rows .lh{column-gap:9px}.side.pg-home .rows{margin-left:3px;margin-right:3px}.pg-home .rows .sw.drag,.pg-home .rows .sw.drag .card{border-radius:6px}.pg-home .rows .sw.drag .card{background:#26348f}
+.pg-home .add{margin-top:14px}.pg-home .add .qw .qmkb{border-left:2px solid var(--fr);border-radius:0 6px 6px 0;color:#fff}.pg-home .add .qw .qmkb.on{color:var(--acc)}
+.pg-home .add>button{box-shadow:none}.pg-home .sug,.pg-home .qmkp{border:2px solid var(--fr);border-radius:6px;background:#111a66}.pg-home .sug:empty{border:0}
+.pg-home .cfgr{gap:8px;margin:0 0 12px}.pg-home .cfgr .scrb{min-height:38px;border:2px solid var(--fr);border-radius:6px;background:var(--card);font-weight:800}.pg-home .cfgr .scrb small{color:var(--acc)}
+.pg-home .bar{margin:0 0 14px}.pg-home .bar .seg{flex:1;border:2px solid var(--fr)}.pg-home .bar .seg button{flex:1 1 auto;min-height:42px;padding:6px 4px;border-left:2px solid var(--fr)}.pg-home .bar .seg button:first-child{border-left:0}
+.pg-home .rows{margin-left:calc(9px - max(16px,4vw));margin-right:calc(9px - max(16px,4vw));border:2px solid var(--fr);border-radius:6px;background:var(--card)}.pg-home .rows .lh{background:#1d2bb0;color:#fff;font-weight:900;border-bottom:2px solid var(--fr)}.pg-home .rows .card{background:var(--card)}.pg-home .rows .card,.pg-home .rows .lh{padding-left:12px;padding-right:8px}.pg-home .rows .r1,.pg-home .rows .lh{column-gap:9px}.side.pg-home .rows{margin-left:3px;margin-right:3px}.pg-home .rows .sw.drag,.pg-home .rows .sw.drag .card{border-radius:6px}.pg-home .rows .sw.drag .card{background:#26348f}
 .pg-home .rows .gh{background:#d92378;color:#fff;font-weight:900}.pg-home .rows .gh span:last-child{color:#fff}
 .side.pg-home .card.cur{background:#26348f;box-shadow:inset 0 0 0 2px var(--acc)}
 .pg-home .pill{border-radius:3px;color:#fff}.pg-home .pill.b{background:#d92316}.pg-home .pill.s{background:#127a30}.pg-home .pill.n{background:#3f4c9c}html[data-updn=g] .pg-home .pill.b{background:#127a30}html[data-updn=g] .pg-home .pill.s{background:#d92316}
-.side.pg-home .chip{border:3px solid #fff;background:#1d2bb0;color:#fff;font-weight:800}.side.pg-home .scr-list{border:2px solid #fff;border-radius:6px}
+.pg-home .chip{border:2px solid var(--fr)!important}.side.pg-home .chip{;background:#1d2bb0;color:#fff;font-weight:800}.side.pg-home .scr-list,body.mg.pg-home .scr-list,.pg-home .empty,.pg-home .prog{border:2px solid var(--fr);border-radius:6px}
 /* 広場。左上にあった自分のアイコンは、見出しの札の右端に重ねる */
 .pg-free #boardslot[data-code=free]{padding-top:0}
 body.pg-free header.top{display:block;position:relative;z-index:3;width:100%;max-width:720px;height:0;margin:0 auto;padding:0}body.pg-free .top .brand{display:none}body.pg-free .top .tme:not([hidden]){position:absolute;right:12px;top:21px}
-.pg-free .tme>i,.bch .chtop .chme>i{background:#fff;color:#1b1f45;box-shadow:0 0 0 2px var(--gl)}
-.pg-free .bflt{margin:0 0 16px;border:3px solid #fff;border-radius:6px;overflow:hidden}.pg-free .bflt button{min-height:44px;background:#111a66;color:#fff;font-weight:800}.pg-free .bflt button+button{border-left:2px solid #fff}.pg-free .bflt button.on{background:#ffd21f;color:#15183f;font-weight:900}.pg-free .bflt button.on span::after{display:none}
+.pg-free .tme>i,.bch .chtop .chme>i{background:#0b0f3a;color:#fff;box-shadow:0 0 0 2px var(--fr)}
+.pg-free .bflt{margin:0 0 16px;border:2px solid var(--fr);border-radius:6px;overflow:hidden}.pg-free .bflt button{min-height:44px;background:#111a66;color:#fff;font-weight:800}.pg-free .bflt button+button{border-left:2px solid var(--fr)}.pg-free .bflt button.on{background:#ffd21f;color:#15183f;font-weight:900}.pg-free .bflt button.on span::after{display:none}
 .pg-free .bform,.pg-free .bname,.pg-free .bbar{margin:0 2px 18px;padding:12px}.pg-free .bblk details{margin:18px 2px 0;padding:12px}.pg-free .bform .brow{margin-bottom:0}
-.pg-free .bform textarea,.pg-free .bname input{border:2px solid var(--gl);border-radius:6px;background:#fff}.pg-free .bwarn{border:2px solid var(--line);border-radius:6px;background:#fff6cc}
+.pg-free .bform textarea,.pg-free .bname input{border:2px solid #fff;border-radius:6px;background:#0b1150}.pg-free .bwarn{border:2px solid var(--fr);border-radius:6px;background:#1a2580}
 .pg-free .bform button[type=submit],.pg-free .bname button,.pg-free .bbar .bin,.pg-free .bwarn .bwok,.bch .chlogin button{min-height:42px;border:2px solid var(--gl);border-radius:8px;background:#ffd21f;color:#15183f;font-weight:900}
 .pg-free .blist{gap:14px;margin:0 2px}.pg-free .bthread,.pg-free .btree{gap:12px}.pg-free .btree{border-left:3px solid #ffd21f}
 .pg-free .bpost .bt{margin:6px 0 0;border:0;border-radius:0;background:none;font-size:15px;font-weight:500}
-.pg-free .bh i{color:#fff}.pg-free .bq{border:2px solid var(--line);border-radius:6px;background:#eef1fb}.pg-free .bqt{color:var(--ink)}.pg-free .brw{border-radius:6px}.pg-free .brw button,.pg-free .bqx{flex:none;min-width:0;padding:0}
+.pg-free .bh i{color:#fff}.pg-free .bq{border:2px solid var(--fr);border-radius:6px;background:#0b1150}.pg-free .bqt{color:var(--ink)}.pg-free .brw{border-radius:6px}.pg-free .brw button,.pg-free .bqx{flex:none;min-width:0;padding:0}
 .pg-free .bfoot button{white-space:nowrap}@media(max-width:350px){.pg-home .rows{margin-left:-10px;margin-right:-10px}.pg-home .rows .nmw{gap:6px}.pg-free .bfoot button{padding:3px 8px}.pg-free .bvote{margin-right:0}}
+.pg-free .bfoot button,.pg-free .bvote{border-color:var(--fr)}.pg-free .bh .brep{color:#ff8a80;border-color:rgba(255,138,128,.6)}
 .pg-free .bfoot button,.pg-free .bvote,.pg-free .bh .brep,.pg-free .bh .bblock,.pg-free .brr button{border-width:2px;border-radius:6px;font-weight:700}
 /* メッセージ */
 .bch .chtop{display:flex;gap:10px;padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:12px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.bch .chtop .scr-h{flex:1;min-width:0;margin:0}
@@ -805,12 +806,12 @@ body.pg-free header.top{display:block;position:relative;z-index:3;width:100%;max
 .bch .scr-h,.bch .chhead{background:radial-gradient(circle,rgba(0,0,0,.28) 1.6px,transparent 2px) 0 0/7px 7px,#1d2bb0;border:3px solid #fff;outline:3px solid var(--gl);color:#fff}.bch .scr-h{padding:7px 24px 7px 18px;font-size:19px;font-weight:900}
 .bch .chback{width:40px;height:40px;border:3px solid #fff;border-radius:10px;background:#0d5a4c;font-weight:900;box-shadow:0 0 0 2px var(--gl)}
 .bch .chq{height:48px;margin:4px 0 16px;border:3px solid #fff;border-radius:8px;background:#111a66}
-.bch .chrow{margin:0 2px 12px;width:calc(100% - 4px);min-height:72px;padding:8px 12px}.bch .chrow+.chrow{border-top:3px solid var(--gl)}.bch .chrow:active,.bch .chrow.un{background:#fff6cc}.bch .chrow>i{width:50px;height:50px;color:#fff}.bch .chrh b{font-weight:900}.bch .chrl mark{background:#ffd84a}
+.bch .chrow{margin:0 2px 12px;width:calc(100% - 4px);min-height:72px;padding:8px 12px}.bch .chrow+.chrow{border-top:2px solid var(--fr)}.bch .chrow:active{background:#26348f}.bch .chres .chrow.un{border-color:#fff;background:#26348f}.bch .chrow>i{width:50px;height:50px;color:#fff}.bch .chrh b{font-weight:900}.bch .chrl mark{background:#ffd21f;color:#15183f}
 .bch .chlogin{margin:4px 2px;padding:16px}
-.bch .chnew{border:3px solid var(--gl);background:#ffd21f;color:#15183f;box-shadow:0 0 0 2px #fff,0 6px 18px rgba(0,0,0,.5)}
-.bch .chhead{margin:calc(10px + env(safe-area-inset-top)) 3px 4px;padding:7px 10px}.bch .chhead .note{color:#fff}.bch .chhead .bu i{background:#fff;color:#1b1f45}
-.bch .chtx,.bch .chtyp{border:2px solid var(--gl);border-radius:6px;background:#fff;color:#1b1f45;box-shadow:0 0 0 2px #fff;font-weight:500}.bch .chm.me .chtx{border-radius:6px;background:#ffd21f;color:#15183f}.bch .chmsgs{gap:12px;padding:14px 4px}
-.bch .chform{border-top:0}.bch .chform textarea{border:2px solid #fff;border-radius:8px}.bch .chic{border:2px solid #fff;border-radius:8px;background:#1d2bb0}.bch .chsend{border:3px solid var(--gl);border-radius:8px;color:#15183f;font-weight:900;box-shadow:0 0 0 2px #fff}
+.bch .chnew{border:3px solid var(--gl);background:#ffd21f;color:#15183f;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.bch .chhead{margin:calc(10px + env(safe-area-inset-top)) 3px 4px;padding:7px 10px}.bch .chhead .note{color:#fff}.bch .chhead .bu i{background:#0b0f3a;color:#fff}
+.bch .chtx,.bch .chtyp{border:2px solid var(--fr);border-radius:6px;background:#1a2580;color:#fff;font-weight:500}.bch .chm.me .chtx{border-color:#ffd21f;border-radius:6px;background:#ffd21f;color:#15183f}.bch .chmsgs{gap:12px;padding:14px 4px}
+.bch .chform{border-top:0}.bch .chform textarea{border:2px solid #fff;border-radius:8px}.bch .chic{border:2px solid var(--fr);border-radius:8px;background:#1d2bb0}.bch .chsend{border:3px solid var(--gl);border-radius:8px;color:#15183f;font-weight:900}
 /* ここまで（検索・広場・メッセージ） */
 /* 白い文字に太い縁 */
 .gm-t{color:#fff;font-weight:900;-webkit-text-stroke:9px var(--tc,#131a86);paint-order:stroke fill;stroke-linejoin:round;line-height:1.15}
@@ -2124,7 +2125,7 @@ const menuList = () => sortOf("t16menu").filter(k => k !== "candle" || candleInM
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
-  { v: "1.39.0", d: "2026/12/25", t: [
+  { v: "1.39.0", d: "2026/12/26", t: [
     "検索・広場・メッセージのページを、メニューや設定のページと同じ見た目にしました",
   ] },
   { v: "1.38.0", d: "2026/12/25", t: [
