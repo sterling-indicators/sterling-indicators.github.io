@@ -1,13 +1,78 @@
 {
-  "_": "証券会社のアフィリエイトリンク。u にASP（A8.net・もしもアフィリエイトなど）で発行したリンクのURLを入れると、銘柄ページ・保有株・仮想売買に「PR」付きで表示される。img（バナー画像のURL）もあれば、枠や説明文なしでバナー画像と「PR」だけを出す。u が空の会社は出さない。",
-  "list": [
-    { "n": "SBI証券", "u": "" },
-    { "n": "楽天証券", "u": "https://ad2.trafficgate.net/t/r/1051/738/320257_400527", "img": "https://srv2.trafficgate.net/t/b/1051/738/320257_400527" },
-    { "n": "マネックス証券", "u": "" },
-    { "n": "松井証券", "u": "" },
-    { "n": "三菱UFJ eスマート証券", "u": "" },
-    { "n": "DMM 株", "u": "" },
-    { "n": "GMOクリック証券", "u": "" },
-    { "n": "moomoo証券", "u": "" }
-  ]
+ "_": "証券会社のアフィリエイトリンク。u にASPで発行したリンクのURLを入れると、銘柄ページ・保有株・仮想売買・検索の一覧・広場に「PR」付きで表示される。img（バナー画像のURL）があれば、枠や説明文なしでバナー画像と「PR」だけを出す。ban に絵柄を並べると、置き場所ごと・広場の10件ごとに順に替えて出す（同じ絵を何回か入れると多めに出る。続けて同じ絵にならないよう間に別の絵をはさむ）。横幅は上下の札にそろえるので、スマホ用 img は横468px以上のものを選ぶ。wimg・wu は欄が600px以上のときに使う横長のバナー。u が空の会社は出さない。",
+ "list": [
+  {
+   "n": "SBI証券",
+   "u": ""
+  },
+  {
+   "n": "楽天証券",
+   "u": "https://ad2.trafficgate.net/t/r/1056/738/320257_400527",
+   "img": "https://srv2.trafficgate.net/t/b/1056/738/320257_400527",
+   "ban": [
+    {
+     "_": "NISA口座数No.1・1,500万口座",
+     "u": "https://ad2.trafficgate.net/t/r/1056/738/320257_400527",
+     "img": "https://srv2.trafficgate.net/t/b/1056/738/320257_400527",
+     "wu": "https://ad2.trafficgate.net/t/r/1057/738/320257_400527",
+     "wimg": "https://srv2.trafficgate.net/t/b/1057/738/320257_400527"
+    },
+    {
+     "_": "パンダ 楽天ポイントが貯まる・使える",
+     "u": "https://ad2.trafficgate.net/t/r/1200/738/320257_400527",
+     "img": "https://srv2.trafficgate.net/t/b/1200/738/320257_400527"
+    },
+    {
+     "_": "NISA口座数No.1・1,500万口座",
+     "u": "https://ad2.trafficgate.net/t/r/1056/738/320257_400527",
+     "img": "https://srv2.trafficgate.net/t/b/1056/738/320257_400527",
+     "wu": "https://ad2.trafficgate.net/t/r/1057/738/320257_400527",
+     "wimg": "https://srv2.trafficgate.net/t/b/1057/738/320257_400527"
+    },
+    {
+     "_": "NISAを始めるなら楽天証券",
+     "u": "https://ad2.trafficgate.net/t/r/1110/738/320257_400527",
+     "img": "https://srv2.trafficgate.net/t/b/1110/738/320257_400527",
+     "wu": "https://ad2.trafficgate.net/t/r/1113/738/320257_400527",
+     "wimg": "https://srv2.trafficgate.net/t/b/1113/738/320257_400527"
+    },
+    {
+     "_": "NISA口座数No.1・1,500万口座",
+     "u": "https://ad2.trafficgate.net/t/r/1056/738/320257_400527",
+     "img": "https://srv2.trafficgate.net/t/b/1056/738/320257_400527",
+     "wu": "https://ad2.trafficgate.net/t/r/1057/738/320257_400527",
+     "wimg": "https://srv2.trafficgate.net/t/b/1057/738/320257_400527"
+    },
+    {
+     "_": "ブタ 初心者におすすめ NISA",
+     "u": "https://ad2.trafficgate.net/t/r/1112/738/320257_400527",
+     "img": "https://srv2.trafficgate.net/t/b/1112/738/320257_400527"
+    }
+   ]
+  },
+  {
+   "n": "マネックス証券",
+   "u": ""
+  },
+  {
+   "n": "松井証券",
+   "u": ""
+  },
+  {
+   "n": "三菱UFJ eスマート証券",
+   "u": ""
+  },
+  {
+   "n": "DMM 株",
+   "u": ""
+  },
+  {
+   "n": "GMOクリック証券",
+   "u": ""
+  },
+  {
+   "n": "moomoo証券",
+   "u": ""
+  }
+ ]
 }
