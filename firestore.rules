@@ -119,8 +119,10 @@ service cloud.firestore {
     // 公開プロフィール（名前・自己紹介・アイコン）。ログインした人が読める。書けるのは本人だけ
     // at は自分で決めた @。handles/{@} に自分の登録があるときだけ入れられる。変える・消すときは、前の @ の登録も同時に消す
     function handlePath(h) { return /databases/$(database)/documents/handles/$(h); }
-    function atOk(uid) { return !('at' in request.resource.data) || (request.resource.data.at is string && request.resource.data.at.matches('^[a-z0-9_]{5,20}$') && getAfter(handlePath(request.resource.data.at)).data.uid == uid); }
-    function oldAtFreed(now) { return resource == null || !('at' in resource.data) || resource.data.at == now || !existsAfter(handlePath(resource.data.at)); }
+    // 決まりは「1〜20文字、空白・制御文字・/・@ は不可」だけ。大文字と小文字は同じ @ とみなす（登録の名前は小文字にする）
+    function atChars(v) { return v.matches('^[^\\s/@\\p{C}\\p{Z}]{1,20}$') && !v.matches('^([.]{1,2}|__.*__)$'); }
+    function atOk(uid) { return !('at' in request.resource.data) || (request.resource.data.at is string && atChars(request.resource.data.at) && getAfter(handlePath(request.resource.data.at.lower())).data.uid == uid); }
+    function oldAtFreed(now) { return resource == null || !('at' in resource.data) || resource.data.at.lower() == now.lower() || !existsAfter(handlePath(resource.data.at.lower())); }
     match /profiles/{uid} {
       allow read: if request.auth != null;
       allow create, update: if request.auth != null && request.auth.uid == uid
@@ -146,20 +148,17 @@ service cloud.firestore {
       allow delete: if request.auth != null && request.auth.uid == uid && oldAtFreed('');
     }
     // 自分で決めた @ の登録。文書の名前が @ の文字なので、同じ @ は1人しか使えない。プロフィールの at と同時に作る・消す
-    // 運営と間違えやすい @ は、運営者だけが使える
     match /handles/{h} {
       allow get: if request.auth != null;
       allow create: if request.auth != null
-        && h.matches('^[a-z0-9_]{5,20}$')
-        && (!h.matches('^(.*(official|sterling|indicators|moderator).*|(.*_)?(admin|support|unei|staff|system).*)$')
-            || exists(/databases/$(database)/documents/admins/$(request.auth.uid)))
+        && atChars(h)
         && request.resource.data.keys().hasOnly(['uid', 'ts'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.ts == request.time
-        && getAfter(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.at == h;
+        && getAfter(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.at.lower() == h;
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid
         && (!existsAfter(/databases/$(database)/documents/profiles/$(request.auth.uid))
-            || getAfter(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.get('at', '') != h);
+            || getAfter(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.get('at', '').lower() != h);
       allow update: if false;
     }
     // プロフィールのヘッダー画像（大きいので別の文書）。ログインした人が読める。書けるのは本人だけ
