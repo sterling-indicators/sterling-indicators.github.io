@@ -216,10 +216,20 @@ def creator(kind, tier, col, motif):  # クリエイターの勲章：六方へ�
 FM = [("triple", 0, 0, CRM, m_triple), ("blaze", 0, 1, CRM, m_blaze), ("eye", 0, 2, GRN, m_eye), ("thunder", 0, 3, VIO, m_thunder), ("king", 0, 4, CRM, m_king),
       ("rookie", 1, 0, NAV, m_rookie), ("katana", 1, 1, NAV, m_katana), ("star", 1, 2, NAV, m_star), ("diamond", 1, 3, WIN, m_diamond), ("phoenix", 1, 4, SKY, m_phoenix),
       ("mosa", 2, 0, NAV, m_mosa), ("sanketsu", 2, 1, NAV, m_sanketsu), ("tenka", 2, 2, CRM, m_tenka), ("musou", 2, 3, BLK, m_musou), ("shinwa", 2, 4, NAV, m_shinwa),
-      ("admin", 3, 4, NAV, m_admin), ("creator", 3, 4, "0a4a55", m_creator)]
+      ("admin", 3, 4, NAV, m_admin), ("creator", 3, 4, "0a4a55", m_creator),
+      ("w1", "gold", "d8102a"), ("w2", "silver", "2a6cff"), ("w3", "bronze", "0f9a5c")]  # w1〜w3 はランキングの上位3人の輪
 OUT = Path(__file__).resolve().parent.parent / "site" / "title"
+def laurel(mat, gem):  # ランキングの上位3人の顔を囲む月桂樹の輪。真ん中は透明
+    A = Relief(); rim(A, .660, .715, mat, 30, 10); beads(A, .688, 96, .0105, mat, 38); rim(A, .640, .662, mat, 26, 7)
+    for g, (r, k, w) in enumerate(((.775, .50, .205), (.835, .30, .215), (.80, -.42, .19))):  # 内・外の葉を重ねる
+        L = []
+        for i in range(15): a = .10 + (math.pi - .62) * (i + g * .33) / 15; F = tf(leaf, math.sin(a) * (r - .03), math.cos(a) * (r - .03), math.pi / 2 - a + k, w * (1 - i * .016), w * .50); L.append(F)
+        for q in (L[::2], L[1::2]): A.metal(poly(*q, *map(mir, q)), mat, z=34 + g * 9, roof=26, slope=.85)
+    A.metal(disc(0, .80, .082), mat, 14, z=76); A.z = 90; A.stones([(0, .80)], .052, gem); return A.render()
 def small(im): x0, y0, x1, y1 = im.split()[3].point(lambda v: 255 * (v > 150)).getbbox(); w = max(x1 - x0, y1 - y0); cx, cy = (x0 + x1) // 2, (y0 + y1) // 2; return im.crop((cx - w // 2, cy - w // 2, cx - w // 2 + w, cy - w // 2 + w)).resize((96, 96), Image.LANCZOS)
-def run(x): im = {"admin": admin, "creator": creator}.get(x[0], medal)(*x[1:]); im.save(OUT / f"{x[0]}.webp", quality=86, method=6); small(im).save(OUT / "s" / f"{x[0]}.webp", quality=88, method=6)
+def run(x):
+    if x[0][0] == "w" and x[0][1:].isdigit(): laurel(*x[1:]).save(OUT / f"{x[0]}.webp", quality=88, method=6); return
+    im = {"admin": admin, "creator": creator}.get(x[0], medal)(*x[1:]); im.save(OUT / f"{x[0]}.webp", quality=86, method=6); small(im).save(OUT / "s" / f"{x[0]}.webp", quality=88, method=6)
 if __name__ == "__main__":
     (OUT / "s").mkdir(parents=True, exist_ok=True)
     with Pool(4) as p: p.map(run, [x for x in FM if len(sys.argv) < 2 or x[0] in sys.argv[1:]], chunksize=1)
