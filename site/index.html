@@ -5013,7 +5013,7 @@ function affLoad() {
 }
 function affHTML(title) {
   affLoad(); const a = S.aff; if (!a || !a.length) return "";
-  return `<section class="aff"><div class="aff-h"><b>${esc(title)}</b><span class="aff-pr">PR</span></div><div class="aff-l">${a.map(x => `<a class="aff-i" href="${esc(x.u)}" target="_blank" rel="sponsored noopener"><b>${esc(x.n)}</b><span>口座開設（無料）›</span></a>`).join("")}</div><p class="note">広告です。リンク先で口座を開くと、運営者に紹介料が支払われることがあります。判定や表示の内容には影響しません。</p></section>`;
+  return `<section class="aff"><div class="aff-h"><b>${esc(title)}</b><span class="aff-pr">PR</span></div><div class="aff-l">${a.map(x => `<a class="aff-i" href="${esc(x.u)}" target="_blank" rel="sponsored nofollow noopener"><b>${esc(x.n)}</b><span>口座開設（無料）›</span></a>`).join("")}</div><p class="note">広告です。リンク先で口座を開くと、運営者に紹介料が支払われることがあります。判定や表示の内容には影響しません。</p></section>`;
 }
 // 広場の書き込み欄に、ルールと成績と「このルールを試す」のリンクを入れる（投稿は自分で押す）
 function rlPost() {
