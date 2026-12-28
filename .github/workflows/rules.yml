@@ -1,0 +1,34 @@
+name: Firestoreのルールを公開する
+
+# firestore.rules を変えたPRでは確かめるだけ。main にマージされたら Firebase に公開する
+on:
+  push:
+    branches: [main]
+    paths: [firestore.rules, scripts/rules.mjs, .github/workflows/rules.yml]
+  pull_request:
+    paths: [firestore.rules, scripts/rules.mjs, .github/workflows/rules.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rules-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
+  cancel-in-progress: false
+
+jobs:
+  rules:
+    # フォークからのPRには鍵が渡らないので動かさない
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node scripts/rules.mjs ${{ github.ref == 'refs/heads/main' && 'publish' || 'check' }}
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}

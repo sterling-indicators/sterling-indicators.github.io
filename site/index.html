@@ -853,7 +853,7 @@ body.gm .tb-t th{background:#e9edfa}body.gm .bk-i.on{outline:4px solid #ffb300;o
 .qz-tag{padding:1px 10px;border-radius:999px;font-size:12px;background:var(--upbg);color:var(--up)}.qz-tag.d{background:var(--dnbg);color:var(--dn)}
 .x-alink{width:100%;margin-top:12px}.x-alink .menu-t{flex-direction:column!important;align-items:flex-start!important;gap:0!important}.x-alink .menu-t small{font-size:12px;color:var(--mute);font-weight:400}.x-alink .note{margin-left:auto;flex:0 0 auto}
 .aff{margin:18px 0 8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.aff-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.aff-pr{font-size:11px;padding:0 6px;border:1px solid var(--mute);border-radius:4px;color:var(--mute)}
-.aff-b{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 8px}.blist>.aff-b{margin:0}.ads-box{margin:14px 0 4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}.ads-box>b{display:block;margin-bottom:4px}.ads-buy{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:4px 0}.ads-opt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aff-b{align-items:center}.aff-ba{position:relative;display:block;width:100%;line-height:0}.aff-ba img{display:block;width:100%;height:auto;border-radius:14px}.aff-ba .aff-pr{position:absolute;top:4px;right:4px;z-index:1;line-height:1.5;background:rgba(0,0,0,.55);color:#fff;border-color:rgba(255,255,255,.7)}
+.aff-b{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 8px}.rows .adrow{display:flex;height:var(--cardh,150px);background:var(--card);border-bottom:1px solid var(--line);overflow:hidden}.rows .adrow .aff-b{margin:0;width:100%;height:100%;gap:0}.rows .adrow .aff-ba{height:100%;max-width:none!important}.rows .adrow .aff-ba img{width:100%;height:100%;object-fit:contain;border-radius:0}.rows .adrow:last-child{border-bottom:0}.blist>.aff-b{margin:0}.ads-box{margin:14px 0 4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}.ads-box>b{display:block;margin-bottom:4px}.ads-buy{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:4px 0}.ads-opt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aff-b{align-items:center}.aff-ba{position:relative;display:block;width:100%;line-height:0}.aff-ba img{display:block;width:100%;height:auto;border-radius:14px}.aff-ba .aff-pr{position:absolute;top:4px;right:4px;z-index:1;line-height:1.5;background:rgba(0,0,0,.55);color:#fff;border-color:rgba(255,255,255,.7)}
 .aff-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.aff-i{display:flex;flex-direction:column;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}.aff-i span{font-size:12px;color:var(--acc)}.aff .note{margin:8px 0 0;font-size:11.5px}
 .brule{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:999px;background:var(--acc);color:#0a0c0f!important;font-weight:700;text-decoration:none;font-size:13px}
 .menu-ic{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(var(--acc2r),.12);color:var(--acc)}
@@ -1626,13 +1626,21 @@ function rowH(it) {
   const k = it.code || it.id;
   return `<div class="sw${S.openK === k ? " open" : ""}" data-k="${esc(k)}"><button type="button" class="swdel" data-del="${esc(k)}">削除</button>${cardHTML(it)}</div>`;
 }
+// 銘柄カード3枚ごとに、カードと同じ幅・高さの広告を1枠はさむ（最後のカードの後には入れない。いちばん下の広告は別にある）
+const AD_EVERY = 3;
+function rowsWithAds(items, start = 0) {
+  return items.map((it, i) => { const n = start + i + 1; return rowH(it) + (n % AD_EVERY === 0 && n < S.adTotal ? adRow(n / AD_EVERY) : ""); }).join("");
+}
+function adRow(k) { const h = affHTML("", 10 + k); return h ? `<div class="adrow">${h}</div>` : ""; }
 function bodyRows(items) {
-  if (S.sort !== "sector") return items.map(rowH).join("");
+  S.adTotal = items.length;
+  if (S.sort !== "sector") return rowsWithAds(items);
   const g = new Map();
   for (const it of items) { const s = secOf(it.code) || "業種不明"; if (!g.has(s)) g.set(s, []); g.get(s).push(it); }
   const gs = [...g.entries()].map(([s, a]) => { a.sort((p, q) => sizeOf(q.code) - sizeOf(p.code)); return [s, a, a.reduce((m, i) => m + sizeOf(i.code), 0)]; });
   gs.sort((p, q) => (p[0] === "業種不明") - (q[0] === "業種不明") || q[2] - p[2] || p[0].localeCompare(q[0], "ja"));
-  return gs.map(([s, a]) => `<div class="gh"><span>${esc(s)}</span><span>${a.length}銘柄</span></div>` + a.map(rowH).join("")).join("");
+  let n = 0;
+  return gs.map(([s, a]) => { const h = `<div class="gh"><span>${esc(s)}</span><span>${a.length}銘柄</span></div>` + rowsWithAds(a, n); n += a.length; return h; }).join("");
 }
 const nd = s => { const t = new Date(s + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + 1); return t.toISOString().slice(0, 10); };
 function fmtHoles(hs) {
@@ -5062,7 +5070,16 @@ function affFit(root) {
     im.removeAttribute("data-src");
   }
 }
-new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) affFit(n.parentElement || n); }).observe(document.documentElement, { childList: true, subtree: true });  // 掲示板（別のスクリプト）から呼ぶ
+// 一覧の間の広告枠は、となりの銘柄カードと同じ高さにする
+function adFit() {
+  for (const r of document.querySelectorAll(".rows")) {
+    if (!r.querySelector(".adrow")) continue;
+    const c = r.querySelector(".sw .card .lamps"), sw = c && c.closest(".sw"); if (!sw || !sw.offsetHeight) continue;
+    r.style.setProperty("--cardh", sw.offsetHeight + "px");
+  }
+}
+addEventListener("resize", adFit);
+new MutationObserver(ms => { let a = false; for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) { affFit(n.parentElement || n); a = true; } if (a) adFit(); }).observe(document.documentElement, { childList: true, subtree: true });  // 掲示板（別のスクリプト）から呼ぶ
 // slot は置き場所の番号。開いたときに決めた番号（S.affSeed）に足して、バナーの絵柄を選ぶ。
 // 開いている間は同じ場所に同じ絵が出て、広場の10件ごとの広告は順に違う絵になる
 function affHTML(title, slot = 0) {
