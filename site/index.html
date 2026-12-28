@@ -853,7 +853,7 @@ body.gm .tb-t th{background:#e9edfa}body.gm .bk-i.on{outline:4px solid #ffb300;o
 .qz-tag{padding:1px 10px;border-radius:999px;font-size:12px;background:var(--upbg);color:var(--up)}.qz-tag.d{background:var(--dnbg);color:var(--dn)}
 .x-alink{width:100%;margin-top:12px}.x-alink .menu-t{flex-direction:column!important;align-items:flex-start!important;gap:0!important}.x-alink .menu-t small{font-size:12px;color:var(--mute);font-weight:400}.x-alink .note{margin-left:auto;flex:0 0 auto}
 .aff{margin:18px 0 8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.aff-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.aff-pr{font-size:11px;padding:0 6px;border:1px solid var(--mute);border-radius:4px;color:var(--mute)}
-.aff-b{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 8px}.ads-box{margin:14px 0 4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}.ads-box>b{display:block;margin-bottom:4px}.ads-buy{display:inline-flex;align-items:center;text-decoration:none}.aff-b{align-items:center}.aff-ba{position:relative;display:block;width:100%;line-height:0}.aff-ba img{display:block;width:100%;height:auto;border-radius:12px}.aff-ba .aff-pr{position:absolute;top:4px;right:4px;z-index:1;line-height:1.5;background:rgba(0,0,0,.55);color:#fff;border-color:rgba(255,255,255,.7)}
+.aff-b{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 8px}.ads-box{margin:14px 0 4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}.ads-box>b{display:block;margin-bottom:4px}.ads-buy{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:4px 0}.ads-opt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aff-b{align-items:center}.aff-ba{position:relative;display:block;width:100%;line-height:0}.aff-ba img{display:block;width:100%;height:auto;border-radius:12px}.aff-ba .aff-pr{position:absolute;top:4px;right:4px;z-index:1;line-height:1.5;background:rgba(0,0,0,.55);color:#fff;border-color:rgba(255,255,255,.7)}
 .aff-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.aff-i{display:flex;flex-direction:column;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}.aff-i span{font-size:12px;color:var(--acc)}.aff .note{margin:8px 0 0;font-size:11.5px}
 .brule{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:999px;background:var(--acc);color:#0a0c0f!important;font-weight:700;text-decoration:none;font-size:13px}
 .menu-ic{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(var(--acc2r),.12);color:var(--acc)}
@@ -2773,19 +2773,32 @@ function acctBox() {
   return body + (S.acctMsg ? `<p class="note pmsg">${esc(S.acctMsg)}</p>` : "");
 }
 window.T16AcctChanged = () => drawRules();
-// 広告オフの購入。aff.json の adfree.url（Stripe の支払いリンク）があるときだけ出す。
+// 広告オフの購入。aff.json の adfree（Stripe の支払いリンク）があるときだけ出す。url が買い切り、subUrl が月額、portal が解約などの入口。
 // 支払いリンクにログイン中の uid を付けて、支払いを確かめる仕組み（scripts/adfree.mjs）がその人の adfree/{uid} を作る
-function adsBuy() {
+function ADS_OK(x) { return /^https:\/\/(buy|checkout|billing)\.stripe\.com\//.test(x || ""); }
+function adsLink(base) {
+  const A = window.T16Acct, u = A && A.user(); if (!u || !u.uid) return "";
+  return base + (base.includes("?") ? "&" : "?") + "client_reference_id=" + encodeURIComponent(u.uid) + (u.email ? "&prefilled_email=" + encodeURIComponent(u.email) : "");
+}
+function adsBuy(a) {
   affLoad(); const A = window.T16Acct, u = A && A.user(), c = S.affCfg && S.affCfg.adfree;
-  if (!u || !u.uid || !c || !/^https:\/\/(buy|checkout)\.stripe\.com\//.test(c.url || "")) return "";
-  const url = c.url + (c.url.includes("?") ? "&" : "?") + "client_reference_id=" + encodeURIComponent(u.uid) + (u.email ? "&prefilled_email=" + encodeURIComponent(u.email) : "");
-  return `<div class="ads-box"><b>広告オフ</b><p class="note">${esc(c.price || "")}の買い切りで、このアカウントでは広告がずっと出なくなります。ほかの端末でも同じアカウントでログインすれば広告は出ません。支払いはStripe（クレジットカードなど）で、反映まで最大30分ほどかかります。</p><a class="pushbtn ads-buy" href="${esc(url)}" target="_blank" rel="noopener">広告オフにする（${esc(c.price || "")}）</a><p class="note"><a href="tokushoho.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a></p></div>`;
+  if (!u || !u.uid || !c) return "";
+  const life = ADS_OK(c.url), sub = ADS_OK(c.subUrl), portal = ADS_OK(c.portal) ? c.portal : "";
+  const pl = `<p class="note"><a href="tokushoho.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a></p>`;
+  const btn = (url, t) => `<a class="pushbtn ads-buy" href="${esc(adsLink(url))}" target="_blank" rel="noopener">${esc(t)}</a>`;
+  const out = (portal ? `<a class="thrst ads-buy" href="${esc(portal)}" target="_blank" rel="noopener">月額の解約・支払い方法の変更</a>` : "");
+  // 買い切りを買った人：月額が残っていたら止めてもらう
+  if (a && a.life) return `<div class="ads-box"><b>広告オフ</b><p class="note">広告オフ（買い切り）を購入済みです。広告は出ません。</p>${a.hadSub ? `<p class="note">月額の広告オフも申し込んでいた場合、月額は自動では止まりません。二重に払わないよう、下から月額を解約してください。</p>${out}` : ""}</div>`;
+  // 月額の人：解約の入口と、買い切りへの切り替え
+  if (a && a.sub && a.paid) return `<div class="ads-box"><b>広告オフ</b><p class="note">月額（${esc(c.subPrice || "")}）で広告オフ中です。解約すると、支払い済みの期間が終わったところで広告が戻ります。</p>${out}${life ? `<p class="note">買い切り（${esc(c.price || "")}）に切り替えることもできます。買い切りを買っても月額は自動では止まらないので、買ったあとで上から月額を解約してください。</p>${btn(c.url, `買い切りにする（${c.price || ""}）`)}` : ""}${pl}</div>`;
+  if (!life && !sub) return "";
+  return `<div class="ads-box"><b>広告オフ</b><p class="note">このアカウントでは広告が出なくなります。ほかの端末でも、同じアカウントでログインすれば広告は出ません。支払いはStripe（クレジットカードなど）で、反映まで最大30分ほどかかります。</p><div class="ads-opt">${sub ? btn(c.subUrl, `月額 ${String(c.subPrice || "").replace(/^月/, "")}`) : ""}${life ? btn(c.url, `買い切り ${c.price || ""}`) : ""}</div>${sub ? `<p class="note">月額はいつでも解約でき、支払い済みの期間が終わると広告が戻ります。${portal ? "解約は購入後にここから行えます。" : ""}</p>` : ""}${pl}</div>`;
 }
 // アカウントの欄の「広告」。課金した人には購入済みと出し、管理人には出す・出さないのスイッチを出す
 function adsBox() {
   const a = S.ads; if (!a) return "";
-  if (a.paid) return `<div class="ads-box"><b>広告オフ</b><p class="note">広告オフを購入済みです。広告は出ません。</p></div>`;
-  if (!a.admin) return adsBuy();
+  if (a.paid || a.life) return adsBuy(a) || `<div class="ads-box"><b>広告オフ</b><p class="note">広告オフを購入済みです。広告は出ません。</p></div>`;
+  if (!a.admin) return adsBuy(a);
   const off = adsOff();
   return `<div class="ads-box"><b>広告（管理人だけ）</b><p class="note">いまは広告を${off ? "出していません" : "出しています"}。この端末でだけ切り替わります。</p><button type="button" id="adstg" class="thrst">${off ? "広告を出す" : "広告を出さない"}</button></div>`;
 }
@@ -6623,7 +6636,7 @@ paint();
       if (!u) window.T16SetAds(null);
       else {
         const g = p => fb.fs.getDoc(fb.fs.doc(fb.D, p, u.uid)).catch(() => null);
-        Promise.all([g("admins"), g("adfree")]).then(([ad, pf]) => { if (wuid !== u.uid) return; const pd = pf && pf.exists() ? pf.data() : null; window.T16SetAds({ admin: !!(ad && ad.exists()), paid: !!pd && !(typeof pd.until === "number" && pd.until < Date.now()) }); });
+        Promise.all([g("admins"), g("adfree")]).then(([ad, pf]) => { if (wuid !== u.uid) return; const pd = pf && pf.exists() ? pf.data() : null; window.T16SetAds({ admin: !!(ad && ad.exists()), paid: !!pd && (pd.life === true || !(typeof pd.until === "number" && pd.until < Date.now())), life: !!pd && pd.life === true, sub: !!pd && typeof pd.sub === "string" && !pd.life, until: pd && typeof pd.until === "number" ? pd.until : 0, hadSub: !!pd && typeof pd.sub === "string" }); });
       }
     }
     if (!u) { T16Prefs.logout(); return; }

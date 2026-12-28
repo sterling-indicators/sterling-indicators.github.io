@@ -1,11 +1,15 @@
-// 広告オフ（買い切り）の支払いを確かめる。Stripe で支払いが済んだチェックアウトを見て、
-// 支払いリンクに付けた client_reference_id（ログイン中の人の uid）ごとに Firestore の adfree/{uid} を作る
-// 必要なもの：環境変数 STRIPE_KEY（Stripe の制限付きキー。Checkout Sessions の読み取りだけでよい）、FIREBASE_SA（サービスアカウントのJSON）
-// 任意：STRIPE_LINK（支払いリンクの ID、plink_...）。入れるとそのリンクの支払いだけを数える。ADFREE_MIN（最低額、初期1500円）
+// 広告オフの支払いを確かめて、Firestore の adfree/{uid} を作る・直す
+// ・買い切り：支払いが済んだら life:true（ずっと広告オフ）
+// ・月額：until（ミリ秒）まで広告オフ。期限が近づいたらサブスクリプションを見て、続いていれば次の更新日まで延ばす。
+//   解約・支払い失敗で続かなくなったら、until が過ぎたところで広告が戻る（アプリは until を過ぎた人には広告を出す）
+// 支払いリンクに付けた client_reference_id（ログイン中の人の uid）で人を見分ける
+// 必要なもの：STRIPE_KEY（制限付きキー。Checkout Sessions と Subscriptions の読み取りだけでよい）、FIREBASE_SA（サービスアカウントのJSON）
+// 任意：ADFREE_MIN（買い切りの最低額、初期1500円）、ADFREE_DAYS（さかのぼって見る日数、初期3日）
 import crypto from "node:crypto";
 const KEY = process.env.STRIPE_KEY, SA = process.env.FIREBASE_SA;
 if (!KEY || !SA) { console.log("STRIPE_KEY か FIREBASE_SA がないのでスキップ"); process.exit(0); }
-const LINK = process.env.STRIPE_LINK || "", MIN = +(process.env.ADFREE_MIN || 1500), DAYS = +(process.env.ADFREE_DAYS || 3);
+const MIN = +(process.env.ADFREE_MIN || 1500), DAYS = +(process.env.ADFREE_DAYS || 3);
+const GRACE = 2 * 86400e3, NOW = Date.now();  // 更新日から2日は待つ（カードの再請求など）
 const sa = JSON.parse(SA);
 const b64u = b => Buffer.from(b).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 async function token() {
@@ -15,33 +19,57 @@ async function token() {
   const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${head}.${body}.${sig}` });
   const j = await r.json(); if (!j.access_token) throw new Error("token: " + JSON.stringify(j)); return j.access_token;
 }
+const stripe = async p => { const r = await fetch("https://api.stripe.com/v1/" + p, { headers: { authorization: "Bearer " + KEY } }); const j = await r.json(); if (j.error) throw new Error("stripe: " + JSON.stringify(j.error)); return j; };
+const tk = await token();
+const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`;
+const FS = { headers: { authorization: "Bearer " + tk, "content-type": "application/json" } };
+const enc = v => typeof v === "boolean" ? { booleanValue: v } : typeof v === "number" ? { integerValue: String(Math.round(v)) } : { stringValue: String(v) };
+const dec = v => !v ? undefined : "booleanValue" in v ? v.booleanValue : "integerValue" in v ? +v.integerValue : "stringValue" in v ? v.stringValue : undefined;
+// fields に書く。del の名前は消す
+async function put(uid, fields, del = []) {
+  const mask = [...Object.keys(fields), ...del].map(k => "updateMask.fieldPaths=" + k).join("&");
+  const r = await fetch(`${base}/adfree/${uid}?${mask}`, { method: "PATCH", ...FS, body: JSON.stringify({ fields: Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, enc(v)])) }) });
+  if (!r.ok) throw new Error("firestore: " + r.status + " " + await r.text());
+  have[uid] = { ...(have[uid] || {}), ...fields }; for (const k of del) delete have[uid][k];
+}
+// いまの adfree
+const have = {}; let pt = "";
+do {
+  const r = await fetch(`${base}/adfree?pageSize=300${pt ? "&pageToken=" + pt : ""}`, FS); const j = await r.json(); if (j.error) throw new Error(JSON.stringify(j.error));
+  for (const d of j.documents || []) have[d.name.split("/").pop()] = Object.fromEntries(Object.entries(d.fields || {}).map(([k, v]) => [k, dec(v)]));
+  pt = j.nextPageToken || "";
+} while (pt);
 // この数日の、支払いが済んだチェックアウト
-const since = Math.floor(Date.now() / 1000) - DAYS * 86400, paid = [];
-let after = "";
+const since = Math.floor(NOW / 1000) - DAYS * 86400; let after = "", life = 0, subs = 0;
 for (let page = 0; page < 50; page++) {
-  const q = new URLSearchParams({ limit: "100", status: "complete", "created[gte]": String(since) });
-  if (LINK) q.set("payment_link", LINK);
-  if (after) q.set("starting_after", after);
-  const r = await fetch("https://api.stripe.com/v1/checkout/sessions?" + q, { headers: { authorization: "Bearer " + KEY } });
-  const j = await r.json(); if (j.error) throw new Error("stripe: " + JSON.stringify(j.error));
+  const j = await stripe("checkout/sessions?" + new URLSearchParams({ limit: "100", status: "complete", "created[gte]": String(since), ...(after ? { starting_after: after } : {}) }));
   for (const x of j.data || []) {
-    const uid = x.client_reference_id || "";
-    if (x.payment_status !== "paid" || !/^[A-Za-z0-9]{10,128}$/.test(uid)) continue;
-    if (String(x.currency).toLowerCase() !== "jpy" || !(x.amount_total >= MIN)) continue;
-    paid.push({ uid, sid: x.id, amount: x.amount_total, ts: x.created * 1000 });
+    const uid = x.client_reference_id || "", d = have[uid];
+    if (!/^[A-Za-z0-9]{10,128}$/.test(uid) || String(x.currency).toLowerCase() !== "jpy") continue;
+    if (x.mode === "payment" && x.payment_status === "paid" && x.amount_total >= MIN) {
+      if (d && d.life && d.sid === x.id) continue;
+      // 月額の sub は残す（アプリで「月額がまだ続いていたら解約して」と案内するため）
+      await put(uid, { life: true, sid: x.id, amount: x.amount_total, ts: x.created * 1000 }, ["until"]); life++;
+    } else if (x.mode === "subscription" && x.subscription && (x.payment_status === "paid" || x.payment_status === "no_payment_required")) {
+      const sub = typeof x.subscription === "string" ? x.subscription : x.subscription.id;
+      if (d && (d.life || d.sub === sub)) continue;
+      await put(uid, { sub, sid: x.id, ts: x.created * 1000, until: NOW + GRACE }); subs++;
+    }
   }
   if (!j.has_more || !(j.data || []).length) break;
   after = j.data[j.data.length - 1].id;
 }
-console.log("支払い済み:", paid.length);
-if (!paid.length) process.exit(0);
-const tk = await token();
-const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`;
-let made = 0;
-for (const p of paid) {
-  // すでにある人はそのまま（409）。返金した人の adfree を消すときは、支払いから DAYS 日たってから消す（それまでは作り直される）
-  const r = await fetch(`${base}/adfree?documentId=${p.uid}`, { method: "POST", headers: { authorization: "Bearer " + tk, "content-type": "application/json" }, body: JSON.stringify({ fields: { sid: { stringValue: p.sid }, amount: { integerValue: String(p.amount) }, ts: { integerValue: String(p.ts) } } }) });
-  if (r.ok) made++;
-  else if (r.status !== 409) throw new Error("firestore: " + r.status + " " + await r.text());
+console.log("新しい買い切り:", life, "新しい月額:", subs);
+// 月額の人で、期限まで3日を切った人は、サブスクリプションを見て延ばす（続いていなければそのまま期限で切れる）
+let ext = 0, end = 0;
+for (const [uid, d] of Object.entries(have)) {
+  if (d.life || !d.sub || (typeof d.until === "number" && d.until - NOW > 3 * 86400e3)) continue;
+  const s = await stripe("subscriptions/" + encodeURIComponent(d.sub));
+  const pe = s.current_period_end || (s.items && s.items.data && s.items.data[0] && s.items.data[0].current_period_end) || 0;
+  if ((s.status === "active" || s.status === "trialing") && pe) {
+    const u = pe * 1000 + GRACE; if (u !== d.until) { await put(uid, { until: u }); ext++; }
+  } else if (["canceled", "unpaid", "incomplete_expired", "paused"].includes(s.status)) {
+    const u = Math.min(typeof d.until === "number" ? d.until : NOW, s.ended_at ? s.ended_at * 1000 : NOW); if (u !== d.until) { await put(uid, { until: u }); end++; }
+  }
 }
-console.log("新しく広告オフにした人:", made);
+console.log("月額を延ばした人:", ext, "月額が終わった人:", end);
