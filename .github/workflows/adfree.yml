@@ -1,0 +1,29 @@
+name: 広告オフの支払いを確かめる
+
+# Stripe で広告オフ（買い切り）を買った人を、Firestore の adfree/{uid} に入れる
+on:
+  schedule:
+    - cron: "*/10 * * * *"  # 10分ごと（GitHub の都合で遅れることがある）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: adfree
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node scripts/adfree.mjs
+        env:
+          STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
+          STRIPE_LINK: ${{ vars.STRIPE_LINK }}
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
