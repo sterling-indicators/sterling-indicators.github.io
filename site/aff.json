@@ -1,5 +1,5 @@
 {
- "_": "証券会社のアフィリエイトリンク。u にASPで発行したリンクのURLを入れると、銘柄ページ・保有株・仮想売買・検索の一覧・広場に「PR」付きで表示される。img（バナー画像のURL）があれば、枠や説明文なしでバナー画像と「PR」だけを出す。ban に絵柄を並べると、置き場所ごと・広場の10件ごとに順に替えて出す（同じ絵を何回か入れると多めに出る。続けて同じ絵にならないよう間に別の絵をはさむ）。横幅は上下の札にそろえるので、スマホ用 img は横468px以上のものを選ぶ。wimg・wu は欄が600px以上のときに使う横長のバナー。u が空の会社は出さない。",
+ "_": "証券会社のアフィリエイトリンク。u にASPで発行したリンクのURLを入れると、銘柄ページ・保有株・仮想売買・検索の一覧・広場に「PR」付きで表示される。img（バナー画像のURL）があれば、枠や説明文なしでバナー画像と「PR」だけを出す。ban（狭い欄用）と wban（広い欄用）に絵柄を並べると、置き場所ごと・広場の10件ごとに順に替えて出す（同じ絵を何回か入れると多めに出る。続けて同じ絵にならないよう間に別の絵をはさむ）。横幅は上下の札にそろえるので、大きさをそろえるため、ban は 555×120、wban は 728×90 のバナーだけにする（欄が600px以上なら wban を使う）。u が空の会社は出さない。",
  "adfree": {
   "_": "広告オフ。url に買い切りの Stripe 支払いリンク、subUrl に月額の支払いリンク（https://buy.stripe.com/...）、portal にカスタマーポータルのログインリンク（https://billing.stripe.com/p/login/...）を入れると、ログイン中の人の設定の「アカウント」の欄に購入ボタンと解約の入口が出る。空のものは出さない。",
   "url": "",
@@ -19,42 +19,36 @@
    "img": "https://srv2.trafficgate.net/t/b/1056/738/320257_400527",
    "ban": [
     {
-     "_": "NISA口座数No.1・1,500万口座",
+     "_": "NISA口座数No.1・1,500万口座 555×120",
      "u": "https://ad2.trafficgate.net/t/r/1056/738/320257_400527",
-     "img": "https://srv2.trafficgate.net/t/b/1056/738/320257_400527",
-     "wu": "https://ad2.trafficgate.net/t/r/1057/738/320257_400527",
-     "wimg": "https://srv2.trafficgate.net/t/b/1057/738/320257_400527"
+     "img": "https://srv2.trafficgate.net/t/b/1056/738/320257_400527"
     },
     {
-     "_": "パンダ 楽天ポイントが貯まる・使える",
+     "_": "パンダ 楽天ポイントが貯まる・使える 555×120",
      "u": "https://ad2.trafficgate.net/t/r/1200/738/320257_400527",
      "img": "https://srv2.trafficgate.net/t/b/1200/738/320257_400527"
     },
     {
-     "_": "NISA口座数No.1・1,500万口座",
+     "_": "NISA口座数No.1・1,500万口座 555×120",
      "u": "https://ad2.trafficgate.net/t/r/1056/738/320257_400527",
-     "img": "https://srv2.trafficgate.net/t/b/1056/738/320257_400527",
-     "wu": "https://ad2.trafficgate.net/t/r/1057/738/320257_400527",
-     "wimg": "https://srv2.trafficgate.net/t/b/1057/738/320257_400527"
+     "img": "https://srv2.trafficgate.net/t/b/1056/738/320257_400527"
     },
     {
-     "_": "NISAを始めるなら楽天証券",
-     "u": "https://ad2.trafficgate.net/t/r/1110/738/320257_400527",
-     "img": "https://srv2.trafficgate.net/t/b/1110/738/320257_400527",
-     "wu": "https://ad2.trafficgate.net/t/r/1113/738/320257_400527",
-     "wimg": "https://srv2.trafficgate.net/t/b/1113/738/320257_400527"
-    },
-    {
-     "_": "NISA口座数No.1・1,500万口座",
-     "u": "https://ad2.trafficgate.net/t/r/1056/738/320257_400527",
-     "img": "https://srv2.trafficgate.net/t/b/1056/738/320257_400527",
-     "wu": "https://ad2.trafficgate.net/t/r/1057/738/320257_400527",
-     "wimg": "https://srv2.trafficgate.net/t/b/1057/738/320257_400527"
-    },
-    {
-     "_": "ブタ 初心者におすすめ NISA",
+     "_": "ブタ 初心者におすすめ NISA 555×120",
      "u": "https://ad2.trafficgate.net/t/r/1112/738/320257_400527",
      "img": "https://srv2.trafficgate.net/t/b/1112/738/320257_400527"
+    }
+   ],
+   "wban": [
+    {
+     "_": "NISA口座数No.1・1,500万口座 728×90",
+     "u": "https://ad2.trafficgate.net/t/r/1057/738/320257_400527",
+     "img": "https://srv2.trafficgate.net/t/b/1057/738/320257_400527"
+    },
+    {
+     "_": "NISAを始めるなら楽天証券 728×90",
+     "u": "https://ad2.trafficgate.net/t/r/1113/738/320257_400527",
+     "img": "https://srv2.trafficgate.net/t/b/1113/738/320257_400527"
     }
    ]
   },
