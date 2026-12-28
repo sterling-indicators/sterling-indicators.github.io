@@ -853,6 +853,7 @@ body.gm .tb-t th{background:#e9edfa}body.gm .bk-i.on{outline:4px solid #ffb300;o
 .qz-tag{padding:1px 10px;border-radius:999px;font-size:12px;background:var(--upbg);color:var(--up)}.qz-tag.d{background:var(--dnbg);color:var(--dn)}
 .x-alink{width:100%;margin-top:12px}.x-alink .menu-t{flex-direction:column!important;align-items:flex-start!important;gap:0!important}.x-alink .menu-t small{font-size:12px;color:var(--mute);font-weight:400}.x-alink .note{margin-left:auto;flex:0 0 auto}
 .aff{margin:18px 0 8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.aff-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.aff-pr{font-size:11px;padding:0 6px;border:1px solid var(--mute);border-radius:4px;color:var(--mute)}
+.aff-b{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 8px}.aff-ba{position:relative;display:block;max-width:100%;line-height:0}.aff-ba img{display:block;max-width:100%;height:auto;border-radius:6px}.aff-ba .aff-pr{position:absolute;top:4px;right:4px;z-index:1;line-height:1.5;background:rgba(0,0,0,.55);color:#fff;border-color:rgba(255,255,255,.7)}
 .aff-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.aff-i{display:flex;flex-direction:column;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}.aff-i span{font-size:12px;color:var(--acc)}.aff .note{margin:8px 0 0;font-size:11.5px}
 .brule{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:999px;background:var(--acc);color:#0a0c0f!important;font-weight:700;text-decoration:none;font-size:13px}
 .menu-ic{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(var(--acc2r),.12);color:var(--acc)}
@@ -2454,7 +2455,7 @@ function listView() {
   // ランキングは登録銘柄ではなく全銘柄が対象
   if (S.sort === "rank") return ref + formW + cfgRow() + seg + rankView() + foot();
   return ref + formW + cfgRow() + seg
-    + `<div class="rows"><div class="lh"><span>銘柄名</span><span>現在値</span><span>前日比</span></div>` + bodyRows(items) + `</div>` + `<div class="legend"><span class="b">買い</span><span class="s">売り</span><span>中立</span></div>` + foot();
+    + `<div class="rows"><div class="lh"><span>銘柄名</span><span>現在値</span><span>前日比</span></div>` + bodyRows(items) + `</div>` + `<div class="legend"><span class="b">買い</span><span class="s">売り</span><span>中立</span></div>` + affHTML("証券口座を開く") + foot();
 }
 const foot = () => "";
 // 指標・基準値・期間は検索画面のボタンから直接切り替える
@@ -5011,9 +5012,13 @@ function affLoad() {
     if (S.aff.length) xRepaint();
   });
 }
+window.T16AffHTML = t => affHTML(t);  // 掲示板（別のスクリプト）から呼ぶ
 function affHTML(title) {
   affLoad(); const a = S.aff; if (!a || !a.length) return "";
-  return `<section class="aff"><div class="aff-h"><b>${esc(title)}</b><span class="aff-pr">PR</span></div><div class="aff-l">${a.map(x => `<a class="aff-i" href="${esc(x.u)}" target="_blank" rel="sponsored noopener"><b>${esc(x.n)}</b><span>口座開設（無料）›</span></a>`).join("")}</div><p class="note">広告です。リンク先で口座を開くと、運営者に紹介料が支払われることがあります。判定や表示の内容には影響しません。</p></section>`;
+  // バナー画像（img）がある会社は、枠や説明文なしで画像と小さな「PR」だけを出す
+  const ban = a.filter(x => /^https:\/\//.test(x.img || ""));
+  if (ban.length) return `<div class="aff-b">${ban.map(x => `<a class="aff-ba" href="${esc(x.u)}" target="_blank" rel="sponsored nofollow noopener"><span class="aff-pr">PR</span><img src="${esc(x.img)}" alt="${esc(x.n)}（広告）" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></a>`).join("")}</div>`;
+  return `<section class="aff"><div class="aff-h"><b>${esc(title)}</b><span class="aff-pr">PR</span></div><div class="aff-l">${a.map(x => `<a class="aff-i" href="${esc(x.u)}" target="_blank" rel="sponsored nofollow noopener"><b>${esc(x.n)}</b><span>口座開設（無料）›</span></a>`).join("")}</div><p class="note">広告です。リンク先で口座を開くと、運営者に紹介料が支払われることがあります。判定や表示の内容には影響しません。</p></section>`;
 }
 // 広場の書き込み欄に、ルールと成績と「このルールを試す」のリンクを入れる（投稿は自分で押す）
 function rlPost() {
@@ -5498,7 +5503,7 @@ function paint() {
   for (const x of vis || []) { const r = x.r ? rootOf(x) : x; if (r !== x) (kids[r.no] = kids[r.no] || []).push(x); else roots.push(x); }
   const card = (p, sub, rootNo) => `<div class="${sub ? "bpost bsub" : "bpost"}" id="bp${p.no || ""}"><div class="bh">${p.no ? `<span class="bno">${p.no}</span>` : ""}<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="${esc(whoName(p.uid, p.name))}">${avatar(p.uid, p.name)}<b>${esc(whoName(p.uid, p.name))}</b></button>${tag(p.uid)}<span class="note bts">${when(p.ts)}</span>${admin ? (delAsk === p.id ? `<button type="button" class="badel on" data-id="${esc(p.id)}">本当に削除</button>` : `<button type="button" class="badel" data-id="${esc(p.id)}">削除</button>`) : ""}${user && p.uid !== user.uid ? (done.has(p.id) ? `<span class="note">通報しました</span>` : `<button type="button" class="brep" data-id="${esc(p.id)}">通報</button>`) + `<button type="button" class="bblock" data-uid="${esc(p.uid)}" data-name="${esc(p.name)}">ブロック</button>` : ""}</div>${p.r && (!sub || p.r !== rootNo) ? `<a class="brl" data-jump="${p.r}">&gt;&gt;${p.r}</a>` : ""}<div class="bt">${esc(p.text).replace(/#rule=([A-Za-z0-9_-]{4,600})/g, '<a class="brule" href="#rule=$1">▶ このルールを試す</a>')}</div>${p.q ? qbox(p.q) : ""}${user && p.no ? `<div class="bfoot">${voteBtns(p)}<span class="bsp"></span>${prof && prof.name ? `<button type="button" class="breply" data-no="${p.no}">返信</button><button type="button" class="bquote" data-no="${p.no}">引用する</button>` : ""}</div>` : ""}${rep === p.id ? `<div class="brr"><span class="note">通報の理由：</span>${REASONS.map((r, i) => `<button type="button" class="brs" data-id="${esc(p.id)}" data-r="${i}">${r}</button>`).join("")}<button type="button" class="brx">やめる</button></div>` : ""}</div>`;
   if (!user) { list.innerHTML = ""; blk.innerHTML = ""; return; }
-  list.innerHTML = vis === null ? `<p class="note">読み込み中…</p>` : roots.length ? roots.map(p => `<div class="bthread">${card(p, false)}${kids[p.no] ? `<div class="btree">${kids[p.no].slice().sort((a, b) => a.no - b.no).map(x => card(x, true, p.no)).join("")}</div>` : ""}</div>`).join("") : `<p class="note">${onlyF ? "フォロー中の人の書き込みはまだありません。" : "まだ書き込みはありません。"}</p>`;
+  list.innerHTML = vis === null ? `<p class="note">読み込み中…</p>` : roots.length ? roots.map((p, i) => `<div class="bthread">${card(p, false)}${kids[p.no] ? `<div class="btree">${kids[p.no].slice().sort((a, b) => a.no - b.no).map(x => card(x, true, p.no)).join("")}</div>` : ""}</div>` + (isFree && i % 10 === 9 && window.T16AffHTML ? window.T16AffHTML("証券口座を開く") : "")).join("") : `<p class="note">${onlyF ? "フォロー中の人の書き込みはまだありません。" : "まだ書き込みはありません。"}</p>`;
   const bn = (prof && prof.bnames) || {};
   blk.innerHTML = user && bl.size ? `<details><summary>ブロック中のユーザー（${bl.size}人）</summary>${[...bl].map(u => `<div class="brow"><span>${esc(bn[u] || "")}${tag(u)}</span><button type="button" class="bunb" data-uid="${esc(u)}">解除</button></div>`).join("")}</details>` : "";
 }
