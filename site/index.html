@@ -853,7 +853,7 @@ body.gm .tb-t th{background:#e9edfa}body.gm .bk-i.on{outline:4px solid #ffb300;o
 .qz-tag{padding:1px 10px;border-radius:999px;font-size:12px;background:var(--upbg);color:var(--up)}.qz-tag.d{background:var(--dnbg);color:var(--dn)}
 .x-alink{width:100%;margin-top:12px}.x-alink .menu-t{flex-direction:column!important;align-items:flex-start!important;gap:0!important}.x-alink .menu-t small{font-size:12px;color:var(--mute);font-weight:400}.x-alink .note{margin-left:auto;flex:0 0 auto}
 .aff{margin:18px 0 8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.aff-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.aff-pr{font-size:11px;padding:0 6px;border:1px solid var(--mute);border-radius:4px;color:var(--mute)}
-.aff-b{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 8px}.aff-b{align-items:center}.aff-ba{position:relative;display:block;width:100%;line-height:0}.aff-ba img{display:block;width:100%;height:auto;border-radius:12px}.aff-ba .aff-pr{position:absolute;top:4px;right:4px;z-index:1;line-height:1.5;background:rgba(0,0,0,.55);color:#fff;border-color:rgba(255,255,255,.7)}
+.aff-b{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 8px}.ads-box{margin:14px 0 4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}.ads-box>b{display:block;margin-bottom:4px}.aff-b{align-items:center}.aff-ba{position:relative;display:block;width:100%;line-height:0}.aff-ba img{display:block;width:100%;height:auto;border-radius:12px}.aff-ba .aff-pr{position:absolute;top:4px;right:4px;z-index:1;line-height:1.5;background:rgba(0,0,0,.55);color:#fff;border-color:rgba(255,255,255,.7)}
 .aff-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.aff-i{display:flex;flex-direction:column;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}.aff-i span{font-size:12px;color:var(--acc)}.aff .note{margin:8px 0 0;font-size:11.5px}
 .brule{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:999px;background:var(--acc);color:#0a0c0f!important;font-weight:700;text-decoration:none;font-size:13px}
 .menu-ic{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(var(--acc2r),.12);color:var(--acc)}
@@ -2765,11 +2765,19 @@ document.addEventListener("click", async e => {
 function acctBox() {
   const A = window.T16Acct, u = A && A.user();
   const body = u
-    ? `<p class="note">${esc(u.email || u.name || "Googleアカウント")} でログイン中です。登録銘柄と、初期から変えた設定（基準値・指標・色・タブ・言語・保有株・売買ルールなど）はすべてアカウントに保存され、ほかの端末でログインしても同じになります。</p><button type="button" id="acctout" class="thrst">ログアウト</button>${blkBox()}`
+    ? `<p class="note">${esc(u.email || u.name || "Googleアカウント")} でログイン中です。登録銘柄と、初期から変えた設定（基準値・指標・色・タブ・言語・保有株・売買ルールなど）はすべてアカウントに保存され、ほかの端末でログインしても同じになります。</p><button type="button" id="acctout" class="thrst">ログアウト</button>${adsBox()}${blkBox()}`
     : `<p class="note">Googleでログインすると、登録銘柄と、初期から変えた設定（基準値・指標・色・タブ・言語・保有株・売買ルールなど）がすべてアカウントに保存され、ほかの端末でも同じになります。今この端末に登録している銘柄も引き継がれます。</p><button type="button" id="acctin" class="pushbtn">Googleでログイン</button>`;
   return body + (S.acctMsg ? `<p class="note pmsg">${esc(S.acctMsg)}</p>` : "");
 }
 window.T16AcctChanged = () => drawRules();
+// アカウントの欄の「広告」。課金した人には購入済みと出し、管理人には出す・出さないのスイッチを出す
+function adsBox() {
+  const a = S.ads; if (!a) return "";
+  if (a.paid) return `<div class="ads-box"><b>広告オフ</b><p class="note">広告オフを購入済みです。広告は出ません。</p></div>`;
+  if (!a.admin) return "";
+  const off = adsOff();
+  return `<div class="ads-box"><b>広告（管理人だけ）</b><p class="note">いまは広告を${off ? "出していません" : "出しています"}。この端末でだけ切り替わります。</p><button type="button" id="adstg" class="thrst">${off ? "広告を出す" : "広告を出さない"}</button></div>`;
+}
 document.addEventListener("click", async e => {
   const i = e.target.closest("#acctin"), o = e.target.closest("#acctout"); if (!i && !o) return;
   const A = window.T16Acct; if (!A) return;
@@ -5003,6 +5011,7 @@ document.addEventListener("click", e => {
   if (t.closest("[data-rlgo]")) { S.rlRes = null; rlRun(); const el = document.querySelector(".rl-res"); if (el) el.innerHTML = rlResHTML(); return; }
   if (t.closest("[data-rlcopy]")) { const u = location.origin + location.pathname + "#rule=" + rlEnc(rlGet()); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => say("ルールのリンクをコピーしました")).catch(() => say(u)); return; }
   if (t.closest("[data-rlpost]")) { rlPost(); return; }
+  if (t.closest("#adstg")) { const off = adsOff(); try { localStorage.setItem("t16adsoff", off ? "0" : "1"); } catch (e) {} xRepaint(); drawRules(); say(off ? "広告を出すようにしました" : "広告を出さないようにしました"); return; }
 });
 /* ===== 証券会社のアフィリエイト：aff.json の u（ASPで発行したリンク）が入っている会社だけ「PR」付きで出す ===== */
 function affLoad() {
@@ -5013,6 +5022,9 @@ function affLoad() {
   });
 }
 window.T16AffHTML = (t, slot) => affHTML(t, slot);
+// 広告オフ。課金した人（Firestore の adfree/{uid} がある人）と、管理人がこの端末で「出さない」にしたとき。ログインの後に T16SetAds で知らせてもらう
+function adsOff() { const a = S.ads; if (!a) return false; if (a.paid) return true; try { return !!a.admin && localStorage.getItem("t16adsoff") === "1"; } catch (e) { return false; } }
+window.T16SetAds = st => { S.ads = st || null; xRepaint(); drawRules(); };
 // バナーが画面に入ったら、欄の幅に合う画像を選んで読み込む（引き伸ばしてぼやけないよう、画像の元の幅より広くはしない）
 function affFit(root) {
   for (const a of (root.querySelectorAll ? root.querySelectorAll(".aff-ba") : [])) {
@@ -5028,6 +5040,7 @@ new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) i
 // slot は置き場所の番号。開いたときに決めた番号（S.affSeed）に足して、バナーの絵柄を選ぶ。
 // 開いている間は同じ場所に同じ絵が出て、広場の10件ごとの広告は順に違う絵になる
 function affHTML(title, slot = 0) {
+  if (adsOff()) return "";
   affLoad(); const a = S.aff; if (!a || !a.length) return "";
   if (S.affSeed === undefined) S.affSeed = Math.floor(Math.random() * 1000);
   // バナー画像がある会社は、枠や説明文なしで画像と小さな「PR」だけを出す。ban（絵柄の並び）があれば、そこから1つ選ぶ
@@ -6593,6 +6606,13 @@ paint();
     if (wun) { wun(); wun = null; }
     wuid = u ? u.uid : null;
     if (window.T16AcctChanged) window.T16AcctChanged();
+    if (window.T16SetAds) {
+      if (!u) window.T16SetAds(null);
+      else {
+        const g = p => fb.fs.getDoc(fb.fs.doc(fb.D, p, u.uid)).catch(() => null);
+        Promise.all([g("admins"), g("adfree")]).then(([ad, pf]) => { if (wuid !== u.uid) return; const pd = pf && pf.exists() ? pf.data() : null; window.T16SetAds({ admin: !!(ad && ad.exists()), paid: !!pd && !(typeof pd.until === "number" && pd.until < Date.now()) }); });
+      }
+    }
     if (!u) { T16Prefs.logout(); return; }
     const { fs, D } = fb, ref = fs.doc(D, "watch", u.uid);
     try {

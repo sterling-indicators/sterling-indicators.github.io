@@ -98,6 +98,11 @@ service cloud.firestore {
         && sentChanged(code);
       allow delete: if request.auth != null && request.auth.uid == uid && sentChanged(code);
     }
+    // 広告オフを買った人。本人だけ読める。書き込みは支払いを確かめる仕組み（サービスアカウント）か、Firebaseの画面からだけ
+    match /adfree/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
     // 運営者の一覧。誰でも読める（運営バッジ用）。Firebaseの画面からだけ登録できる
     match /admins/{uid} {
       allow read: if true;
