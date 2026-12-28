@@ -1,5 +1,5 @@
 // firestore.rules を Firebase に公開する
-//   node scripts/rules.mjs check    確かめるだけ（文法と、公開中のルールとの違い）。何も書き換えない
+//   node scripts/rules.mjs check    確かめるだけ（文法と、公開中のルールとの違い）。公開中のルールは変えない
 //   node scripts/rules.mjs publish  確かめてから公開し、公開されたものを読み直して同じか見る
 // 公開中のルールが、このリポジトリの履歴のどの版とも違うとき（Firebase の画面で直接直されたとき）は、消してしまわないように止まる。
 // そのときは、公開中の中身を firestore.rules に取り込んで1度コミットし、その上に変更を重ねる
@@ -35,11 +35,6 @@ async function live() {
 }
 
 const next = readFileSync(FILE, "utf8"), source = { files: [{ name: FILE, content: next }] };
-const issues = (await call("POST", `${P}:test`, { source })).issues || [];
-for (const i of issues) console.log(`${i.severity} ${i.sourcePosition?.line ?? "?"}行目: ${i.description}`);
-if (issues.some(i => i.severity === "ERROR")) { console.error("ルールの文法に間違いがあるので止めた"); process.exit(1); }
-console.log("文法：OK");
-
 const cur = norm(await live());
 if (cur === norm(next)) { console.log("公開中のルールは、もうこのファイルと同じ"); process.exit(0); }
 
@@ -55,9 +50,14 @@ if (!known) {
   process.exit(1);
 }
 console.log("公開中のルールは、履歴の版と同じ：", known.slice(0, 7));
-if (MODE === "check") { console.log("確かめただけで、公開はしていない"); process.exit(0); }
 
+// 登録した時点で文法が確かめられる（間違いがあればここで止まる）。登録しただけでは公開されず、下の PATCH で初めて切り替わる
 const { name: rulesetName } = await call("POST", `${P}/rulesets`, { source });
+console.log("文法：OK");
+if (MODE === "check") {
+  await call("DELETE", rulesetName);  // 今ここで登録した、確かめる用のものだけを消す
+  console.log("確かめただけで、公開はしていない"); process.exit(0);
+}
 await call("PATCH", REL, { release: { name: REL, rulesetName } });
 if (norm(await live()) !== norm(next)) { console.error("公開したのに、読み直した中身が違う"); process.exit(1); }
 console.log("公開した：", rulesetName);
