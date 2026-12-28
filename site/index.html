@@ -299,7 +299,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 </ul>
 <p>判定は過去の株価から機械的に計算したもので、投資助言ではありません。投資の判断はご自身の責任でお願いします。</p>
 </details>
-<p>© 2026 Sterling Indicators<span aria-hidden="true"> · </span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true"> · </span><a href="mailto:goldbar012345@gmail.com">お問い合わせ</a></p>
+<p>© 2026 Sterling Indicators<span aria-hidden="true"> · </span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true"> · </span><a href="tokushoho.html">特定商取引法に基づく表記</a><span aria-hidden="true"> · </span><a href="mailto:goldbar012345@gmail.com">お問い合わせ</a></p>
 </div>
 <div class="ab-en" lang="en">
 <details><summary>About Sterling Indicators</summary>
@@ -853,7 +853,7 @@ body.gm .tb-t th{background:#e9edfa}body.gm .bk-i.on{outline:4px solid #ffb300;o
 .qz-tag{padding:1px 10px;border-radius:999px;font-size:12px;background:var(--upbg);color:var(--up)}.qz-tag.d{background:var(--dnbg);color:var(--dn)}
 .x-alink{width:100%;margin-top:12px}.x-alink .menu-t{flex-direction:column!important;align-items:flex-start!important;gap:0!important}.x-alink .menu-t small{font-size:12px;color:var(--mute);font-weight:400}.x-alink .note{margin-left:auto;flex:0 0 auto}
 .aff{margin:18px 0 8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.aff-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.aff-pr{font-size:11px;padding:0 6px;border:1px solid var(--mute);border-radius:4px;color:var(--mute)}
-.aff-b{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 8px}.ads-box{margin:14px 0 4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}.ads-box>b{display:block;margin-bottom:4px}.aff-b{align-items:center}.aff-ba{position:relative;display:block;width:100%;line-height:0}.aff-ba img{display:block;width:100%;height:auto;border-radius:12px}.aff-ba .aff-pr{position:absolute;top:4px;right:4px;z-index:1;line-height:1.5;background:rgba(0,0,0,.55);color:#fff;border-color:rgba(255,255,255,.7)}
+.aff-b{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 8px}.ads-box{margin:14px 0 4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}.ads-box>b{display:block;margin-bottom:4px}.ads-buy{display:inline-flex;align-items:center;text-decoration:none}.aff-b{align-items:center}.aff-ba{position:relative;display:block;width:100%;line-height:0}.aff-ba img{display:block;width:100%;height:auto;border-radius:12px}.aff-ba .aff-pr{position:absolute;top:4px;right:4px;z-index:1;line-height:1.5;background:rgba(0,0,0,.55);color:#fff;border-color:rgba(255,255,255,.7)}
 .aff-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.aff-i{display:flex;flex-direction:column;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}.aff-i span{font-size:12px;color:var(--acc)}.aff .note{margin:8px 0 0;font-size:11.5px}
 .brule{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:999px;background:var(--acc);color:#0a0c0f!important;font-weight:700;text-decoration:none;font-size:13px}
 .menu-ic{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(var(--acc2r),.12);color:var(--acc)}
@@ -2773,11 +2773,19 @@ function acctBox() {
   return body + (S.acctMsg ? `<p class="note pmsg">${esc(S.acctMsg)}</p>` : "");
 }
 window.T16AcctChanged = () => drawRules();
+// 広告オフの購入。aff.json の adfree.url（Stripe の支払いリンク）があるときだけ出す。
+// 支払いリンクにログイン中の uid を付けて、支払いを確かめる仕組み（scripts/adfree.mjs）がその人の adfree/{uid} を作る
+function adsBuy() {
+  affLoad(); const A = window.T16Acct, u = A && A.user(), c = S.affCfg && S.affCfg.adfree;
+  if (!u || !u.uid || !c || !/^https:\/\/(buy|checkout)\.stripe\.com\//.test(c.url || "")) return "";
+  const url = c.url + (c.url.includes("?") ? "&" : "?") + "client_reference_id=" + encodeURIComponent(u.uid) + (u.email ? "&prefilled_email=" + encodeURIComponent(u.email) : "");
+  return `<div class="ads-box"><b>広告オフ</b><p class="note">${esc(c.price || "")}の買い切りで、このアカウントでは広告がずっと出なくなります。ほかの端末でも同じアカウントでログインすれば広告は出ません。支払いはStripe（クレジットカードなど）で、反映まで最大30分ほどかかります。</p><a class="pushbtn ads-buy" href="${esc(url)}" target="_blank" rel="noopener">広告オフにする（${esc(c.price || "")}）</a><p class="note"><a href="tokushoho.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a></p></div>`;
+}
 // アカウントの欄の「広告」。課金した人には購入済みと出し、管理人には出す・出さないのスイッチを出す
 function adsBox() {
   const a = S.ads; if (!a) return "";
   if (a.paid) return `<div class="ads-box"><b>広告オフ</b><p class="note">広告オフを購入済みです。広告は出ません。</p></div>`;
-  if (!a.admin) return "";
+  if (!a.admin) return adsBuy();
   const off = adsOff();
   return `<div class="ads-box"><b>広告（管理人だけ）</b><p class="note">いまは広告を${off ? "出していません" : "出しています"}。この端末でだけ切り替わります。</p><button type="button" id="adstg" class="thrst">${off ? "広告を出す" : "広告を出さない"}</button></div>`;
 }
@@ -5020,8 +5028,10 @@ document.addEventListener("click", e => {
 function affLoad() {
   if (S.aff !== undefined) return; S.aff = null;
   fetch("aff.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null).then(j => {
+    S.affCfg = j && typeof j === "object" ? j : null;
     S.aff = j && Array.isArray(j.list) ? j.list.filter(x => x && x.n && /^https:\/\//.test(x.u || "")) : [];
     if (S.aff.length) xRepaint();
+    drawRules();
   });
 }
 window.T16AffHTML = (t, slot) => affHTML(t, slot);
@@ -6664,7 +6674,7 @@ paint();
     async unblock(u) { if (!user || !prof) return; const bl = blocked(); bl.delete(u); const bn = { ...(prof.bnames || {}) }; delete bn[u]; await saveProf({ blocked: [...bl], bnames: bn }); }
   };
   window.T16Acct = {
-    user: () => { const u = fb && fb.A.currentUser; return u ? { email: u.email, name: u.displayName } : null; },
+    user: () => { const u = fb && fb.A.currentUser; return u ? { email: u.email, name: u.displayName, uid: u.uid } : null; },
     login: gLogin,
     async logout() { const { auth, A } = await init(); try { localStorage.removeItem(WK); } catch (e) {} await auth.signOut(A); }
   };
