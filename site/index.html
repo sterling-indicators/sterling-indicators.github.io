@@ -2015,7 +2015,7 @@ function pfView() {
   const chips = sel.length ? `<div class="pf-sel">${sel.map(x => `<div class="pf-chip"><span class="pf-cn"><b>${esc(pfName(x.code))}</b><small>${esc(x.code)}</small></span><label class="pf-qty"><input type="number" inputmode="numeric" min="1" step="1" value="${x.qty}" data-pfq="${esc(x.code)}" aria-label="${esc(pfName(x.code))}の株数"><span>株</span></label><button type="button" class="pf-x" data-pfx="${esc(x.code)}" aria-label="${esc(pfName(x.code))}を外す">×</button></div>`).join("")}</div>` : "";
   const go = `<button type="button" class="pf-go" data-pfgo${sel.length ? "" : " disabled"}>シミュレーション開始</button>`;
   const lead = `<p class="note scr-lead">${en("銘柄と株数を選んで「シミュレーション開始」を押すと、過去1年、総合判定が「買いシグナル優勢」になった翌日の始値でその株数を買い、「売りシグナル優勢」になった翌日の始値で売った場合の損益を計算します。判定は設定の基準値・指標で計算します。", "Pick stocks and share counts, then tap Start simulation. Over the past year, this buys that many shares at the next day's open when the overall signal turns Strong buy and sells at the next open when it turns Strong sell. Signals use your settings.")}</p>`;
-  return head + lead + `<div class="pf-lay"><div class="pf-cfg">` + form + chips + go + `</div><div class="pf-res">` + pfResHTML() + `</div></div>` + affHTML("実際に売買するなら");
+  return head + lead + `<div class="pf-lay"><div class="pf-cfg">` + form + chips + go + `</div><div class="pf-res">` + pfResHTML() + `</div></div>` + affHTML("実際に売買するなら", 2);
 }
 function pfResHTML() {
   const sel = pfList();
@@ -2649,7 +2649,7 @@ function detailView(key) {
   <div class="kv"><div><span>${fd(f0[0])}</span><span>${cloud(f0)}</span></div><div><span>${fd(f1[0])}</span><span>${cloud(f1)}</span></div>
   <div><span>雲のねじれ</span><span>${x.twist.map(fd).join("、") || "なし"}</span></div></div>
   <div id="btbox">${btHTML(code)}</div>
-  </section><section class="pane">${fundHTML(code, c)}${newsHTML(code)}${isUS(code) ? "" : affHTML("この銘柄を買える証券会社")}</section>
+  </section><section class="pane">${fundHTML(code, c)}${newsHTML(code)}${isUS(code) ? "" : affHTML("この銘柄を買える証券会社", 3)}</section>
   <section class="pane"><div id="boardslot" data-code="${esc(code)}"></div></section></div>
   ${foot()}`;
 }
@@ -4297,7 +4297,7 @@ function holdView() {
   return head + cards + warn + alloc + `<h4 class="scr-sh">保有株の一覧 <span class="note">評価額の大きい順</span></h4><div class="scr-list">${list}</div>
   <h4 class="scr-sh">保有株を追加する</h4>${form}
   ${secBox("hdedit", "株数・取得単価を直す・外す", `${a.length}銘柄`, `<div class="pf-sel x-edit">${edit}</div>`)}
-  ${affHTML("証券口座を開く")}
+  ${affHTML("証券口座を開く", 1)}
   <p class="note">${en("株価は最新の値（取引時間中は途中の値）、配当は会社予想（なければ実績）の1株配当×株数です。手数料・税金は含みません。保有株は通知の対象にも入ります（設定の通知がオンのとき）。", "Prices are the latest (intraday during market hours). Dividends are the forecast (or last) dividend per share times shares. Fees and taxes are not included. Holdings are also covered by notifications when they are on.")}</p>`;
 }
 document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.hdin; if (k) S[k] = e.target.value; });
@@ -5012,7 +5012,7 @@ function affLoad() {
     if (S.aff.length) xRepaint();
   });
 }
-window.T16AffHTML = t => affHTML(t);
+window.T16AffHTML = (t, slot) => affHTML(t, slot);
 // バナーが画面に入ったら、欄の幅に合う画像を選んで読み込む（引き伸ばしてぼやけないよう、画像の元の幅より広くはしない）
 function affFit(root) {
   for (const a of (root.querySelectorAll ? root.querySelectorAll(".aff-ba") : [])) {
@@ -5025,10 +5025,14 @@ function affFit(root) {
   }
 }
 new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) affFit(n.parentElement || n); }).observe(document.documentElement, { childList: true, subtree: true });  // 掲示板（別のスクリプト）から呼ぶ
-function affHTML(title) {
+// slot は置き場所の番号。開いたときに決めた番号（S.affSeed）に足して、バナーの絵柄を選ぶ。
+// 開いている間は同じ場所に同じ絵が出て、広場の10件ごとの広告は順に違う絵になる
+function affHTML(title, slot = 0) {
   affLoad(); const a = S.aff; if (!a || !a.length) return "";
-  // バナー画像（img）がある会社は、枠や説明文なしで画像と小さな「PR」だけを出す
-  const ban = a.filter(x => /^https:\/\//.test(x.img || ""));
+  if (S.affSeed === undefined) S.affSeed = Math.floor(Math.random() * 1000);
+  // バナー画像がある会社は、枠や説明文なしで画像と小さな「PR」だけを出す。ban（絵柄の並び）があれば、そこから1つ選ぶ
+  const ok = x => x && /^https:\/\//.test(x.img || "") && /^https:\/\//.test(x.u || "");
+  const ban = a.map(x => { const r = Array.isArray(x.ban) ? x.ban.filter(ok) : []; return r.length ? { n: x.n, ...r[(S.affSeed + slot) % r.length] } : x; }).filter(ok);
   // 横幅は上下の札にそろえる。画像は置かれた欄の幅を見てから読む（affFit）。欄が広ければ横長のバナー（wimg・wu）を使う
   if (ban.length) return `<div class="aff-b">${ban.map(x => { const w = /^https:\/\//.test(x.wimg || "") && /^https:\/\//.test(x.wu || ""); return `<a class="aff-ba" href="${esc(x.u)}" target="_blank" rel="sponsored nofollow noopener"${w ? ` data-wu="${esc(x.wu)}"` : ""}><span class="aff-pr">PR</span><img data-src="${esc(x.img)}"${w ? ` data-wimg="${esc(x.wimg)}"` : ""} alt="${esc(x.n)}（広告）" referrerpolicy="no-referrer-when-downgrade"></a>`; }).join("")}</div>`;
   return `<section class="aff"><div class="aff-h"><b>${esc(title)}</b><span class="aff-pr">PR</span></div><div class="aff-l">${a.map(x => `<a class="aff-i" href="${esc(x.u)}" target="_blank" rel="sponsored nofollow noopener"><b>${esc(x.n)}</b><span>口座開設（無料）›</span></a>`).join("")}</div><p class="note">広告です。リンク先で口座を開くと、運営者に紹介料が支払われることがあります。判定や表示の内容には影響しません。</p></section>`;
@@ -5516,7 +5520,7 @@ function paint() {
   for (const x of vis || []) { const r = x.r ? rootOf(x) : x; if (r !== x) (kids[r.no] = kids[r.no] || []).push(x); else roots.push(x); }
   const card = (p, sub, rootNo) => `<div class="${sub ? "bpost bsub" : "bpost"}" id="bp${p.no || ""}"><div class="bh">${p.no ? `<span class="bno">${p.no}</span>` : ""}<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="${esc(whoName(p.uid, p.name))}">${avatar(p.uid, p.name)}<b>${esc(whoName(p.uid, p.name))}</b></button>${tag(p.uid)}<span class="note bts">${when(p.ts)}</span>${admin ? (delAsk === p.id ? `<button type="button" class="badel on" data-id="${esc(p.id)}">本当に削除</button>` : `<button type="button" class="badel" data-id="${esc(p.id)}">削除</button>`) : ""}${user && p.uid !== user.uid ? (done.has(p.id) ? `<span class="note">通報しました</span>` : `<button type="button" class="brep" data-id="${esc(p.id)}">通報</button>`) + `<button type="button" class="bblock" data-uid="${esc(p.uid)}" data-name="${esc(p.name)}">ブロック</button>` : ""}</div>${p.r && (!sub || p.r !== rootNo) ? `<a class="brl" data-jump="${p.r}">&gt;&gt;${p.r}</a>` : ""}<div class="bt">${esc(p.text).replace(/#rule=([A-Za-z0-9_-]{4,600})/g, '<a class="brule" href="#rule=$1">▶ このルールを試す</a>')}</div>${p.q ? qbox(p.q) : ""}${user && p.no ? `<div class="bfoot">${voteBtns(p)}<span class="bsp"></span>${prof && prof.name ? `<button type="button" class="breply" data-no="${p.no}">返信</button><button type="button" class="bquote" data-no="${p.no}">引用する</button>` : ""}</div>` : ""}${rep === p.id ? `<div class="brr"><span class="note">通報の理由：</span>${REASONS.map((r, i) => `<button type="button" class="brs" data-id="${esc(p.id)}" data-r="${i}">${r}</button>`).join("")}<button type="button" class="brx">やめる</button></div>` : ""}</div>`;
   if (!user) { list.innerHTML = ""; blk.innerHTML = ""; return; }
-  list.innerHTML = vis === null ? `<p class="note">読み込み中…</p>` : roots.length ? roots.map((p, i) => `<div class="bthread">${card(p, false)}${kids[p.no] ? `<div class="btree">${kids[p.no].slice().sort((a, b) => a.no - b.no).map(x => card(x, true, p.no)).join("")}</div>` : ""}</div>` + (isFree && i % 10 === 9 && window.T16AffHTML ? window.T16AffHTML("証券口座を開く") : "")).join("") : `<p class="note">${onlyF ? "フォロー中の人の書き込みはまだありません。" : "まだ書き込みはありません。"}</p>`;
+  list.innerHTML = vis === null ? `<p class="note">読み込み中…</p>` : roots.length ? roots.map((p, i) => `<div class="bthread">${card(p, false)}${kids[p.no] ? `<div class="btree">${kids[p.no].slice().sort((a, b) => a.no - b.no).map(x => card(x, true, p.no)).join("")}</div>` : ""}</div>` + (isFree && i % 10 === 9 && window.T16AffHTML ? window.T16AffHTML("証券口座を開く", (i + 1) / 10) : "")).join("") : `<p class="note">${onlyF ? "フォロー中の人の書き込みはまだありません。" : "まだ書き込みはありません。"}</p>`;
   const bn = (prof && prof.bnames) || {};
   blk.innerHTML = user && bl.size ? `<details><summary>ブロック中のユーザー（${bl.size}人）</summary>${[...bl].map(u => `<div class="brow"><span>${esc(bn[u] || "")}${tag(u)}</span><button type="button" class="bunb" data-uid="${esc(u)}">解除</button></div>`).join("")}</details>` : "";
 }
