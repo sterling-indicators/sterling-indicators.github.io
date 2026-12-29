@@ -1,0 +1,25 @@
+name: 友達招待の仕組みを確かめる
+
+# scripts/invite.mjs を変えたPRで、データベースと利用者の情報を読めるかだけを確かめる（何も書かない）
+# ふだんの確認は adfree.yml が10分ごとに行う
+on:
+  pull_request:
+    paths: [scripts/invite.mjs, .github/workflows/invite.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # フォークからのPRには鍵が渡らないので動かさない
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node scripts/invite.mjs check
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}

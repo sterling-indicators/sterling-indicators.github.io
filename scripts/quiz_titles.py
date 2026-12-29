@@ -255,15 +255,52 @@ def cheer(kind, tier, col, motif):  # 応援の勲章：丸い花びらの形。
     beads(A, .520, 96, .0095, mt, z + 9); rim(A, .358, .385, mt, z + 9, 8)
     if tier: A.enamel(RR < .36, col, z + 5, guil(72, .30), 14)
     A.z = z + (18 if tier else 5); motif(A, mt, tier); return A.render()
+def ring(A, x, y, r, w, mat, z, cut=None):  # 丸い輪。cut: 上を通すところ（重なりを交互に見せる）
+    d = np.abs(np.hypot(U - x, V - y) - r) / w; m = d < 1
+    if cut is not None: m &= cut
+    A._put(m, z + w * S / 2 * np.sqrt(np.clip(1 - d * d, 0, 1)), C(MET[mat][0]), 1, MET[mat][1])
+def m_kizuna(A, t, k):  # 招待の勲章：結ばれた2つの輪
+    ring(A, -.088, 0, .150, .030, "silver", A.z); ring(A, .088, 0, .150, .030, "gold", A.z + 16); ring(A, -.088, 0, .150, .030, "silver", A.z + 32, (V < 0) & (U > -.03))
+def m_hashi(A, t, k):  # 太鼓橋と星
+    arc = lambda r, y, a=1.02: [(math.sin(b) * r, y - math.cos(b) * r) for b in np.linspace(-a, a, 40)]
+    A.metal(line([arc(.29, .235)], .018), t, 9, z=A.z + 6); A.metal(line([arc(.29, .155)], .009), t, 6, z=A.z + 6)
+    A.metal(line([[(math.sin(b) * .29, .235 - math.cos(b) * .29), (math.sin(b) * .29, .145 - math.cos(b) * .29)] for b in np.linspace(-.92, .92, 7)], .009), t, 6, z=A.z + 9)
+    A.metal(line([[(x, .235 - math.sqrt(.29 ** 2 - x * x)), (x, .20)] for x in (-.12, .12)], .013), t, 7, z=A.z); M(A, t, [star(5, .062, .026, 0, 0, -.225)], 6, 6, 30, .7)
+    for y, w in ((.185, .20), (.225, .13)): A.metal(line([[(x, y + .010 * math.sin(x * 44)) for x in np.linspace(-w, w, 40)]], .008), t, 5, z=A.z)
+def m_nakama(A, t, k):  # つながった3つの輪
+    P = [(math.sin(i * 2 * math.pi / 3) * .112, -math.cos(i * 2 * math.pi / 3) * .112 + .012) for i in range(3)]
+    for i, (x, y) in enumerate(P): ring(A, x, y, .138, .025, "gold", A.z + i * 12)
+    x, y = P[0]; q = P[2]; ring(A, x, y, .138, .025, "gold", A.z + 36, np.hypot(U - (x + q[0]) / 2 + .10, V - (y + q[1]) / 2 + .06) < .075)
+    M(A, "gold", [star(5, .050, .021, 0, 0, .012)], 6, 6, 30, .7)
+def m_taishi(A, t, k):  # 星をいただく地球儀
+    y0 = .035; A.metal(disc(0, y0, .205), "gold", 9, z=A.z); q = np.clip(1 - ((np.hypot(U, V - y0)) / .190) ** 2, 0, 1); A._put(q > 0, A.z + 6 + 40 * np.sqrt(q), C("0e5aa8"), 2, .03); d = A.h.copy()
+    L = [[(math.sin(b) * .19 * e, y0 - math.cos(b) * .19) for b in np.linspace(0, math.pi, 50)] for e in (-.92, -.5, 0, .5, .92)] + [[(-math.sqrt(.19 ** 2 - y * y), y0 + y), (math.sqrt(.19 ** 2 - y * y), y0 + y)] for y in (-.105, 0, .105)]
+    m = line(L, .0055); A._put(m, d + 7, C(MET["gold"][0]), 1, .14); M(A, "gold", [star(5, .085, .035, 0, 0, -.222)], 7, 44, 40, .7)
+KNOT = path("M-.07 -.25 C-.30 -.42 -.30 -.74 0 -.93 C.30 -.74 .30 -.42 .07 -.25 Z")
+def invite(kind, tier, col, motif):  # 友達招待の勲章：六枚の葉がつながる形。人数が増えるほど、銀・金・宝石と豪華になる
+    A = Relief(); mt = ("silver", "silver", "gold", "gold")[tier]; o = ("gold", "bronze", "silver", "silver")[tier]; h = math.pi / 6
+    burst(A, 72, lambda a: float(np.interp(near(a + h, 6) / h, (0, .35, 1), (.97, .84, .74))), .95, o, 2)
+    if tier == 3: burst(A, 36, lambda a: float(np.interp(near(a, 6) / h, (0, .5, 1), (.985, .86, .80))), .60, "gold", 14)
+    for g in (0, 1):
+        for i in range(g, 6, 2):
+            P = tf(KNOT, 0, 0, i * 2 * h, .97, .97); m = poly(P); dd = DT(m); A.metal(m, mt, 12, z=26 + g * 8, slope=.9); A.enamel(dd > 16, col, 30 + g * 8, None, 9); A.metal((dd > 40) & (dd < 50), mt, 5, z=38 + g * 8)
+    if tier > 1: A.z = 46; A.stones([(math.sin(i * 2 * h) * .705, -math.cos(i * 2 * h) * .705) for i in range(6)], .046 if tier == 3 else .034)
+    if tier == 3: A.stones([(math.sin(h + i * 2 * h) * r, -math.cos(h + i * 2 * h) * r) for i in range(6) for r in (.60, .68)], .032, "7fe9ff")
+    z = 56; A.metal(RR < .50, mt, 16, z=z); A.enamel((RR < .475) & (RR > .375), WHT if tier < 3 else NAV, z + 8, None, 6); A.z = z + 12
+    if tier < 3: wreath(A, .420, mt, z + 12, 16, .064, .2)
+    else: A.stones([(math.sin(i * math.pi / 14) * .426, -math.cos(i * math.pi / 14) * .426) for i in range(28)], .034)
+    beads(A, .490, 92, .0095, mt, z + 9); rim(A, .348, .375, mt, z + 9, 8); A.enamel(RR < .350, col if tier < 3 else "0a2a5e", z + 5, guil(72, .30), 14); A.z = z + 18; motif(A, mt, tier); return A.render()
 FM = [("triple", 0, 0, CRM, m_triple), ("blaze", 0, 1, CRM, m_blaze), ("eye", 0, 2, GRN, m_eye), ("thunder", 0, 3, VIO, m_thunder), ("king", 0, 4, CRM, m_king),
       ("rookie", 1, 0, NAV, m_rookie), ("katana", 1, 1, NAV, m_katana), ("star", 1, 2, NAV, m_star), ("diamond", 1, 3, WIN, m_diamond), ("phoenix", 1, 4, SKY, m_phoenix),
       ("mosa", 2, 0, NAV, m_mosa), ("sanketsu", 2, 1, NAV, m_sanketsu), ("tenka", 2, 2, CRM, m_tenka), ("musou", 2, 3, BLK, m_musou), ("shinwa", 2, 4, NAV, m_shinwa),
       ("admin", 3, 4, NAV, m_admin), ("creator", 3, 4, "0a4a55", m_creator),
       ("pruby", 3, 4, "", "e0183c"), ("psapphire", 3, 4, "", "2a62f0"), ("pemerald", 3, 4, "", "10b070"),
       ("futaba", 4, 0, "", m_sprout), ("yotsuba", 4, 1, "0c5a38", m_clover), ("mankai", 4, 2, "5a1238", m_bloom), ("taiju", 4, 3, "06402c", m_tree),
+      ("kizuna", 5, 0, "0b6a72", m_kizuna), ("hashi", 5, 1, "a8481a", m_hashi), ("nakama", 5, 2, "0c4f9a", m_nakama), ("taishi", 5, 3, "3a1c86", m_taishi),
       ("w1", "gold", "d8102a"), ("w2", "silver", "2a6cff"), ("w3", "bronze", "0f9a5c")]  # w1〜w3 はランキングの上位3人の輪
 PRM = ("pruby", "psapphire", "pemerald")  # プレミアムプランの人だけが選べる勲章
 CHR = ("futaba", "yotsuba", "mankai", "taiju")  # 応援の勲章
+INV = ("kizuna", "hashi", "nakama", "taishi")  # 友達招待の勲章
 OUT = Path(__file__).resolve().parent.parent / "site" / "title"
 def laurel(mat, gem):  # ランキングの上位3人の顔を囲む月桂樹の輪。真ん中は透明
     A = Relief(); rim(A, .660, .715, mat, 30, 10); beads(A, .688, 96, .0105, mat, 38); rim(A, .640, .662, mat, 26, 7)
@@ -275,7 +312,7 @@ def laurel(mat, gem):  # ランキングの上位3人の顔を囲む月桂樹の
 def small(im): x0, y0, x1, y1 = im.split()[3].point(lambda v: 255 * (v > 150)).getbbox(); w = max(x1 - x0, y1 - y0); cx, cy = (x0 + x1) // 2, (y0 + y1) // 2; return im.crop((cx - w // 2, cy - w // 2, cx - w // 2 + w, cy - w // 2 + w)).resize((96, 96), Image.LANCZOS)
 def run(x):
     if x[0][0] == "w" and x[0][1:].isdigit(): laurel(*x[1:]).save(OUT / f"{x[0]}.webp", quality=88, method=6); return
-    im = {"admin": admin, "creator": creator, "p": premium, "c": cheer}.get("p" if x[0] in PRM else "c" if x[0] in CHR else x[0], medal)(*x[1:]); im.save(OUT / f"{x[0]}.webp", quality=86, method=6); small(im).save(OUT / "s" / f"{x[0]}.webp", quality=88, method=6)
+    im = {"admin": admin, "creator": creator, "p": premium, "c": cheer, "i": invite}.get("p" if x[0] in PRM else "c" if x[0] in CHR else "i" if x[0] in INV else x[0], medal)(*x[1:]); im.save(OUT / f"{x[0]}.webp", quality=86, method=6); small(im).save(OUT / "s" / f"{x[0]}.webp", quality=88, method=6)
 if __name__ == "__main__":
     (OUT / "s").mkdir(parents=True, exist_ok=True)
     with Pool(4) as p: p.map(run, [x for x in FM if len(sys.argv) < 2 or x[0] in sys.argv[1:]], chunksize=1)
