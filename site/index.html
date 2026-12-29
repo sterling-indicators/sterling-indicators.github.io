@@ -333,7 +333,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 <p>判定は過去の株価から機械的に計算したもので、投資助言ではありません。投資の判断はご自身の責任でお願いします。</p>
 </details>
 <p><a href="stock/">銘柄ごとの分析ページ</a><span aria-hidden="true"> · </span><a href="learn/">テクニカル分析の教科書</a></p>
-<p>© 2026 Sterling Indicators<span aria-hidden="true"> · </span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true"> · </span><a href="tokushoho.html">特定商取引法に基づく表記</a><span aria-hidden="true"> · </span><a href="mailto:goldbar012345@gmail.com">お問い合わせ</a></p>
+<p>© 2026 Sterling Indicators<span aria-hidden="true"> · </span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true"> · </span><a href="tokushoho.html">特定商取引法に基づく表記</a><span aria-hidden="true"> · </span><a href="mailto:sterling.indicators@gmail.com">お問い合わせ</a></p>
 </div>
 <div class="ab-en" lang="en">
 <details><summary>About Sterling Indicators</summary>
@@ -346,7 +346,7 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 </ul>
 <p>Signals are calculated mechanically from past prices and are not investment advice.</p>
 </details>
-<p>© 2026 Sterling Indicators<span aria-hidden="true"> · </span><a href="privacy.html?lang=en">Privacy Policy</a><span aria-hidden="true"> · </span><a href="mailto:goldbar012345@gmail.com">Contact</a></p>
+<p>© 2026 Sterling Indicators<span aria-hidden="true"> · </span><a href="privacy.html?lang=en">Privacy Policy</a><span aria-hidden="true"> · </span><a href="mailto:sterling.indicators@gmail.com">Contact</a></p>
 </div>
 </footer>
 <script>/* アプリの説明（折りたたみ・© とリンク）は設定画面のいちばん下にだけ出す */(() => { const f = document.getElementById("about"), u = () => { f.hidden = location.hash !== "#set"; }; u(); addEventListener("hashchange", u); })();</script>
@@ -2939,7 +2939,7 @@ function premView() {
   ${st ? "" : `<section id="pmplan">${pmH('<path d="M4 4h8l8 8-8 8-8-8z"/><path d="M8.5 8.5h.01"/>', "プランを選ぶ")}${premBuy(plans)}</section>`}
   <section>${pmH('<path d="M12 4v16M5 8h14M5 8l-2.5 6h5zM19 8l-2.5 6h5zM8 20h8"/>', "無料版との違い")}<table class="pm-t"><thead><tr><td></td><th scope="col">無料</th><th scope="col">プレミアム</th></tr></thead><tbody>${PREM_FREE.map(t => row(t, ck, ck)).join("")}${PREM_F.flatMap(x => x.rows).map(([t, f, p]) => row(t, f || no, p || ck)).join("")}</tbody></table></section>
   <section>${pmH(PM_Q, "よくある質問")}<div class="pm-q">${faq.map(([h, l]) => `<h4>${h}</h4>${l.map(([q, ...a]) => secBox("pmq-" + q, q, "", a.map(x => `<p>${x}</p>`).join(""))).join("")}`).join("")}</div>
-  <div class="pm-help"><b>解決しないときは</b><p>お困りの内容を、メールでお知らせください。カード番号は書かないでください。</p>${ADS_OK(portal) ? `<a class="pm-ghost" href="${esc(portal)}" target="_blank" rel="noopener">解約・支払い方法の変更</a>` : ""}<a class="pm-ghost" href="mailto:goldbar012345@gmail.com">お問い合わせ</a></div></section>
+  <div class="pm-help"><b>解決しないときは</b><p>お困りの内容を、メールでお知らせください。カード番号は書かないでください。</p>${ADS_OK(portal) ? `<a class="pm-ghost" href="${esc(portal)}" target="_blank" rel="noopener">解約・支払い方法の変更</a>` : ""}<a class="pm-ghost" href="mailto:sterling.indicators@gmail.com">お問い合わせ</a></div></section>
   ${!st && plans.length ? `<button type="button" class="pm-cta" data-pmgo>プランを選ぶ</button>` : ""}
   <p class="pm-ln"><a href="tokushoho.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a></p></div>`;
 }
