@@ -916,6 +916,7 @@ NE	@は、英数字と _ で4〜20文字にしてください	Use 4–20 letters
 NE	プロフィールの@を、英数字と _ の4〜20文字で決める形に変更しました。すでに決めた@は、そのまま使えます。	Profile @ names now use 4–20 letters, numbers or _. An @ you already set keeps working.	个人资料的 @ 现改为由4–20位字母、数字或 _ 组成。已设定的 @ 可继续使用。	프로필의 @를 영문, 숫자, _ 4~20자로 정하도록 바꿨습니다. 이미 정한 @는 그대로 쓸 수 있습니다.	El @ del perfil ahora se forma con 4-20 letras, números o _. El @ que ya elegiste sigue funcionando.
 NE	名前（40文字まで）	Name (up to 40 characters)	名字（最多40字）	이름(40자까지)	Nombre (hasta 40 caracteres)
 NE	プロフィールの誕生日を、一度入れると空に戻せない不具合を修正しました。	Fixed an issue where the birthday in your profile could not be cleared once set.	修复了个人资料中的生日一旦填写便无法清空的问题。	프로필의 생일을 한 번 입력하면 비울 수 없던 문제를 수정했습니다.	Se corrigió un error por el que no se podía borrar el cumpleaños del perfil una vez introducido.
+NE	ログアウトしてからログインすると、アカウントを選べずに前のアカウントで入ってしまう不具合を修正しました。	Fixed an issue where logging in after logging out used your previous account without letting you choose one.	修复了退出后重新登录时无法选择账号、直接以上次的账号登录的问题。	로그아웃한 뒤 로그인하면 계정을 고르지 못하고 이전 계정으로 로그인되던 문제를 수정했습니다.	Corregimos un error por el que, al volver a iniciar sesión, se entraba con la cuenta anterior sin poder elegir otra.
 NE	コイン	Coins	金币	코인	Monedas
 NE	着せ替えと交換	Unlock themes	可兑换主题	테마와 교환	Canjea temas
 NE	コインを貯めると、限定の着せ替えと交換できます。	Collect coins and trade them for exclusive themes.	积攒金币，即可兑换限定主题。	코인을 모으면 한정 테마와 교환할 수 있습니다.	Reúne monedas y canjéalas por temas exclusivos.
