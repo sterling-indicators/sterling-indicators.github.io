@@ -591,7 +591,14 @@ html.hcen.hme .tme:not([hidden]){display:block;grid-column:1;justify-self:start}
 .pm{--au:linear-gradient(180deg,#ffedb8,#e9bd57 52%,#d09f39);--gd:#f0cf80;--gl:rgba(236,197,102,.38);max-width:620px;margin:0 auto;padding-bottom:20px}html[data-bg=white] .pm{--gd:#8a5c0c;--gl:rgba(176,122,28,.42)}
 .pm>section{margin-top:38px}.pm p{margin:0}
 .pm-hero{position:relative;overflow:hidden;margin-top:12px;padding:20px 20px 26px;border-radius:26px;background:radial-gradient(90% 60% at 50% 22%,#24336a,transparent 72%),linear-gradient(180deg,#121b3b,#080c1c);box-shadow:inset 0 0 0 1.5px rgba(236,197,102,.6),0 14px 40px rgba(0,0,0,.35);color:#fff;text-align:center}
-.pm-art{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;overflow:visible}.pm-hero>:not(.pm-art){position:relative}
+.pm-art{position:relative;height:clamp(214px,60vw,268px);margin:0 -20px;perspective:900px;--cw:min(66vw,292px)}.pm-art::before{content:"";position:absolute;inset:8% 6%;background:radial-gradient(50% 50% at 50% 52%,rgba(236,197,102,.3),rgba(90,120,220,.12) 55%,transparent)}
+.pm-c{position:absolute;left:50%;top:50%;box-sizing:border-box;width:var(--cw);aspect-ratio:1.586;margin:calc(var(--cw)*-.315) 0 0 calc(var(--cw)*-.5);overflow:hidden;border-radius:calc(var(--cw)*.052);text-align:left}
+.pm-c1{transform:translate(-3%,7%) rotateX(16deg) rotateY(-16deg) rotateZ(-7deg);background:radial-gradient(90% 120% at 12% 0,rgba(255,255,255,.17),transparent 46%),repeating-linear-gradient(97deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px),linear-gradient(125deg,#2b2d35,#0e0f14 46%,#1b1c23 72%,#08090c);box-shadow:inset 0 0 0 1.2px rgba(240,207,128,.85),inset 0 1px 1px 1px rgba(255,255,255,.22),0 26px 38px -8px rgba(0,0,0,.75)}
+.pm-c2{transform:translate(8%,-13%) rotateX(16deg) rotateY(-16deg) rotateZ(4deg);background:radial-gradient(80% 110% at 85% 0,rgba(255,255,255,.6),transparent 50%),linear-gradient(125deg,#f8e6b4,#d9b261 40%,#a87a2a 62%,#ecd08a);box-shadow:inset 0 0 0 1px rgba(255,248,220,.8),0 18px 30px -8px rgba(0,0,0,.6)}
+.pm-c svg{position:absolute;inset:0;width:100%;height:100%}.pm-c img{position:absolute;left:7.5%;top:11%;height:27%;width:auto}.pm-c2 :is(img,b,span){opacity:0}
+.pm-c b{position:absolute;left:7.5%;bottom:11%;font:700 calc(var(--cw)*.078)/1.1 "Cormorant Garamond","Didot","Bodoni 72",serif;letter-spacing:.02em;white-space:nowrap}.pm-c span{position:absolute;right:7.5%;top:13%;font:700 calc(var(--cw)*.036)/1.2 var(--num);letter-spacing:.3em;margin-right:-.3em}
+.pm-c :is(b,span){background:linear-gradient(180deg,#fff3cf,#e6bd62 55%,#c08f36);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pm-hero>:not(.pm-art){position:relative}
 .pm-brand{margin-top:10px!important;font:800 13px/1.4 var(--num);letter-spacing:.24em;margin-right:-.24em;color:#f0cf80}
 .pm-hero h2{margin:8px 0 8px;font-size:clamp(24px,7.2vw,34px);line-height:1.35;font-weight:900;background:linear-gradient(180deg,#fff,#ffe9b0 60%,#e9bd57);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pm-hero h2+p{color:#d3d9ea;font-size:14.5px;line-height:1.7;text-wrap:balance;word-break:auto-phrase}.pm-hero .pm-cta{margin-top:18px}
@@ -616,7 +623,7 @@ html.hcen.hme .tme:not([hidden]){display:block;grid-column:1;justify-self:start}
 .pm-q .sec{margin-top:10px;border-radius:16px;background:var(--card)}.pm-q .sec>summary{min-height:28px;padding:14px 16px}.pm-q .sec>summary b{flex:1;color:var(--ink)}.pm-q .secs{display:none}.pm-q .secb{padding:0 16px 16px}.pm-q p{font-size:14px;line-height:1.8;color:var(--mute)}
 .pm-mine{padding:20px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--gd);text-align:center}.pm>.pm-mine{margin-top:18px}.pm-mine>b{font-size:18px;font-weight:800;color:var(--gd)}.pm-mine p{margin-top:6px;font-size:14px;line-height:1.7;color:var(--mute)}.pm-mine .pm-cta{margin-top:14px}.pm-up{box-shadow:inset 0 0 0 1px var(--gl)}
 .pm .pm-ln{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin-top:24px}.pm-ln a{padding:8px 0;font-size:12.5px;color:var(--mute)}
-@media(prefers-reduced-motion:no-preference){.pm-rays{transform-origin:180px 78px;animation:pmray 60s linear infinite}.pm-tw path{animation:pmtw 3s ease-in-out infinite}.pm-tw path:nth-child(2n){animation-delay:1.2s}.pm-tw path:nth-child(3n){animation-delay:2s}.pm-hero .pm-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.7) 50%,transparent 58%);transform:translateX(-100%);animation:pmsh 4.5s ease-in-out infinite}}@keyframes pmray{to{transform:rotate(360deg)}}@keyframes pmtw{50%{opacity:.15}}@keyframes pmsh{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media(prefers-reduced-motion:no-preference){.pm-c1::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,244,214,.34) 50%,transparent 60%);transform:translateX(-100%);animation:pmsh 6s ease-in-out infinite}.pm-hero .pm-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.7) 50%,transparent 58%);transform:translateX(-100%);animation:pmsh 4.5s ease-in-out infinite}}@keyframes pmsh{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 /* ===== 着せ替え（設定 → 着せ替え）=====
    どの画面の色も、ここの変数だけで決める。画面ごとに色を直接書かないこと。最初は星空（紺）
    --card 札／--card2 札の中の一段明るい所／--fld 入力欄（--fldb はその枠）／--on 選択中／--pri いちばん大事なボタン（--prik はその字）
@@ -3010,19 +3017,11 @@ const premState = () => { const a = S.ads; return !a ? "" : a.life ? "life" : a.
 // 設定の「プレミアムプラン」の行に出す、いまの状態
 function premSub() { affLoad(); const s = premState(); if (s) return { life: "買い切り購入済み", trial: "無料お試し中", sub: S.ads.plan === "year" ? "年間で加入中" : "月額で加入中", paid: "購入済み" }[s]; const t = premPlans().find(p => p.tr); return t ? `${t.tr}日間無料` : "広告オフ"; }
 const yen = n => n.toLocaleString("ja-JP") + "円";
-const PM_ART = `<svg class="pm-art" viewBox="0 0 360 190" aria-hidden="true"><defs>
-<linearGradient id="pmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d2"/><stop offset=".46" stop-color="#ecc566"/><stop offset=".56" stop-color="#b98529"/><stop offset="1" stop-color="#f3d584"/></linearGradient>
-<linearGradient id="pmd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f7fae"/><stop offset="1" stop-color="#39466f"/></linearGradient>
-<radialGradient id="pmr"><stop offset="0" stop-color="#f3cf7a" stop-opacity=".55"/><stop offset=".45" stop-color="#d9a441" stop-opacity=".16"/><stop offset="1" stop-color="#d9a441" stop-opacity="0"/></radialGradient></defs>
-<g class="pm-rays" fill="#f3cf7a">${Array.from({ length: 16 }, (_, i) => `<path opacity="${i % 2 ? .05 : .1}" d="M180 78L172-150L188-150Z" transform="rotate(${i * 22.5} 180 78)"/>`).join("")}</g>
-<circle cx="180" cy="78" r="120" fill="url(#pmr)"/>
-${[[22, 150, 26, 1], [50, 138, 30, 0], [78, 142, 22, 1], [106, 122, 34, 0], [240, 104, 40, 0], [268, 96, 26, 1], [296, 66, 46, 0], [324, 40, 52, 0]].map(([x, y, h, d]) => `<g fill="url(#${d ? "pmd" : "pmg"})"><rect x="${x + 6.2}" y="${y - 12}" width="1.6" height="${h + 24}"/><rect x="${x}" y="${y}" width="14" height="${h}" rx="2"/></g>`).join("")}
-<path d="M8 176C70 168 112 158 160 148S270 122 352 34" fill="none" stroke="#fff1c4" stroke-width="2" stroke-linecap="round" opacity=".75"/>
-<g fill="url(#pmg)"><path d="M134 54L157 78L180 36L203 78L226 54L217 108H143Z" stroke="#fff3cc" stroke-width="1.2" stroke-linejoin="round"/><rect x="143" y="113" width="74" height="9" rx="3"/><circle cx="134" cy="49" r="5.5"/><circle cx="180" cy="30" r="6.5"/><circle cx="226" cy="49" r="5.5"/></g>
-<g fill="#7c1f2f"><path d="M180 82l8 10-8 10-8-10z" fill="#c8324d"/><path d="M180 82l8 10h-16z" fill="#ff7d92"/></g><circle cx="157" cy="95" r="3.6" fill="#5aa9ff"/><circle cx="203" cy="95" r="3.6" fill="#5aa9ff"/>
-<g class="pm-tw" fill="#fff8df">${[[96, 40, 6], [262, 34, 7], [70, 84, 4], [288, 22, 4], [120, 16, 4], [240, 70, 4]].map(([x, y, r]) => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}"/>`).join("")}</g></svg>`;
+// 説明ページの一番上の絵。黒と金の会員カードを2枚重ねる（模様は細いチャートの線）
+const PM_CARD = (k, line) => `<div class="pm-c ${k}"><svg viewBox="0 0 300 189" preserveAspectRatio="none">${Array.from({ length: 13 }, (_, i) => `<path d="M-5 ${120 + i * 9}C60 ${112 + i * 8} 96 ${150 + i * 4} 150 ${104 + i * 7}S238 ${76 + i * 8} 305 ${8 + i * 10}" fill="none" stroke="${line}" stroke-width=".7" opacity="${(.5 - i * .032).toFixed(2)}"/>`).join("")}</svg><img src="mark.svg" alt=""><b>Sterling Indicators</b><span>PREMIUM</span></div>`;
+const PM_ART = `<div class="pm-art" aria-hidden="true" data-notr>${PM_CARD("pm-c2", "#8a6118")}${PM_CARD("pm-c1", "#e9c46f")}</div>`;
 const pmH = (ic, t) => `<div class="pm-h"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><h3>${t}</h3></div>`;
-const PM_CROWN = '<path d="M4 8l4 4 4-7 4 7 4-4-1.6 9H5.6zM6 20.5h12"/>', PM_Q = '<path d="M4 5h16v11h-8l-4.5 4v-4H4z"/><path d="M10 8.8a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9M12 13.6h.01"/>';
+const PM_GEM = '<path d="M7 4.5h10l4 5.5-9 10.5L3 10z"/><path d="M3 10h18M9 10l3 10.5L15 10l-2.5-5.5h-1z"/>', PM_Q = '<path d="M4 5h16v11h-8l-4.5 4v-4H4z"/><path d="M10 8.8a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9M12 13.6h.01"/>';
 // 加入している人に、いまの状態と、解約・買い切りへの切り替えの入口を出す
 function premMine(st, plans) {
   const a = S.ads, c = (S.affCfg && S.affCfg.adfree) || {}, portal = ADS_OK(c.portal) ? `<a class="pm-ghost" href="${esc(c.portal)}" target="_blank" rel="noopener">解約・支払い方法の変更</a>` : "";
@@ -3061,7 +3060,7 @@ function premView() {
   return `<div class="pm"><a class="back" href="#set">← 設定へ</a>
   <header class="pm-hero">${PM_ART}<p class="pm-brand" data-notr>STERLING PREMIUM</p><h2>相場だけに、集中する。</h2><p>広告が消えて、通知は全銘柄に。資産の成績表も見られます。</p>${!st && plans.length ? `<button type="button" class="pm-cta" data-pmgo>${tr ? `${tr}日間無料で試す` : "プランを見る"}</button>` : ""}</header>
   ${st ? premMine(st, plans) : ""}
-  <section>${pmH(PM_CROWN, "プレミアムの特典")}<div class="pm-f">${PREM_F.map(x => `<div><svg viewBox="0 0 24 24" aria-hidden="true">${x.ic}</svg><span><b>${x.t}</b><p>${x.d}</p></span></div>`).join("")}</div></section>
+  <section>${pmH(PM_GEM, "プレミアムの特典")}<div class="pm-f">${PREM_F.map(x => `<div><svg viewBox="0 0 24 24" aria-hidden="true">${x.ic}</svg><span><b>${x.t}</b><p>${x.d}</p></span></div>`).join("")}</div></section>
   ${st ? "" : `<section id="pmplan">${pmH('<path d="M4 4h8l8 8-8 8-8-8z"/><path d="M8.5 8.5h.01"/>', "プランを選ぶ")}${premBuy(plans)}</section>`}
   <section>${pmH('<path d="M12 4v16M5 8h14M5 8l-2.5 6h5zM19 8l-2.5 6h5zM8 20h8"/>', "無料版との違い")}<table class="pm-t"><thead><tr><td></td><th scope="col">無料</th><th scope="col">プレミアム</th></tr></thead><tbody>${PREM_FREE.map(t => row(t, ck, ck)).join("")}${PREM_F.flatMap(x => x.rows).map(([t, f, p]) => row(t, f || no, p || ck)).join("")}</tbody></table></section>
   <section>${pmH(PM_Q, "よくある質問")}<div class="pm-q">${faq.map(([q, a], i) => secBox("pmq" + i, q, "", `<p>${a}</p>`)).join("")}</div></section>
