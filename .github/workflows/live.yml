@@ -33,9 +33,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: 通知を送る道具を入れる（入らなくても株価の更新は動かす）
+        continue-on-error: true
+        run: npm i --no-save --no-package-lock --silent web-push@3
       - name: 時刻を見て株価を live ブランチへ・引け後の更新を起動
         env:
           GH_TOKEN: ${{ github.token }}
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
         run: |
           echo "start=$(date +%s)" >> "$GITHUB_ENV"
           python3 scripts/relay.py 340

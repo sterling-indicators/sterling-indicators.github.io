@@ -6,6 +6,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { loadT16, dec, toBars, ROOT } from "./engine.mjs";
 import { vapidFrom } from "./vapid.mjs";
+import { PRICE, logKey } from "./push.mjs";
 const SA = process.env.FIREBASE_SA;
 if (!SA) { console.log("FIREBASE_SA がないので通知はスキップ"); process.exit(0); }
 const [GH_OWNER, GH_REPO] = (process.env.GITHUB_REPOSITORY || "sterling-indicators/sterling-indicators.github.io").split("/");
@@ -86,9 +87,14 @@ function alertHit([code, k, vs]) {
   return "";
 }
 let sent = 0, gone = 0;
+// 取引時間中にもう送った株価の条件（push.mjs の記録）は、引け後には送らない
+async function sentToday(d) {
+  try { const r = await fetch(`${base}/pushlog/${d.name.split("/").pop()}`, { headers: { authorization: "Bearer " + tk } }); if (!r.ok) return []; const j = await r.json(); return val(j.fields && j.fields.f) || []; } catch (e) { return []; }
+}
 for (const d of docs) {
   const lines = [], hit = [];
-  for (const a of d.alerts) { const t = alertHit(a); if (t) { lines.push(`${names[a[0]] || a[0]}：${t}`); hit.push(a[0]); } }
+  let log = null;
+  for (const a of d.alerts) { const t = alertHit(a); if (t && PRICE.includes(a[1])) { log = log || await sentToday(d); if (log.includes(logKey(a, asof))) continue; } if (t) { lines.push(`${names[a[0]] || a[0]}：${t}`); hit.push(a[0]); } }
   for (const c of d.codes) for (const [k, t] of ev[c] || []) if (d.conds.includes(k) || (k === "ov" && d.conds.includes("step"))) { lines.push(`${names[c] || c}：${t}`); hit.push(c); }
   if (d.conds.includes("earn")) for (const c of d.codes) if (earnNext.has(c)) { lines.push(`${names[c] || c}：次の営業日に決算発表の予定`); hit.push(c); }
   if (!lines.length) continue;
