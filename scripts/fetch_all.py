@@ -14,6 +14,7 @@ JST = 9 * 3600
 lock = threading.Lock()
 pause = [0.0]
 NAMES = {}
+DIVS = {}  # コード -> [[権利落ち日, 1株の配当], ...]（直近およそ1年と、発表済みのこれからの分）
 LITE = set()
 
 
@@ -32,7 +33,7 @@ def fetch(code, iv="1d", rg="2y"):
             time.sleep(wait)
         h = "query1" if attempt % 2 == 0 else "query2"
         q = f"period1=0&period2={int(time.time())}" if rg == "max" else f"range={rg}"
-        url = f"https://{h}.finance.yahoo.com/v8/finance/chart/{sym(code)}?{q}&interval={iv}"
+        url = f"https://{h}.finance.yahoo.com/v8/finance/chart/{sym(code)}?{q}&interval={iv}{'&events=div' if iv == '1d' else ''}"
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=30) as r:
@@ -41,6 +42,12 @@ def fetch(code, iv="1d", rg="2y"):
             nm = (m.get("longName") or m.get("shortName") or "").strip()
             if nm:
                 NAMES[code] = nm
+            if iv == "1d" and not is_us(code):
+                since = time.time() - 400 * 86400
+                dv = sorted((int(x["date"]), x["amount"]) for x in ((res.get("events") or {}).get("dividends") or {}).values() if x.get("amount"))
+                dv = [[time.strftime("%Y-%m-%d", time.gmtime(t + JST)), round(float(v), 4)] for t, v in dv if t >= since]
+                if dv:
+                    DIVS[code] = dv
             q = res["indicators"]["quote"][0]; rows = []
             for i, t in enumerate(res.get("timestamp") or []):
                 v = [q[k][i] for k in ("open", "high", "low", "close", "volume")]
@@ -157,6 +164,9 @@ def main():
             "mcap": mcap, "tv": tv}
     with open(os.path.join(DIR, "_en.json"), "w", encoding="utf-8") as f:
         json.dump(NAMES, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    # 朝のレポートの配当の予定に使う（build.py が data/div.json として出す）
+    with open(os.path.join(DIR, "_div.json"), "w") as f:
+        json.dump({"u": meta["u"], "d": DIVS}, f, separators=(",", ":"), sort_keys=True)
     with open(os.path.join(DIR, "_meta.json"), "w") as f:
         json.dump(meta, f, separators=(",", ":"))
     print("done", meta["n"], "ok,", len(miss), "missing", f"{time.time() - t0:.0f}s")
