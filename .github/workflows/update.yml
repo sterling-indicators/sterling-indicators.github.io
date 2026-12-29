@@ -66,6 +66,16 @@ jobs:
         run: python3 scripts/build.py
       - name: スクリーニング用の判定をまとめる
         run: node scripts/screen.mjs
+      # Google検索の入口になるページ。失敗しても株価の公開は止めない
+      - name: 教科書のページを作る
+        continue-on-error: true
+        run: node scripts/learn_pages.mjs
+      - name: 銘柄ごとの分析ページを作る
+        continue-on-error: true
+        run: node scripts/stock_pages.mjs
+      - name: サイトマップを作る
+        continue-on-error: true
+        run: node scripts/sitemap.mjs
       - name: 通知用の鍵（公開側）を書き出す
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
