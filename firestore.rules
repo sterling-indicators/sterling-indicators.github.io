@@ -139,6 +139,11 @@ service cloud.firestore {
       allow get: if request.auth != null && request.auth.uid == uid;
       allow write: if false;
     }
+    // 応援の勲章（s1〜s4 のうち、買ったものが true）。名前の横に出すので、ログインした人が読める。書き込みは支払いを確かめる仕組み（サービスアカウント）だけ
+    match /cheer/{uid} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
     // 運営者の一覧。誰でも読める（運営バッジ用）。Firebaseの画面からだけ登録できる
     match /admins/{uid} {
       allow read: if true;

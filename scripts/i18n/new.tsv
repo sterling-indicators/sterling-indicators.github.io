@@ -753,6 +753,23 @@ NE	条件検索、ランキング、判定の的中率を追加しました。	A
 NE	判定の変化をお伝えするプッシュ通知と、Googleログインによる端末間の同期に対応しました。	Added push notifications for signal changes and syncing across devices with Google sign-in.	支持判定变化的推送通知，以及通过Google登录在设备间同步。	판정 변화를 알리는 푸시 알림과 Google 로그인을 통한 기기 간 동기화를 지원합니다.	Notificaciones cuando cambia una señal y sincronización entre dispositivos con Google.
 NE	サービス提供開始	Service launch	服务上线	서비스 제공 시작	Lanzamiento del servicio
 NE	東証の全上場銘柄を、16のテクニカル指標で判定するサービスの提供を開始しました。	Launched: every stock listed on the Tokyo Stock Exchange, rated with 16 technical indicators.	正式上线：以16项技术指标判定东证全部上市股票。	도쿄증권거래소의 모든 상장 종목을 16가지 기술 지표로 판정하는 서비스를 시작했습니다.	Lanzamiento: todos los valores de la Bolsa de Tokio, evaluados con 16 indicadores técnicos.
+NE	アプリを応援する	Support the app	支持本应用	앱 응원하기	Apoya la app
+NE	勲章がもらえる	Get a medal	可获得勋章	훈장을 받을 수 있어요	Consigue una medalla
+NE	応援の勲章	Supporter medal	支持者勋章	응원 훈장	Medalla de apoyo
+NE	応援の勲章を買うと、名前の横に付けられます。売上は、アプリの運営と開発に使います。	Buy a supporter medal to wear next to your name. Proceeds go to running and developing the app.	购买支持者勋章后可佩戴在名字旁。收入用于应用的运营和开发。	응원 훈장을 사면 이름 옆에 달 수 있습니다. 수익은 앱 운영과 개발에 사용합니다.	Compra una medalla de apoyo para lucirla junto a tu nombre. Lo recaudado se destina a mantener y desarrollar la app.
+NE	応援ありがとうございます	Thank you for your support	感谢您的支持	응원해 주셔서 감사합니다	Gracias por tu apoyo
+NE	いただいた応援は、アプリの運営と開発に使います。	Your support goes to running and developing the app.	您的支持将用于应用的运营和开发。	보내 주신 응원은 앱 운영과 개발에 사용합니다.	Tu apoyo se destina a mantener y desarrollar la app.
+NE	応援する	Support	支持	응원하기	Apoyar
+NE	入手済み	Owned	已拥有	보유 중	Ya la tienes
+NE	Googleでログインして応援する	Sign in with Google to support	用Google登录后支持	Google로 로그인하고 응원하기	Inicia sesión con Google para apoyar
+NE	勲章は、広場・掲示板・ランキングで、ほかの人にも見えます。	Other people can see your medals in the Plaza, boards and rankings.	勋章在广场、留言板和排行榜中对其他人可见。	훈장은 광장, 게시판, 랭킹에서 다른 사람에게도 보입니다.	Los demás ven tus medallas en la Plaza, los foros y las clasificaciones.
+NE	プレミアムプランの特典は付きません。	Premium benefits are not included.	不包含高级方案的权益。	프리미엄 플랜 혜택은 포함되지 않습니다.	No incluye las ventajas Premium.
+NE	アプリを応援した人の勲章です。	A medal for people who supported the app.	支持本应用的人获得的勋章。	앱을 응원한 사람의 훈장입니다.	Una medalla para quienes apoyaron la app.
+NE	双葉	Sprout	双叶	새싹	Brote
+NE	四つ葉	Four-leaf Clover	四叶草	네잎클로버	Trébol
+NE	満開	Full Bloom	盛开	만개	Plena flor
+NE	大樹	Great Tree	大树	거목	Gran árbol
+NE	アプリを応援できる「応援の勲章」を追加しました。300円から10,000円までの4種類で、設定の「アプリを応援する」から購入できます。	Added supporter medals. There are four, from ¥300 to ¥10,000, available in Settings under "Support the app".	新增支持者勋章，共4种，价格从300日元到10,000日元，可在设置的“支持本应用”中购买。	앱을 응원하는 ‘응원 훈장’을 추가했습니다. 300엔부터 10,000엔까지 4종류이며 설정의 ‘앱 응원하기’에서 살 수 있습니다.	Nuevas medallas de apoyo: cuatro, de ¥300 a ¥10,000, en Ajustes, «Apoya la app».
 NE	申し込む前に	Before you subscribe	订阅之前	신청하기 전에	Antes de suscribirte
 NE	無料版のままでも使えますか？	Can I keep using the free version?	可以一直使用免费版吗？	무료 버전으로 계속 쓸 수 있나요?	¿Puedo seguir con la versión gratis?
 NE	はい。チャートと指標の判定、保有株、仮想売買、広場や掲示板、教科書とクイズは、これからも無料で使えます。	Yes. Charts and signals, holdings, paper trading, the plaza and boards, the textbook and quizzes all stay free.	可以。图表和指标判断、持仓、模拟交易、广场和留言板、教科书和测验今后也可免费使用。	네. 차트와 지표 판정, 보유 주식, 모의 매매, 광장과 게시판, 교과서와 퀴즈는 앞으로도 무료로 쓸 수 있습니다.	Sí. Los gráficos y señales, la cartera, el simulador, la plaza y los foros, el manual y los tests seguirán siendo gratis.

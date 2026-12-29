@@ -2,6 +2,7 @@
 // ・買い切り：支払いが済んだら life:true（ずっと広告オフ）
 // ・月額・年間（無料お試しも）：until（ミリ秒）まで広告オフ。期限が近づいたらサブスクリプションを見て、続いていれば次の更新日まで延ばす。
 //   解約・支払い失敗で続かなくなったら、until が過ぎたところで広告が戻る（アプリは until を過ぎた人には広告を出す）
+// ・応援の勲章：支払いリンクのメタデータ cheer（s1〜s4）を見て、cheer/{uid} にその勲章を true で入れる。プレミアムにはしない
 // 支払いリンクに付けた client_reference_id（ログイン中の人の uid）で人を見分ける
 // 必要なもの：STRIPE_KEY（制限付きキー。Checkout Sessions と Subscriptions の読み取りだけでよい）、FIREBASE_SA（サービスアカウントのJSON）
 // 任意：ADFREE_MIN（買い切りの最低額、初期1500円）、ADFREE_DAYS（さかのぼって見る日数、初期3日）
@@ -39,6 +40,18 @@ do {
   for (const d of j.documents || []) have[d.name.split("/").pop()] = Object.fromEntries(Object.entries(d.fields || {}).map(([k, v]) => [k, dec(v)]));
   pt = j.nextPageToken || "";
 } while (pt);
+// 応援の勲章を渡す。もう持っていれば何もしない（同じ支払いを何度見てもよい）。金額や支払いの番号は、ほかの人も読める文書なので入れない
+const CHEER = ["s1", "s2", "s3", "s4"], cheerDone = new Set(); let cheers = 0;
+async function giveCheer(uid, k) {
+  if (cheerDone.has(uid + k)) return;
+  const g = await fetch(`${base}/cheer/${uid}`, FS); if (!g.ok && g.status !== 404) throw new Error("firestore: " + g.status + " " + await g.text());
+  if (!(g.ok && dec(((await g.json()).fields || {})[k]) === true)) {
+    const r = await fetch(`${base}/cheer/${uid}?updateMask.fieldPaths=${k}`, { method: "PATCH", ...FS, body: JSON.stringify({ fields: { [k]: enc(true) } }) });
+    if (!r.ok) throw new Error("firestore: " + r.status + " " + await r.text());
+    cheers++;
+  }
+  cheerDone.add(uid + k);
+}
 // この数日の、支払いが済んだチェックアウト
 const since = Math.floor(NOW / 1000) - DAYS * 86400; let after = "", life = 0, subs = 0;
 for (let page = 0; page < 50; page++) {
@@ -48,6 +61,9 @@ for (let page = 0; page < 50; page++) {
     // 外国の通貨で払われたとき（Stripe の自動の通貨換算）は、元の円の金額で見る
     const cc = x.currency_conversion, cur = String(cc && cc.source_currency || x.currency).toLowerCase(), amt = cc && typeof cc.amount_total === "number" ? cc.amount_total : x.amount_total;
     if (!/^[A-Za-z0-9]{10,128}$/.test(uid) || cur !== "jpy") continue;
+    // 応援は、金額が MIN を超えていても買い切りとして数えない
+    const ch = x.metadata && x.metadata.cheer;
+    if (ch) { if (CHEER.includes(ch) && x.mode === "payment" && x.payment_status === "paid") await giveCheer(uid, ch); continue; }
     if (x.mode === "payment" && x.payment_status === "paid" && amt >= MIN) {
       if (d && d.life && d.sid === x.id) continue;
       // 月額の sub は残す（アプリで「月額がまだ続いていたら解約して」と案内するため）
@@ -62,7 +78,7 @@ for (let page = 0; page < 50; page++) {
   if (!j.has_more || !(j.data || []).length) break;
   after = j.data[j.data.length - 1].id;
 }
-console.log("新しい買い切り:", life, "新しい月額・年間:", subs);
+console.log("新しい買い切り:", life, "新しい月額・年間:", subs, "渡した応援の勲章:", cheers);
 // 月額・年間の人で、期限まで3日を切った人は、サブスクリプションを見て延ばす（続いていなければそのまま期限で切れる）
 // 無料お試し中の人は、解約したかをアプリに早く出すため毎回見る。plan（year/month）がまだない人も1回見る
 // trial お試し中／plan どのプランか／end 今の期間の終わり／cancel 解約済みで end に終わる

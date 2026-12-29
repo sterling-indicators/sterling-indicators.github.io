@@ -13,6 +13,15 @@
   "trialDays": 7,
   "portal": "https://billing.stripe.com/p/login/8x26oI2Fn2o2eCtf126J200"
  },
+ "cheer": {
+  "_": "応援の勲章。k は勲章の番号（s1 双葉・s2 四つ葉・s3 満開・s4 大樹）、url は Stripe の支払いリンク、price は値段。支払いリンクには、メタデータ cheer に同じ番号を必ず入れる（ないと scripts/adfree.mjs が買い切りと数えてしまう）。url が空のものは出さない。",
+  "list": [
+   { "k": "s1", "price": "300円", "url": "https://buy.stripe.com/dRm7sMa7PgeSdyp5qs6J207" },
+   { "k": "s2", "price": "1,000円", "url": "https://buy.stripe.com/eVq7sM4Nvd2G7a1aKM6J208" },
+   { "k": "s3", "price": "3,000円", "url": "https://buy.stripe.com/eVqfZifs9e6K65XbOQ6J209" },
+   { "k": "s4", "price": "10,000円", "url": "https://buy.stripe.com/5kQ5kE3JrfaOcul9GI6J20a" }
+  ]
+ },
  "list": [
   {
    "n": "SBI証券",
