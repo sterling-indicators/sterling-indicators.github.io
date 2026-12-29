@@ -36,7 +36,9 @@ service cloud.firestore {
       allow read: if request.auth != null;
       allow create: if request.auth != null
         && okCode(code)
-        && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'ts', 'no', 'q', 'r', 'm'])
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'ts', 'no', 'q', 'r', 'm', 'im'])
+        // im は画像の枚数（4枚まで）。中身は下の media に入れる
+        && (!('im' in request.resource.data) || (request.resource.data.im is int && request.resource.data.im >= 1 && request.resource.data.im <= 4))
         // @メンション：@のあとの文字 → uid。1つの書き込みに5人まで
         && (!('m' in request.resource.data) || (request.resource.data.m is map && request.resource.data.m.size() >= 1 && request.resource.data.m.size() <= 5))
         && request.resource.data.uid == request.auth.uid
@@ -44,7 +46,7 @@ service cloud.firestore {
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 20
         && request.resource.data.text is string
-        && request.resource.data.text.size() > 0
+        && (request.resource.data.text.size() > 0 || 'im' in request.resource.data)
         && request.resource.data.text.size() <= 500
         && request.resource.data.ts == request.time
         && request.resource.data.no is int
@@ -57,6 +59,19 @@ service cloud.firestore {
       allow update: if request.auth != null
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['up', 'down'])
         && voteOk(code, id);
+    }
+    // 書き込みの画像（0〜3 に1枚ずつ）。入れられるのは自分の書き込みと同時のときだけで、あとから足す・差し替えることはできない。消せるのは運営者だけ
+    match /boards/{code}/posts/{id}/media/{k} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && k in ['0', '1', '2', '3']
+        && !exists(postPath(code, id))
+        && getAfter(postPath(code, id)).data.uid == request.auth.uid
+        && int(k) < getAfter(postPath(code, id)).data.get('im', 0)
+        && request.resource.data.keys().hasOnly(['d'])
+        && request.resource.data.d is string && request.resource.data.d.size() <= 460000
+        && request.resource.data.d.matches('^data:image/(jpeg|webp);base64,[A-Za-z0-9+/=]+$');
+      allow delete: if request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
     // 自分の 👍・👎。読めるのは本人だけ。書き込みの数と同時にしか変えられない
     match /boards/{code}/posts/{id}/votes/{uid} {
