@@ -913,8 +913,8 @@ NE	10日後の株価は、上がる？下がる？	Up or down in 10 days?	10天�
 NE	正解数	Correct	答对题数	정답 수	Aciertos
 NE	東証プライムの銘柄ごとの分析ページと、教科書の各章のページを公開しました。リンクを送るだけで、アプリを開かなくても読めます。	Published an analysis page for each TSE Prime stock and a page for each textbook chapter (in Japanese). Share a link and anyone can read it without opening the app.	已发布东证Prime各股票的分析页面和教科书各章节的页面（日语）。只需发送链接，无需打开应用即可阅读。	도쿄증권거래소 프라임 종목별 분석 페이지와 교과서 각 장의 페이지(일본어)를 공개했습니다. 링크만 보내면 앱을 열지 않아도 읽을 수 있습니다.	Publicamos una página de análisis por cada acción del mercado Prime de Tokio y una página por capítulo del manual (en japonés). Basta con compartir el enlace para leerlas sin abrir la app.
 NE	総収支	Total P/L	总盈亏	총손익	Resultado total
-NE	含み損益＋確定損益	Unrealized + realized	浮动盈亏＋已实现盈亏	평가손익 + 실현손익	Latente + realizado
-NE	確定損益	Realized P/L	已实现盈亏	실현손익	Resultado realizado
+NE	含み損益＋実現損益	Unrealized + realized	浮动盈亏＋已实现盈亏	평가손익 + 실현손익	Latente + realizado
+NE	実現損益	Realized P/L	已实现盈亏	실현손익	Resultado realizado
 NE	売却などで確定した分	From sales and past results	卖出等已实现的部分	매도 등으로 확정된 금액	De ventas y resultados anteriores
 NE	売却の記録なし	No sales recorded	暂无卖出记录	매도 기록 없음	Sin ventas registradas
 NE	売却を記録する	Record a sale	记录卖出	매도 기록하기	Registrar una venta
@@ -930,7 +930,7 @@ NE	未入力	Not entered	未输入	미입력	Sin introducir
 NE	利益か損失か	Profit or loss	盈利或亏损	이익 또는 손실	Ganancia o pérdida
 NE	利益	Profit	盈利	이익	Ganancia
 NE	損失	Loss	亏损	손실	Pérdida
-NE	ここに記録する前に売って確定した損益や、受け取った配当があれば、合計を入れてください。総収支に足します。	Enter the total of any gains or losses realized before you started recording here, plus dividends received. It is added to Total P/L.	如有在此记录之前已实现的盈亏或收到的股息，请输入合计金额，将计入总盈亏。	여기에 기록하기 전에 확정된 손익이나 받은 배당이 있으면 합계를 입력하세요. 총손익에 더해집니다.	Introduce el total de ganancias o pérdidas realizadas antes de empezar a registrar aquí y los dividendos cobrados. Se suma al resultado total.
+NE	ここに記録する前の実現損益や、受け取った配当があれば、合計を入れてください。総収支に足します。	Enter the total of any gains or losses realized before you started recording here, plus dividends received. It is added to Total P/L.	如有在此记录之前已实现的盈亏或收到的股息，请输入合计金额，将计入总盈亏。	여기에 기록하기 전에 확정된 손익이나 받은 배당이 있으면 합계를 입력하세요. 총손익에 더해집니다.	Introduce el total de ganancias o pérdidas realizadas antes de empezar a registrar aquí y los dividendos cobrados. Se suma al resultado total.
 NE	これまでの損益を保存しました	Past result saved	已保存过往盈亏	지금까지의 손익을 저장했습니다	Resultado anterior guardado
 NE	損益は数字で入れてください（例：500000）	Enter the amount as a number (e.g. 500000)	请用数字输入盈亏（例：500000）	손익은 숫자로 입력해 주세요(예: 500000)	Introduce el importe con números (p. ej., 500000)
 NE	売値は数字で入れてください（例：2512.5）	Enter the sale price as a number (e.g. 2512.5)	请用数字输入卖出价（例：2512.5）	매도가는 숫자로 입력해 주세요(예: 2512.5)	Introduce el precio de venta con números (p. ej., 2512.5)
@@ -939,4 +939,4 @@ NR	^持っている株数（([\d,]+)株）より多く売ることはできま�
 NR	^(.+)の売却を記録しました（(.+)円）$	Sale of $1 recorded (¥$2)	已记录$1的卖出（$2日元）	$1 매도를 기록했습니다($2엔)	Venta de $1 registrada (¥$2)
 NR	^(.+)の売却を取り消し、([\d,]+)株を保有株に戻しました$	Sale of $1 undone; $2 shares restored	已撤销$1的卖出，$2股已恢复到持仓	$1 매도를 취소하고 $2주를 보유 주식으로 되돌렸습니다	Venta de $1 deshecha; $2 acciones restauradas
 NE	保有株の総収支に対応	Total P/L for Holdings	持仓支持总盈亏	보유 주식 총손익 지원	Resultado total en Mi cartera
-NE	保有株に「総収支」を追加しました。含み損益と、売却して確定した損益の合計を表示します。売却の記録と、これまでの損益の入力にも対応しました。	Added Total P/L to Holdings, combining unrealized gains and losses with those realized from sales. You can also record sales and enter past results.	持仓新增“总盈亏”，显示浮动盈亏与卖出后已实现盈亏的合计。还支持记录卖出和输入过往盈亏。	보유 주식에 ‘총손익’을 추가했습니다. 평가손익과 매도로 확정된 손익의 합계를 표시합니다. 매도 기록과 지금까지의 손익 입력도 지원합니다.	Añadimos el resultado total a Mi cartera: suma la ganancia latente y lo realizado con las ventas. También puedes registrar ventas e introducir resultados anteriores.
+NE	保有株に「総収支」を追加しました。含み損益と実現損益（売却で確定した損益）の合計を表示します。売却の記録と、これまでの損益の入力にも対応しました。	Added Total P/L to Holdings, combining unrealized gains and losses with those realized from sales. You can also record sales and enter past results.	持仓新增“总盈亏”，显示浮动盈亏与卖出后已实现盈亏的合计。还支持记录卖出和输入过往盈亏。	보유 주식에 ‘총손익’을 추가했습니다. 평가손익과 매도로 확정된 손익의 합계를 표시합니다. 매도 기록과 지금까지의 손익 입력도 지원합니다.	Añadimos el resultado total a Mi cartera: suma la ganancia latente y lo realizado con las ventas. También puedes registrar ventas e introducir resultados anteriores.
