@@ -888,7 +888,6 @@ NE	プロフィールの誕生日を、一度入れると空に戻せない不�
 NE	ログアウトしてからログインすると、アカウントを選べずに前のアカウントで入ってしまう不具合を修正しました。	Fixed an issue where logging in after logging out used your previous account without letting you choose one.	修复了退出后重新登录时无法选择账号、直接以上次的账号登录的问题。	로그아웃한 뒤 로그인하면 계정을 고르지 못하고 이전 계정으로 로그인되던 문제를 수정했습니다.	Corregimos un error por el que, al volver a iniciar sesión, se entraba con la cuenta anterior sin poder elegir otra.
 NE	コイン	Coins	金币	코인	Monedas
 NE	着せ替えと交換	Unlock themes	可兑换主题	테마와 교환	Canjea temas
-NE	コインを貯めると、限定の着せ替えと交換できます。	Collect coins and trade them for exclusive themes.	积攒金币，即可兑换限定主题。	코인을 모으면 한정 테마와 교환할 수 있습니다.	Reúne monedas y canjéalas por temas exclusivos.
 NE	Googleでログインしてコインを貯める	Sign in with Google to collect coins	用Google登录并积攒金币	Google로 로그인하고 코인 모으기	Inicia sesión con Google para reunir monedas
 NE	コインを読み込めませんでした。通信状況を確認して、開き直してください。	Couldn't load your coins. Check your connection and reopen the app.	无法读取金币。请检查网络后重新打开。	코인을 불러오지 못했습니다. 통신 상태를 확인하고 다시 열어 주세요.	No se pudieron cargar tus monedas. Comprueba tu conexión y vuelve a abrir la app.
 NE	持っているコイン	Your coins	持有的金币	보유 코인	Tus monedas
@@ -935,8 +934,6 @@ NE	コインと、保有株の総収支に対応	Coins and total holdings profit
 NR	^あと([\d,]+)コイン$	$1 more coins	还差$1金币	$1코인 부족	Faltan $1 monedas
 NR	^([\d,]+)コイン$	$1 coins	$1金币	$1코인	$1 monedas
 NR	^1人につき([\d,]+)コイン$	$1 coins per friend	每人$1金币	1명당 $1코인	$1 monedas por amigo
-NR	^あなたと友達の両方に([\d,]+)コイン$	$1 coins each for you and your friend	你和好友各得$1金币	나와 친구 모두에게 $1코인	$1 monedas para ti y para tu amigo
-NR	^招待した人とされた人の両方が、([\d,]+)コインをもらえます。$	You and your friend each get $1 coins.	邀请人和受邀人都能获得$1金币。	초대한 사람과 초대받은 사람 모두 $1코인을 받습니다.	Tú y tu amigo recibís $1 monedas cada uno.
 NR	^Googleでログインして3日使うと、([\d,]+)コインがもらえます。$	Sign in with Google and use the app on 3 days to get $1 coins.	用Google登录并使用3天，即可获得$1金币。	Google로 로그인해 3일 사용하면 $1코인을 받습니다.	Inicia sesión con Google y usa la app 3 días para conseguir $1 monedas.
 NR	^確認が終わると、([\d,]+)コインが届きます。$	$1 coins arrive once the check is done.	确认完成后，将发放$1金币。	확인이 끝나면 $1코인이 도착합니다.	Recibirás $1 monedas cuando termine la comprobación.
 NR	^招待のコインまで、あと(\d+)日$	Days until your invitation coins: $1	距离邀请金币还有$1天	초대 코인까지 $1일 남음	Días para las monedas de invitación: $1
@@ -963,9 +960,7 @@ NE	海月	Jellyfish	水母	해파리	Medusas
 NE	交換済み	Unlocked	已兑换	교환 완료	Canjeado
 NE	絵を押すと、アプリ全体で試せます。	Tap a picture to preview it across the app.	点按图片，即可在整个应用中试用。	그림을 누르면 앱 전체에서 미리 볼 수 있습니다.	Toca una imagen para probarla en toda la app.
 NE	アプリの応援	Support the app	支持本应用	앱 응원	Apoya la app
-NE	応援した金額に合わせて、コインをもらえます	Get coins based on the amount you give	根据支持金额获得金币	응원 금액에 따라 코인을 받을 수 있어요	Recibe monedas según el importe
 NE	短い間だけ使うなら月額、長く使うなら年間が向いています。	Monthly suits short use, and yearly suits longer use.	短期使用适合月度方案，长期使用适合年度方案。	짧게 쓴다면 월간, 오래 쓴다면 연간이 알맞습니다.	El mensual conviene para poco tiempo y el anual para más tiempo.
 NE	コインと交換できる着せ替えを24種類追加しました。花火、富士、星雲、金継ぎ、海月などです。交換する前に、アプリ全体で試せます。	Added 24 themes you can unlock with coins, including Fireworks, Mt. Fuji, Nebula, Kintsugi and Jellyfish. You can preview each one across the app first.	新增24款可用金币兑换的主题，包括烟花、富士山、星云、金缮和水母等。兑换前可在整个应用中试用。	코인으로 교환할 수 있는 테마 24종을 추가했습니다. 불꽃놀이, 후지산, 성운, 킨쓰기, 해파리 등입니다. 교환하기 전에 앱 전체에서 미리 볼 수 있습니다.	Añadimos 24 temas canjeables, como Fuegos artificiales, Monte Fuji, Nebulosa, Kintsugi y Medusas. Puedes probarlos en toda la app antes de canjearlos.
 NE	プレミアムプランの料金を、月額480円、年間3,980円に変更しました。買い切りの販売は終了しました。	Premium now costs ¥480 a month or ¥3,980 a year. The lifetime option is no longer sold.	高级方案价格调整为每月480日元、每年3,980日元。买断方案已停止销售。	프리미엄 플랜 요금을 월 480엔, 연 3,980엔으로 변경했습니다. 평생 이용권 판매는 종료했습니다.	Premium ahora cuesta 480 ¥ al mes o 3980 ¥ al año. La opción de por vida ya no está a la venta.
 NE	残りの着せ替えに必要な枚数より多くなります	More than you need for the remaining themes	超过兑换剩余主题所需的数量	남은 테마에 필요한 수보다 많습니다	Más de lo necesario para los temas restantes
-NE	応援した金額に合わせて、コインをもらえます。売上は、アプリの運営と開発に使います。	Get coins based on the amount you give. Sales fund running and developing the app.	根据支持金额获得金币。销售收入用于本应用的运营和开发。	응원 금액에 따라 코인을 받을 수 있습니다. 매출은 앱 운영과 개발에 사용합니다.	Recibe monedas según el importe. Los ingresos se destinan a mantener y desarrollar la app.
