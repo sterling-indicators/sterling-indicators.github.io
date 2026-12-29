@@ -193,11 +193,13 @@ def main():
     idx["order"] = [c for c in codes if c in idx["codes"]]
     alld = os.path.join(ROOT, "cache", "all")
     if os.path.exists(os.path.join(alld, "_meta.json")):
-        shutil.copytree(alld, os.path.join(OUT, "data", "d"), ignore=shutil.ignore_patterns("_meta.json", "_en.json", "_track.json", "_topic.json", "_boards.json", "_div.json"))
+        shutil.copytree(alld, os.path.join(OUT, "data", "d"), ignore=shutil.ignore_patterns("_meta.json", "_en.json", "_track.json", "_topic.json", "_boards.json", "_div.json", "_xsrc.json", "_xlog.json", "_xpost.json"))
         if os.path.exists(os.path.join(alld, "_track.json")):
             shutil.copy(os.path.join(alld, "_track.json"), os.path.join(OUT, "data", "track.json"))
         if os.path.exists(os.path.join(alld, "_topic.json")):
             shutil.copy(os.path.join(alld, "_topic.json"), os.path.join(OUT, "data", "topic.json"))
+        if os.path.exists(os.path.join(alld, "_xpost.json")):
+            shutil.copy(os.path.join(alld, "_xpost.json"), os.path.join(OUT, "data", "xpost.json"))
         if os.path.exists(os.path.join(alld, "_en.json")):
             shutil.copy(os.path.join(alld, "_en.json"), os.path.join(OUT, "data", "en.json"))
         if os.path.exists(os.path.join(alld, "_div.json")):

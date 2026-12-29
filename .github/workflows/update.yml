@@ -50,6 +50,10 @@ jobs:
         if: steps.fetchall.outcome == 'success'
         continue-on-error: true
         run: node scripts/track.mjs
+      - name: Xの投稿文を作る（きょうのサインと答え合わせ）
+        if: steps.fetchall.outcome == 'success'
+        continue-on-error: true
+        run: node scripts/xpost.mjs
       - name: ランキング用に掲示板の書き込み数と「みんなの予想」を集める
         if: steps.fetchall.outcome == 'success'
         continue-on-error: true
@@ -79,6 +83,16 @@ jobs:
           if [ -z "$FIREBASE_SA" ]; then echo "FIREBASE_SA なし"; exit 0; fi
           npm i --no-save --no-package-lock --silent web-push@3
           node scripts/notify.mjs
+      # X_API_KEY など4つの鍵が入っているときだけ投稿する。なければ x.html のボタンから手で出せる
+      - name: Xの公式アカウントに投稿する
+        if: steps.fetchall.outcome == 'success' && inputs.kind == '引け後' && github.run_attempt == 1
+        continue-on-error: true
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: node scripts/xpost.mjs send
       - name: ログインの中継ファイルを置く（Firebaseの /__/auth/ を自分のサイトにも置く）
         run: |
           set -e
