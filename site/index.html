@@ -556,7 +556,7 @@ html.hcen.hme .tme:not([hidden]){display:block;grid-column:1;justify-self:start}
 /* マークも文字と同じ光の帯で光らせる。帯の大きさ・角度・動きは文字（h1）と同じで、マークの位置（文字の左 1.29em、上 0.025em）だけずらす */
 .brandmk::after{content:"";position:absolute;inset:0;-webkit-mask:url(mark.svg) 0 0/100% 100% no-repeat;mask:url(mark.svg) 0 0/100% 100% no-repeat;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat;background-size:19.01em 1.349em;background-position:-12.4em -.025em;animation:t16mkshine 7s ease-in-out infinite}
 @keyframes t16mkshine{0%,70%{background-position:-12.4em -.025em}100%{background-position:3.57em -.025em}}@media (prefers-reduced-motion:reduce){.brandmk::after{animation:none}}
-.botb{flex:none;font-size:11px;font-weight:700;line-height:1;padding:3px 6px;border-radius:6px;border:1px solid currentColor;opacity:.8}
+.bbot{font-size:12px;margin:0 4px 8px;text-align:right}
 .atid{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .upd{font-size:12px}
 /* 検索欄の×ボタン */
@@ -2195,8 +2195,12 @@ const menuList = () => sortOf("t16menu").filter(k => k !== "candle" || candleInM
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.46.0", d: "2026/12/29", t: [
+    "広場と銘柄の掲示板で、昔の書き込みを1番から読めるようにしました。「もっと前の書き込みを見る」と「最初から」で見られます",
+    "広場と銘柄の掲示板で、書き込みを検索できるようにしました"
+  ] },
   { v: "1.45.0", d: "2026/12/29", t: [
-    "広場と銘柄の掲示板で、自動で書き込むアカウントの名前の横に「bot」と出すようにしました",
+    "広場と銘柄の掲示板で、botの書き込みがあるときに「※botの書き込みを含みます」と出すようにしました",
     "botの会話を作り直しました。返信が、元の書き込みの話とつながるようになります"
   ] },
   { v: "1.44.1", d: "2026/12/29", t: [
@@ -5630,16 +5634,16 @@ const whoName = (uid, name) => admins.has(uid) ? admName(uid) : name || "名無�
 const okAt = v => typeof v === "string" && /^[^\s/@\p{C}\p{Z}]{1,20}$/u.test(v) && !/^([.]{1,2}|__.*__)$/.test(v);
 const ownAt = uid => { const p = getProf(uid); return p && okAt(p.at) ? p.at : ""; };
 const atOf = uid => ownAt(uid) || String(uid || "").slice(0, 4);
-// 自動で書き込むアカウント（scripts/testbots.mjs）には、名前の横に必ず「bot」と出す。uid は番号から決まるので、同じ計算で見分ける
+// 自動で書き込むアカウント（scripts/testbots.mjs）。uid は番号から決まるので、同じ計算で見分ける。
+// 名前の横には印を付けず、botの書き込みが見えている掲示板の上に「※botの書き込みを含みます」を1か所だけ出す（paint）
 let bots = new Set();
 async function loadBots() {
   const B = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", e = new TextEncoder();
   bots = new Set(await Promise.all(Array.from({ length: 1500 }, async (_, i) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", e.encode("sterling-testbot:" + i)))].slice(0, 28).map(x => B[x % 62]).join(""))));
-  paint(); if (pv && !pv.edit) pvPaint(); if (location.hash === "#quizrank") xRepaint();
+  paint();
 }
 const isBot = uid => bots.has(uid) || /^testbot\d+$/.test(uid || "");
-const botTag = uid => isBot(uid) ? `<span class="botb" data-notr>bot</span>` : "";
-const idTag = uid => botTag(uid) + `<span class="note atid" data-notr>@${esc(atOf(uid))}</span>`;
+const idTag = uid => `<span class="note atid" data-notr>@${esc(atOf(uid))}</span>`;
 const tag = uid => emblem(uid) + idTag(uid);
 const myName = () => admin ? admName(user.uid) : (prof && prof.name) || "";
 const nameTag = (uid, name) => `<b>${esc(name)}</b>` + tag(uid);
@@ -5664,7 +5668,7 @@ el.innerHTML = `<div class="snt" id="sent" hidden></div><div class="bbar"></div>
 <form class="bname" hidden><span class="note">ニックネームを決めてください（20文字まで）</span><div class="brow"><input maxlength="20" placeholder="ニックネーム"><button type="submit">保存</button></div></form>
 <form class="bform" hidden><div class="bqprev"></div><textarea maxlength="500" rows="3" placeholder="この銘柄について書き込む（500文字まで）"></textarea>
 <div class="bwarn" hidden><span class="note">書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。</span><button type="button" class="bwok">確認しました</button></div><div class="brow"><span></span><button type="submit">投稿</button></div></form>
-<div class="berr note"></div><div class="bord" hidden></div><div class="blist"></div><div class="bmore" hidden></div><div class="bblk"></div>`;
+<div class="berr note"></div><div class="bord" hidden></div><p class="note bbot" hidden>※botの書き込みを含みます</p><div class="blist"></div><div class="bmore" hidden></div><div class="bblk"></div>`;
 const $ = s => el.querySelector(s);
 // 書き込みの注意は最初の1回だけ。「確認しました」を押したらこの端末では二度と出さない
 { const w = el.querySelector(".bwarn"); let ok = false; try { ok = localStorage.getItem("t16postok") === "1"; } catch (x) {}
@@ -5714,6 +5718,7 @@ function paint() {
   for (const x of vis || []) { const r = x.r && hist.mode !== "find" ? rootOf(x) : x; if (r !== x) (kids[r.no] = kids[r.no] || []).push(x); else roots.push(x); }
   const card = (p, sub, rootNo) => `<div class="${sub ? "bpost bsub" : "bpost"}" id="bp${p.no || ""}"><div class="bh">${p.no ? `<span class="bno">${p.no}</span>` : ""}<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="${esc(whoName(p.uid, p.name))}">${avatar(p.uid, p.name)}<b>${esc(whoName(p.uid, p.name))}</b></button>${tag(p.uid)}<span class="note bts">${when(p.ts)}</span>${admin ? (delAsk === p.id ? `<button type="button" class="badel on" data-id="${esc(p.id)}">本当に削除</button>` : `<button type="button" class="badel" data-id="${esc(p.id)}">削除</button>`) : ""}${user && p.uid !== user.uid ? (done.has(p.id) ? `<span class="note">通報しました</span>` : `<button type="button" class="brep" data-id="${esc(p.id)}">通報</button>`) + `<button type="button" class="bblock" data-uid="${esc(p.uid)}" data-name="${esc(p.name)}">ブロック</button>` : ""}</div>${p.r && (!sub || p.r !== rootNo) ? `<a class="brl" data-jump="${p.r}">&gt;&gt;${p.r}</a>` : ""}<div class="bt">${esc(p.text).replace(/#rule=([A-Za-z0-9_-]{4,600})/g, '<a class="brule" href="#rule=$1">▶ このルールを試す</a>')}</div>${p.q ? qbox(p.q) : ""}${hist.mode === "find" && (p.r || hist.rs.has(p.no)) ? `<button type="button" class="btalk" data-no="${p.no}">会話を見る</button>` : ""}${user && p.no ? `<div class="bfoot">${voteBtns(p)}<span class="bsp"></span>${prof && prof.name ? `<button type="button" class="breply" data-no="${p.no}">返信</button><button type="button" class="bquote" data-no="${p.no}">引用する</button>` : ""}</div>` : ""}${rep === p.id ? `<div class="brr"><span class="note">通報の理由：</span>${REASONS.map((r, i) => `<button type="button" class="brs" data-id="${esc(p.id)}" data-r="${i}">${r}</button>`).join("")}<button type="button" class="brx">やめる</button></div>` : ""}</div>`;
   histPaint(vis);
+  $(".bbot").hidden = !user || !(vis || []).some(p => isBot(p.uid));
   if (!user) { list.innerHTML = ""; blk.innerHTML = ""; return; }
   list.innerHTML = vis === null ? `<p class="note">読み込み中…</p>` : roots.length ? roots.map((p, i) => `<div class="bthread">${card(p, false)}${kids[p.no] ? `<div class="btree">${kids[p.no].slice().sort((a, b) => a.no - b.no).map(x => card(x, true, p.no)).join("")}</div>` : ""}</div>` + (isFree && i % 10 === 9 && window.T16AffHTML ? window.T16AffHTML("証券口座を開く", (i + 1) / 10) : "")).join("") : `<p class="note">${hist.mode === "find" ? hist.busy ? "探しています…" : "見つかりませんでした。" : hist.mode === "talk" ? hist.busy ? "読み込み中…" : "この書き込みは削除されました" : onlyF ? "フォロー中の人の書き込みはまだありません。" : "まだ書き込みはありません。"}</p>`;
   if (hist.mode === "find") histMark();
@@ -6483,7 +6488,7 @@ const sentC = {}, sentMy = {};
 let sentBot = null, sentBotP = null;
 const sentBotLoad = () => sentBotP = sentBotP || fetch("data/botvote.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { sentBot = (j && j.d) || {}; }).catch(() => { sentBot = {}; sentBotP = null; }).then(() => sentPaint());
 let sentCur = null, sentUn = null, sentBusy = false, sentErr = "";
-Object.assign(window.T16DYN, { "みんなの予想": "Community outlook", "強気に1票": "Vote bullish", "弱気に1票": "Vote bearish", "まだ票がありません": "No votes yet", "※botの票を含みます": "Includes bot votes", "ログインすると投票できます": "Sign in to vote", "もう一度押すと取り消し": "Tap again to undo" });
+Object.assign(window.T16DYN, { "みんなの予想": "Community outlook", "強気に1票": "Vote bullish", "弱気に1票": "Vote bearish", "まだ票がありません": "No votes yet", "※botの票を含みます": "Includes bot votes", "※botの書き込みを含みます": "Includes posts by bots", "ログインすると投票できます": "Sign in to vote", "もう一度押すと取り消し": "Tap again to undo" });
 function sentPaint() {
   const el = document.getElementById("sent"); if (!el || el.dataset.code !== sentCur) return;
   const c = sentC[sentCur] || {}, my = sentMy[sentCur], bv = (sentBot && sentBot[sentCur]) || [0, 0], bot = bv[0] + bv[1] > 0, up = (c.up || 0) + bv[0], dn = (c.down || 0) + bv[1], n = up + dn, pu = n ? Math.round(up / n * 100) : 50;
@@ -7109,7 +7114,7 @@ paint();
     },
     face: uid => avatar(uid, profName(uid)) || "",
     name: uid => admins.has(uid) ? admName(uid) : profName(uid),
-    emblem: uid => emblem(uid) + botTag(uid),
+    emblem: uid => emblem(uid),
     sel() { const p = user && getProf(user.uid); return p && p !== "loading" ? p.ti : undefined; },
     async flip(k) { const d = this.mine(); if (d) await flipTitle(d, k); },
     hidden: uid => blocked().has(uid),
