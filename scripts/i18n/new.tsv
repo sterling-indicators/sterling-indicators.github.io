@@ -639,14 +639,11 @@ NE	一覧にも広場にも、広告が出なくなります。チャートと�
 NE	広告なし	No ads	无广告	광고 없음	Sin anuncios
 NE	年間プラン	Yearly	年度方案	연간 플랜	Anual
 NE	月額プラン	Monthly	月度方案	월간 플랜	Mensual
-NE	買い切り	Lifetime	买断	평생 이용권	De por vida
-NE	一度買えば、ずっと使えます	Pay once, keep it	一次购买，长期使用	한 번 사면 계속 쓸 수 있습니다	Paga una vez y es tuyo
 NR	^1か月あたり([\d,]+)円$	¥$1 per month	每月约$1日元	한 달에 $1엔	¥$1 al mes
 NR	^(\d+)%お得$	Save $1%	省$1%	$1% 할인	Ahorra $1%
 NE	／年	/year	/年	/년	/año
 NE	／月	/month	/月	/월	/mes
 NE	このプランに申し込む	Subscribe	订阅此方案	이 플랜 신청하기	Suscribirme
-NE	買い切りで購入する	Buy lifetime	买断购买	평생 이용권 구매하기	Comprar de por vida
 NE	Googleでログインして申し込む	Sign in with Google to continue	用Google登录后订阅	Google로 로그인하고 신청하기	Inicia sesión con Google para continuar
 NE	1回だけの支払いです。自動の更新はありません。	One payment only. It never renews.	仅需支付一次，不会自动续费。	한 번만 결제합니다. 자동 갱신은 없습니다.	Un solo pago. No se renueva.
 NR	^(\d+)日間は無料です。その後は年([\d,]+)円で自動で更新します。お試し中に解約すれば、料金はかかりません。$	Free for $1 days, then renews automatically at ¥$2 per year. Cancel during the trial and you pay nothing.	前$1天免费，之后按每年$2日元自动续费。试用期内取消则不收费。	$1일은 무료이며 이후 연 $2엔으로 자동 갱신됩니다. 체험 중에 해지하면 요금이 없습니다.	Gratis $1 días; después se renueva automáticamente por ¥$2 al año. Si cancelas durante la prueba, no pagas nada.
@@ -666,7 +663,6 @@ NE	よくある質問	FAQ	常见问题	자주 묻는 질문	Preguntas frecuentes
 NE	お試しの途中でやめたら、料金はかかりますか？	Will I be charged if I cancel during the trial?	试用期间取消会收费吗？	체험 중에 그만두면 요금이 드나요?	¿Me cobran si cancelo durante la prueba?
 NE	いつでも解約できますか？	Can I cancel anytime?	可以随时取消吗？	언제든 해지할 수 있나요?	¿Puedo cancelar cuando quiera?
 NE	ほかの端末でも使えますか？	Can I use it on other devices?	其他设备也能用吗？	다른 기기에서도 쓸 수 있나요?	¿Puedo usarlo en otros dispositivos?
-NE	あとから買い切りに変えられますか？	Can I switch to lifetime later?	之后可以改为买断吗？	나중에 평생 이용권으로 바꿀 수 있나요?	¿Puedo pasar a de por vida más tarde?
 NE	申し込んだのに、特典が使えません	I subscribed but don't have the benefits	订阅后仍无法使用权益	신청했는데 혜택을 쓸 수 없어요	Me suscribí y no tengo las ventajas
 NE	解約・支払い方法の変更	Cancel or change payment	取消或更改付款方式	해지·결제 수단 변경	Cancelar o cambiar el pago
 NE	買い切りを購入済みです	You own lifetime Premium	您已买断	평생 이용권을 구매했습니다	Tienes Premium de por vida
@@ -680,9 +676,6 @@ NE	月額プランに加入中です	You're on the monthly plan	您已订阅月�
 NR	^お試しは(\d+)\/(\d+)までです。それまでに解約すれば、料金はかかりません。$	Your trial ends $1/$2. Cancel before then and you pay nothing.	试用至$1/$2。在此之前取消则不收费。	체험은 $1/$2까지입니다. 그 전에 해지하면 요금이 없습니다.	Tu prueba acaba el $2/$1. Si cancelas antes, no pagas nada.
 NR	^お試しは(\d+)\/(\d+)に終わります。料金はかかりません。$	Your trial ends $1/$2. You won't be charged.	试用将于$1/$2结束，不会收费。	체험은 $1/$2에 끝납니다. 요금은 없습니다.	Tu prueba acaba el $2/$1. No se te cobrará.
 NR	^解約済みです。(\d+)\/(\d+)まで使えます。$	Canceled. You have Premium until $1/$2.	已取消，可使用至$1/$2。	해지되었습니다. $1/$2까지 쓸 수 있습니다.	Cancelado. Tienes Premium hasta el $2/$1.
-NE	買い切りにする	Switch to lifetime	改为买断	평생 이용권으로 바꾸기	Pasar a de por vida
-NE	買い切りを買っても、いまのプランは自動では止まりません。買ったあとで、上から解約してください。	Buying lifetime does not stop your current plan. Cancel it above after you buy.	购买买断后，当前方案不会自动停止。购买后请在上方取消。	평생 이용권을 사도 지금 플랜은 자동으로 멈추지 않습니다. 구매 후 위에서 해지해 주세요.	Comprar de por vida no detiene tu plan actual. Cancélalo arriba después de comprar.
-NR	^買い切り ([\d,]+)円$	Lifetime ¥$1	买断 $1日元	평생 이용권 $1엔	De por vida ¥$1
 NE	← 設定へ	← Settings	← 设置	← 설정	← Ajustes
 NE	株価の通知が全銘柄に	Price alerts for every stock	所有股票的股价通知	모든 종목의 주가 알림	Alertas de precio en todos los valores
 NE	決めた株価に届いたら、取引時間中にスマホへ通知します（株価は約15分遅れ）。無料版は1銘柄だけです。	Get a phone alert during market hours when your price is hit (quotes are about 15 minutes delayed). The free version covers one stock.	交易时段内达到设定股价时通知手机（股价约延迟15分钟）。免费版仅限1只股票。	정한 주가에 도달하면 거래 시간 중에 스마트폰으로 알립니다(주가는 약 15분 지연). 무료 버전은 1종목만 됩니다.	Aviso en el móvil durante la sesión cuando se alcanza tu precio (cotización con unos 15 min de retraso). La versión gratis cubre un solo valor.
@@ -771,11 +764,8 @@ NE	いいえ。判定の内容は、無料版とまったく同じです。	No. 
 NE	判定は過去の株価から計算した目安で、利益をお約束するものではありません。売買はご自身の判断でお願いします。	They are guides calculated from past prices and do not promise profits. Please make your own trading decisions.	判断是根据过去股价计算的参考，并不保证盈利。买卖请自行判断。	판정은 과거 주가로 계산한 참고 자료이며 수익을 약속하지 않습니다. 매매는 본인의 판단으로 해 주세요.	Son una guía calculada con precios pasados y no prometen beneficios. Decide tú tus operaciones.
 NE	どのプランを選べばいいですか？	Which plan should I choose?	应该选择哪个方案？	어떤 플랜을 고르면 되나요?	¿Qué plan elijo?
 NE	使える特典は、どのプランでも同じです。違うのは、料金と支払い方だけです。	Every plan has the same benefits. Only the price and how you pay differ.	各方案的权益都相同，区别只在于价格和付款方式。	어느 플랜이든 혜택은 같습니다. 다른 것은 요금과 결제 방식뿐입니다.	Todos los planes tienen las mismas ventajas. Solo cambian el precio y la forma de pago.
-NE	短い間だけ使うなら月額、1年ほど使うなら年間、長く使うなら買い切りが向いています。	Monthly suits short use, yearly suits about a year, and lifetime suits long-term use.	短期使用适合月度方案，使用一年左右适合年度方案，长期使用适合买断。	잠깐 쓴다면 월간, 1년 정도 쓴다면 연간, 오래 쓴다면 평생 이용권이 알맞습니다.	El mensual va bien para poco tiempo, el anual para un año y el de por vida para uso prolongado.
 NE	はい。申し込んだときと同じGoogleアカウントでログインすれば、スマホでもパソコンでも使えます。追加の料金はかかりません。	Yes. Sign in with the Google account you subscribed with, on your phone or computer. There is no extra charge.	可以。用订阅时的Google账号登录，手机和电脑都能使用，无需额外付费。	네. 신청할 때와 같은 Google 계정으로 로그인하면 스마트폰과 PC 모두에서 쓸 수 있습니다. 추가 요금은 없습니다.	Sí. Inicia sesión con la cuenta de Google con la que te suscribiste, en el móvil o el ordenador. No hay coste extra.
 NE	特典はGoogleアカウントに付くため、別のアカウントでログインすると使えません。	Benefits belong to that Google account, so they don't work if you sign in with another one.	权益绑定在该Google账号上，用其他账号登录则无法使用。	혜택은 Google 계정에 연결되므로 다른 계정으로 로그인하면 쓸 수 없습니다.	Las ventajas van unidas a esa cuenta de Google, así que no funcionan con otra.
-NE	以前の価格で買い切りを買いました。追加の支払いは必要ですか？	I bought lifetime at the old price. Do I need to pay more?	我以旧价格买断过，需要补差价吗？	예전 가격으로 평생 이용권을 샀습니다. 추가 결제가 필요한가요?	Compré el de por vida al precio anterior. ¿Tengo que pagar más?
-NE	いいえ、必要ありません。新しく増えた特典も含めて、すべてそのまま使えます。	No. You have every benefit, including the newly added ones.	不需要。包括新增权益在内，全部可以继续使用。	아니요, 필요 없습니다. 새로 추가된 혜택까지 모두 그대로 쓸 수 있습니다.	No. Tienes todas las ventajas, incluidas las nuevas.
 NE	無料お試し	Free trial	免费试用	무료 체험	Prueba gratis
 NE	無料お試しでは、何が使えますか？	What's included in the free trial?	免费试用包含哪些内容？	무료 체험에서는 무엇을 쓸 수 있나요?	¿Qué incluye la prueba gratis?
 NR	^月額と年間のどちらでも、すべての特典を(\d+)日間、無料で使えます。$	On either the monthly or yearly plan, every benefit is free for $1 days.	无论月度还是年度方案，所有权益均可免费使用$1天。	월간과 연간 모두 모든 혜택을 $1일 동안 무료로 쓸 수 있습니다.	En el plan mensual o el anual, todas las ventajas son gratis durante $1 días.
@@ -793,10 +783,8 @@ NE	カード番号を入力しても安全ですか？	Is it safe to enter my ca
 NE	お支払いは、決済サービス「Stripe」の画面で行います。カード番号はStripeが直接受け取り、このアプリや運営者に伝わることはありません。	You pay on the page of Stripe, a payment service. Stripe receives your card number directly, and it never reaches this app or its operator.	付款在支付服务Stripe的页面进行。卡号由Stripe直接接收，不会传到本应用或运营者。	결제는 결제 서비스 Stripe의 화면에서 합니다. 카드 번호는 Stripe가 직접 받으며 이 앱이나 운영자에게 전달되지 않습니다.	Pagas en la página de Stripe, un servicio de pago. Stripe recibe directamente el número de tu tarjeta, que nunca llega a esta app ni a su responsable.
 NE	次の料金は、いつ引き落とされますか？	When is the next charge?	下一次什么时候扣款？	다음 요금은 언제 결제되나요?	¿Cuándo es el próximo cobro?
 NE	月額は1か月ごと、年間は1年ごとに、申し込んだ日を基準に自動で更新します。無料お試しから始めた方は、お試しが終わった日が最初の支払い日です。	Monthly plans renew every month and yearly plans every year, based on the day you subscribed. If you started with a free trial, the first charge is on the day the trial ends.	月度方案每月、年度方案每年以订阅日为准自动续费。从免费试用开始的用户，首次扣款日为试用结束当天。	월간은 매달, 연간은 매년 신청한 날을 기준으로 자동 갱신됩니다. 무료 체험으로 시작한 분은 체험이 끝나는 날이 첫 결제일입니다.	El plan mensual se renueva cada mes y el anual cada año, según el día en que te suscribiste. Si empezaste con la prueba gratis, el primer cobro es el día en que termina.
-NE	買い切りのお支払いは1回だけで、そのあとに料金がかかることはありません。	Lifetime is a single payment, with no charges afterwards.	买断只需付款一次，之后不会再收费。	평생 이용권은 한 번만 결제하며 이후 요금이 들지 않습니다.	El de por vida es un único pago, sin cobros posteriores.
 NE	カードの変更や、領収書の確認はできますか？	Can I change my card or see receipts?	可以更换银行卡或查看收据吗？	카드를 바꾸거나 영수증을 확인할 수 있나요?	¿Puedo cambiar de tarjeta o ver mis recibos?
 NE	月額と年間は、下の「解約・支払い方法の変更」から、カードの変更と、これまでの請求の確認ができます。	For monthly and yearly plans, use "Cancel or change payment" below to change your card and see past invoices.	月度和年度方案可通过下方的“取消或更改付款方式”更换银行卡并查看以往账单。	월간과 연간은 아래의 '해지·결제 수단 변경'에서 카드를 바꾸고 지난 청구를 확인할 수 있습니다.	En los planes mensual y anual, usa «Cancelar o cambiar el pago» más abajo para cambiar de tarjeta y ver facturas anteriores.
-NE	買い切りの領収書が必要な方は、お問い合わせからご連絡ください。	If you need a receipt for lifetime, please contact us.	如需买断的收据，请通过“联系我们”告知。	평생 이용권 영수증이 필요하면 문의로 연락해 주세요.	Si necesitas un recibo del plan de por vida, escríbenos desde Contacto.
 NE	解約・プランの変更	Canceling and changing plans	取消与更改方案	해지·플랜 변경	Cancelar y cambiar de plan
 NE	はい、いつでも解約できます。違約金や手数料はかかりません。	Yes, anytime. There are no cancellation fees.	可以，随时都能取消，无违约金或手续费。	네, 언제든 해지할 수 있습니다. 위약금이나 수수료는 없습니다.	Sí, cuando quieras. No hay penalización ni comisiones.
 NE	解約しても、支払い済みの期間が終わるまでは、すべての特典をそのまま使えます。	You keep every benefit until the period you paid for ends.	取消后，在已付费期间结束前仍可使用所有权益。	해지해도 결제한 기간이 끝날 때까지 모든 혜택을 그대로 쓸 수 있습니다.	Conservas todas las ventajas hasta que acabe el periodo pagado.
@@ -810,8 +798,6 @@ NE	保有株や一覧の銘柄、作った通知の条件、書き込みは消�
 NE	期間が終わると、広告が表示され、取引時間中の株価の通知は1銘柄だけになります。限定の着せ替え、名前の飾り、宝石の勲章は外れます。	When the period ends, ads return and price alerts during market hours cover only one stock. Exclusive themes, name effects and gem medals are removed.	期间结束后会重新显示广告，盘中股价通知仅限1只股票。限定主题、名字装饰和宝石勋章将被取消。	기간이 끝나면 광고가 표시되고 장중 주가 알림은 1종목으로 줄어듭니다. 한정 테마, 이름 장식, 보석 훈장은 해제됩니다.	Al acabar el periodo vuelven los anuncios y las alertas de precio en horario de mercado cubren una sola acción. Se quitan los temas exclusivos, los efectos del nombre y las medallas de gemas.
 NE	月額から年間に変えられますか？	Can I switch from monthly to yearly?	可以从月度改为年度吗？	월간에서 연간으로 바꿀 수 있나요?	¿Puedo pasar del plan mensual al anual?
 NE	はい。まず月額を解約し、使える期間が終わったあとに、このページから年間を申し込んでください。年間から月額への変更も同じ手順です。	Yes. Cancel the monthly plan first, then subscribe to yearly from this page once your current period ends. Switching from yearly to monthly works the same way.	可以。请先取消月度方案，待可用期间结束后，再从本页订阅年度方案。从年度改为月度的步骤相同。	네. 먼저 월간을 해지하고 이용 기간이 끝난 뒤 이 페이지에서 연간을 신청해 주세요. 연간에서 월간으로 바꿀 때도 같습니다.	Sí. Cancela primero el mensual y, cuando acabe tu periodo, suscríbete al anual desde esta página. Para pasar del anual al mensual es igual.
-NE	はい。このページから買い切りを購入できます。	Yes. You can buy lifetime from this page.	可以。您可以在本页购买买断方案。	네. 이 페이지에서 평생 이용권을 살 수 있습니다.	Sí. Puedes comprar el de por vida desde esta página.
-NE	買い切りを買っても、月額や年間は自動では止まりません。二重に払わないよう、購入のあとで必ず解約してください。	Buying lifetime does not stop a monthly or yearly plan. Be sure to cancel it afterwards so you don't pay twice.	购买买断后，月度或年度方案不会自动停止。为避免重复付费，请务必在购买后取消。	평생 이용권을 사도 월간이나 연간은 자동으로 멈추지 않습니다. 이중 결제가 되지 않도록 구매 후 꼭 해지해 주세요.	Comprarlo no detiene el plan mensual o anual. Cancélalo después para no pagar dos veces.
 NE	返金はできますか？	Can I get a refund?	可以退款吗？	환불받을 수 있나요?	¿Puedo pedir un reembolso?
 NE	デジタルの機能という性質上、お支払い後のお客様のご都合による返金はお受けしていません。	Because these are digital features, we don't offer refunds for a change of mind after payment.	由于是数字功能，付款后因个人原因提出的退款恕不受理。	디지털 기능의 특성상 결제 후 고객 사정에 의한 환불은 받지 않습니다.	Al ser funciones digitales, no hacemos reembolsos por cambio de opinión tras el pago.
 NE	広告が消えないなど、特典が正しく動かないときは、お問い合わせからご連絡ください。直せない場合は返金します。	If a benefit doesn't work properly, for example ads still appear, please contact us. If we can't fix it, we will refund you.	如果权益无法正常使用（例如广告未消失），请联系我们。若无法修复，我们将退款。	광고가 사라지지 않는 등 혜택이 제대로 작동하지 않으면 문의로 연락해 주세요. 고칠 수 없으면 환불해 드립니다.	Si una ventaja no funciona bien, por ejemplo si siguen saliendo anuncios, escríbenos. Si no podemos arreglarlo, te devolvemos el dinero.
@@ -947,11 +933,9 @@ NE	招待する	Invite	邀请	초대하기	Invitar
 NE	コインと交換できる着せ替え	Themes you can unlock	可用金币兑换的主题	코인으로 교환할 수 있는 테마	Temas canjeables
 NE	コインと交換できる背景	Backgrounds you can unlock with coins	可用金币兑换的背景	코인으로 교환할 수 있는 배경	Fondos canjeables con monedas
 NE	使用中	In use	使用中	사용 중	En uso
-NE	使う	Use	使用	사용하기	Usar
 NE	交換する	Unlock	兑换	교환하기	Canjear
 NE	交換を確定する	Confirm	确认兑换	교환 확정	Confirmar
 NE	交換中…	Unlocking…	兑换中…	교환 중…	Canjeando…
-NE	試す	Try	试用	미리 보기	Probar
 NE	元に戻す	Undo preview	恢复	되돌리기	Volver
 NE	コインが足りません。	You don't have enough coins.	金币不足。	코인이 부족합니다.	No tienes suficientes monedas.
 NE	交換できませんでした。通信状況を確認して、もう一度お試しください。	Couldn't unlock the theme. Check your connection and try again.	兑换失败。请检查网络后重试。	교환하지 못했습니다. 통신 상태를 확인하고 다시 시도해 주세요.	No se pudo canjear. Comprueba tu conexión e inténtalo de nuevo.
@@ -977,7 +961,6 @@ NE	紅葉	Autumn leaves	红叶	단풍	Hojas de otoño
 NE	銀河	Galaxy	银河	은하	Galaxia
 NE	花火	Fireworks	烟花	불꽃놀이	Fuegos artificiales
 NE	限定の着せ替えと交換できる「コイン」を追加しました。毎日のログイン、友達の招待、アプリの応援でもらえます。設定の「コイン」から確認できます。	Added coins you can trade for exclusive themes. Get them by opening the app daily, inviting friends or supporting the app. See "Coins" in Settings.	新增可兑换限定主题的“金币”。每日登录、邀请好友、支持本应用均可获得。可在设置的“金币”中查看。	한정 테마와 교환할 수 있는 '코인'을 추가했습니다. 매일 로그인, 친구 초대, 앱 응원으로 받을 수 있습니다. 설정의 '코인'에서 확인할 수 있습니다.	Añadimos monedas canjeables por temas exclusivos. Consíguelas al entrar cada día, invitar a amigos o apoyar la app. Míralas en «Monedas», en Ajustes.
-NE	コインと交換できる着せ替えを8種類追加しました。夕焼け、雨夜、蛍、雪、ネオン街、紅葉、銀河、花火です。	Added 8 themes you can unlock with coins: Sunset, Rainy night, Fireflies, Snow, Neon city, Autumn leaves, Galaxy and Fireworks.	新增8款可用金币兑换的主题：晚霞、雨夜、萤火虫、雪、霓虹街、红叶、银河和烟花。	코인으로 교환할 수 있는 테마 8종을 추가했습니다. 노을, 비 오는 밤, 반딧불이, 눈, 네온 거리, 단풍, 은하, 불꽃놀이입니다.	Añadimos 8 temas canjeables: Atardecer, Noche de lluvia, Luciérnagas, Nieve, Ciudad de neón, Hojas de otoño, Galaxia y Fuegos artificiales.
 NE	友達の招待と、アプリの応援でもらえるものを、勲章からコインに変更しました。すでに受け取った勲章は、そのまま使えます。	Inviting friends and supporting the app now give coins instead of medals. Medals you already have keep working.	邀请好友和支持本应用的奖励由勋章改为金币。已获得的勋章可继续使用。	친구 초대와 앱 응원의 보상을 훈장에서 코인으로 바꿨습니다. 이미 받은 훈장은 그대로 쓸 수 있습니다.	Invitar a amigos y apoyar la app ahora da monedas en vez de medallas. Las medallas que ya tienes siguen funcionando.
 NE	コインと、保有株の総収支に対応	Coins and total holdings profit	新增金币与持仓总收支	코인과 보유 주식 총수지 지원	Monedas y resultado total de la cartera
 NR	^あと([\d,]+)コイン$	$1 more coins	还差$1金币	$1코인 부족	Faltan $1 monedas
@@ -992,3 +975,27 @@ NR	^友達の招待で、([\d,]+)コインがもらえます$	Get $1 coins with 
 NR	^ログインボーナスの(\d+)コインを受け取りました。?$	Daily login: you got $1 coins.	已领取每日登录奖励$1金币。	로그인 보너스 $1코인을 받았습니다.	Has recibido $1 monedas por tu acceso diario.
 NR	^(\d{4})年(\d+)月(\d+)日まで$	Until $1-$2-$3	有效期至$1年$2月$3日	$1년 $2월 $3일까지	Hasta el $3/$2/$1
 NE	友達の招待	Invite friends	邀请好友	친구 초대	Invitar a amigos
+NE	朝霧	Morning mist	晨雾	아침 안개	Niebla matinal
+NE	月光	Moonlight	月光	달빛	Luz de luna
+NE	砂漠	Desert	沙漠	사막	Desierto
+NE	青海波	Seigaiha waves	青海波	청해파 무늬	Olas seigaiha
+NE	竹林	Bamboo grove	竹林	대나무 숲	Bosque de bambú
+NE	夜景	Night skyline	夜景	야경	Ciudad de noche
+NE	富士	Mt. Fuji	富士山	후지산	Monte Fuji
+NE	ランタン	Lanterns	天灯	풍등	Farolillos
+NE	星雲	Nebula	星云	성운	Nebulosa
+NE	惑星	Planet	行星	행성	Planeta
+NE	黒大理石	Black marble	黑色大理石	검은 대리석	Mármol negro
+NE	水晶	Crystal	水晶	수정	Cristal
+NE	金継ぎ	Kintsugi	金缮	킨쓰기	Kintsugi
+NE	日食	Eclipse	日食	일식	Eclipse
+NE	プリズム	Prism	棱镜	프리즘	Prisma
+NE	海月	Jellyfish	水母	해파리	Medusas
+NE	交換済み	Unlocked	已兑换	교환 완료	Canjeado
+NE	絵を押すと、アプリ全体で試せます。	Tap a picture to preview it across the app.	点按图片，即可在整个应用中试用。	그림을 누르면 앱 전체에서 미리 볼 수 있습니다.	Toca una imagen para probarla en toda la app.
+NE	アプリの応援	Support the app	支持本应用	앱 응원	Apoya la app
+NE	応援した金額に合わせて、コインをもらえます	Get coins based on the amount you give	根据支持金额获得金币	응원 금액에 따라 코인을 받을 수 있어요	Recibe monedas según el importe
+NE	短い間だけ使うなら月額、長く使うなら年間が向いています。	Monthly suits short use, and yearly suits longer use.	短期使用适合月度方案，长期使用适合年度方案。	짧게 쓴다면 월간, 오래 쓴다면 연간이 알맞습니다.	El mensual conviene para poco tiempo y el anual para más tiempo.
+NE	コインと交換できる着せ替えを24種類追加しました。花火、富士、星雲、金継ぎ、海月などです。交換する前に、アプリ全体で試せます。	Added 24 themes you can unlock with coins, including Fireworks, Mt. Fuji, Nebula, Kintsugi and Jellyfish. You can preview each one across the app first.	新增24款可用金币兑换的主题，包括烟花、富士山、星云、金缮和水母等。兑换前可在整个应用中试用。	코인으로 교환할 수 있는 테마 24종을 추가했습니다. 불꽃놀이, 후지산, 성운, 킨쓰기, 해파리 등입니다. 교환하기 전에 앱 전체에서 미리 볼 수 있습니다.	Añadimos 24 temas canjeables, como Fuegos artificiales, Monte Fuji, Nebulosa, Kintsugi y Medusas. Puedes probarlos en toda la app antes de canjearlos.
+NE	プレミアムプランの料金を、月額480円、年間3,980円に変更しました。買い切りの販売は終了しました。	Premium now costs ¥480 a month or ¥3,980 a year. The lifetime option is no longer sold.	高级方案价格调整为每月480日元、每年3,980日元。买断方案已停止销售。	프리미엄 플랜 요금을 월 480엔, 연 3,980엔으로 변경했습니다. 평생 이용권 판매는 종료했습니다.	Premium ahora cuesta 480 ¥ al mes o 3980 ¥ al año. La opción de por vida ya no está a la venta.
+NE	残りの着せ替えに必要な枚数より多くなります	More than you need for the remaining themes	超过兑换剩余主题所需的数量	남은 테마에 필요한 수보다 많습니다	Más de lo necesario para los temas restantes

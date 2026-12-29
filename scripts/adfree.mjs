@@ -1,9 +1,9 @@
 // 広告オフの支払いを確かめて、Firestore の adfree/{uid} を作る・直す
-// ・買い切り：支払いが済んだら life:true（ずっと広告オフ）
+// ・買い切り：支払いが済んだら life:true（ずっと広告オフ）。販売は終わり。前のリンクで払った人のために残す
 // ・月額・年間（無料お試しも）：until（ミリ秒）まで広告オフ。期限が近づいたらサブスクリプションを見て、続いていれば次の更新日まで延ばす。
 //   解約・支払い失敗で続かなくなったら、until が過ぎたところで広告が戻る（アプリは until を過ぎた人には広告を出す）
 // ・応援の勲章：支払いリンクのメタデータ cheer（s1〜s4）を見て、cheer/{uid} にその勲章を true で入れる。プレミアムにはしない（勲章の販売は終わり、今はコイン。前のリンクで払った人のために残す）
-// ・応援のコイン：支払いリンクのメタデータ coin（c1〜c3）を見て、coin/{uid} に買ったコインを入れる。支払いから180日で期限が切れる
+// ・応援のコイン：支払いリンクのメタデータ coin（c1〜c4）を見て、coin/{uid} に買ったコインを入れる。支払いから180日で期限が切れる
 // 支払いリンクに付けた client_reference_id（ログイン中の人の uid）で人を見分ける
 // 必要なもの：STRIPE_KEY（制限付きキー。Checkout Sessions と Subscriptions の読み取りだけでよい）、FIREBASE_SA（サービスアカウントのJSON）
 // 任意：ADFREE_MIN（買い切りの最低額、初期1500円）、ADFREE_DAYS（さかのぼって見る日数、初期3日）
@@ -57,7 +57,7 @@ async function giveCheer(uid, k) {
 // 応援のコインを渡す。枚数を変えるときは、site/aff.json と特定商取引法の表記、Stripe の商品名もそろえる
 // 有効期限は、資金決済法の対象外になる「発行の日から6か月以内」に収める。延ばしたり、使うたびに更新したりしない
 // coin/{uid} の a0〜a5 が残り、x0〜x5 が期限（ミリ秒）。無料のコイン f とは分けておく。渡した支払いは coinpay/{支払いの番号} に残し、二重に渡さない
-const COINS = { c1: 300, c2: 1100, c3: 3700 }, COIN_MS = 180 * 86400e3; let coins = 0, bad = 0;
+const COINS = { c1: 300, c2: 1100, c3: 3700, c4: 13000 }, COIN_MS = 180 * 86400e3; let coins = 0, bad = 0;
 async function giveCoin(uid, x) {
   const n = COINS[x.metadata.coin], end = x.created * 1000 + COIN_MS, root = base.slice(base.indexOf("projects/"));
   if (!n) throw new Error("知らないコインの種類");

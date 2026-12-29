@@ -144,7 +144,7 @@ service cloud.firestore {
     // コイン。本人だけ読める。f＝無料のコイン（毎日のログイン・招待）、a0〜a5＝買ったコインの残り、x0〜x5＝その有効期限（ミリ秒）、lt＝最後にログインの分をもらった時刻、
     // own＝交換した着せ替え、bk＝最後に交換したもの。買った分と招待の分を足すのは scripts/adfree.mjs と scripts/invite.mjs だけ
     // 本人ができるのは次の2つだけ：日本時間で1日に1回 f を10増やす／値段ちょうどのコインを減らして、着せ替えを1つ受け取る（期限の切れた分は使えない）
-    function coinPrice() { return {'yuyake': 300, 'amayo': 300, 'hotaru': 300, 'yuki': 300, 'neon': 500, 'momiji': 500, 'ginga': 500, 'hanabi': 1000}; }  // site/index.html の COIN_BG と同じ
+    function coinPrice() { return {'yuyake': 300, 'amayo': 300, 'hotaru': 300, 'yuki': 300, 'asagiri': 500, 'gekko': 500, 'sabaku': 500, 'momiji': 500, 'seigaiha': 500, 'take': 500, 'ginga': 500, 'neon': 500, 'yakei': 1000, 'hanabi': 1000, 'fuji': 1000, 'chochin': 1000, 'seiun': 1000, 'wakusei': 1000, 'dairiseki': 1000, 'suisho': 1000, 'kintsugi': 1500, 'nisshoku': 1500, 'prism': 1500, 'kurage': 1500}; }  // site/index.html の COL_BG の5つめと同じ
     function coinDay() {
       return request.resource.data.lt == request.time && request.resource.data.f is int;
     }
