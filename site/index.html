@@ -1002,8 +1002,8 @@ html[data-updn=g] .qz-b button{background:#138a34}html[data-updn=g] .qz-b button
 .pmsg{margin-top:6px}
 /* ===== PCの横長画面：左に一覧、右に銘柄の詳細 ===== */
 @media (min-width:1100px){
-.wrap{max-width:1480px}
-.split{display:grid;grid-template-columns:minmax(340px,420px) minmax(0,1fr);gap:28px;align-items:start}
+.wrap{max-width:2400px;padding-left:28px;padding-right:28px}
+.split{display:grid;grid-template-columns:clamp(420px,26vw,520px) minmax(0,1fr);gap:28px;align-items:start}
 .side{position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:14px 4px 24px 4px;margin-left:-4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .side .rows{margin-left:0;margin-right:0}
 .side .card{padding:7px 10px 6px 14px}
@@ -1015,15 +1015,38 @@ html[data-updn=g] .qz-b button{background:#138a34}html[data-updn=g] .qz-b button
 .main .back{visibility:hidden}
 .main .fig{height:460px}
 .main .fig2{height:140px}
-.narrow{max-width:720px;margin:0 auto}.narrow.scrw{max-width:960px}
-/* メニュー：2列のカード */
-.menu-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* どの画面も横幅いっぱいに使う。1行を長く伸ばさず、列を増やして並べる */
+.menu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px}
+.setp{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));align-items:start}
+.info-l{display:block;columns:3 400px;column-gap:14px}.info-c{break-inside:avoid;margin:0 0 14px}
+.tk-g{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.lay2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
+.bt.tk-t>div{grid-template-columns:minmax(0,1fr) 24% 24%}
+.lay3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;align-items:start}
+.lay2.hd-lay{grid-template-columns:minmax(380px,2fr) minmax(0,3fr)}.x-pw{max-width:none}
+.narrow .scr-list.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}.scr-list.cols>.scr-r{margin:-1px 0 0 -1px;border-top:1px solid var(--line);border-left:1px solid var(--line)}.scr-list.cols>.note{grid-column:1/-1}
+.pane.cols2{columns:2 480px;column-gap:24px}.pane.cols2>*{break-inside:avoid}.pane.cols2>h3{break-after:avoid}.pane.cols2>h3:first-child{margin-top:0}
+/* クイズ：左にチャート、右に問いと答え */
+.qz-lay{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;align-items:start}.qz-lay .qz-ask{margin-top:0}
+/* ローソク足：3つのボタンを横に並べる */
+.gm-w{max-width:none}.gm-m{--gb:min(20vw,calc((100dvh - 300px)/1.15),400px);grid-template-columns:minmax(0,calc(var(--gb)*.72)) auto;column-gap:32px}.gm-m>div:last-child{display:grid;grid-template-columns:repeat(3,var(--gb));gap:20px}.gm-b+.gm-b{margin-top:0}
+/* 教科書：目次は列に並べ、章は左に目次・右に本文 */
+[data-bk] .mcard{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}
+.tb{display:grid;grid-template-columns:320px minmax(0,1fr);gap:0 40px;align-items:start;max-width:none}
+.tb-side{position:sticky;top:12px;max-height:calc(100vh - 120px);overflow-y:auto;padding:10px;border-radius:20px;background:var(--card);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.tb-side button{display:block;width:100%;padding:8px 10px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-size:13.5px;line-height:1.4;text-align:left;cursor:pointer}.tb-side button:hover{background:rgba(var(--inkr),.05)}.tb-side .cur{background:var(--on);color:var(--ink);font-weight:700}
+.tb-main{min-width:0;width:100%;max-width:1280px;margin:0 auto}.tb p,.tb li{font-size:17px}.tb-f{max-width:900px;margin:0 auto}
+/* クイズのランキング */
+.qk{max-width:1600px}.qr-ti{max-width:none;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+/* 広場：左に書き込み欄、右に書き込みの一覧 */
+.pg-free #board{display:grid;grid-template-columns:clamp(320px,26vw,460px) minmax(0,1fr);gap:0 28px;align-items:start}
+.pg-free #board>*{grid-column:1}.pg-free #board>.bblk{order:0}.pg-free #board>.blist,.pg-free #board>.berr{grid-column:2}.pg-free #board>.blist{grid-row:1/span 30}
+.pg-free #board>.bform{position:sticky;top:14px}
 .menu-i{padding:20px 18px;border-radius:16px;transition:background .15s,border-color .15s}
 .menu-i:hover{border-color:rgba(var(--acc2r),.55);background:rgba(var(--acc2r),.08)}
 .menu-ic{width:52px;height:52px}.menu-t b{font-size:17px}.menu-t small{font-size:13px}
 /* 仮想売買：左に銘柄・株数、右に成績 */
-.narrow.scrw:has(.pf-lay){max-width:1180px}
-.pf-lay{display:grid;grid-template-columns:360px minmax(0,1fr);gap:24px;align-items:start}
+.pf-lay{display:grid;grid-template-columns:clamp(360px,28vw,520px) minmax(0,1fr);gap:24px;align-items:start}
 .pf-cfg{position:sticky;top:12px;max-height:calc(100vh - 120px);overflow-y:auto;padding:2px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .pf-cfg .pf-add{margin-top:0}.pf-cfg .pf-sel{margin-bottom:0}
 .pf-res .tk-g{margin-top:0}
@@ -1031,7 +1054,14 @@ html[data-updn=g] .qz-b button{background:#138a34}html[data-updn=g] .qz-b button
 .tk-n.pf-yen{font-size:28px}
 /* 広場の「みんな／フォロー中」：マウスを乗せたら薄く色を付ける */
 .bflt button{min-height:52px}
+/* メッセージとプロフィール */
+.bch .chc{width:min(2400px,100%);padding-left:28px;padding-right:28px}.bch .chc.room{width:min(1400px,100%)}.chnew{right:max(28px,calc(50% - 1172px))}
+.bch .chres{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:12px}.bch .chres>.note{grid-column:1/-1}.bch .chres .chrow{margin:0;width:100%}
+.bprof .bpvc{width:min(860px,100%)}
 }
+@media (min-width:1100px) and (min-height:760px){.g4c{height:clamp(280px,40vh,480px)}}
+/* 広い画面では書き込みも2列。広告は列をまたぐ */
+@media (min-width:1600px){.blist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.blist>:not(.bthread){grid-column:1/-1}}
 </style>
 <script>
 /* tech16 計算エンジン（Python版 tech16.py の移植） */
@@ -1813,7 +1843,7 @@ function screenResults() {
     <span class="scr-p"><b class="dgt" data-dk="s${esc(r.code)}" data-dv="${r.px}">${dgH(fp(r.px))}</b><small class="dgs ${r.chg > 0 ? "up" : r.chg < 0 ? "dn" : ""}">${r.chg > 0 ? "+" : ""}${r.chg.toFixed(2)}%</small></span>
     <span class="scr-l">${[...r.sg].map((c, i) => off.has(i) ? "" : `<i class="${c}"></i>`).join("")}</span>
     <span class="scr-c">買${r.b}・売${r.s}${r.vr >= 1.5 ? `・出来高${r.vr.toFixed(1)}倍` : ""}</span></button>`).join("");
-  return `<p class="note">${rows.length.toLocaleString()}銘柄が該当${rows.length > 100 ? "（上位100件を表示）" : ""}</p><div class="scr-list">${list || `<p class="note" style="padding:14px">条件に合う銘柄はありません</p>`}</div>`;
+  return `<p class="note">${rows.length.toLocaleString()}銘柄が該当${rows.length > 100 ? "（上位100件を表示）" : ""}</p><div class="scr-list cols">${list || `<p class="note" style="padding:14px">条件に合う銘柄はありません</p>`}</div>`;
 }
 // よく使う条件（ワンタップ）。押すと条件をまるごと置き換える
 const SF_PRESETS = [
@@ -1877,14 +1907,14 @@ function trackView() {
   return head + `<p class="note scr-lead">${en(`全${t.stocks.toLocaleString()}銘柄で、過去1年（${yd(t.from)}〜${yd(t.asof)}）に総合判定が「買いシグナル優勢」「売りシグナル優勢」に変わった日を再現し、その後の値動きを自動で集計しています。点灯した翌日の始値で入ったとして計算。毎営業日の引け後に更新されます。`, `Across ${t.stocks.toLocaleString()} stocks, every day in the past year (${yd(t.from)}–${yd(t.asof)}) when the overall signal turned Strong buy or Strong sell is replayed, and what the price did next is tallied automatically. Entry is the next day's open. Updated after every trading day's close.`)}</p>
   <div class="tk-g">${big("買いシグナル", "b", o.b, "上がっ")}${big("売りシグナル", "s", o.s, "下がっ")}</div>
   <p class="note tk-base">${en("くらべる基準：シグナルに関係なく毎日買った場合、20日後に上がった割合は", "Baseline: buying every day regardless of signals, the share that rose after 20 days was")} <b>${winP(b[20])}</b>${en(`（平均 ${sgnP(b[20].avg)}）。買いシグナルはこれより高く、売りシグナルは「100% − これ」より高ければ、判定に意味があったことになります。`, ` (avg ${sgnP(b[20].avg)}). Signals add value if buy signals beat this and sell signals beat 100% minus this.`)}</p>
-  <h4 class="scr-sh">月ごとの的中率 <span class="note">20日後で判定</span></h4>
-  <div class="bt tk-t"><div class="bth"><span>点灯した月</span><span>買い</span><span>売り</span></div>${mon}</div>
-  <h4 class="scr-sh">組み合わせシグナルの的中率 <span class="note">20日後</span></h4>
-  <div class="bt tk-t"><div class="bth"><span>シグナル</span><span>買い</span><span>売り</span></div>${cmb}</div>
+  <div class="lay2"><div><h4 class="scr-sh">月ごとの的中率 <span class="note">20日後で判定</span></h4>
+  <div class="bt tk-t"><div class="bth"><span>点灯した月</span><span>買い</span><span>売り</span></div>${mon}</div></div>
+  <div><h4 class="scr-sh">組み合わせシグナルの的中率 <span class="note">20日後</span></h4>
+  <div class="bt tk-t"><div class="bth"><span>シグナル</span><span>買い</span><span>売り</span></div>${cmb}</div></div></div>
   <h4 class="scr-sh">最近点灯した銘柄のその後</h4>
   <div class="scr-bar tk-f"><div class="seg"><button type="button" data-tkd="b"${dir > 0 ? ' class="on" aria-pressed="true"' : ""}>買い</button><button type="button" data-tkd="s"${dir < 0 ? ' class="on" aria-pressed="true"' : ""}>売り</button></div><button type="button" data-tkm class="chip${S.trkMine ? " on b" : ""}">登録銘柄だけ</button></div>
   <p class="note">${en(`直近10営業日に点灯した${rec.length.toLocaleString()}銘柄${rec.length > 30 ? "（新しい順に30件）" : ""}。点灯した翌日の始値から最新の終値までの値動きです。`, `${rec.length.toLocaleString()} stocks signaled in the last 10 trading days${rec.length > 30 ? " (newest 30 shown)" : ""}. Change from the next day's open to the latest close.`)}</p>
-  <div class="scr-list">${recH || `<p class="note" style="padding:14px">該当する銘柄はありません</p>`}</div>
+  <div class="scr-list cols">${recH || `<p class="note" style="padding:14px">該当する銘柄はありません</p>`}</div>
   <p class="note">${en("過去の成績は将来の結果を約束するものではありません。判定は初期の基準値・期間で計算しています。手数料や税金は含みません。", "Past results do not guarantee future results. Signals use the default thresholds and periods. Fees and taxes are not included.")}</p>`;
 }
 document.addEventListener("click", e => {
@@ -1913,12 +1943,12 @@ function sigView() {
   <div class="tk-c sg-c ${dir}"><div class="tk-s">${buy ? "いま1位の買いサイン" : "いま1位の売りサイン"}</div><div class="sg-n">${SIG_NM(one.k, dir)}</div>
     <div class="sg-v"><div><div class="tk-n">${winP(o)}</div><div class="tk-s">20日後に${word}た割合</div></div><div><div class="tk-n sg-b">${o.bwin.toFixed(1)}%</div><div class="tk-s">${buy ? "同じ日に全銘柄を買った場合" : "同じ日に全銘柄を売った場合"}</div></div></div>
     <div class="tk-m"><span>${en(`全体との差 ${dfb > 0 ? "+" : ""}${dfb.toFixed(1)}ポイント・${o.n.toLocaleString()}回`, `${dfb > 0 ? "+" : ""}${dfb.toFixed(1)} points vs all stocks · ${o.n.toLocaleString()} times`)}</span><span>${en(`20日後の平均 ${sgnP(o.avg)}（全体 ${sgnP(o.bavg)}）`, `Average after 20 days ${sgnP(o.avg)} (all stocks ${sgnP(o.bavg)})`)}</span></div></div>
-  <h4 class="scr-sh">${en(`${fd(g.asof)}に点灯した銘柄`, `Stocks signaled on ${fd(g.asof)}`)}</h4>
+  <div class="lay2"><div><h4 class="scr-sh">${en(`${fd(g.asof)}に点灯した銘柄`, `Stocks signaled on ${fd(g.asof)}`)}</h4>
   <div class="scr-chips">${top.map((x, i) => `<button type="button" data-sgk="${x.k}" class="chip${x === cur ? " on " + dir : ""}"${x === cur ? ' aria-pressed="true"' : ""}><span>${i + 1}. </span><span>${SIG_NM(x.k, dir)}</span></button>`).join("")}</div>
   <p class="note">${en(`${now.length.toLocaleString()}銘柄${now.length > lim ? `（規模の大きい順に${lim}件）` : ""}`, `${now.length.toLocaleString()} stocks${now.length > lim ? ` (largest ${lim} shown)` : ""}`)}</p>
   <div class="scr-list">${rowH || `<p class="note" style="padding:14px">この日に点灯した銘柄はありません</p>`}</div>${now.length > lim && !S.sigAll ? `<div class="scr-chips sg-m"><button type="button" class="chip" data-sga>もっと見る</button></div>` : ""}
-  <h4 class="scr-sh">サインの順位 <span class="note">20日後の勝率と全体との差</span></h4>
-  <div class="bt tk-t sg-t"><div class="bth"><span>サイン</span><span>${en(`直近${g.days}営業日`, `Last ${g.days} days`)}</span><span>過去1年</span></div>${list.map((x, i) => `<div><span><i class="sg-i">${i + 1}</i><span>${SIG_NM(x.k, dir)}</span></span>${cell(x.r)}${cell(x.y)}</div>`).join("")}</div>
+  </div><div><h4 class="scr-sh">サインの順位 <span class="note">20日後の勝率と全体との差</span></h4>
+  <div class="bt tk-t sg-t"><div class="bth"><span>サイン</span><span>${en(`直近${g.days}営業日`, `Last ${g.days} days`)}</span><span>過去1年</span></div>${list.map((x, i) => `<div><span><i class="sg-i">${i + 1}</i><span>${SIG_NM(x.k, dir)}</span></span>${cell(x.r)}${cell(x.y)}</div>`).join("")}</div></div></div>
   <p class="note">${en(`結果が出るまで20営業日かかるため、「直近」は${fd(g.from)}〜${fd(g.to)}に点灯した分です。点灯した翌日の始値で入り、20営業日後の終値で比べています。対象は日本株（ETF・REITは除く）です。`, `Results take 20 trading days, so "last" covers signals from ${fd(g.from)} to ${fd(g.to)}. Entry is the next day's open, compared with the close 20 trading days later. Japanese stocks only (no ETFs or REITs).`)}</p>
   <p class="note">順位は毎日入れ替わります。過去約3年で確かめると、毎日1位の買いサインに従っても、勝率は全体より約1ポイント高いだけでした。過去の成績は将来の結果を約束するものではありません。</p>`;
 }
@@ -2185,6 +2215,8 @@ const menuList = () => sortOf("t16menu").filter(k => k !== "candle" || candleInM
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.46.0", d: "2026/12/29", t: [
+    "パソコンの横長の画面で、どのページも横幅をいっぱいに使うようにしました。左右の余白を減らし、一覧や表を2〜4列に並べます"] },
   { v: "1.45.0", d: "2026/12/29", t: [
     "広場と銘柄の掲示板で、自動で書き込むアカウントの名前の横に「bot」と出すようにしました",
     "botの会話を作り直しました。返信が、元の書き込みの話とつながるようになります"
@@ -2715,7 +2747,7 @@ function detailView(key) {
   ${lgMain()}${choOver()}${choSub()}
   <div class="fig fig2" id="fig2"><svg id="ch2" role="img" aria-label="${esc(SUBS.find(z => z[0] === CHO.sub)[1])}"></svg></div>
   ${lgSub()}` : ""}
-  </section><section class="pane">
+  </section><section class="pane cols2">
   ${r.combo ? `<h3>組み合わせシグナル</h3>
   <div class="ind combo">${r.combo.map(z => `<div><span>${esc(z[0])}</span><span class="sig ${cls(z[1])}">${z[1]}</span><span class="t">${esc(z[2])}</span></div>`).join("")}</div>
   <p class="note">定番の2つが同じ向きにそろったときだけ「買」「売」になります。</p>` : ""}
@@ -2731,7 +2763,7 @@ function detailView(key) {
   <div class="kv"><div><span>${fd(f0[0])}</span><span>${cloud(f0)}</span></div><div><span>${fd(f1[0])}</span><span>${cloud(f1)}</span></div>
   <div><span>雲のねじれ</span><span>${x.twist.map(fd).join("、") || "なし"}</span></div></div>
   <div id="btbox">${btHTML(code)}</div>
-  </section><section class="pane">${fundHTML(code, c)}${newsHTML(code)}${isUS(code) ? "" : affHTML("この銘柄を買える証券会社", 3)}</section>
+  </section><section class="pane cols2">${fundHTML(code, c)}${newsHTML(code)}${isUS(code) ? "" : affHTML("この銘柄を買える証券会社", 3)}</section>
   <section class="pane"><div id="boardslot" data-code="${esc(code)}"></div></section></div>
   ${foot()}`;
 }
@@ -3612,7 +3644,10 @@ function render() {
   else if (h === "sig") { v.innerHTML = wide ? `<div class="narrow scrw">${sigView()}</div>` : sigView(); }
   else if (h === "track") { v.innerHTML = wide ? `<div class="narrow scrw">${trackView()}</div>` : trackView(); }
   else if (h === "screen") { v.innerHTML = wide ? `<div class="narrow scrw">${screenView()}</div>` : screenView(); }
-  else if (xHas(h)) { const xv = xView(h); v.innerHTML = wide ? `<div class="narrow scrw">${xv}</div>` : xv; }
+  else if (xHas(h)) {
+    const xv = xView(h); v.innerHTML = wide ? `<div class="narrow scrw">${xv}</div>` : xv;
+    const cu = v.querySelector(".tb-side .cur"); if (cu) { const sd = cu.parentElement; sd.scrollTop = cu.offsetTop - sd.clientHeight / 2; }  // 目次は、いま読んでいる章が見える位置から出す
+  }
   else if (h.startsWith("s") && h.length > 1) {
     if (S.paneCode !== h) { S.pane = 0; S.paneCode = h; }
     const key = h.slice(1);
@@ -4447,9 +4482,9 @@ function holdView() {
       <span class="scr-p">${n ? `<b class="dgt ${clX(r.pl)}" data-dk="h${esc(r.code)}" data-dv="${Math.round(r.pl)}">${dgH(yenX(r.pl))}</b>` : `<b>−</b>`}<small class="dgs ${clX(r.pl)}">${n && r.base > 0 ? pctX(r.pl / r.base * 100) : ""}</small></span></button>`;
   }).join("");
   const edit = a.map(x => `<div class="pf-chip"><span class="pf-cn"><b>${esc(pfName(x.code))}</b><small>${esc(x.code)}</small></span><label class="pf-qty"><input type="number" inputmode="numeric" min="1" step="1" value="${x.qty}" data-hdq="${esc(x.code)}" aria-label="${esc(pfName(x.code))}の株数"><span>株</span></label><label class="pf-qty"><input type="text" inputmode="decimal" autocomplete="off" value="${x.cost}" data-hdc="${esc(x.code)}" aria-label="${esc(pfName(x.code))}の取得単価"><span>円</span></label><button type="button" class="pf-x" data-hdx="${esc(x.code)}" aria-label="${esc(pfName(x.code))}を外す">×</button></div>`).join("");
-  return head + cards + warn + alloc + `<h4 class="scr-sh">保有株の一覧 <span class="note">評価額の大きい順</span></h4><div class="scr-list">${list}</div>
+  return head + cards + warn + `<div class="lay2 hd-lay"><div>${alloc}</div><div><h4 class="scr-sh">保有株の一覧 <span class="note">評価額の大きい順</span></h4><div class="scr-list">${list}</div>
   <h4 class="scr-sh">保有株を追加する</h4>${form}
-  ${secBox("hdedit", "株数・取得単価を直す・外す", `${a.length}銘柄`, `<div class="pf-sel x-edit">${edit}</div>`)}
+  ${secBox("hdedit", "株数・取得単価を直す・外す", `${a.length}銘柄`, `<div class="pf-sel x-edit">${edit}</div>`)}</div></div>
   ${affHTML("証券口座を開く", 1)}
   <p class="note">${en("株価は最新の値（取引時間中は途中の値）、配当は会社予想（なければ実績）の1株配当×株数です。手数料・税金は含みません。保有株は通知の対象にも入ります（設定の通知がオンのとき）。", "Prices are the latest (intraday during market hours). Dividends are the forecast (or last) dividend per share times shares. Fees and taxes are not included. Holdings are also covered by notifications when they are on.")}</p>`;
 }
@@ -4556,7 +4591,7 @@ function earnView() {
   const days = Object.keys(by).sort();
   const body = days.map(d => {
     const a = by[d].sort((p, q) => sizeOf(q[0]) - sizeOf(p[0])), more = !mine && a.length > 20 ? a.length - 20 : 0;
-    return `<h4 class="x-day${d === today ? " now" : ""}">${fd(d)}（${wdJ(d)}）${d === today ? "　今日" : ""}<span class="note">${a.length}社</span></h4><div class="scr-list">${a.slice(0, mine ? 999 : 20).map(([c, est]) => `<button type="button" class="scr-r" data-open="${esc(c)}"><span class="scr-n"><b>${esc(pfName(c))}</b><small>${esc(c)} ${esc(mkLabel(((S.lmap && S.lmap.get(c)) || [])[2]))}${hold.has(c) ? "・保有中" : have.has(c) ? "・登録済み" : ""}</small></span><span class="scr-p"><small>${est ? "予定（見込み）" : "発表日"}</small></span></button>`).join("")}${more ? `<p class="note" style="padding:8px 12px;margin:0">ほか${more}社（規模の大きい順に20社を表示）</p>` : ""}</div>`;
+    return `<h4 class="x-day${d === today ? " now" : ""}">${fd(d)}（${wdJ(d)}）${d === today ? "　今日" : ""}<span class="note">${a.length}社</span></h4><div class="scr-list cols">${a.slice(0, mine ? 999 : 20).map(([c, est]) => `<button type="button" class="scr-r" data-open="${esc(c)}"><span class="scr-n"><b>${esc(pfName(c))}</b><small>${esc(c)} ${esc(mkLabel(((S.lmap && S.lmap.get(c)) || [])[2]))}${hold.has(c) ? "・保有中" : have.has(c) ? "・登録済み" : ""}</small></span><span class="scr-p"><small>${est ? "予定（見込み）" : "発表日"}</small></span></button>`).join("")}${more ? `<p class="note" style="padding:8px 12px;margin:0">ほか${more}社（規模の大きい順に20社を表示）</p>` : ""}</div>`;
   }).join("");
   const seg = `<div class="scr-bar tk-f"><div class="seg"><button type="button" data-earn="me"${mine ? ' class="on" aria-pressed="true"' : ""}>登録銘柄・保有株</button><button type="button" data-earn="all"${mine ? "" : ' class="on" aria-pressed="true"'}>全銘柄（2週間）</button></div></div>`;
   const P = window.T16Push, on = P && P.state().on && P.state().conds.includes("earn");
@@ -4656,8 +4691,10 @@ function qzAnswer(d) {
   const step = () => { if (++q.show >= QZ_F) { end(); return; } const el = document.querySelector(".qz-ch"); if (el) el.outerHTML = qzChart(q); setTimeout(step, 110); };
   setTimeout(step, 110);
 }
+// 横長の画面では、左にチャート、右に問いと答えを並べる（スマホでは上から順に並ぶ）
+const qzLay = q => `<div class="qz-lay"><div>${qzChart(q)}${QZ_LG}</div><div>`;
 function qzChart(q) {
-  const W = Math.round(Math.min(innerWidth - 2 * Math.max(16, innerWidth * .04), WIDE.matches ? 960 : 720)), H = W < 520 ? 270 : 380;
+  const W = Math.round(WIDE.matches ? Math.min(innerWidth, 2400) - 480 : Math.min(innerWidth - 2 * Math.max(16, innerWidth * .04), 720)), H = WIDE.matches ? Math.round(Math.max(340, Math.min(innerHeight - 420, W * .55))) : W < 520 ? 270 : 380;
   const R = q.rows, s0 = 24, T = s0 + QZ_N, e = T + q.show, ma = n => i => { let s = 0; for (let j = i - n + 1; j <= i; j++) s += R[j].c; return s / n; };
   // 答える前は、この先の値段の幅が分からないように、見えている分だけで目盛りを決める
   const M = [[ma(5), "#ff3df0"], [ma(25), "#35e04a"]], rg = q.st === "q" ? T : T + QZ_F;
@@ -4706,9 +4743,9 @@ function quizView() {
   const sc = `<div class="qz-sc"><div><span>正解率</span><b>${s.n ? Math.round(s.ok / s.n * 100) + "%" : "−"}</b>${s.n ? `<small>${s.ok}/${s.n}</small>` : ""}</div><div><span>連続正解</span><b>${s.st}</b></div><div><span>最高記録</span><b>${s.best}</b></div></div>`;
   if (q.st === "load") return head + sc + `<p class="note">読み込み中…</p>`;
   if (q.st === "err") return head + sc + `<p class="note">問題を読み込めませんでした。通信状況を確認してください。</p><button type="button" class="pf-go" data-qznext>もう一度読み込む</button>`;
-  const top = head + sc + qzChart(q) + QZ_LG;
-  if (q.st !== "a") { const b = (d, c, t) => `<button type="button" class="${c}${q.ans === d ? " on" : ""}" data-qz="${d}"${q.st === "run" ? " disabled" : ""}>${t}</button>`; return top + `<div class="qz-ask">${gmFace(0)}<p class="qz-q">10日後の株価は？</p></div><div class="qz-b">${b(1, "u", "買い（上がる）")}${b(-1, "d", "売り（下がる）")}</div>`; }
-  return top + qzDone(q, `<button type="button" class="pf-go" data-qznext>次の問題</button>`);
+  const top = head + sc + qzLay(q);
+  if (q.st !== "a") { const b = (d, c, t) => `<button type="button" class="${c}${q.ans === d ? " on" : ""}" data-qz="${d}"${q.st === "run" ? " disabled" : ""}>${t}</button>`; return top + `<div class="qz-ask">${gmFace(0)}<p class="qz-q">10日後の株価は？</p></div><div class="qz-b">${b(1, "u", "買い（上がる）")}${b(-1, "d", "売り（下がる）")}</div></div></div>`; }
+  return top + qzDone(q, `<button type="button" class="pf-go" data-qznext>次の問題</button>`) + "</div></div>";
 }
 // 答えたあとの表示（クイズと振り返りで同じ）。nav: 結果のすぐ下に出すボタン
 function qzDone(q, nav) {
@@ -4767,11 +4804,11 @@ function quizLogView(h) {
     if (q.st === "load") return top + `<p class="note">読み込み中…</p>`;
     if (q.st === "err") return top + `<p class="note">問題を読み込めませんでした。通信状況を確認してください。</p><button type="button" class="pf-go" data-qlre>もう一度読み込む</button>`;
     if (q.st === "gone") return top + `<p class="note">この日の株価は古くなり、チャートを出せません。解いた端末で開くと見られます。</p>` + nav;
-    return top + qzChart(q) + QZ_LG + qzDone(q, nav);
+    return top + qzLay(q) + qzDone(q, nav) + "</div></div>";
   }
   const N = S.qlN || 30, tab = (k, t) => `<button type="button" data-qlf="${k}" aria-pressed="${F === k}"${F === k ? ' class="on"' : ""}>${t}<small>${set[k].length}</small></button>`;
   return `<a class="back" href="#quiz">← クイズへ</a><h2 class="scr-h">これまでの問題</h2><p class="note scr-lead">押すと、チャートと解説をもう一度見られます。</p><div class="ql-t">${tab("all", "すべて")}${tab("ng", "まちがえた")}${tab("sv", "保存した")}</div>
-  ${L.length ? `<div class="scr-list">${L.slice(0, N).map(e => `<button type="button" class="scr-r ql-r" data-go="#quizlog=${esc(qlId(e))}"><i class="ql-m${ok(e) ? " ok" : ""}">${ok(e) ? "○" : "×"}</i><span class="scr-n"><b>${esc(pfName(e.code))}</b><small><span>${QZ_P[e.k][e.sg > 0 ? 1 : 3]}</span> <span>${qlDate(e.t)}</span></small></span><span class="scr-p"><b class="${clX(e.mv)}">${pctX(e.mv * 100)}</b><small>${e.s ? "保存ずみ" : "10日後"}</small></span></button>`).join("")}</div>${L.length > N ? `<button type="button" class="chip" data-qlmore>もっと見る</button>` : ""}`
+  ${L.length ? `<div class="scr-list cols">${L.slice(0, N).map(e => `<button type="button" class="scr-r ql-r" data-go="#quizlog=${esc(qlId(e))}"><i class="ql-m${ok(e) ? " ok" : ""}">${ok(e) ? "○" : "×"}</i><span class="scr-n"><b>${esc(pfName(e.code))}</b><small><span>${QZ_P[e.k][e.sg > 0 ? 1 : 3]}</span> <span>${qlDate(e.t)}</span></small></span><span class="scr-p"><b class="${clX(e.mv)}">${pctX(e.mv * 100)}</b><small>${e.s ? "保存ずみ" : "10日後"}</small></span></button>`).join("")}</div>${L.length > N ? `<button type="button" class="chip" data-qlmore>もっと見る</button>` : ""}`
     : `<p class="note">${F === "sv" ? "保存した問題はまだありません。答えたあとに「この問題を保存する」を押すと、ここに並びます。" : F === "ng" ? "まちがえた問題はありません。" : "まだ記録がありません。クイズに答えると、ここに残ります。"}</p>`}<p class="note">新しい順に200問まで残ります。保存した問題はこの数に入りません（100問まで）。</p>`;
 }
 document.addEventListener("click", e => {
@@ -4985,9 +5022,10 @@ function bookView(h) {
     ${L.map((c, i) => `${c.part !== part ? `${part ? "</div>" : ""}<h3 class="tb-pt">${part = c.part}</h3><div class="mcard">` : ""}<button type="button" class="mrow tb-c${rd.has(c.id) ? " ok" : ""}" data-go="#book=${c.id}"><i>${i + 1}</i><span><b>${c.t}</b><small>${c.d}</small></span>${rd.has(c.id) ? "<em>読んだ</em>" : ""}</button>`).join("")}</div></div></div>`;
   }
   const c = L[k], pv = L[k - 1], nx = L[k + 1], own = T16Book.html(id);
-  return `<div class="tb" data-bk="${esc(h)}">${from ? back("#quiz", "クイズへ") : back("#book", "目次へ")}${ja}<div class="tb-pg"><div data-notr><p class="tb-no">第${k + 1}章<span>${c.part}</span></p><h2 class="tb-t1">${c.t}</h2><p class="tb-d">${c.d}</p></div>
+  const side = WIDE.matches ? `<nav class="tb-side" data-notr aria-label="目次">${L.map((x, i) => `<button type="button" data-go="#book=${x.id}"${i === k ? ' class="cur" aria-current="page"' : ""}>${i + 1}. ${x.t}</button>`).join("")}</nav>` : "";
+  return `<div class="tb" data-bk="${esc(h)}">${side}<div class="tb-main">${from ? back("#quiz", "クイズへ") : back("#book", "目次へ")}${ja}<div class="tb-pg"><div data-notr><p class="tb-no">第${k + 1}章<span>${c.part}</span></p><h2 class="tb-t1">${c.t}</h2><p class="tb-d">${c.d}</p></div>
   ${own ? `<div data-notr>${own}</div>` : bkPatterns()}</div>
-  <div class="tb-n" data-notr>${pv ? `<button type="button" class="pf-go tb-w" data-go="#book=${pv.id}">← 前の章</button>` : ""}<button type="button" class="pf-go" data-bkdone="${c.id}" data-go="${nx ? "#book=" + nx.id : "#book"}">${nx ? `読んだ。次は「${nx.t}」` : "読み終えた。目次へ"}</button></div></div>`;
+  <div class="tb-n" data-notr>${pv ? `<button type="button" class="pf-go tb-w" data-go="#book=${pv.id}">← 前の章</button>` : ""}<button type="button" class="pf-go" data-bkdone="${c.id}" data-go="${nx ? "#book=" + nx.id : "#book"}">${nx ? `読んだ。次は「${nx.t}」` : "読み終えた。目次へ"}</button></div></div></div>`;
 }
 document.addEventListener("click", e => {
   const g = q => e.target.closest && e.target.closest(q), t = g("[data-book]"), d = g("[data-bkdone]");
@@ -5127,9 +5165,9 @@ function ruleView(h) {
   const act = RL_PRE.find(p => JSON.stringify(rlClean(p[1])) === JSON.stringify(r));
   const cl = codes.length ? `<div class="pf-sel">${codes.map(c => `<div class="pf-chip"><span class="pf-cn"><b>${esc(pfName(c))}</b><small>${esc(c)}</small></span><button type="button" class="pf-x" data-rlx="${esc(c)}" aria-label="${esc(pfName(c))}を外す">×</button></div>`).join("")}</div>` : `<p class="note">検証する銘柄を選んでください。</p>`;
   return head + `<p class="note scr-lead">${en("指標を組み合わせて「こう買って、こう売る」ルールを作り、過去約2年の成績を確かめます。良いルールは広場で公開して、ほかの人にも試してもらえます。", "Combine indicators into your own buy and sell rule, check how it did over about the past two years, and share good rules on the Plaza for others to try.")}</p>
-  <h4 class="scr-sh">ひな形</h4><div class="scr-chips">${RL_PRE.map(([l], i) => `<button type="button" class="chip${act && act[0] === l ? " on" : ""}" data-rlpre="${i}">${l}</button>`).join("")}</div>
-  <h4 class="scr-sh">買う条件 <span class="note">全部そろった翌日の始値で買う</span></h4><div class="scr-chips">${chips("b")}${sel("b")}</div>
-  <h4 class="scr-sh">売る条件 <span class="note">どれか1つで翌日の始値で売る</span></h4><div class="scr-chips">${chips("s")}${sel("s")}</div>
+  <div class="lay3"><div><h4 class="scr-sh">ひな形</h4><div class="scr-chips">${RL_PRE.map(([l], i) => `<button type="button" class="chip${act && act[0] === l ? " on" : ""}" data-rlpre="${i}">${l}</button>`).join("")}</div></div>
+  <div><h4 class="scr-sh">買う条件 <span class="note">全部そろった翌日の始値で買う</span></h4><div class="scr-chips">${chips("b")}${sel("b")}</div></div>
+  <div><h4 class="scr-sh">売る条件 <span class="note">どれか1つで翌日の始値で売る</span></h4><div class="scr-chips">${chips("s")}${sel("s")}</div></div></div>
   <div class="x-row2">${num("tp", "利益確定 +", "%")}${num("sl", "損切り −", "%")}${num("hd", "最長", "日")}</div>
   <p class="note x-desc">${esc(rlDesc(r))}</p>
   <div class="pf-lay"><div class="pf-cfg">${secBox("rlc", "検証する銘柄", `${codes.length}銘柄`, xPick("rl", "検証する銘柄", "追加") + cl)}
