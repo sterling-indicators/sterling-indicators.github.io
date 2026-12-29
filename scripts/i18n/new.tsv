@@ -940,7 +940,6 @@ NE	交換中…	Unlocking…	兑换中…	교환 중…	Canjeando…
 NE	元に戻す	Undo preview	恢复	되돌리기	Volver
 NE	コインが足りません。	You don't have enough coins.	金币不足。	코인이 부족합니다.	No tienes suficientes monedas.
 NE	交換できませんでした。通信状況を確認して、もう一度お試しください。	Couldn't unlock the theme. Check your connection and try again.	兑换失败。请检查网络后重试。	교환하지 못했습니다. 통신 상태를 확인하고 다시 시도해 주세요.	No se pudo canjear. Comprueba tu conexión e inténtalo de nuevo.
-NE	アプリを応援してコインをもらう	Support the app and get coins	支持本应用并获得金币	앱을 응원하고 코인 받기	Apoya la app y consigue monedas
 NE	売上は、アプリの運営と開発に使います。	Proceeds go to running and developing the app.	收入将用于应用的运营和开发。	수익은 앱 운영과 개발에 사용합니다.	Los ingresos se destinan al funcionamiento y desarrollo de la app.
 NE	すべての着せ替えと交換済みのため、いまは購入できません。	You have unlocked every theme, so coins aren't on sale to you now.	您已兑换全部主题，目前无法购买。	모든 테마를 교환했기 때문에 지금은 구매할 수 없습니다.	Ya tienes todos los temas, así que ahora no puedes comprar monedas.
 NE	有償コインを使うと、また購入できます。	You can buy more after using your paid coins.	用掉付费金币后即可再次购买。	유상 코인을 사용하면 다시 구매할 수 있습니다.	Podrás comprar más cuando uses las monedas de pago.
@@ -1000,3 +999,5 @@ NE	短い間だけ使うなら月額、長く使うなら年間が向いてい�
 NE	コインと交換できる着せ替えを24種類追加しました。花火、富士、星雲、金継ぎ、海月などです。交換する前に、アプリ全体で試せます。	Added 24 themes you can unlock with coins, including Fireworks, Mt. Fuji, Nebula, Kintsugi and Jellyfish. You can preview each one across the app first.	新增24款可用金币兑换的主题，包括烟花、富士山、星云、金缮和水母等。兑换前可在整个应用中试用。	코인으로 교환할 수 있는 테마 24종을 추가했습니다. 불꽃놀이, 후지산, 성운, 킨쓰기, 해파리 등입니다. 교환하기 전에 앱 전체에서 미리 볼 수 있습니다.	Añadimos 24 temas canjeables, como Fuegos artificiales, Monte Fuji, Nebulosa, Kintsugi y Medusas. Puedes probarlos en toda la app antes de canjearlos.
 NE	プレミアムプランの料金を、月額480円、年間3,980円に変更しました。買い切りの販売は終了しました。	Premium now costs ¥480 a month or ¥3,980 a year. The lifetime option is no longer sold.	高级方案价格调整为每月480日元、每年3,980日元。买断方案已停止销售。	프리미엄 플랜 요금을 월 480엔, 연 3,980엔으로 변경했습니다. 평생 이용권 판매는 종료했습니다.	Premium ahora cuesta 480 ¥ al mes o 3980 ¥ al año. La opción de por vida ya no está a la venta.
 NE	残りの着せ替えに必要な枚数より多くなります	More than you need for the remaining themes	超过兑换剩余主题所需的数量	남은 테마에 필요한 수보다 많습니다	Más de lo necesario para los temas restantes
+NE	応援した金額に合わせて、コインをもらえます。売上は、アプリの運営と開発に使います。	Get coins based on the amount you give. Sales fund running and developing the app.	根据支持金额获得金币。销售收入用于本应用的运营和开发。	응원 금액에 따라 코인을 받을 수 있습니다. 매출은 앱 운영과 개발에 사용합니다.	Recibe monedas según el importe. Los ingresos se destinan a mantener y desarrollar la app.
+NE	300円から	From ¥300	300日元起	300엔부터	Desde 300 ¥
