@@ -8,9 +8,10 @@
   米国株  平日 9:25〜16:05 ニューヨーク時間        … live.py us を動かす
   引け後  平日 16:15 JST 以降                     … update.yml を kind=引け後 で起動（全銘柄の日足・通知）
           平日 18:00 JST 以降                     … update.yml を kind=18時 で起動（念のための再作成）
+  いつも  10分ごと                             … adfree.yml を起動（プレミアムの支払いの確認）
 update.yml の起動は、その日すでに同じ種類の実行があれば何もしない（GitHub の実行一覧で確かめる）。
 usage: python3 scripts/relay.py MINUTES"""
-import datetime, json, os, subprocess, sys, time
+import datetime, json, os, subprocess, sys, threading, time
 from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -80,10 +81,25 @@ def morning():
         log("朝のレポートの知らせに失敗", e)
 
 
+def adfree_loop(every=600):
+    """支払いの確認を10分ごとに起動する。GitHub の定時実行では数時間あくので、申し込んだ人を待たせないため。
+    live.py が動いている間も止まらないよう、別のスレッドで回す"""
+    while True:
+        try:
+            r = gh("workflow", "run", "adfree.yml", "--ref", "main")
+            if r.returncode:
+                log("adfree.yml を起動できなかった:", r.stderr.strip()[:200])
+        except Exception as e:
+            log("adfree.yml の起動に失敗", e)
+        time.sleep(every)
+
+
 def main():
     minutes = int(sys.argv[1]) if len(sys.argv) > 1 else 340
     deadline = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=minutes)
     log("見張り開始。締め切り", deadline.astimezone(JST).strftime("%H:%M"), "JST")
+    if REPO:
+        threading.Thread(target=adfree_loop, daemon=True).start()
     checked = {}
     while datetime.datetime.now(datetime.timezone.utc) < deadline - datetime.timedelta(minutes=2):
         jp, us = datetime.datetime.now(JST), datetime.datetime.now(NY)
