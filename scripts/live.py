@@ -13,7 +13,8 @@ import http.cookiejar, urllib.request, urllib.parse
 from zoneinfo import ZoneInfo
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
-FIELDS = "regularMarketTime,regularMarketOpen,regularMarketDayHigh,regularMarketDayLow,regularMarketPrice,regularMarketVolume"
+FIELDS = "regularMarketTime,regularMarketOpen,regularMarketDayHigh,regularMarketDayLow,regularMarketPrice,regularMarketVolume,regularMarketPreviousClose"
+PC = {}  # コード -> 前日の終値（株価の通知の判定用）
 
 
 def session():
@@ -46,9 +47,46 @@ def quotes(op, crumb, codes):
                 continue
             if None in v[:5] or not v[1]:
                 continue
+            if x.get("regularMarketPreviousClose"):
+                PC[code_of(x["symbol"])] = float(x["regularMarketPreviousClose"])
             out[code_of(x["symbol"])] = [int(v[0])] + [rnd(code_of(x["symbol"]), float(a)) for a in v[1:5]] + [int(v[5])]
         time.sleep(0.3)
     return out
+
+
+class Alerts:
+    """株価の通知（push.mjs watch）を横で動かし、1分ごとの株価を渡す。通知が失敗しても株価の更新は止めない"""
+
+    def __init__(self):
+        self.p = None
+        self.on = bool(os.environ.get("FIREBASE_SA")) and os.path.isdir(os.path.join(ROOT, "node_modules", "web-push"))
+        if not self.on:
+            print("株価の通知は動かさない（FIREBASE_SA か web-push がない）")
+
+    def feed(self, q):
+        if not self.on:
+            return
+        try:
+            if self.p is None or self.p.poll() is not None:
+                self.p = subprocess.Popen(["node", os.path.join(ROOT, "scripts", "push.mjs"), "watch"], stdin=subprocess.PIPE)
+            self.p.stdin.write((json.dumps({"q": q, "pc": PC}, separators=(",", ":")) + "\n").encode())
+            self.p.stdin.flush()
+        except Exception as e:
+            print("alert error:", e, flush=True)
+            self.close()
+
+    def close(self):
+        p, self.p = self.p, None
+        if not p:
+            return
+        try:
+            p.stdin.close()
+        except Exception:
+            pass
+        try:
+            p.wait(60)
+        except Exception:
+            p.kill()
 
 
 def git(*a, cwd):
@@ -99,6 +137,7 @@ def main():
     print("codes", len(codes), "kept quotes", len(keep), "kept m/ files", len(prev_m))
     op, crumb = session()
     n = 0; fails = 0
+    alerts = None if us else Alerts()  # 条件を作れるのは日本株だけ
     hist = {}  # code -> [[quote_time, price, cum_volume], ...] for today
     day = datetime.datetime.now(TZ).strftime("%Y-%m-%d"); last_flush = 0
     for c, mj in prev_m.items():
@@ -113,6 +152,8 @@ def main():
             q = quotes(op, crumb, codes)
             if len(q) < len(codes) * 0.3:
                 raise RuntimeError(f"only {len(q)} quotes")
+            if alerts:
+                alerts.feed(q)
             today = datetime.datetime.now(TZ).strftime("%Y-%m-%d")
             if today != day:
                 hist = {}; day = today
@@ -146,6 +187,8 @@ def main():
             if fails > 30:
                 raise SystemExit("too many errors")
         time.sleep(max(5, 60 - (time.time() - t0)))
+    if alerts:
+        alerts.close()
     try:
         for c, h in hist.items():
             with open(os.path.join(wt, "m", f"{c}.json"), "w") as f:

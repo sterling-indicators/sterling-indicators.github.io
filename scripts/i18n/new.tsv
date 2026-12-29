@@ -571,9 +571,9 @@ NR	^資産の([\d.]+)%$	$1% of assets	占资产的$1%	자산의 $1%	$1% del patr
 NR	^預り金を([\d,]+)円にしました$	Cash set to ¥$1	现金余额已设为$1日元	예수금을 $1엔으로 저장했습니다	Efectivo guardado: ¥$1
 NE	預り金は数字で入れてください（例：500000）	Enter cash as a number (e.g. 500000)	请用数字输入现金余额（例：500000）	예수금은 숫자로 입력해 주세요(예: 500000)	Introduce el efectivo con números (p. ej., 500000)
 NE	保有株のページに、預り金（証券口座の現金）を入れられるようにしました。入れると、株と合わせた資産合計が出て、構成比の円グラフにも入ります	You can now enter cash held in your brokerage account on the Holdings page. It shows your total assets with stocks and is included in the breakdown pie chart	持仓页面现在可以输入现金余额（证券账户内的现金）。输入后会显示与股票合计的资产总额，并计入构成比饼图	보유 주식 페이지에 예수금(증권 계좌의 현금)을 넣을 수 있게 했습니다. 넣으면 주식과 합친 총자산이 나오고 구성비 원그래프에도 포함됩니다	Ahora puedes introducir el efectivo de tu cuenta de valores en Mi cartera. Verás el patrimonio total junto con las acciones y se incluirá en el gráfico de composición
-NE	プレミアム限定の背景	Premium backgrounds	高级版专属背景	프리미엄 전용 배경	Fondos Premium
-NE	プレミアム限定の名前の飾り	Premium name styles	高级版专属名字装饰	프리미엄 전용 이름 꾸미기	Estilos de nombre Premium
-NE	プレミアム限定の勲章	Premium medals	高级版专属勋章	프리미엄 전용 훈장	Medallas Premium
+NE	プレミアム限定の背景	Premium backgrounds	高级方案专属背景	프리미엄 전용 배경	Fondos Premium
+NE	プレミアム限定の名前の飾り	Premium name styles	高级方案专属名字装饰	프리미엄 전용 이름 꾸미기	Estilos de nombre Premium
+NE	プレミアム限定の勲章	Premium medals	高级方案专属勋章	프리미엄 전용 훈장	Medallas Premium
 NE	黒金	Black & gold	黑金	블랙 골드	Negro y oro
 NE	オーロラ	Aurora	极光	오로라	Aurora
 NE	夜桜	Night sakura	夜樱	밤 벚꽃	Sakura nocturno
@@ -587,7 +587,105 @@ NE	ルビー	Ruby	红宝石	루비	Rubí
 NE	サファイア	Sapphire	蓝宝石	사파이어	Zafiro
 NE	エメラルド	Emerald	祖母绿	에메랄드	Esmeralda
 NE	名前の飾りと勲章は、広場・掲示板・メッセージ・ランキングで、ほかの人にも見えます。	Other people can see your name style and medal in the Plaza, boards, messages and rankings.	名字装饰和勋章会在广场、论坛、消息和排行榜中显示给其他人。	이름 꾸미기와 훈장은 광장, 게시판, 메시지, 랭킹에서 다른 사람에게도 보입니다.	Los demás pueden ver tu estilo de nombre y tu medalla en la Plaza, los foros, los mensajes y las clasificaciones.
-NE	限定の背景・飾り・勲章は、プレミアムプランの人だけが選べます。押すと、プランの内容を見られます。	These backgrounds, name styles and medals are for Premium members. Tap one to see the plan.	这些背景、装饰和勋章仅限高级版会员选择。点按可查看方案内容。	전용 배경, 꾸미기, 훈장은 프리미엄 플랜 회원만 고를 수 있습니다. 누르면 플랜 내용을 볼 수 있습니다.	Estos fondos, estilos y medallas son solo para miembros Premium. Toca uno para ver el plan.
-NE	プレミアムプランの人が付けられる勲章です。	A medal for Premium members.	高级版会员可佩戴的勋章。	프리미엄 플랜 회원이 달 수 있는 훈장입니다.	Una medalla para miembros Premium.
+NE	限定の背景・飾り・勲章は、プレミアムプランの人だけが選べます。押すと、プランの内容を見られます。	These backgrounds, name styles and medals are for Premium members. Tap one to see the plan.	这些背景、装饰和勋章仅限高级方案会员选择。点按可查看方案内容。	전용 배경, 꾸미기, 훈장은 프리미엄 플랜 회원만 고를 수 있습니다. 누르면 플랜 내용을 볼 수 있습니다.	Estos fondos, estilos y medallas son solo para miembros Premium. Toca uno para ver el plan.
+NE	プレミアムプランの人が付けられる勲章です。	A medal for Premium members.	高级方案会员可佩戴的勋章。	프리미엄 플랜 회원이 달 수 있는 훈장입니다.	Una medalla para miembros Premium.
 NE	先に、広場でニックネームを決めてください。	Please choose a nickname in the Plaza first.	请先在广场设置昵称。	먼저 광장에서 닉네임을 정해 주세요.	Primero elige un apodo en la Plaza.
-NE	プレミアムプランに、限定の特典を足しました。着せ替え4種類、名前の飾り6種類、宝石の勲章3種類を選べます。値段は変わりません。買っている人は、設定の「着せ替え」からすぐ選べます	Added exclusive perks to the Premium plan: 4 themes, 6 name styles and 3 jewel medals. The price is unchanged. Members can choose them now under Theme in Settings	高级版新增专属特典：4种主题、6种名字装饰和3种宝石勋章。价格不变。会员可立即在设置的“主题”中选择	프리미엄 플랜에 전용 특전을 추가했습니다. 테마 4종, 이름 꾸미기 6종, 보석 훈장 3종을 고를 수 있습니다. 가격은 그대로입니다. 구매한 분은 설정의 테마에서 바로 고를 수 있습니다	Nuevas ventajas exclusivas en el plan Premium: 4 temas, 6 estilos de nombre y 3 medallas de gemas. El precio no cambia. Los miembros ya pueden elegirlas en Tema, dentro de Ajustes
+NE	プレミアムプランに、限定の特典を足しました。着せ替え4種類、名前の飾り6種類、宝石の勲章3種類を選べます。値段は変わりません。買っている人は、設定の「着せ替え」からすぐ選べます	Added exclusive perks to the Premium plan: 4 themes, 6 name styles and 3 jewel medals. The price is unchanged. Members can choose them now under Theme in Settings	高级方案新增专属特典：4种主题、6种名字装饰和3种宝石勋章。价格不变。会员可立即在设置的“主题”中选择	프리미엄 플랜에 전용 특전을 추가했습니다. 테마 4종, 이름 꾸미기 6종, 보석 훈장 3종을 고를 수 있습니다. 가격은 그대로입니다. 구매한 분은 설정의 테마에서 바로 고를 수 있습니다	Nuevas ventajas exclusivas en el plan Premium: 4 temas, 6 estilos de nombre y 3 medallas de gemas. El precio no cambia. Los miembros ya pueden elegirlas en Tema, dentro de Ajustes
+NE	「3,000円以上」など、銘柄ごとの条件。株価は取引時間中に届きます	Per-stock conditions such as "¥3,000 or more". Price alerts arrive during market hours	为每只股票设置「3,000日元以上」等条件。股价通知在交易时段内送达	'3,000엔 이상' 같은 종목별 조건. 주가 알림은 거래 시간 중에 옵니다	Condiciones por acción, como «¥3,000 o más». Los avisos de precio llegan en horario de mercado
+NE	通知をオンにしました。	Alerts are on.	已开启通知。	알림을 켰습니다.	Avisos activados.
+NE	通知はオンです。	Alerts are on.	通知已开启。	알림이 켜져 있습니다.	Los avisos están activados.
+NE	朝のレポートができた（営業日の朝7時ごろ）	Morning report is ready (around 7 a.m. Japan time on trading days)	早间报告已生成（交易日日本时间早上7点左右）	아침 리포트 완성(영업일 일본 시간 아침 7시쯤)	Informe matinal listo (hacia las 7:00 hora de Japón, días de mercado)
+NE	プレミアムプランの特典	Premium plan benefits	高级方案的权益	프리미엄 플랜 혜택	Ventajas del plan Premium
+NE	アプリの広告が出なくなります	No ads in the app	应用内不再显示广告	앱 광고가 나오지 않습니다	Sin anuncios en la app
+NE	取引時間中の株価の通知を、1銘柄だけでなく全部の銘柄で受け取れます	Price alerts during market hours for all your stocks, not just one	交易时段内的股价通知不再限于1只股票，全部股票均可接收	거래 시간 중 주가 알림을 1종목이 아니라 모든 종목에서 받을 수 있습니다	Avisos de precio en horario de mercado para todas tus acciones, no solo una
+NE	月額か買い切りで購入できます。購入にはGoogleでのログインが必要です。	Buy monthly or as a one-time purchase. Google sign-in is required.	可按月订阅或一次性买断。购买需使用Google登录。	월정액 또는 일회성 구매가 가능합니다. 구매하려면 Google 로그인이 필요합니다.	Disponible como cuota mensual o pago único. Se requiere iniciar sesión con Google.
+NE	株価・値動き	Price and daily move	股价・涨跌	주가·등락	Precio y variación
+NE	RSI・総合判定	RSI and overall signal	RSI・综合判定	RSI·종합 판정	RSI y señal general
+NE	：取引時間中、届いたときに通知します（株価は約15分遅れ）。全部の銘柄が対象です。	: you're alerted during market hours when the condition is met (prices are delayed about 15 minutes). All stocks are covered.	：交易时段内达到条件时通知（股价约延迟15分钟）。适用于全部股票。	: 거래 시간 중 조건에 도달하면 알립니다(주가는 약 15분 지연). 모든 종목이 대상입니다.	: te avisamos en horario de mercado al cumplirse (precios con unos 15 min de retraso). Incluye todas las acciones.
+NE	：取引時間中、届いたときに通知します（株価は約15分遅れ）。無料は1銘柄（下の一覧で一番上の銘柄）で、ほかの銘柄は引け後に通知します。	: you're alerted during market hours when the condition is met (prices are delayed about 15 minutes). The free plan covers one stock (the top one in the list below); the others are checked after the close.	：交易时段内达到条件时通知（股价约延迟15分钟）。免费版限1只股票（下方列表最上面的股票），其他股票在收盘后通知。	: 거래 시간 중 조건에 도달하면 알립니다(주가는 약 15분 지연). 무료는 1종목(아래 목록 맨 위 종목)이며 나머지는 장 마감 후 알립니다.	: te avisamos en horario de mercado al cumplirse (precios con unos 15 min de retraso). Gratis para una acción (la primera de la lista); las demás se avisan tras el cierre.
+NE	：平日の引け後（16時半ごろ）に、終値で判定して通知します。	: checked on closing prices after the weekday close (around 4:30 p.m. Japan time).	：工作日收盘后（日本时间16:30左右）按收盘价判定并通知。	: 평일 장 마감 후(일본 시간 16시 30분쯤) 종가로 판정해 알립니다.	: se comprueba con el cierre, los días laborables hacia las 16:30 hora de Japón.
+NE	にすると、全部の銘柄を取引時間中に通知します。	␣covers all your stocks during market hours.	可在交易时段内通知全部股票。	으로 바꾸면 모든 종목을 거래 시간 중에 알립니다.	␣avisa de todas tus acciones en horario de mercado.
+NE	取引時間中に通知	Alert during market hours	交易时段内通知	거래 시간 중 알림	Aviso en horario de mercado
+NE	引け後に通知	Alert after the close	收盘后通知	장 마감 후 알림	Aviso tras el cierre
+NE	同じ条件の通知は1日1回までです。「以上になった」「以下になった」は、前の日の終値かその日の途中で届いていなかったときだけ通知します。RSIは設定の期間で計算します。	Each condition alerts at most once a day. "At or above" and "at or below" alert only if the condition was unmet at the previous close or at some point that day. RSI uses the period in your settings.	同一条件每天最多通知一次。「达到以上」「跌至以下」仅在前一日收盘或当日盘中曾未达到时通知。RSI按设置的周期计算。	같은 조건의 알림은 하루 한 번까지입니다. '이상'과 '이하'는 전일 종가나 당일 중에 조건에 도달하지 않았던 경우에만 알립니다. RSI는 설정한 기간으로 계산합니다.	Cada condición avisa como máximo una vez al día. «Igual o superior» e «igual o inferior» avisan solo si no se cumplía al cierre anterior o en algún momento del día. El RSI usa el periodo de tus ajustes.
+NE	「自分で決める通知」の株価の条件を、取引時間中に届いたときに通知するようにしました。無料は1銘柄、プレミアムプランは全部の銘柄が対象です	Price conditions in Custom alerts now notify you during market hours. Free covers one stock; Premium covers all of them	「自定义通知」的股价条件现在会在交易时段内达到时通知。免费版限1只股票，高级方案适用于全部股票	'직접 정하는 알림'의 주가 조건을 거래 시간 중에 도달하면 알리도록 했습니다. 무료는 1종목, 프리미엄 플랜은 모든 종목이 대상입니다	Las condiciones de precio de Alertas personalizadas avisan ahora en horario de mercado. Gratis para una acción; Premium para todas
+NE	プレミアムプランでは、通知の条件を200個まで作れるようにしました	Premium now allows up to 200 alert conditions	高级方案最多可创建200个通知条件	프리미엄 플랜에서는 알림 조건을 200개까지 만들 수 있습니다	Premium permite ahora hasta 200 condiciones de aviso
+NE	プレミアムプラン	Premium plan	高级方案	프리미엄 플랜	Plan Premium
+NE	成績表	Performance	成绩表	성적표	Rendimiento
+NE	資産の推移	Total assets over time	资产走势	자산 추이	Evolución del patrimonio
+NE	日経平均との比較	Compared with the Nikkei 225	与日经平均比较	닛케이 평균과 비교	Comparado con el Nikkei 225
+NE	日経平均	Nikkei 225	日经平均	닛케이 평균	Nikkei 225
+NE	日経平均との差	Gap to the Nikkei 225	与日经平均的差距	닛케이 평균과의 차이	Diferencia con el Nikkei 225
+NE	期間の増減	Change in period	期间增减	기간 증감	Cambio en el periodo
+NE	保有株の値動き	Holdings return	持仓涨跌	보유 종목 등락	Rentabilidad de la cartera
+NE	売買・入金の影響を除く	Excludes trades and deposits	不含买卖与入金的影响	매매·입금의 영향 제외	Sin compras, ventas ni ingresos
+NE	年間の予想配当	Expected yearly dividends	全年预计股息	연간 예상 배당	Dividendos anuales previstos
+NE	配当のデータがある保有株がまだありません。	None of your holdings has dividend data yet.	持仓中还没有股息数据。	배당 데이터가 있는 보유 종목이 아직 없습니다.	Ninguna de tus acciones tiene datos de dividendos todavía.
+NE	月ごとの成績	Monthly results	每月成绩	월별 성적	Resultados mensuales
+NE	月	Month	月份	월	Mes
+NE	資産（円）	Assets (¥)	资产（日元）	자산(엔)	Patrimonio (¥)
+NE	増減（円）	Change (¥)	增减（日元）	증감(엔)	Cambio (¥)
+NE	1か月	1M	1个月	1개월	1 mes
+NE	3か月	3M	3个月	3개월	3 meses
+NE	6か月	6M	6个月	6개월	6 meses
+NE	1年	1Y	1年	1년	1 año
+NE	全部	All	全部	전체	Todo
+NE	見本	Sample	示例	예시	Ejemplo
+NE	下のグラフの数字は作りものです	The numbers in the charts below are made up	下方图表中的数字为虚构	아래 그래프의 숫자는 가상입니다	Las cifras de los gráficos son inventadas
+NE	預り金も入れた資産の推移、日経平均との差、年間の予想配当をグラフで見られます。プレミアムプランの機能です。	See charts of your total assets including cash, the gap to the Nikkei 225 and expected yearly dividends. This is a Premium plan feature.	可用图表查看含现金的资产走势、与日经平均的差距和全年预计股息。这是高级方案的功能。	예수금을 포함한 자산 추이, 닛케이 평균과의 차이, 연간 예상 배당을 그래프로 볼 수 있습니다. 프리미엄 플랜 기능입니다.	Consulta en gráficos tu patrimonio con efectivo, la diferencia con el Nikkei 225 y los dividendos anuales previstos. Es una función del plan Premium.
+NE	プレミアムプランを見る	See the Premium plan	查看高级方案	프리미엄 플랜 보기	Ver el plan Premium
+NE	保有株か預り金を入れると、その日から成績の記録が始まります。	Add holdings or cash and your record starts that day.	输入持仓或现金后，将从当天开始记录成绩。	보유 종목이나 예수금을 입력하면 그날부터 기록이 시작됩니다.	Añade acciones o efectivo y el registro empezará ese día.
+NE	保有株を入れる	Add holdings	输入持仓	보유 종목 입력	Añadir acciones
+NE	まだグラフにできるデータがありません。	There is no data to chart yet.	还没有可用于图表的数据。	아직 그래프로 만들 데이터가 없습니다.	Todavía no hay datos para el gráfico.
+NE	日経平均のデータを読み込めなかったので、比較は出していません。	The Nikkei 225 data could not be loaded, so the comparison is hidden.	无法读取日经平均数据，因此未显示比较。	닛케이 평균 데이터를 불러오지 못해 비교를 표시하지 않습니다.	No se pudieron cargar los datos del Nikkei 225, así que no se muestra la comparación.
+NE	資産の増減には、入金や、保有株の追加・削除の分も入ります。日経平均は配当を含まない終値で、前の取引日までの比較です。予想配当は会社予想（なければ実績）の1株配当×株数で、税引き後は20.315%を引いた目安です。手数料と、受け取った配当は含みません。過去の成績は将来の結果を約束するものではありません。	Changes in assets include deposits and holdings you add or remove. The Nikkei 225 uses closing prices without dividends, up to the last finished trading day. Dividends are the company forecast (or last actual) per share times shares; the after-tax figure subtracts 20.315%. Fees and dividends received are not included. Past results do not guarantee future results.	资产增减包含入金以及持仓的增加和删除。日经平均为不含股息的收盘价，比较截至上一个已结束的交易日。预计股息为公司预测（无预测则为实际）每股股息×股数，税后为扣除20.315%的估算。不含手续费和已收到的股息。过去的成绩不代表未来的结果。	자산 증감에는 입금과 보유 종목 추가·삭제분도 포함됩니다. 닛케이 평균은 배당을 제외한 종가이며, 마지막으로 끝난 거래일까지 비교합니다. 예상 배당은 회사 예상(없으면 실적) 주당 배당×주식 수이고, 세후는 20.315%를 뺀 추정치입니다. 수수료와 받은 배당은 포함하지 않습니다. 과거 성적이 미래의 결과를 보장하지 않습니다.	Los cambios incluyen ingresos y acciones añadidas o quitadas. El Nikkei 225 usa cierres sin dividendos hasta la última sesión terminada. Los dividendos son la previsión de la empresa (o el último dato) por acción por número de acciones; el neto resta un 20,315%. No se incluyen comisiones ni dividendos cobrados. Los resultados pasados no garantizan resultados futuros.
+NE	記録を今日から始め直す	Restart the record from today	从今天重新开始记录	오늘부터 기록 다시 시작	Reiniciar el registro desde hoy
+NE	入れ忘れていた株を後から足したときなどに使います。これまでの記録は消えて、元に戻せません。保有株と預り金はそのまま残ります。	Use this if you added a stock you had forgotten, for example. The record so far is erased and cannot be restored. Your holdings and cash stay as they are.	例如补录了忘记输入的股票时使用。此前的记录将被删除且无法恢复。持仓和现金保持不变。	잊었던 종목을 나중에 추가했을 때 등에 사용합니다. 지금까지의 기록은 지워지며 되돌릴 수 없습니다. 보유 종목과 예수금은 그대로 남습니다.	Úsalo, por ejemplo, si añadiste una acción que habías olvidado. El registro anterior se borra y no se puede recuperar. Tus acciones y tu efectivo no cambian.
+NE	始め直す	Restart	重新开始	다시 시작	Reiniciar
+NE	もう一度押すと、記録を消します	Tap again to erase the record	再按一次将删除记录	한 번 더 누르면 기록을 지웁니다	Toca otra vez para borrar el registro
+NE	成績の記録を今日から始め直しました	The record now starts from today	已从今天重新开始记录成绩	오늘부터 기록을 다시 시작했습니다	El registro empieza de nuevo desde hoy
+NE	資産の推移と、日経平均との差、予想配当をグラフで見られます（保有株の「成績表」）	Charts of your assets, the gap to the Nikkei 225 and expected dividends (Performance, under Holdings)	可用图表查看资产走势、与日经平均的差距和预计股息（持仓中的“成绩表”）	자산 추이, 닛케이 평균과의 차이, 예상 배당을 그래프로 볼 수 있습니다(보유 종목의 ‘성적표’)	Gráficos de tu patrimonio, la diferencia con el Nikkei 225 y los dividendos previstos (Rendimiento, en Cartera)
+NE	保有株に「成績表」を足しました。預り金も入れた資産の推移、日経平均との差、年間の予想配当をグラフで見られます（プレミアムプランの機能です）	Added Performance under Holdings: charts of your total assets including cash, the gap to the Nikkei 225 and expected yearly dividends (a Premium plan feature)	在持仓中新增“成绩表”：可用图表查看含现金的资产走势、与日经平均的差距和全年预计股息（高级方案功能）	보유 종목에 ‘성적표’를 추가했습니다. 예수금을 포함한 자산 추이, 닛케이 평균과의 차이, 연간 예상 배당을 그래프로 볼 수 있습니다(프리미엄 플랜 기능)	Nuevo apartado Rendimiento en Cartera: gráficos de tu patrimonio con efectivo, la diferencia con el Nikkei 225 y los dividendos anuales previstos (función del plan Premium)
+NR	^評価額に対して([\d.]+)%$	$1% of stock value	占市值的$1%	평가액의 $1%	$1% del valor de las acciones
+NR	^税引き後の目安 ([\d,]+)円$	About ¥$1 after tax	税后约$1日元	세후 약 $1엔	Unos ¥$1 netos
+NR	^日経平均 ([+−±][\d.]+%)$	Nikkei 225 $1	日经平均 $1	닛케이 평균 $1	Nikkei 225 $1
+NE	ポイント	␣pts	个百分点	%p	␣pts
+NR	^([\d/]+)から、この端末で保有株と預り金の変更を記録しています。加入すると、その日からの成績が見られます。$	This device has been recording changes to your holdings and cash since $1. Join to see your results from that day.	此设备自$1起记录持仓和现金的变化。加入后即可查看从那天起的成绩。	$1부터 이 기기에서 보유 종목과 예수금의 변경을 기록하고 있습니다. 가입하면 그날부터의 성적을 볼 수 있습니다.	Este dispositivo registra los cambios de tus acciones y efectivo desde el $1. Suscríbete para ver tus resultados desde ese día.
+NR	^点線は、記録を始めた日（([\d/]+)）より前です。最初に記録した保有株と預り金を、ずっと持っていたとして計算しています。$	The dotted line is before the record started ($1). It assumes you held your first recorded holdings and cash all along.	虚线为开始记录之日（$1）之前，按一直持有最初记录的持仓和现金计算。	점선은 기록을 시작한 날($1) 이전입니다. 처음 기록한 보유 종목과 예수금을 계속 가지고 있었다고 가정해 계산합니다.	La línea de puntos es anterior al inicio del registro ($1). Supone que ya tenías las acciones y el efectivo registrados al principio.
+NR	^株価のデータがない銘柄は入っていません：	Not included (no price data):␣	未包含无股价数据的股票：	주가 데이터가 없는 종목은 제외했습니다:␣	No incluidas por falta de datos:␣
+NE	朝のレポート	Morning report	早报	아침 리포트	Informe matutino
+NE	保有株を登録すると、ここにレポートが出ます。	Add your holdings and your report will appear here.	登记持仓后，早报会显示在这里。	보유 주식을 등록하면 여기에 리포트가 나옵니다.	Añade tu cartera y tu informe aparecerá aquí.
+NE	保有株を登録する	Add holdings	登记持仓	보유 주식 등록하기	Añadir cartera
+NE	株価を読み込めませんでした。時間をおいて開き直してください。	Could not load prices. Please try again later.	无法加载股价，请稍后重试。	주가를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.	No se pudieron cargar los precios. Inténtalo más tarde.
+NE	前の日から	vs. previous day	较前一日	전일 대비	Frente al día anterior
+NE	1週間前から	vs. 1 week ago	较1周前	1주 전 대비	Frente a hace 1 semana
+NE	1か月前から	vs. 1 month ago	较1个月前	1개월 전 대비	Frente a hace 1 mes
+NE	出たサイン	New signals	新出现的信号	나온 신호	Señales nuevas
+NE	この日に新しく出たサインはありません。	No new signals that day.	当日没有新信号。	이날 새로 나온 신호는 없습니다.	Sin señales nuevas ese día.
+NE	これからの予定	Coming up	近期日程	앞으로의 일정	Próximas fechas
+NE	銘柄ごとの増減	Change by stock	各股增减	종목별 증감	Cambio por acción
+NE	決算発表の予定（見込み）	Earnings (expected date)	财报发布（预计）	실적 발표 예정(예상)	Resultados (fecha prevista)
+NE	決算発表	Earnings	财报发布	실적 발표	Resultados
+NE	配当の権利付き最終日	Last day to buy for the dividend	股息登记前最后买入日	배당 권리부 최종일	Último día para comprar con dividendo
+NE	配当の権利付き最終日（見込み）	Last day to buy for the dividend (expected)	股息登记前最后买入日（预计）	배당 권리부 최종일(예상)	Último día para comprar con dividendo (previsto)
+NE	配当の権利付き最終日（おおよそ）	Last day to buy for the dividend (approx.)	股息登记前最后买入日（大致）	배당 권리부 최종일(대략)	Último día para comprar con dividendo (aprox.)
+NE	明日	Tomorrow	明天	내일	Mañana
+NE	決算と配当の日付のデータがまだありません。	No earnings or dividend dates yet.	暂无财报和股息日期数据。	실적·배당 날짜 데이터가 아직 없습니다.	Aún no hay fechas de resultados ni dividendos.
+NE	配当の日付のデータがまだありません。	No dividend dates yet.	暂无股息日期数据。	배당 날짜 데이터가 아직 없습니다.	Aún no hay fechas de dividendos.
+NE	決算の日付のデータがまだありません。	No earnings dates yet.	暂无财报日期数据。	실적 날짜 데이터가 아직 없습니다.	Aún no hay fechas de resultados.
+NE	出来高が急に増えて上昇	Up on a volume surge	放量上涨	거래량 급증과 함께 상승	Sube con fuerte volumen
+NE	出来高が急に増えて下落	Down on a volume surge	放量下跌	거래량 급증과 함께 하락	Baja con fuerte volumen
+NE	「朝のレポート」を足しました。保有株の資産の増減、前の営業日に出たサイン、決算と配当の予定が1枚で見られます。メニューの「保有株・決算」から開けます	New Morning report: changes in your holdings, signals from the last trading day, and upcoming earnings and dividends on one page. Open it from Holdings & earnings in the Menu	新增"早报"：持仓资产增减、上一交易日的信号、财报与股息日程一页看全。可从菜单的"持仓与财报"打开	'아침 리포트'를 추가했습니다. 보유 주식의 자산 증감, 직전 거래일에 나온 신호, 실적·배당 일정을 한 장으로 볼 수 있습니다. 메뉴의 '보유 주식·실적'에서 열 수 있습니다	Nuevo Informe matutino: cambios de tu cartera, señales del último día de bolsa y próximos resultados y dividendos en una página. Ábrelo desde Cartera y resultados en el Menú
+NR	^([\d/]+)の終値でまとめています$	Based on the $1 close	根据$1收盘价汇总	$1 종가 기준	Según el cierre del $1
+NR	^(\d+)銘柄は読み込み中$	$1 stocks still loading	$1只股票加载中	$1개 종목 불러오는 중	Cargando $1 acciones
+NR	^(\d+)銘柄は株価を読み込めなかったので、入っていません。$	$1 stocks are not included because their prices could not be loaded.	$1只股票因无法加载股价而未计入。	$1개 종목은 주가를 불러오지 못해 포함되지 않았습니다.	$1 acciones no están incluidas porque no se pudieron cargar sus precios.
+NR	^総合判定：(.+) → (.+)$	Overall: $1 → $2	综合判断：$1 → $2	종합 판정: $1 → $2	General: $1 → $2
+NR	^(.+)がそろった$	$1 agree	$1 一致	$1 일치	$1 coinciden
+NR	^前の年と同じなら ([\d,]+)円$	¥$1 if same as last year	若与去年相同：$1日元	작년과 같다면 $1엔	¥$1 si es igual que el año pasado
+NR	^配当 ([\d,]+)円$	Dividend ¥$1	股息 $1日元	배당 $1엔	Dividendo ¥$1
+NR	^あと(\d+)日$	in $1 days	还有$1天	$1일 남음	en $1 días
+NR	^この先(\d+)日に予定はありません。$	Nothing scheduled in the next $1 days.	未来$1天内没有日程。	앞으로 $1일 안에 일정이 없습니다.	Nada previsto en los próximos $1 días.
+D	保有株の資産の増減、前の営業日に出たサイン、決算と配当の予定を、毎朝1枚にまとめます。	-	每天早上用一页汇总持仓资产增减、上一交易日的信号以及财报和股息日程。	보유 주식의 자산 증감, 직전 거래일에 나온 신호, 실적·배당 일정을 매일 아침 한 장으로 정리합니다.	Cada mañana, en una página: cambios de tu cartera, señales del último día de bolsa y próximos resultados y dividendos.
+D	増減は、今の株数と預り金のまま変わらなかったとして計算しています。サインは過去の株価から機械的に出したもので、売買をすすめるものではありません。配当の日付と金額の「見込み」は前の年の配当から出しているので、会社の発表で確かめてください。	-	增减按当前股数和现金余额不变计算。信号由历史股价机械得出，并非买卖建议。股息日期和金额的"预计"基于去年的股息，请以公司公告为准。	증감은 현재 주식 수와 예수금이 그대로였다고 보고 계산합니다. 신호는 과거 주가에서 기계적으로 나온 것이며 매매를 권하는 것이 아닙니다. 배당 날짜와 금액의 '예상'은 작년 배당을 바탕으로 하므로 회사 발표로 확인하세요.	Los cambios suponen que tus acciones y efectivo no han variado. Las señales se calculan de forma mecánica con precios pasados y no son una recomendación. Las fechas e importes previstos de dividendos se basan en el año anterior; confírmalos con el anuncio de la empresa.
+NE	「朝のレポート」ができたことを、営業日の朝7時ごろに通知で受け取れるようにしました。設定の「通知」で選べます	You can now be notified around 7 a.m. Japan time on trading days when the Morning report is ready. Choose it in Settings > Notifications	现在可在交易日日本时间早上7点左右收到早报已生成的通知，可在设置的「通知」中选择	영업일 일본 시간 아침 7시쯤 아침 리포트가 완성되면 알림을 받을 수 있습니다. 설정의 알림에서 선택할 수 있습니다	Ya puedes recibir un aviso hacia las 7:00 (hora de Japón) los días de mercado cuando el informe matutino esté listo. Actívalo en Ajustes > Notificaciones
+NE	名前の色の飾り6種類、限定の着せ替え4種類、宝石の勲章3種類を選べます（設定の「着せ替え」）	Choose from 6 name styles, 4 exclusive themes and 3 jewel medals (Theme, in Settings)	可选择6种名字颜色装饰、4种专属主题和3种宝石勋章（设置的“主题”）	이름 색 꾸미기 6종, 전용 테마 4종, 보석 훈장 3종을 고를 수 있습니다(설정의 테마)	Elige entre 6 estilos de nombre, 4 temas exclusivos y 3 medallas de gemas (Tema, en Ajustes)
