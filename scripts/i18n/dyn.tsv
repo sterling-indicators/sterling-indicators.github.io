@@ -196,6 +196,7 @@ Googleでログイン	使用 Google 登录	Google로 로그인	Iniciar sesión c
 強気に1票	投看涨一票	강세에 1표	Votar alcista
 弱気に1票	投看跌一票	약세에 1표	Votar bajista
 ※botの票を含みます	包含机器人的投票	봇의 표가 포함되어 있습니다	Incluye votos de bots
+※botの書き込みを含みます	包含机器人的发言	봇이 쓴 글이 포함되어 있습니다	Incluye mensajes de bots
 まだ票がありません	还没有投票	아직 표가 없습니다	Aún no hay votos
 ログインすると投票できます	登录后即可投票	로그인하면 투표할 수 있습니다	Inicia sesión para votar
 もう一度押すと取り消し	再按一次可取消	한 번 더 누르면 취소	Toca otra vez para deshacer
@@ -213,3 +214,19 @@ Googleでログイン	使用 Google 登录	Google로 로그인	Iniciar sesión c
 ランプ・判定・チャートの色が変わります。日本では赤が上昇、海外では緑が上昇です。	会改变指示灯、判定和图表的颜色。在日本红色代表上涨，海外通常绿色代表上涨。	램프·판정·차트의 색이 바뀝니다. 일본에서는 빨강이 상승, 해외에서는 초록이 상승입니다.	Cambia las luces, señales y gráficos. En Japón el rojo indica subida; en otros países, el verde.
 初期の色に戻す	恢复默认颜色	초기 색으로 되돌리기	Restablecer colores
 着せ替え	主题	테마	Tema
+書き込みを検索	搜索帖子	게시글 검색	Buscar publicaciones
+検索をやめる	取消搜索	검색 취소	Cancelar búsqueda
+件見つかりました	␣条结果	건을 찾았습니다	␣encontradas
+見つかりませんでした。	没有找到。	찾지 못했습니다.	No se encontró nada.
+探しています…	正在搜索…	찾는 중…	Buscando…
+もっと前を探す	搜索更早的帖子	더 이전 글 검색	Buscar más antiguas
+ここまで探しました：	已搜索至：	여기까지 검색함:␣	Buscado hasta:␣
+最初の書き込みまで全部探しました。	已搜索到最早的帖子。	첫 게시글까지 모두 검색했습니다.	Se buscó hasta la primera publicación.
+新しい順	最新在前	최신순	Más recientes
+最初から	从头开始	처음부터	Desde el inicio
+← 戻る	← 返回	← 뒤로	← Volver
+会話を見る	查看对话	대화 보기	Ver conversación
+もっと前の書き込みを見る	查看更早的帖子	이전 게시글 보기	Ver publicaciones anteriores
+続きを読む	继续阅读	이어서 읽기	Seguir leyendo
+いちばん最初の書き込みまで表示しました。	已显示到最早的帖子。	첫 게시글까지 모두 표시했습니다.	Has llegado a la primera publicación.
+最新の書き込みまで表示しました。	已显示到最新的帖子。	최신 게시글까지 모두 표시했습니다.	Has llegado a la más reciente.
