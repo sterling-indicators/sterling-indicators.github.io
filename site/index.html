@@ -215,6 +215,12 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .bh{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:13px;flex-wrap:wrap}.bh .bblock{border:1px solid var(--line);background:none;color:var(--mute,#9a9fa6);border-radius:999px;cursor:pointer}
 .bt{white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.6}
 .berr{color:#e5484d}
+.bt:empty{display:none}
+.bform .bpick{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;overflow:hidden}.bpick input{position:absolute;inset:0;opacity:0;width:100%;font-size:0;cursor:pointer}.bpick:focus-within{border-color:var(--acc)}.bform button:disabled{opacity:.5}
+.batt{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.batt[hidden]{display:none}.bati{position:relative}.bati img{display:block;width:76px;height:76px;object-fit:cover;border-radius:12px}
+.bform .battx{position:absolute;top:4px;right:4px;width:28px;height:28px;min-width:0;min-height:0;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:16px;line-height:1}
+.bmd{display:grid;gap:4px;margin-top:8px;border-radius:14px;overflow:hidden;max-width:420px}.bmd.n2,.bmd.n3,.bmd.n4{grid-template-columns:1fr 1fr}.bmt{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;border:0;background:var(--chip);cursor:pointer;overflow:hidden}.bmd.n1 .bmt{aspect-ratio:4/3}.bmd.n3 .bmt:first-child{grid-column:span 2;aspect-ratio:2}.bmt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bmv{position:fixed;inset:0;z-index:9999;background:#000;overscroll-behavior:contain}.bmv[hidden]{display:none}.bmvs{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory}.bmvi{flex:0 0 100%;height:100%;display:grid;place-items:center;scroll-snap-align:center;overflow:hidden}.bmvi .note{color:#fff}.bmvi img{max-width:100vw;max-height:100vh;max-height:100dvh;object-fit:contain}.bmvx{position:absolute;z-index:1;top:calc(env(safe-area-inset-top) + 12px);right:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(60,60,60,.8);color:#fff;font-size:24px;line-height:1;cursor:pointer}
 .bsrch,.bord{display:flex;align-items:center;gap:8px;margin:0 0 12px}.bsrch[hidden],.bord[hidden],.bmore[hidden]{display:none}
 .bsrch label{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 12px;min-height:44px;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--mute)}.bsrch label svg{flex:none}
 .bsrch input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}.bsrch label:focus-within{border-color:var(--acc)}
@@ -2195,6 +2201,9 @@ const menuList = () => sortOf("t16menu").filter(k => k !== "candle" || candleInM
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.47.0", d: "2026/12/29", t: [
+    "広場と銘柄の掲示板に、画像を投稿できるようにしました。1つの書き込みに4枚まで付けられます"
+  ] },
   { v: "1.46.0", d: "2026/12/29", t: [
     "広場と銘柄の掲示板で、昔の書き込みを1番から読めるようにしました。「もっと前の書き込みを見る」と「最初から」で見られます",
     "広場と銘柄の掲示板で、書き込みを検索できるようにしました"
@@ -5662,12 +5671,12 @@ Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Goog
   "送信": "Send", "既読": "Read", "入力中": "Typing", "送信を取り消す": "Unsend", "写真": "Photo", "📷 写真": "📷 Photo", "写真が大きすぎます": "The photo is too large", "写真を読み込めませんでした": "Couldn't read the photo",
   "送れませんでした。お互いにフォローしているか確かめてください。": "Couldn't send. Check that you both follow each other.",
   "フォローされています。フォローし返すとメッセージを送れます。": "Follows you. Follow back to send messages.",
-  "広場": "Plaza", "検索": "Search", "メニュー": "Menu", "株": "sh", "書き込みを検索": "Search posts", "検索をやめる": "Clear search", "件見つかりました": " found", "見つかりませんでした。": "Nothing found.", "探しています…": "Searching…", "もっと前を探す": "Search older posts", "ここまで探しました：": "Searched back to: ", "最初の書き込みまで全部探しました。": "Searched every post back to the first one.", "新しい順": "Newest first", "最初から": "From the start", "← 戻る": "← Back", "会話を見る": "View conversation", "もっと前の書き込みを見る": "Show older posts", "続きを読む": "Keep reading", "いちばん最初の書き込みまで表示しました。": "You've reached the very first post.", "最新の書き込みまで表示しました。": "You're up to date.", "仮想売買する銘柄": "Stock to paper-trade", "株数": "Shares", "お知らせ": "News", "最新": "Latest", "みんな": "Everyone", "なんでも自由に書き込む（500文字まで）": "Write about anything (up to 500 characters)", "フォロー中の人の書き込みはまだありません。": "No posts from people you follow yet.", "銘柄に関係なく、なんでも自由に書き込めます。": "Post about anything, not tied to a stock.", "相手からもフォローされるとメッセージを送れます。": "You can message once they follow you back." });
+  "広場": "Plaza", "検索": "Search", "メニュー": "Menu", "株": "sh", "画像": "Photo", "画像を選ぶ": "Choose photos", "画像を大きく見る": "View photo", "準備しています…": "Preparing…", "画像を読み込めませんでした": "Couldn't load the photo", "画像は4枚までです": "Up to 4 photos", "書き込みを検索": "Search posts", "検索をやめる": "Clear search", "件見つかりました": " found", "見つかりませんでした。": "Nothing found.", "探しています…": "Searching…", "もっと前を探す": "Search older posts", "ここまで探しました：": "Searched back to: ", "最初の書き込みまで全部探しました。": "Searched every post back to the first one.", "新しい順": "Newest first", "最初から": "From the start", "← 戻る": "← Back", "会話を見る": "View conversation", "もっと前の書き込みを見る": "Show older posts", "続きを読む": "Keep reading", "いちばん最初の書き込みまで表示しました。": "You've reached the very first post.", "最新の書き込みまで表示しました。": "You're up to date.", "仮想売買する銘柄": "Stock to paper-trade", "株数": "Shares", "お知らせ": "News", "最新": "Latest", "みんな": "Everyone", "なんでも自由に書き込む（500文字まで）": "Write about anything (up to 500 characters)", "フォロー中の人の書き込みはまだありません。": "No posts from people you follow yet.", "銘柄に関係なく、なんでも自由に書き込めます。": "Post about anything, not tied to a stock.", "相手からもフォローされるとメッセージを送れます。": "You can message once they follow you back." });
 el.innerHTML = `<div class="snt" id="sent" hidden></div><div class="bbar"></div><div class="bflt" hidden><button type="button" data-f="all"><span>最新</span></button><button type="button" data-f="fol"><span>フォロー中</span></button></div>
 <form class="bsrch" role="search" hidden><label><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input type="search" maxlength="50" placeholder="書き込みを検索" aria-label="書き込みを検索" autocomplete="off" enterkeyhint="search"></label><button type="submit">検索</button></form>
 <form class="bname" hidden><span class="note">ニックネームを決めてください（20文字まで）</span><div class="brow"><input maxlength="20" placeholder="ニックネーム"><button type="submit">保存</button></div></form>
 <form class="bform" hidden><div class="bqprev"></div><textarea maxlength="500" rows="3" placeholder="この銘柄について書き込む（500文字まで）"></textarea>
-<div class="bwarn" hidden><span class="note">書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。</span><button type="button" class="bwok">確認しました</button></div><div class="brow"><span></span><button type="submit">投稿</button></div></form>
+<div class="bwarn" hidden><span class="note">書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。</span><button type="button" class="bwok">確認しました</button></div><div class="batt" hidden></div><div class="brow"><label class="bpick"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3.5 3.5L16 13l4.5 4.5"/></svg><span>画像</span><input type="file" accept="image/*" multiple aria-label="画像を選ぶ"></label><button type="submit">投稿</button></div></form>
 <div class="berr note"></div><div class="bord" hidden></div><p class="note bbot" hidden>※botの書き込みを含みます</p><div class="blist"></div><div class="bmore" hidden></div><div class="bblk"></div>`;
 const $ = s => el.querySelector(s);
 // 書き込みの注意は最初の1回だけ。「確認しました」を押したらこの端末では二度と出さない
@@ -5686,7 +5695,7 @@ function qbox(no, cls) {
   const q = findNo(no);
   if (!q) { needQuote(no); return `<div class="bq ${cls || ""}" data-jump="${no}"><span class="note">${no} 読み込み中…</span></div>`; }
   if (q.gone) return `<div class="bq ${cls || ""}"><span class="note">${no} この書き込みは削除されました</span></div>`;
-  return `<div class="bq ${cls || ""}" data-jump="${no}"><div class="bqh"><b>${esc(whoName(q.uid, q.name))}</b>${tag(q.uid)}<span class="note">${no}</span></div><div class="bqt">${esc(q.text)}</div></div>`;
+  return `<div class="bq ${cls || ""}" data-jump="${no}"><div class="bqh"><b>${esc(whoName(q.uid, q.name))}</b>${tag(q.uid)}<span class="note">${no}</span></div><div class="bqt">${esc(q.text) || medLabel(q)}</div></div>`;
 }
 function paint() {
   const tb = document.querySelector("#tabmsg .chbadge"); if (tb) { const n = user ? unreadN() : 0; tb.hidden = !n; tb.textContent = n || ""; }
@@ -5716,7 +5725,7 @@ function paint() {
   const rootOf = x => { let c = x, g = 0; while (c.r && byNo[c.r] && g++ < 50) c = byNo[c.r]; return c; };
   const kids = {}, roots = [];
   for (const x of vis || []) { const r = x.r && hist.mode !== "find" ? rootOf(x) : x; if (r !== x) (kids[r.no] = kids[r.no] || []).push(x); else roots.push(x); }
-  const card = (p, sub, rootNo) => `<div class="${sub ? "bpost bsub" : "bpost"}" id="bp${p.no || ""}"><div class="bh">${p.no ? `<span class="bno">${p.no}</span>` : ""}<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="${esc(whoName(p.uid, p.name))}">${avatar(p.uid, p.name)}<b>${esc(whoName(p.uid, p.name))}</b></button>${tag(p.uid)}<span class="note bts">${when(p.ts)}</span>${admin ? (delAsk === p.id ? `<button type="button" class="badel on" data-id="${esc(p.id)}">本当に削除</button>` : `<button type="button" class="badel" data-id="${esc(p.id)}">削除</button>`) : ""}${user && p.uid !== user.uid ? (done.has(p.id) ? `<span class="note">通報しました</span>` : `<button type="button" class="brep" data-id="${esc(p.id)}">通報</button>`) + `<button type="button" class="bblock" data-uid="${esc(p.uid)}" data-name="${esc(p.name)}">ブロック</button>` : ""}</div>${p.r && (!sub || p.r !== rootNo) ? `<a class="brl" data-jump="${p.r}">&gt;&gt;${p.r}</a>` : ""}<div class="bt">${esc(p.text).replace(/#rule=([A-Za-z0-9_-]{4,600})/g, '<a class="brule" href="#rule=$1">▶ このルールを試す</a>')}</div>${p.q ? qbox(p.q) : ""}${hist.mode === "find" && (p.r || hist.rs.has(p.no)) ? `<button type="button" class="btalk" data-no="${p.no}">会話を見る</button>` : ""}${user && p.no ? `<div class="bfoot">${voteBtns(p)}<span class="bsp"></span>${prof && prof.name ? `<button type="button" class="breply" data-no="${p.no}">返信</button><button type="button" class="bquote" data-no="${p.no}">引用する</button>` : ""}</div>` : ""}${rep === p.id ? `<div class="brr"><span class="note">通報の理由：</span>${REASONS.map((r, i) => `<button type="button" class="brs" data-id="${esc(p.id)}" data-r="${i}">${r}</button>`).join("")}<button type="button" class="brx">やめる</button></div>` : ""}</div>`;
+  const card = (p, sub, rootNo) => `<div class="${sub ? "bpost bsub" : "bpost"}" id="bp${p.no || ""}"><div class="bh">${p.no ? `<span class="bno">${p.no}</span>` : ""}<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="${esc(whoName(p.uid, p.name))}">${avatar(p.uid, p.name)}<b>${esc(whoName(p.uid, p.name))}</b></button>${tag(p.uid)}<span class="note bts">${when(p.ts)}</span>${admin ? (delAsk === p.id ? `<button type="button" class="badel on" data-id="${esc(p.id)}">本当に削除</button>` : `<button type="button" class="badel" data-id="${esc(p.id)}">削除</button>`) : ""}${user && p.uid !== user.uid ? (done.has(p.id) ? `<span class="note">通報しました</span>` : `<button type="button" class="brep" data-id="${esc(p.id)}">通報</button>`) + `<button type="button" class="bblock" data-uid="${esc(p.uid)}" data-name="${esc(p.name)}">ブロック</button>` : ""}</div>${p.r && (!sub || p.r !== rootNo) ? `<a class="brl" data-jump="${p.r}">&gt;&gt;${p.r}</a>` : ""}<div class="bt">${esc(p.text).replace(/#rule=([A-Za-z0-9_-]{4,600})/g, '<a class="brule" href="#rule=$1">▶ このルールを試す</a>')}</div>${medHtml(p, cur)}${p.q ? qbox(p.q) : ""}${hist.mode === "find" && (p.r || hist.rs.has(p.no)) ? `<button type="button" class="btalk" data-no="${p.no}">会話を見る</button>` : ""}${user && p.no ? `<div class="bfoot">${voteBtns(p)}<span class="bsp"></span>${prof && prof.name ? `<button type="button" class="breply" data-no="${p.no}">返信</button><button type="button" class="bquote" data-no="${p.no}">引用する</button>` : ""}</div>` : ""}${rep === p.id ? `<div class="brr"><span class="note">通報の理由：</span>${REASONS.map((r, i) => `<button type="button" class="brs" data-id="${esc(p.id)}" data-r="${i}">${r}</button>`).join("")}<button type="button" class="brx">やめる</button></div>` : ""}</div>`;
   histPaint(vis);
   $(".bbot").hidden = !user || !(vis || []).some(p => isBot(p.uid));
   if (!user) { list.innerHTML = ""; blk.innerHTML = ""; return; }
@@ -5772,6 +5781,87 @@ async function sub(code) {
     const q = fs.query(fs.collection(D, "boards", code, "posts"), fs.orderBy("ts", "desc"), fs.limit(PAGE));
     unsub = fs.onSnapshot(q, s => { if (h === hist) { histLive(s); pick(); paint(); } }, e => { err = "読み込めませんでした（" + e.code + "）"; posts = []; paint(); });
   } catch (e) { err = "掲示板を読み込めませんでした"; posts = []; paint(); }
+}
+// ===== 画像 =====
+// 置き場所は boards/{code}/posts/{番号}/media/{0〜3} に1枚ずつ（Firestoreの1件は1MBまで）。書き込みには枚数 im だけを持たせる。
+// 中身は画面に見えたときに読む（1枚で読み取り1回）。端末で描き直してから送るので、撮影場所などの情報は付かない
+var att, MED_IM, medC, medT;
+MED_IM = 4; medC = new Map(); medT = 0;
+att = { im: [], busy: false };
+const okBoard = c => typeof c === "string" && !!c;
+const medN = p => Number.isInteger(p.im) ? Math.max(0, Math.min(MED_IM, p.im)) : 0;
+const medLabel = p => medN(p) ? "画像" : "";
+function medHtml(p, code) {
+  const n = medN(p); if (!n || !p.no || !okBoard(code)) return "";
+  if (!medT) medT = requestAnimationFrame(medScan);
+  return `<div class="bmd n${n}">${Array.from({ length: n }, (_, i) => {
+    const key = `${code}/${p.no}/${i}`, c = medC.get(key);
+    return `<button type="button" class="bmt${c === "" ? " no" : ""}" data-med="${esc(key)}" data-n="${n}" aria-label="画像を大きく見る">${c ? `<img src="${c}" alt="">` : ""}</button>`;
+  }).join("")}</div>`;
+}
+const medRef = (code, no, k) => fb.fs.doc(fb.D, "boards", code, "posts", String(no), "media", k);
+const medWait = new Map();
+function medImg(key) {
+  if (medC.has(key)) return Promise.resolve(medC.get(key));
+  if (!medWait.has(key)) medWait.set(key, fb.fs.getDoc(medRef(...key.split("/"))).then(d => {
+    const v = d.exists() && okImg(d.data().d) ? d.data().d : ""; medC.set(key, v);
+    while (medC.size > 80) medC.delete(medC.keys().next().value);
+    return v;
+  }).finally(() => medWait.delete(key)));
+  return medWait.get(key);
+}
+const medIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { medIO.unobserve(e.target); medShow(e.target); } }, { rootMargin: "300px" });
+function medScan() { medT = 0; medIO.disconnect(); for (const b of document.querySelectorAll(".bmt:not(.no)")) if (!b.querySelector("img")) medIO.observe(b); }
+async function medShow(b) {
+  if (!fb || !user) return;
+  try {
+    const v = await medImg(b.dataset.med);
+    // 待っている間に描き直されていることがあるので、いま画面にあるものへ入れる
+    for (const x of document.querySelectorAll(`.bmt[data-med="${CSS.escape(b.dataset.med)}"]`)) if (!v) x.classList.add("no"); else if (!x.querySelector("img")) { const im = new Image(); im.alt = ""; im.src = v; x.prepend(im); }
+  } catch (x) { console.warn("media", x); }
+}
+// 押したら大きく出す。横に送れる
+const mvEl = document.createElement("div"); mvEl.className = "bmv"; mvEl.hidden = true; mvEl.setAttribute("role", "dialog"); mvEl.setAttribute("aria-modal", "true"); document.body.appendChild(mvEl);
+let mvRun = 0;
+function mvClose() { mvRun++; mvEl.hidden = true; mvEl.innerHTML = ""; }
+async function mvOpen(b) {
+  const run = ++mvRun, [code, no, k] = b.dataset.med.split("/"), n = +b.dataset.n, x = `<button type="button" class="bmvx" aria-label="閉じる">×</button>`;
+  mvEl.hidden = false;
+  mvEl.innerHTML = x + `<div class="bmvs">${Array.from({ length: n }, () => `<div class="bmvi"></div>`).join("")}</div>`;
+  const s = mvEl.querySelector(".bmvs"); s.scrollLeft = +k * s.clientWidth;
+  await Promise.all(Array.from({ length: n }, async (_, i) => { const v = await medImg(`${code}/${no}/${i}`).catch(() => ""); if (run === mvRun) s.children[i].innerHTML = v ? `<img src="${v}" alt="">` : `<span class="note">画像を読み込めませんでした</span>`; }));
+}
+mvEl.addEventListener("click", e => { if (!e.target.closest("img") || e.target.closest(".bmvx")) mvClose(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !mvEl.hidden) mvClose(); });
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".bmt"); if (b) { e.preventDefault(); e.stopPropagation(); if (user && fb) mvOpen(b); } }, true);
+// 投稿する前の画像
+const attEl = $(".batt"), pickEl = $(".bpick input");
+function attClear() { att = { im: [], busy: false }; attPaint(); }
+function attPaint() {
+  attEl.hidden = !att.busy && !att.im.length;
+  attEl.innerHTML = att.im.map((d, i) => `<div class="bati"><img src="${d}" alt=""><button type="button" class="battx" data-i="${i}" aria-label="消す">×</button></div>`).join("") + (att.busy ? `<span class="note">準備しています…</span>` : "");
+  form.querySelector("button[type=submit]").disabled = att.busy;
+}
+pickEl.addEventListener("change", async () => {
+  const fl = [...pickEl.files], a = att; pickEl.value = ""; if (!fl.length || a.busy) return;
+  err = ""; a.busy = true; attPaint();
+  try {
+    for (const f of fl) {
+      if (a.im.length >= MED_IM) { err = "画像は4枚までです"; break; }
+      const d = await toPhoto(f); if (a !== att) return; a.im.push(d);
+    }
+  } catch (x) { if (a !== att) return; err = x.message; }
+  a.busy = false; attPaint(); paint();
+});
+// 書き込みと同時に、画像の中身も入れる（どちらかだけが残ることはない）
+function medPut(tx, ref, d, a) {
+  if (!a.im.length) return;
+  d.im = a.im.length; a.im.forEach((x, i) => tx.set(fb.fs.doc(ref, "media", String(i)), { d: x }));
+}
+// 運営が書き込みを消すときは、画像の中身も先に消す
+async function medDelete(code, id) {
+  const n = medN(hist.all.get(id) || {});
+  await Promise.all(Array.from({ length: n }, (_, i) => fb.fs.deleteDoc(medRef(code, id, i))));
 }
 // ===== 昔の書き込み（さかのぼる・最初から読む）と検索 =====
 // 最新の100件だけを見張り、それより前は押されたときに読み足す。Firestoreには文章の検索がないので、検索は書き込みを新しい順に読みながら端末の中で探す。
@@ -6141,8 +6231,8 @@ function pvPost(x, nm, o) {
   const st = (cls, ico, n, lb) => n === undefined ? "" : `<span class="${cls}" title="${lb}" aria-label="${lb} ${n}">${ico}<b>${n}</b></span>`;
   const av = p && okIcon(p.icon) ? `<i><img src="${p.icon}" alt=""></i>` : adm ? `<i class="adm"><img src="mark.svg" alt=""></i>` : `<i>${esc(name.slice(0, 1))}</i>`;
   const who = `<b data-notr>${esc(name)}</b>${emblem(x.uid)}`;
-  const q = o.q && (o.q.gone ? `<div class="bq"><span class="note">この書き込みは削除されました</span></div>` : `<div class="bq"><div class="bqh"><b data-notr>${esc(whoName(o.q.uid, o.q.name))}</b>${tag(o.q.uid)}</div><div class="bqt" data-notr>${esc(o.q.text)}</div></div>`);
-  return `<div class="bpp${o.cur ? " cur" : ""}${o.ln ? " ln" : ""}"${o.th && x.no ? ` data-th="${x.no}" role="button" tabindex="0"` : ""}>${av}<div style="flex:1;min-width:0"><div class="bpph">${o.th ? who : `<button type="button" class="bu" data-uid="${esc(x.uid)}" data-name="${esc(name)}">${who}</button>`}<span class="note">${when(x.ts)}</span></div>${o.to ? `<span class="note" data-notr>&gt;&gt; ${esc(o.to)}</span>` : ""}<div class="bppt" data-notr>${esc(x.text)}</div>${q || ""}<div class="bpps">${st("", ICO.rep, o.rc, "返信")}${st("", ICO.quo, o.qc, "引用")}${st("u", thumb(), x.up || 0, "いいね")}${st("d", thumb(), x.down || 0, "よくないね")}</div></div></div>`;
+  const q = o.q && (o.q.gone ? `<div class="bq"><span class="note">この書き込みは削除されました</span></div>` : `<div class="bq"><div class="bqh"><b data-notr>${esc(whoName(o.q.uid, o.q.name))}</b>${tag(o.q.uid)}</div><div class="bqt" data-notr>${esc(o.q.text) || medLabel(o.q)}</div></div>`);
+  return `<div class="bpp${o.cur ? " cur" : ""}${o.ln ? " ln" : ""}"${o.th && x.no ? ` data-th="${x.no}" role="button" tabindex="0"` : ""}>${av}<div style="flex:1;min-width:0"><div class="bpph">${o.th ? who : `<button type="button" class="bu" data-uid="${esc(x.uid)}" data-name="${esc(name)}">${who}</button>`}<span class="note">${when(x.ts)}</span></div>${o.to ? `<span class="note" data-notr>&gt;&gt; ${esc(o.to)}</span>` : ""}<div class="bppt" data-notr>${esc(x.text)}</div>${medHtml(x, FREE)}${q || ""}<div class="bpps">${st("", ICO.rep, o.rc, "返信")}${st("", ICO.quo, o.qc, "引用")}${st("u", thumb(), x.up || 0, "いいね")}${st("d", thumb(), x.down || 0, "よくないね")}</div></div></div>`;
 }
 function pvThreadHtml(nm) {
   const th = pv.th, bl = blocked(), ok = x => !bl.has(x.uid), no = th.post.no, kids = th.kids && th.kids.filter(ok), quo = th.quo.filter(ok);
@@ -6537,7 +6627,7 @@ async function sentVote(v) {
 }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#sent [data-sv]"); if (b && !b.disabled) sentVote(+b.dataset.sv); });
 
-window.T16Board = code => { if (code === cur) return; cur = code; err = ""; ta.value = ""; sin.value = ""; quote = null; reply = null; openR = new Set(); qcache = {}; sub(code); };
+window.T16Board = code => { if (code === cur) return; cur = code; err = ""; ta.value = ""; sin.value = ""; attClear(); quote = null; reply = null; openR = new Set(); qcache = {}; sub(code); };
 el.addEventListener("click", async e => {
   const t = e.target;
   if (!fb && (t.closest(".bin") || t.closest(".bout"))) await init();
@@ -6548,7 +6638,7 @@ el.addEventListener("click", async e => {
     else if (t.closest(".badel")) {
       const id = t.closest(".badel").dataset.id;
       if (delAsk !== id) { delAsk = id; paint(); return; }
-      delAsk = null; await fb.fs.deleteDoc(fb.fs.doc(fb.D, "boards", cur, "posts", id)); histDrop(id); pick(); paint();
+      delAsk = null; await medDelete(cur, id); await fb.fs.deleteDoc(fb.fs.doc(fb.D, "boards", cur, "posts", id)); histDrop(id); pick(); paint();
     }
     else if (t.closest("[data-hist]")) {
       const k = t.closest("[data-hist]").dataset.hist;
@@ -6572,6 +6662,7 @@ el.addEventListener("click", async e => {
       } catch (x) { if (x.code !== "permission-denied") { done.delete(id); throw x; } }
     }
     else if (t.closest(".bcopy")) { try { await navigator.clipboard.writeText(user.uid); t.textContent = "コピーしました"; } catch (x) { } }
+    else if (t.closest(".battx")) { att.im.splice(+t.closest(".battx").dataset.i, 1); attPaint(); }
     else if (t.closest(".bvote")) { const b = t.closest(".bvote"); if (b.disabled) return; b.disabled = true; await vote(b.dataset.id, +b.dataset.v); }
     else if (t.closest(".bu")) { const b = t.closest(".bu"); await pvOpen(b.dataset.uid, b.dataset.name); }
     else if (t.closest(".bme-m")) chatOpen();
@@ -6592,7 +6683,7 @@ nform.addEventListener("submit", async e => {
   paint();
 });
 form.addEventListener("submit", async e => {
-  e.preventDefault(); const t = ta.value.trim(); if (!t || busy || !user || !prof || !prof.name) return;
+  e.preventDefault(); const t = ta.value.trim(), at = att; if ((!t && !at.im.length) || at.busy || busy || !user || !prof || !prof.name) return;
   busy = true; err = "";
   try {
     const { fs, D } = fb, code = cur, q = quote, r = reply;
@@ -6603,9 +6694,10 @@ form.addEventListener("submit", async e => {
       const d = { uid: user.uid, name: myName(), text: t.slice(0, 500), ts: fs.serverTimestamp(), no: n };
       if (q && q < n) d.q = q;
       if (r && r < n) d.r = r;
+      medPut(tx, fs.doc(D, "boards", code, "posts", String(n)), d, at);
       tx.set(fs.doc(D, "boards", code, "posts", String(n)), d);
     });
-    ta.value = ""; quote = null; reply = null; last = Date.now();
+    ta.value = ""; quote = null; reply = null; last = Date.now(); attClear();
     // 検索や昔の書き込みを見ているときは、書いたものが見える所へ移る（返信ならその会話、それ以外は新しい順）
     if (code === cur && hist.mode !== "new") { if (r) histTalk(r).catch(x => console.warn("talk", x)); else histMode("new"); }
   } catch (x) { err = "書き込めませんでした（" + (x.code || x.message) + "）"; }
