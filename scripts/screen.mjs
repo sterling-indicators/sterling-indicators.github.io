@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadT16, dec, toBars, ROOT } from "./engine.mjs";
+import { botVotes } from "./botvote.mjs";
 const T16 = loadT16();
 const dir = path.join(ROOT, "cache", "all"), out = path.join(ROOT, "_site", "data", "screen.json");
 if (!fs.existsSync(dir)) { console.log("cache/all がないのでスキップ"); process.exit(0); }
@@ -22,4 +23,7 @@ for (const f of fs.readdirSync(dir)) {
   } catch (e) { ng++; }
 }
 fs.writeFileSync(out, JSON.stringify({ u: new Date().toISOString(), asof: last, d }));
+// 「みんなの予想」に入れる botの票：形式 d[code] = [強気, 弱気]。Firestoreの人の票とは別に置き、画面で「※botの票を含みます」と出す
+const v = {}; for (const c in d) { const r = botVotes(c, d[c]); if (r[0] + r[1]) v[c] = r; }
+fs.writeFileSync(path.join(path.dirname(out), "botvote.json"), JSON.stringify({ asof: last, d: v }));
 console.log("screen:", Object.keys(d).length, "stocks,", ng, "errors,", Date.now() - t0, "ms");
