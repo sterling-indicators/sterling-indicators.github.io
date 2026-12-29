@@ -3,7 +3,7 @@ name: 広告オフの支払いを確かめる
 # Stripe で広告オフ（買い切り）を買った人を、Firestore の adfree/{uid} に入れる
 on:
   schedule:
-    - cron: "*/10 * * * *"  # 10分ごと（GitHub の都合で遅れることがある）
+    - cron: "*/10 * * * *"  # 予備。GitHub の都合で数時間あくので、ふだんは見張り番（scripts/relay.py）が10分ごとに起動する
   workflow_dispatch:
 
 permissions:
