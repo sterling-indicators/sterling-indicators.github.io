@@ -1,15 +1,15 @@
 // テスト用の架空ユーザー（1500人）で、広場と銘柄の掲示板の書き込み・返信・引用・👍👎・フォロー・DM・クイズの成績を本番のFirestoreに入れる／消す
-// 書き込みと返信の文は plaza.mjs（AIは使わない）。架空ユーザーの uid は番号から決まる英数字28文字
+// 書き込みと返信の文は plaza.mjs が日足から作る（AIは使わない）。架空ユーザーの uid は番号から決まる英数字28文字
 //   node scripts/testbots.mjs seed   … 架空ユーザーを作って、書き込み・フォロー・DMをまとめて入れる
 //   node scripts/testbots.mjs more   … 書き込みを少し足し、自分（ME）の書き込みやDMに架空ユーザーが返事する
 //   node scripts/testbots.mjs live   … ずっと動かす（3〜5分ごとに1件書き込みと、最近の書き込みへの👍👎、20分ごとに自分の書き込みやDMに返事）。LIVE_MIN 分で終わる
-// Firestoreの無料枠（1日 読み取り5万・書き込み2万）は本物の利用者と共有。架空ユーザーは1日 書き込み約2,100・読み取り約9,000に抑える（liveの👍👎で 書き込み約600・読み取り約900、会話の流れを読むのに約4,000）
+// Firestoreの無料枠（1日 読み取り5万・書き込み2万）は本物の利用者と共有。架空ユーザーは1日 書き込み約2,100・読み取り約7,000に抑える（liveの👍👎で 書き込み約600・読み取り約900、人の書き込みを見るのに約2,000）
 //   node scripts/testbots.mjs quiz   … クイズに1回だけ答える（live の中でも約20分ごとに1人が答える。1日 書き込み約150・読み取り約150）
 //   node scripts/testbots.mjs clear  … 架空ユーザーに関するものを全部消す（自分の書き込みについた架空ユーザーの👍👎も戻す）
 // 必要なもの：環境変数 FIREBASE_SA（サービスアカウントのJSON）。ME（自分のuid、カンマ区切りで複数可）がなければ admins の全員を「自分」とする
 import crypto from "node:crypto";
 import fsys from "node:fs";
-import { newPost, pickReply, toHuman, values, rewrite } from "./plaza.mjs";
+import { Stock, talk, toHuman, values, rewrite } from "./plaza.mjs";
 
 const MODE = process.argv[2] || "more";
 const SA = process.env.FIREBASE_SA;
@@ -144,9 +144,12 @@ const dmReply = t => toHuman(t, null, null)[0] || "メッセージありがと�
 // 銘柄の掲示板。codes.txt の主要銘柄に書く。売買をすすめる言い方はしない（様子・感想・質問だけ）
 const STOCKS = fsys.readFileSync(new URL("../codes.txt", import.meta.url), "utf8").split("\n").map(l => l.match(/^\s*([0-9][0-9A-Z]{3})\s*#\s*(.+?)\s*$/)).filter(Boolean).map(m => ({ code: m[1], name: m[2] }));
 // 全銘柄（site/stocks.json：日本株・米国株・ETFなど）。掲示板のIDに使える形のものだけ
-const ALL = JSON.parse(fsys.readFileSync(new URL("../site/stocks.json", import.meta.url), "utf8")).map(x => ({ code: x[0], name: String(x[1] || x[0]).slice(0, 30), mk: x[2] }))
+const ALL = JSON.parse(fsys.readFileSync(new URL("../site/stocks.json", import.meta.url), "utf8")).map(x => ({ code: x[0], name: String(x[1] || x[0]).normalize("NFKC").slice(0, 30), mk: x[2], sec: x[3] || "" }))
   .filter(x => /^([0-9][0-9A-Z]{3}|[A-Z][A-Z.]{0,5})$/.test(x.code));
-const stockOf = code => STOCKS.find(s => s.code === code) || ALL.find(s => s.code === code);
+const stockOf = code => ALL.find(s => s.code === code) || STOCKS.find(s => s.code === code);
+// 広場で話に出す銘柄（ETF・種類株・業種の分からないものは除く）と、業種ごとの銘柄
+const POOL = ALL.filter(s => (s.mk === "P" || s.mk === "U") && s.sec && s.sec !== "ETF" && !/種類|優先|社債/.test(s.name)), SEC = {};
+for (const s of POOL) (SEC[s.mk + s.sec] = SEC[s.mk + s.sec] || []).push(s);
 // 銘柄の数字（RSI・25日線など）を、サイトの日足データから作る。Firestoreは読まない。取れなければ null（数字の要る文は使わない）
 const VAL = new Map();
 const rowsOf = async st => { const r = await fetch(`https://sterling-indicators.github.io/data/d/${st.code}.json`); return r.ok ? quizFns().toB((await r.json())["1d"]).filter(b => b.c > 0) : null; };
@@ -162,11 +165,24 @@ const byName = u => { const i = BOTS.indexOf(u); return i < 0 ? null : { uid: u,
 const someone = not => { let i = RI(0, NB - 1); while (BOT(i) === not) i = RI(0, NB - 1); return { uid: BOT(i), name: NAMES[i] }; };
 // 最近の書き込み n 件（返信先・会話の流れを見るため）
 const recentOf = (code, n) => query("boards/" + code, "posts", null, { orderBy: [{ field: { fieldPath: "no" }, direction: "DESCENDING" }], limit: n });
-// 1件分の書き込みを決める。返信できる相手がいれば rep の割合で返信、なければ新しい話。どちらもなければ null
-function nextItem(recent, st, val, rep) {
-  const a = P(rep) ? pickReply(recent, isBot, st, val) : null;
-  if (a) return { ...((a.uid && byName(a.uid)) || someone(a.to)), text: a.text, r: a.r };
-  const text = newPost(st, val, recent); return text ? { ...someone(), text } : null;
+// 日足つきの銘柄。1時間は使い回す（Firestoreは読まない）
+const STK = new Map();
+async function stk(st) {
+  const c = STK.get(st.code); if (c && Date.now() - c.t < 3600e3) return c.x;
+  let x = null; try { const b = await rowsOf(st); if (b && b.length > 30) x = new Stock(st, b); } catch (e) { console.log("日足が読めない", st.code, e.message); }
+  if (STK.size > 900) STK.delete(STK.keys().next().value);
+  STK.set(st.code, { t: Date.now(), x }); return x;
+}
+// 比べる相手（同じ市場・同じ業種の銘柄）。業種ごとに3銘柄までを使い回して、読む量をおさえる
+async function peerOf(st) {
+  const g = (SEC[st.mk + (st.sec || "-")] || []).filter(s => s.code !== st.code); if (!g.length) return null;
+  const c = g.filter(s => { const k = STK.get(s.code); return k && k.x; }); return stk(c.length >= 3 ? R(c) : R(g));
+}
+const SEEN = new Set();  // この実行で使った文と話。同じものは二度と出さない
+// 会話を1つ作る（plaza.mjs の talk）。st がなければ広場用に、目立つ動きのあった銘柄を探す。t はその書き込みの時刻
+async function newTalk(st, t = Date.now()) {
+  for (let k = st ? 1 : 12; k > 0; k--) { const s = st || R(POOL), x = await stk(s); if (!x) continue; const c = talk(x, await peerOf(s), t, SEEN, st ? 0 : 3); if (c) return c; }
+  return null;
 }
 // 自分（管理人）の書き込み p への返信を1〜2件。つながる文がなければ付けない
 function answerMine(p, st, val) {
@@ -200,14 +216,12 @@ async function postBoard(code, items) {
   await call(ROOT + ":commit", { writes, transaction: tx });
   return out;
 }
-// 過去 hours 時間に count 件の会話（返信・👍👎つき）を作る
-function thread(count, hours, st, val) {
-  const items = [], now = Date.now(), start = now - hours * 3600e3;
-  for (let k = 0; k < count; k++) {
-    const t = new Date(start + (k + Math.random() * 0.8) * (hours * 3600e3 / count));
-    const seen = items.map((x, i) => ({ ...x, no: i + 1, r: x.rk != null ? x.rk + 1 : undefined })), a = k && P(0.6) ? pickReply(seen, isBot, st, val) : null;
-    const text = a ? a.text : newPost(st, val, seen, +t); if (!text) break;
-    items.push({ ...((a && a.uid && byName(a.uid)) || someone(a && a.to)), text, ...(a ? { rk: a.r - 1 } : {}), ts: t, up: P(0.6) ? RI(0, 30) : 0, down: P(0.2) ? RI(0, 3) : 0 });
+// 過去 hours 時間に count 件くらいの会話（返信・👍👎つき）を作る
+async function thread(count, hours, st) {
+  const items = [], now = Date.now(), start = now - hours * 3600e3, at = k => new Date(start + (k + Math.random() * 0.8) * (hours * 3600e3 / count));
+  while (items.length < count) {
+    const c = await newTalk(st, +at(items.length)), who = {}; if (!c) break;
+    for (const [i, w] of c.slice(0, count - items.length).entries()) { who[w.who] = who[w.who] || someone(); items.push({ ...who[w.who], text: w.text, ...(i ? { rk: items.length - 1 } : {}), ts: at(items.length), up: P(0.6) ? RI(0, 30) : 0, down: P(0.2) ? RI(0, 3) : 0 }); }
   }
   return items;
 }
@@ -257,10 +271,10 @@ async function seed() {
   }
   await flush(); console.log("フォロー", nf, "件");
   // 広場：過去6時間に最大60件（同じ話はくり返さない）
-  const ps = await postBoard("free", thread(60, 6, null, null));
+  const ps = await postBoard("free", await thread(60, 6, null));
   console.log("広場に", ps.length, "件");
   // 銘柄の掲示板：1銘柄あたり最大12件
-  for (const s of STOCKS) { const q = await postBoard(s.code, thread(RI(6, 12), 24, s, await valOf(s))); console.log(s.code, s.name, "に", q.length, "件"); }
+  for (const s of STOCKS) { const q = await postBoard(s.code, await thread(RI(6, 12), 24, stockOf(s.code))); console.log(s.code, s.name, "に", q.length, "件"); }
   // お互いフォローの人のうち10人からDM（最後が相手なので未読になる）
   for (const m of ME) for (const b of mutualB.slice(0, 10)) {
     let t = now - RI(10, 180) * 60e3, last;
@@ -284,14 +298,10 @@ async function more() {
     const mine = recent.filter(p => ME.includes(p.uid) && now - +p.ts < 7 * 86400e3);
     if (!bd.n && !mine.length) continue;
     const answered = new Set(recent.filter(p => isBot(p.uid) && p.r).map(p => p.r)), items = [];
-    const val = await valOf(bd.st), top = recent.length ? recent[0].no : 0;
+    const val = await valOf(bd.st);
     // 自分の書き込みに、まだ架空ユーザーの返信がなければ返信する（話がつながるときだけ）
     for (const p of mine) if (!answered.has(p.no)) items.push(...answerMine(p, bd.st, val));
-    // これから書く分も見ながら決める（同じ話・同じ返信を重ねない）
-    for (let k = bd.n; k > 0; k--) {
-      const it = nextItem([...items.map((x, i) => ({ ...x, no: top + 1 + i })).reverse(), ...recent], bd.st, val, 0.5); if (!it) break;
-      items.push(it);
-    }
+    if (bd.n) { const base = items.length; for (const x of await thread(bd.n, 0.2, bd.st ? stockOf(bd.st.code) : null)) items.push({ ...x, ...(x.rk != null ? { rk: x.rk + base } : {}) }); }
     np += (await postBoard(bd.code, items)).length;
     // 自分の最近の書き込みに架空ユーザーが👍（たまに👎）。票は votes/{botuid} に入れて、数も足す
     for (const p of mine) {
@@ -357,7 +367,7 @@ async function backfill(max) {
     for (const s of chunk) {
       if (filled >= max) break;
       const c = have["boards/" + s.code]; if (c && c.n >= 2) continue;
-      posts += (await postBoard(s.code, thread(RI(2, 3), 48, s, await valOf(s)))).length; filled++;
+      posts += (await postBoard(s.code, await thread(RI(2, 3), 48, s))).length; filled++;
     }
   }
   console.log("書き込みの少ない銘柄", filled, "件に", posts, "件");
@@ -416,23 +426,30 @@ async function startQuiz() {
   let n = 0; for (const i of shuffle(QZB).slice(0, 12)) n += await playQuiz(i); return n;
 }
 
-// 前の版（返信がつながらなかった版）の書き込みを、つながる会話に書き直す（plaza.mjs の rewrite）。人の書き込みは変えず、何も消さない
+// たくさんの銘柄の日足をまとめて読み、[銘柄, 同じ業種の相手] にする
+async function many(ss) {
+  const q = ss.slice(), xs = []; await Promise.all(Array.from({ length: 8 }, async () => { while (q.length) { const x = await stk(q.pop()); if (x) xs.push(x); } }));
+  return xs.map(x => { const g = xs.filter(y => y !== x && y.sec === x.sec && y.us === x.us); return [x, g.length ? R(g) : null]; });
+}
+// 前の版（同じ文を使い回していた版）の書き込みを、1件ずつ違う会話に書き直す（plaza.mjs の rewrite）。人の書き込みは変えず、何も消さない
 // 広場 → 銘柄コード順に進み、どこまで終わったかを bots/rewrite に残す。1回の実行では書き込み maxW 件・読み取り maxR 件くらいで止め、続きは次の回。全部終わったあとは1件読むだけ
+const FIX_V = 2;  // 書き直しの版。上げると、全部の掲示板を最初からもう一度直す
 async function fixOld(maxW, maxR) {
-  const st0 = await get("bots/rewrite") || {}; if (st0.end) return;
+  let st0 = await get("bots/rewrite") || {}; if (st0.v !== FIX_V) st0 = { v: FIX_V, t0: new Date() }; if (st0.end) return;
+  const until = +st0.t0;  // この版になってから書いたものは直さない
   const ME = new Set(await me()), codes = ["free", ...[...new Set([...STOCKS, ...ALL].map(s => s.code))].sort()]; let nw = 0, nr = 0, at = st0.at || "";
-  const save = async (v) => { put("bots/rewrite", v); await flush(); };
+  const save = async (v) => { put("bots/rewrite", { v: FIX_V, t0: st0.t0, ...v }); await flush(); };
   const from = at ? (at === "free" ? 1 : codes.findIndex((c, i) => i && c > at)) : 0;
   for (let i = from < 0 ? codes.length : from; i < codes.length; i += 100) {
     const some = codes.slice(i, i + 100), have = await getMany(some.map(c => "boards/" + c)); nr += some.length;
     for (const code of some) {
       if (nw >= maxW || nr >= maxR) { await save({ at }); console.log("古い書き込みを直した", nw, "件（", at, "まで。続きは次の回）"); return; }
       if (have["boards/" + code]) {
-        const posts = (await list(`boards/${code}/posts`)).filter(p => p.no && p.text), st = code === "free" ? null : stockOf(code); nr += posts.length;
-        let rows = null; if (st) try { rows = await rowsOf(st); } catch (e) { rows = null; }
-        // その書き込みの時点で終わっていた取引日までの数字
-        const memo = new Map(), valAt = t => { if (!rows) return null; const b = rows.filter(r => r.t * 1000 <= t), k = b.length + (b.length && t - b[b.length - 1].t * 1000 < 7.25 * 36e5 ? "-" : ""); if (!memo.has(k)) memo.set(k, values(b, t)); return memo.get(k); };
-        const out = rewrite(posts, isBot, u => ME.has(u), st, valAt, not => someone(not).uid);
+        const posts = (await list(`boards/${code}/posts`)).filter(p => p.no), st = code === "free" ? null : stockOf(code); nr += posts.length;
+        // rewrite は待たずに会話を取り出すので、日足は先に読んでおく。銘柄の掲示板はその銘柄と同業1つ、広場は書き込みの数に合わせて最大500銘柄
+        let xs; if (st) { const x = await stk(st); if (!x) { at = code; continue; } xs = [[x, await peerOf(st)]]; } else { xs = await many(shuffle(POOL).slice(0, Math.min(500, 20 + posts.length))); }
+        const next = t => { for (let k = st ? 1 : 25; k > 0; k--) { const [x, y] = R(xs), c = talk(x, y, t, SEEN, st ? 0 : 3); if (c) return c; } return null; };
+        const out = rewrite(posts, isBot, u => ME.has(u), st, next, not => { let a; do a = someone().uid; while (not.includes(a)); return a; }, until);
         // 👍👎の数には触らない。文・名前・返信先だけを変える（r が null なら返信先を消す。q は消す）
         for (const x of out) W.push({ update: { name: nm(`boards/${code}/posts/${x.no}`), fields: encF({ text: x.text, uid: x.uid, name: (byName(x.uid) || {}).name || posts.find(p => p.no === x.no).name, ...(x.r ? { r: x.r } : {}) }) }, updateMask: { fieldPaths: ["text", "uid", "name", "r", "q"] }, currentDocument: { exists: true } });
         await flush(); nw += out.length;
@@ -456,15 +473,30 @@ async function live() {
   const checkCodes = [...new Set(["free", ...STOCKS.map(s => s.code), ...[...watch].slice(0, 10)])];
   await backfill(+(process.env.BACKFILL ?? 60));
   try { await fixOld(+(process.env.FIX_W ?? 2000), +(process.env.FIX_R ?? 5000)); } catch (e) { W = []; console.log("古い書き込みを直すところでエラー（続ける）:", e.message); }
+  // 続きを待っている会話。1つ前の書き込みから5〜40分あけて、順番に返信する
+  let talks = [];
+  try { for (const p of await recentOf("free", 100)) if (p.text) SEEN.add(p.text); } catch (e) { console.log("最近の書き込みが読めない:", e.message); }
   const pickBoard = () => { const x = Math.random(); return x < 0.3 ? "free" : x < 0.5 ? R(STOCKS).code : x < 0.6 && watch.size ? R([...watch]) : R(ALL).code; };
   while (Date.now() < end) {
     try {
       // 書く（夜中の1〜6時はゆっくり）
       for (let rep = 1; rep > 0; rep--) {
-      const code = pickBoard(), st = code === "free" ? null : stockOf(code), cnt = await get("boards/" + code), n = cnt ? cnt.n || 0 : 0;
-      // 最近の書き込みを読んで、会話の流れに合う返信か、まだ出ていない話を書く（読み取りは広場20件・銘柄8件まで）
-      const recent = n ? await recentOf(code, st ? 8 : 20) : [], it = nextItem(recent, st, await valOf(st), 0.55);
-      if (it) np += (await postBoard(code, [it])).length;
+      const due = talks.filter(c => c.due <= Date.now()), go = due.length && (talks.length > 10 || P(0.65)) ? R(due) : null;
+      const code = go ? go.code : pickBoard(), st = code === "free" ? null : stockOf(code), cnt = await get("boards/" + code), n = cnt ? cnt.n || 0 : 0;
+      let it = null, c = go;
+      // 本物の人の書き込みに、まだ返信がなければ、答えられる質問やあいさつにだけ返す（自分＝管理人の分は、下の1時間ごとの見回りで返す）
+      if (!go && n && P(code === "free" ? 0.4 : 1)) {
+        const recent = await recentOf(code, 8), h = recent.find(p => !isBot(p.uid) && !ME.includes(p.uid) && !p.r && !recent.some(x => x.r === p.no));
+        const a = h && toHuman(h.text, st, await valOf(st))[0]; if (a) it = { ...someone(h.uid), text: a, r: h.no };
+      }
+      if (!it) {
+        if (!c) { const turns = await newTalk(st); if (turns) c = { code, turns, i: 0, no: null, who: {} }; }
+        if (c) { const w = c.turns[c.i]; if (!c.who[w.who]) { let a; do a = someone(); while (Object.values(c.who).some(b => b.uid === a.uid)); c.who[w.who] = a; } it = { ...c.who[w.who], text: w.text, ...(c.no ? { r: c.no } : {}) }; }
+      } else c = null;
+      if (it) {
+        const [d] = await postBoard(code, [it]); np++;
+        if (c) { c.no = d.no; c.i++; c.due = Date.now() + (process.env.TICK_MS ? 0 : RI(5, 40) * 60e3); talks = talks.filter(x => x !== c); if (c.i < c.turns.length) talks.push(c); }
+      }
       // 同じ掲示板の最近の書き込み（本物の人の分も）に、ほかの架空ユーザーが👍（たまに👎）をつける
       // live では書くだけで票を入れていなかったので、新しい書き込みがずっと0のままだった。1回に読むのは数件だけ
       if (n > 0 && P(0.7)) nv += await voteRecent(code, it ? n + 1 : n);
