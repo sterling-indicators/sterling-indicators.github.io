@@ -45,11 +45,13 @@ for (let page = 0; page < 50; page++) {
   const j = await stripe("checkout/sessions?" + new URLSearchParams({ limit: "100", status: "complete", "created[gte]": String(since), ...(after ? { starting_after: after } : {}) }));
   for (const x of j.data || []) {
     const uid = x.client_reference_id || "", d = have[uid];
-    if (!/^[A-Za-z0-9]{10,128}$/.test(uid) || String(x.currency).toLowerCase() !== "jpy") continue;
-    if (x.mode === "payment" && x.payment_status === "paid" && x.amount_total >= MIN) {
+    // 外国の通貨で払われたとき（Stripe の自動の通貨換算）は、元の円の金額で見る
+    const cc = x.currency_conversion, cur = String(cc && cc.source_currency || x.currency).toLowerCase(), amt = cc && typeof cc.amount_total === "number" ? cc.amount_total : x.amount_total;
+    if (!/^[A-Za-z0-9]{10,128}$/.test(uid) || cur !== "jpy") continue;
+    if (x.mode === "payment" && x.payment_status === "paid" && amt >= MIN) {
       if (d && d.life && d.sid === x.id) continue;
       // 月額の sub は残す（アプリで「月額がまだ続いていたら解約して」と案内するため）
-      await put(uid, { life: true, sid: x.id, amount: x.amount_total, ts: x.created * 1000 }, ["until"]); life++;
+      await put(uid, { life: true, sid: x.id, amount: amt, ts: x.created * 1000 }, ["until"]); life++;
     } else if (x.mode === "subscription" && x.subscription && (x.payment_status === "paid" || x.payment_status === "no_payment_required")) {
       const sub = typeof x.subscription === "string" ? x.subscription : x.subscription.id;
       if (d && (d.life || d.sub === sub)) continue;
