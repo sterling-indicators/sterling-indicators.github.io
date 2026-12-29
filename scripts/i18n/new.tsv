@@ -829,7 +829,6 @@ NE	ほかの方法	More options	其他方式	다른 방법	Más opciones
 NE	コピーできませんでした。リンクを長押ししてコピーしてください	Couldn't copy. Press and hold the link to copy it	无法复制，请长按链接复制	복사하지 못했습니다. 링크를 길게 눌러 복사해 주세요	No se pudo copiar. Mantén pulsado el enlace para copiarlo
 NE	招待した人数	Friends invited	已邀请人数	초대한 인원	Amigos invitados
 NE	招待した人の勲章	Medals for inviting	邀请人的勋章	초대한 사람의 훈장	Medallas por invitar
-NR	^(\d+)人を招待$	Invite $1	邀请$1人	$1명 초대	Invita a $1
 NE	3日使う	Use the app on 3 days	使用3天	3일 사용	Usa la app 3 días
 NE	友達がリンクから開き、初めてGoogleでログインして、60日以内の別々の日に3日使うと、1人と数えます。	A friend counts when they open your link, sign in with Google for the first time, and use the app on 3 separate days within 60 days.	好友通过链接打开、首次用Google登录，并在60天内的3个不同日期使用，即计为1人。	친구가 링크로 열어 처음 Google로 로그인하고 60일 안에 서로 다른 3일 동안 사용하면 1명으로 셉니다.	Un amigo cuenta cuando abre tu enlace, inicia sesión con Google por primera vez y usa la app 3 días distintos en 60 días.
 NE	リンクを開いた端末とブラウザで、そのままログインしてください。	Sign in on the same device and browser where the link was opened.	请在打开链接的同一设备和浏览器中登录。	링크를 연 기기와 브라우저에서 그대로 로그인해 주세요.	Inicia sesión en el mismo dispositivo y navegador donde se abrió el enlace.
@@ -838,7 +837,6 @@ NE	友達に、あなたの名前やメールアドレスは伝わりません�
 NE	友達を招待	Invited a friend	邀请好友	친구 초대	Invitó a un amigo
 NE	招待で始めた	Joined by invitation	受邀加入	초대로 시작	Se unió por invitación
 NE	友達の招待で始めた人の勲章です。	A medal for people who joined through a friend's invitation.	通过好友邀请加入的人获得的勋章。	친구 초대로 시작한 사람의 훈장입니다.	Una medalla para quienes se unieron por invitación de un amigo.
-NR	^友達を(\d+)人招待した人の勲章です。$	A medal for inviting $1 or more friends.	邀请了$1位好友的人获得的勋章。	친구를 $1명 초대한 사람의 훈장입니다.	Una medalla por invitar a $1 o más amigos.
 NE	絆	Bond	羁绊	인연	Vínculo
 NE	架け橋	Bridge	桥梁	가교	Puente
 NE	仲間	Companions	伙伴	동료	Compañeros
@@ -929,7 +927,7 @@ NE	紅葉	Autumn leaves	红叶	단풍	Hojas de otoño
 NE	銀河	Galaxy	银河	은하	Galaxia
 NE	花火	Fireworks	烟花	불꽃놀이	Fuegos artificiales
 NE	限定の着せ替えと交換できる「コイン」を追加しました。毎日のログイン、友達の招待、アプリの応援でもらえます。設定の「コイン」から確認できます。	Added coins you can trade for exclusive themes. Get them by opening the app daily, inviting friends or supporting the app. See "Coins" in Settings.	新增可兑换限定主题的“金币”。每日登录、邀请好友、支持本应用均可获得。可在设置的“金币”中查看。	한정 테마와 교환할 수 있는 '코인'을 추가했습니다. 매일 로그인, 친구 초대, 앱 응원으로 받을 수 있습니다. 설정의 '코인'에서 확인할 수 있습니다.	Añadimos monedas canjeables por temas exclusivos. Consíguelas al entrar cada día, invitar a amigos o apoyar la app. Míralas en «Monedas», en Ajustes.
-NE	友達の招待と、アプリの応援でもらえるものを、勲章からコインに変更しました。すでに受け取った勲章は、そのまま使えます。	Inviting friends and supporting the app now give coins instead of medals. Medals you already have keep working.	邀请好友和支持本应用的奖励由勋章改为金币。已获得的勋章可继续使用。	친구 초대와 앱 응원의 보상을 훈장에서 코인으로 바꿨습니다. 이미 받은 훈장은 그대로 쓸 수 있습니다.	Invitar a amigos y apoyar la app ahora da monedas en vez de medallas. Las medallas que ya tienes siguen funcionando.
+NE	友達の招待と、アプリの応援でもらえるものを、勲章からコインに変更しました。応援と招待の勲章は廃止しました。	Inviting friends and supporting the app now give coins instead of medals. The supporter and invitation medals have been retired.	邀请好友和支持应用的奖励由勋章改为金币。支持和邀请勋章已停用。	친구 초대와 앱 응원의 보상을 훈장에서 코인으로 변경했습니다. 응원·초대 훈장은 폐지했습니다.	Invitar a amigos y apoyar la app ahora da monedas en lugar de medallas. Las medallas de apoyo y de invitación se han retirado.
 NE	コインと、保有株の総収支に対応	Coins and total holdings profit	新增金币与持仓总收支	코인과 보유 주식 총수지 지원	Monedas y resultado total de la cartera
 NR	^あと([\d,]+)コイン$	$1 more coins	还差$1金币	$1코인 부족	Faltan $1 monedas
 NR	^([\d,]+)コイン$	$1 coins	$1金币	$1코인	$1 monedas
@@ -964,3 +962,4 @@ NE	短い間だけ使うなら月額、長く使うなら年間が向いてい�
 NE	コインと交換できる着せ替えを24種類追加しました。花火、富士、星雲、金継ぎ、海月などです。交換する前に、アプリ全体で試せます。	Added 24 themes you can unlock with coins, including Fireworks, Mt. Fuji, Nebula, Kintsugi and Jellyfish. You can preview each one across the app first.	新增24款可用金币兑换的主题，包括烟花、富士山、星云、金缮和水母等。兑换前可在整个应用中试用。	코인으로 교환할 수 있는 테마 24종을 추가했습니다. 불꽃놀이, 후지산, 성운, 킨쓰기, 해파리 등입니다. 교환하기 전에 앱 전체에서 미리 볼 수 있습니다.	Añadimos 24 temas canjeables, como Fuegos artificiales, Monte Fuji, Nebulosa, Kintsugi y Medusas. Puedes probarlos en toda la app antes de canjearlos.
 NE	プレミアムプランの料金を、月額480円、年間3,980円に変更しました。買い切りの販売は終了しました。	Premium now costs ¥480 a month or ¥3,980 a year. The lifetime option is no longer sold.	高级方案价格调整为每月480日元、每年3,980日元。买断方案已停止销售。	프리미엄 플랜 요금을 월 480엔, 연 3,980엔으로 변경했습니다. 평생 이용권 판매는 종료했습니다.	Premium ahora cuesta 480 ¥ al mes o 3980 ¥ al año. La opción de por vida ya no está a la venta.
 NE	残りの着せ替えに必要な枚数より多くなります	More than you need for the remaining themes	超过兑换剩余主题所需的数量	남은 테마에 필요한 수보다 많습니다	Más de lo necesario para los temas restantes
+NE	無制限	Unlimited	无限制	무제한	Ilimitado
