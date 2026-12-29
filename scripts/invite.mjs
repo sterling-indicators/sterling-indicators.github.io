@@ -1,15 +1,15 @@
-// 友達招待を確かめて、招待した人とされた人に勲章を渡す（adfree.yml が10分ごとに動かす）
+// 友達招待を確かめて、招待した人とされた人にコインを渡す（adfree.yml が10分ごとに動かす）
 //   node scripts/invite.mjs         確かめて渡す
 //   node scripts/invite.mjs check   読めるかどうかだけを確かめる（何も書かない）
 // アプリが invited/{uid} に「だれの招待か」と使った日数を書き、3日めに st が chk になる。ここで次の2つを見て、よければ ok、だめなら ng にする
 //   ・新しい人か：アカウントが、招待を受けた時刻の前後1日以内に作られている（前から使っている人は数えない）。Google でログインしている
 //   ・同じ Google アカウントを前に数えていないか：アカウントを消して作り直しても、invseen の印で分かる（印は元に戻せない形にして保存する）
-// ok になったら、された人に iw、招待した人に人数に応じて i1・i3・i10 を、cheer/{uid} に true で入れる
+// ok になったら、招待した人とされた人の両方の coin/{uid} に、無料のコイン（f）を COIN 枚ずつ足す
 // 必要なもの：環境変数 FIREBASE_SA（サービスアカウントのJSON）
 import crypto from "node:crypto";
 const SA = process.env.FIREBASE_SA, CHECK = process.argv[2] === "check";
 if (!SA) { console.log("FIREBASE_SA がないのでスキップ"); process.exit(0); }
-const sa = JSON.parse(SA), DAY = 864e5, TIERS = [1, 3, 10];
+const sa = JSON.parse(SA), DAY = 864e5, COIN = 300;
 const FSH = process.env.FIRESTORE_URL || "https://firestore.googleapis.com", IDH = process.env.IDENTITY_URL || "https://identitytoolkit.googleapis.com";  // 試すときに差し替える
 const b64u = b => Buffer.from(b).toString("base64url");
 async function token() {
@@ -29,7 +29,7 @@ async function call(url, body) {
 }
 const get = path => call(`${FSH}/v1/${ROOT}/${path}`).catch(e => { if (e.code === 404) return null; throw e; });
 const users = async ids => new Map(((await call(`${IDH}/v1/projects/${sa.project_id}/accounts:lookup`, { localId: ids })).users || []).map(u => [u.localId, u]));
-const str = v => ({ stringValue: v }), T = { booleanValue: true };
+const str = v => ({ stringValue: v });
 // Google アカウントの番号そのものは残さない。サービスアカウントの鍵がないと作れない印にする（鍵を作り直すと、それより前の印とは照らし合わせられなくなる）
 const seenId = id => crypto.createHmac("sha256", crypto.createHash("sha256").update("invite:" + sa.private_key).digest()).update(id).digest("hex");
 
@@ -49,14 +49,14 @@ for (const d of rows) {
     if (await get("invseen/" + seen)) { await no("seen"); continue; }
     const code = await get("invcode/" + f.by.stringValue), from = code && code.fields.uid.stringValue;
     if (!from || from === uid) { await no("old"); continue; }
-    const n = +((code.fields.n || {}).integerValue || 0) + 1, keys = TIERS.filter(t => n >= t).map(t => "i" + t);
+    const n = +((code.fields.n || {}).integerValue || 0) + 1;
+    const give = id => ({ transform: { document: `${ROOT}/coin/${id}`, fieldTransforms: [{ fieldPath: "f", increment: { integerValue: String(COIN) } }] } });
     // 全部を同時に書く。途中で止まっても、片方だけに渡ることや二重に数えることがない
     await commit([
       judge("ok"),
       { update: { name: `${ROOT}/invseen/${seen}`, fields: { ts: { timestampValue: new Date().toISOString() } } }, currentDocument: { exists: false } },
       { update: { name: code.name, fields: { n: { integerValue: String(n) } } }, updateMask: { fieldPaths: ["n"] }, currentDocument: { updateTime: code.updateTime } },
-      { update: { name: `${ROOT}/cheer/${uid}`, fields: { iw: T } }, updateMask: { fieldPaths: ["iw"] } },
-      { update: { name: `${ROOT}/cheer/${from}`, fields: Object.fromEntries(keys.map(k => [k, T])) }, updateMask: { fieldPaths: keys } },
+      give(uid), give(from),
     ]);
     ok++;
   } catch (e) { bad++; console.error("1人分を確かめられなかった:", e.code || "", e.status || e.name); }  // 次の回にやり直す。記録はだれでも見られるので、利用者IDは出さない

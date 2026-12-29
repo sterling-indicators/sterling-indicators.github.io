@@ -530,7 +530,7 @@ NE	ルビー	Ruby	红宝石	루비	Rubí
 NE	サファイア	Sapphire	蓝宝石	사파이어	Zafiro
 NE	エメラルド	Emerald	祖母绿	에메랄드	Esmeralda
 NE	名前の飾りと勲章は、広場・掲示板・メッセージ・ランキングで、ほかの人にも見えます。	Other people can see your name style and medal in the Plaza, boards, messages and rankings.	名字装饰和勋章会在广场、论坛、消息和排行榜中显示给其他人。	이름 꾸미기와 훈장은 광장, 게시판, 메시지, 랭킹에서 다른 사람에게도 보입니다.	Los demás pueden ver tu estilo de nombre y tu medalla en la Plaza, los foros, los mensajes y las clasificaciones.
-NE	限定の背景・飾り・勲章は、プレミアムプランの人だけが選べます。押すと、プランの内容を見られます。	These backgrounds, name styles and medals are for Premium members. Tap one to see the plan.	这些背景、装饰和勋章仅限高级方案会员选择。点按可查看方案内容。	전용 배경, 꾸미기, 훈장은 프리미엄 플랜 회원만 고를 수 있습니다. 누르면 플랜 내용을 볼 수 있습니다.	Estos fondos, estilos y medallas son solo para miembros Premium. Toca uno para ver el plan.
+NE	プレミアム限定の背景・飾り・勲章は、プレミアムプランの人だけが選べます。押すと、プランの内容を見られます。	Premium backgrounds, name styles and medals are for Premium members. Tap one to see the plan.	这些背景、装饰和勋章仅限高级方案会员选择。点按可查看方案内容。	전용 배경, 꾸미기, 훈장은 프리미엄 플랜 회원만 고를 수 있습니다. 누르면 플랜 내용을 볼 수 있습니다.	Estos fondos, estilos y medallas son solo para miembros Premium. Toca uno para ver el plan.
 NE	プレミアムプランの人が付けられる勲章です。	A medal for Premium members.	高级方案会员可佩戴的勋章。	프리미엄 플랜 회원이 달 수 있는 훈장입니다.	Una medalla para miembros Premium.
 NE	先に、広場でニックネームを決めてください。	Please choose a nickname in the Plaza first.	请先在广场设置昵称。	먼저 광장에서 닉네임을 정해 주세요.	Primero elige un apodo en la Plaza.
 NE	「3,000円以上」など、銘柄ごとの条件。株価は取引時間中に届きます	Per-stock conditions such as "¥3,000 or more". Price alerts arrive during market hours	为每只股票设置「3,000日元以上」等条件。股价通知在交易时段内送达	'3,000엔 이상' 같은 종목별 조건. 주가 알림은 거래 시간 중에 옵니다	Condiciones por acción, como «¥3,000 o más». Los avisos de precio llegan en horario de mercado
@@ -752,15 +752,9 @@ NE	判定の変化をお伝えするプッシュ通知と、Googleログイン�
 NE	サービス提供開始	Service launch	服务上线	서비스 제공 시작	Lanzamiento del servicio
 NE	東証の全上場銘柄を、16のテクニカル指標で判定するサービスの提供を開始しました。	Launched: every stock listed on the Tokyo Stock Exchange, rated with 16 technical indicators.	正式上线：以16项技术指标判定东证全部上市股票。	도쿄증권거래소의 모든 상장 종목을 16가지 기술 지표로 판정하는 서비스를 시작했습니다.	Lanzamiento: todos los valores de la Bolsa de Tokio, evaluados con 16 indicadores técnicos.
 NE	アプリを応援する	Support the app	支持本应用	앱 응원하기	Apoya la app
-NE	勲章がもらえる	Get a medal	可获得勋章	훈장을 받을 수 있어요	Consigue una medalla
 NE	応援の勲章	Supporter medal	支持者勋章	응원 훈장	Medalla de apoyo
-NE	応援の勲章を買うと、名前の横に付けられます。売上は、アプリの運営と開発に使います。	Buy a supporter medal to wear next to your name. Proceeds go to running and developing the app.	购买支持者勋章后可佩戴在名字旁。收入用于应用的运营和开发。	응원 훈장을 사면 이름 옆에 달 수 있습니다. 수익은 앱 운영과 개발에 사용합니다.	Compra una medalla de apoyo para lucirla junto a tu nombre. Lo recaudado se destina a mantener y desarrollar la app.
-NE	応援ありがとうございます	Thank you for your support	感谢您的支持	응원해 주셔서 감사합니다	Gracias por tu apoyo
-NE	いただいた応援は、アプリの運営と開発に使います。	Your support goes to running and developing the app.	您的支持将用于应用的运营和开发。	보내 주신 응원은 앱 운영과 개발에 사용합니다.	Tu apoyo se destina a mantener y desarrollar la app.
 NE	応援する	Support	支持	응원하기	Apoyar
 NE	入手済み	Owned	已拥有	보유 중	Ya la tienes
-NE	Googleでログインして応援する	Sign in with Google to support	用Google登录后支持	Google로 로그인하고 응원하기	Inicia sesión con Google para apoyar
-NE	勲章は、広場・掲示板・ランキングで、ほかの人にも見えます。	Other people can see your medals in the Plaza, boards and rankings.	勋章在广场、留言板和排行榜中对其他人可见。	훈장은 광장, 게시판, 랭킹에서 다른 사람에게도 보입니다.	Los demás ven tus medallas en la Plaza, los foros y las clasificaciones.
 NE	プレミアムプランの特典は付きません。	Premium benefits are not included.	不包含高级方案的权益。	프리미엄 플랜 혜택은 포함되지 않습니다.	No incluye las ventajas Premium.
 NE	アプリを応援した人の勲章です。	A medal for people who supported the app.	支持本应用的人获得的勋章。	앱을 응원한 사람의 훈장입니다.	Una medalla para quienes apoyaron la app.
 NE	双葉	Sprout	双叶	새싹	Brote
@@ -832,17 +826,11 @@ NE	お困りの内容を、メールでお知らせください。カード番�
 NE	お問い合わせ	Contact us	联系我们	문의	Contacto
 NE	プレミアムプランの「よくある質問」を増やし、解約の手順や返金、支払い方法を詳しく説明しました。	Expanded the Premium FAQ with details on how to cancel, refunds and payment methods.	扩充了高级方案的“常见问题”，详细说明了取消步骤、退款和付款方式。	프리미엄 '자주 묻는 질문'을 늘려 해지 방법, 환불, 결제 수단을 자세히 설명했습니다.	Ampliamos las preguntas frecuentes de Premium con detalles sobre cómo cancelar, reembolsos y métodos de pago.
 NE	友達を招待する	Invite friends	邀请好友	친구 초대하기	Invita a tus amigos
-NE	招待した人とされた人の両方が、招待限定の勲章をもらえます。	You and your friend both get medals available only through invitations.	邀请人和受邀人都能获得邀请限定勋章。	초대한 사람과 초대받은 사람 모두 초대 한정 훈장을 받습니다.	Tú y tu amigo recibís medallas exclusivas de las invitaciones.
 NE	友達の招待で来た人へ	Invited by a friend?	受好友邀请而来的你	친구 초대로 오신 분께	¿Te ha invitado un amigo?
-NE	Googleでログインして3日使うと、限定の勲章「絆」がもらえます。	Sign in with Google and use the app on 3 days to get the exclusive "Bond" medal.	用Google登录并使用3天，即可获得限定勋章“羁绊”。	Google로 로그인해 3일 사용하면 한정 훈장 '인연'을 받습니다.	Inicia sesión con Google y usa la app 3 días para conseguir la medalla exclusiva «Vínculo».
 NE	招待の対象になりませんでした	This invitation doesn't apply	不符合邀请条件	초대 대상이 아닙니다	Esta invitación no es válida para ti
 NE	この端末では、前に別のアカウントでログインしています。	Another account has signed in on this device before.	此设备之前登录过其他账号。	이 기기에서 이전에 다른 계정으로 로그인했습니다.	En este dispositivo ya se había iniciado sesión con otra cuenta.
-NE	招待の勲章は、初めて使う人が対象です。	Invitation medals are for first-time users.	邀请勋章仅面向首次使用的用户。	초대 훈장은 처음 사용하는 분이 대상입니다.	Las medallas de invitación son para quienes usan la app por primera vez.
-NE	勲章「絆」を受け取りました	You received the "Bond" medal	已获得勋章“羁绊”	훈장 '인연'을 받았습니다	Has recibido la medalla «Vínculo»
 NE	名前の横に付いています。次は、あなたが友達を招待できます。	It appears next to your name. Now you can invite friends too.	已显示在你的名字旁。接下来你也可以邀请好友。	이름 옆에 표시됩니다. 이제 친구를 초대해 보세요.	Aparece junto a tu nombre. Ahora tú también puedes invitar a amigos.
 NE	3日使いました	You've used the app on 3 days	已使用3天	3일 사용했습니다	Has usado la app 3 días
-NE	確認が終わると、勲章「絆」が届きます。	The "Bond" medal arrives once the check is done.	确认完成后，将发放勋章“羁绊”。	확인이 끝나면 훈장 '인연'이 도착합니다.	La medalla «Vínculo» llegará cuando termine la comprobación.
-NR	^勲章「絆」まで、あと(\d+)日$	Days until the "Bond" medal: $1	距离勋章“羁绊”还有$1天	훈장 '인연'까지 $1일 남음	Días para la medalla «Vínculo»: $1
 NE	別の日にアプリを開くと、1日ずつ進みます。	Open the app on another day to move one day closer.	在不同日期打开应用，每次前进一天。	다른 날 앱을 열면 하루씩 진행됩니다.	Abre la app otro día para avanzar un día más.
 NE	Googleでログインして始める	Sign in with Google to start	用Google登录并开始	Google로 로그인하고 시작하기	Inicia sesión con Google para empezar
 NE	Googleでログインして招待する	Sign in with Google to invite	用Google登录后邀请	Google로 로그인하고 초대하기	Inicia sesión con Google para invitar
@@ -854,18 +842,13 @@ NE	Xで送る	Share on X	分享到X	X에 공유	Compartir en X
 NE	ほかの方法	More options	其他方式	다른 방법	Más opciones
 NE	コピーできませんでした。リンクを長押ししてコピーしてください	Couldn't copy. Press and hold the link to copy it	无法复制，请长按链接复制	복사하지 못했습니다. 링크를 길게 눌러 복사해 주세요	No se pudo copiar. Mantén pulsado el enlace para copiarlo
 NE	招待した人数	Friends invited	已邀请人数	초대한 인원	Amigos invitados
-NR	^次の勲章まで、あと(\d+)人$	$1 more to the next medal	距离下一枚勋章还差$1人	다음 훈장까지 $1명 남음	Faltan $1 para la próxima medalla
-NE	すべての勲章を受け取りました	You have every medal	已获得全部勋章	모든 훈장을 받았습니다	Ya tienes todas las medallas
 NE	招待した人の勲章	Medals for inviting	邀请人的勋章	초대한 사람의 훈장	Medallas por invitar
-NE	招待された人の勲章	Medal for joining by invitation	受邀人的勋章	초대받은 사람의 훈장	Medalla por aceptar una invitación
 NR	^(\d+)人を招待$	Invite $1	邀请$1人	$1명 초대	Invita a $1
 NE	3日使う	Use the app on 3 days	使用3天	3일 사용	Usa la app 3 días
 NE	友達がリンクから開き、初めてGoogleでログインして、60日以内の別々の日に3日使うと、1人と数えます。	A friend counts when they open your link, sign in with Google for the first time, and use the app on 3 separate days within 60 days.	好友通过链接打开、首次用Google登录，并在60天内的3个不同日期使用，即计为1人。	친구가 링크로 열어 처음 Google로 로그인하고 60일 안에 서로 다른 3일 동안 사용하면 1명으로 셉니다.	Un amigo cuenta cuando abre tu enlace, inicia sesión con Google por primera vez y usa la app 3 días distintos en 60 días.
 NE	リンクを開いた端末とブラウザで、そのままログインしてください。	Sign in on the same device and browser where the link was opened.	请在打开链接的同一设备和浏览器中登录。	링크를 연 기기와 브라우저에서 그대로 로그인해 주세요.	Inicia sesión en el mismo dispositivo y navegador donde se abrió el enlace.
 NE	前から使っている人、自分の別のアカウント、同じ端末で2つめのアカウントは対象になりません。	Existing users, your own other accounts and second accounts on the same device don't count.	已有用户、自己的其他账号以及同一设备上的第二个账号均不计入。	기존 사용자, 본인의 다른 계정, 같은 기기의 두 번째 계정은 대상이 아닙니다.	No cuentan los usuarios existentes, tus otras cuentas ni una segunda cuenta en el mismo dispositivo.
-NE	勲章は、確認のあと自動で届きます。広場・掲示板・ランキングで、ほかの人にも見えます。	Medals arrive automatically after a check. Others can see them in the plaza, boards and rankings.	勋章在确认后自动发放，其他人可在广场、留言板和排行榜中看到。	훈장은 확인 후 자동으로 도착하며, 광장·게시판·랭킹에서 다른 사람에게도 보입니다.	Las medallas llegan solas tras una comprobación. Los demás las ven en la plaza, los foros y las clasificaciones.
 NE	友達に、あなたの名前やメールアドレスは伝わりません。あなたにも、だれが始めたかは表示されません。	Your friend won't see your name or email, and you won't see who joined.	好友不会看到你的姓名或邮箱，你也不会看到是谁加入的。	친구에게 내 이름이나 이메일은 전달되지 않으며, 누가 시작했는지도 표시되지 않습니다.	Tu amigo no verá tu nombre ni tu correo, y tú no verás quién se ha unido.
-NE	友達の招待で、限定の勲章がもらえます	Get an exclusive medal with your friend's invitation	通过好友邀请可获得限定勋章	친구 초대로 한정 훈장을 받을 수 있어요	Consigue una medalla exclusiva con la invitación de tu amigo
 NE	友達を招待	Invited a friend	邀请好友	친구 초대	Invitó a un amigo
 NE	招待で始めた	Joined by invitation	受邀加入	초대로 시작	Se unió por invitación
 NE	友達の招待で始めた人の勲章です。	A medal for people who joined through a friend's invitation.	通过好友邀请加入的人获得的勋章。	친구 초대로 시작한 사람의 훈장입니다.	Una medalla para quienes se unieron por invitación de un amigo.
@@ -946,3 +929,66 @@ NE	@（英数字と _ で4〜20文字）	@ (4–20 letters, numbers or _)	@（4�
 NE	@は、英数字と _ で4〜20文字にしてください	Use 4–20 letters, numbers or _ for your @	@ 请使用4–20位字母、数字或 _	@는 영문, 숫자, _로 4~20자로 정해 주세요	Usa entre 4 y 20 letras, números o _ para tu @
 NE	プロフィールの@を、英数字と _ の4〜20文字で決める形に変更しました。すでに決めた@は、そのまま使えます。	Profile @ names now use 4–20 letters, numbers or _. An @ you already set keeps working.	个人资料的 @ 现改为由4–20位字母、数字或 _ 组成。已设定的 @ 可继续使用。	프로필의 @를 영문, 숫자, _ 4~20자로 정하도록 바꿨습니다. 이미 정한 @는 그대로 쓸 수 있습니다.	El @ del perfil ahora se forma con 4-20 letras, números o _. El @ que ya elegiste sigue funcionando.
 NE	名前（40文字まで）	Name (up to 40 characters)	名字（最多40字）	이름(40자까지)	Nombre (hasta 40 caracteres)
+NE	コイン	Coins	金币	코인	Monedas
+NE	着せ替えと交換	Unlock themes	可兑换主题	테마와 교환	Canjea temas
+NE	コインがもらえる	Get coins	可获得金币	코인을 받을 수 있어요	Consigue monedas
+NE	コインを貯めると、限定の着せ替えと交換できます。	Collect coins and trade them for exclusive themes.	积攒金币，即可兑换限定主题。	코인을 모으면 한정 테마와 교환할 수 있습니다.	Reúne monedas y canjéalas por temas exclusivos.
+NE	Googleでログインしてコインを貯める	Sign in with Google to collect coins	用Google登录并积攒金币	Google로 로그인하고 코인 모으기	Inicia sesión con Google para reunir monedas
+NE	コインを読み込めませんでした。通信状況を確認して、開き直してください。	Couldn't load your coins. Check your connection and reopen the app.	无法读取金币。请检查网络后重新打开。	코인을 불러오지 못했습니다. 통신 상태를 확인하고 다시 열어 주세요.	No se pudieron cargar tus monedas. Comprueba tu conexión y vuelve a abrir la app.
+NE	持っているコイン	Your coins	持有的金币	보유 코인	Tus monedas
+NE	無料でもらったコイン	Free coins	免费获得的金币	무료로 받은 코인	Monedas gratis
+NE	期限なし	No expiry	无期限	기한 없음	Sin caducidad
+NE	買ったコイン	Purchased coins	购买的金币	구매한 코인	Monedas compradas
+NE	コインのもらい方	How to get coins	获得金币的方法	코인 받는 방법	Cómo conseguir monedas
+NE	毎日のログイン	Daily login	每日登录	매일 로그인	Acceso diario
+NE	今日の分は受け取りました	Received for today	今日份已领取	오늘 분은 받았습니다	Ya recibidas hoy
+NE	1日1回、アプリを開いたとき	Once a day, when you open the app	每天一次，打开应用时	하루 한 번, 앱을 열 때	Una vez al día, al abrir la app
+NE	招待する	Invite	邀请	초대하기	Invitar
+NE	コインと交換できる着せ替え	Themes you can unlock	可用金币兑换的主题	코인으로 교환할 수 있는 테마	Temas canjeables
+NE	コインと交換できる背景	Backgrounds you can unlock with coins	可用金币兑换的背景	코인으로 교환할 수 있는 배경	Fondos canjeables con monedas
+NE	使用中	In use	使用中	사용 중	En uso
+NE	使う	Use	使用	사용하기	Usar
+NE	交換する	Unlock	兑换	교환하기	Canjear
+NE	交換を確定する	Confirm	确认兑换	교환 확정	Confirmar
+NE	交換中…	Unlocking…	兑换中…	교환 중…	Canjeando…
+NE	試す	Try	试用	미리 보기	Probar
+NE	元に戻す	Undo preview	恢复	되돌리기	Volver
+NE	コインが足りません。	You don't have enough coins.	金币不足。	코인이 부족합니다.	No tienes suficientes monedas.
+NE	交換できませんでした。通信状況を確認して、もう一度お試しください。	Couldn't unlock the theme. Check your connection and try again.	兑换失败。请检查网络后重试。	교환하지 못했습니다. 통신 상태를 확인하고 다시 시도해 주세요.	No se pudo canjear. Comprueba tu conexión e inténtalo de nuevo.
+NE	アプリを応援してコインをもらう	Support the app and get coins	支持本应用并获得金币	앱을 응원하고 코인 받기	Apoya la app y consigue monedas
+NE	売上は、アプリの運営と開発に使います。	Proceeds go to running and developing the app.	收入将用于应用的运营和开发。	수익은 앱 운영과 개발에 사용합니다.	Los ingresos se destinan al funcionamiento y desarrollo de la app.
+NE	すべての着せ替えと交換済みのため、いまは購入できません。	You have unlocked every theme, so coins aren't on sale to you now.	您已兑换全部主题，目前无法购买。	모든 테마를 교환했기 때문에 지금은 구매할 수 없습니다.	Ya tienes todos los temas, así que ahora no puedes comprar monedas.
+NE	買ったコインを使うと、また購入できます。	You can buy more after using your purchased coins.	用掉已购买的金币后即可再次购买。	구매한 코인을 사용하면 다시 구매할 수 있습니다.	Podrás comprar más cuando uses las monedas compradas.
+NE	買ったコインの有効期限は、購入から180日です。期限を過ぎると使えなくなります。期限の近いものから先に使われます。	Purchased coins expire 180 days after purchase and can't be used after that. Coins closest to expiry are used first.	购买的金币自购买起180天内有效，过期后无法使用。优先使用临近到期的金币。	구매한 코인의 유효기간은 구매일로부터 180일입니다. 기한이 지나면 사용할 수 없습니다. 기한이 가까운 것부터 사용됩니다.	Las monedas compradas caducan a los 180 días y después no se pueden usar. Se usan primero las que caducan antes.
+NE	1回だけの支払いです。自動の更新はありません。プレミアムプランの特典は付きません。	One-time payment with no automatic renewal. Premium benefits are not included.	一次性付款，不会自动续费。不含高级方案的权益。	1회 결제이며 자동 갱신은 없습니다. 프리미엄 플랜 혜택은 포함되지 않습니다.	Pago único, sin renovación automática. No incluye las ventajas de Premium.
+NE	コインは、払い戻し、現金との交換、ほかの人への譲渡ができません。	Coins can't be refunded, exchanged for cash or transferred to others.	金币不可退款、兑换现金或转让给他人。	코인은 환불, 현금 교환, 타인 양도가 불가능합니다.	Las monedas no se reembolsan, no se cambian por dinero ni se transfieren.
+NE	交換した着せ替えに期限はありません。	Unlocked themes never expire.	已兑换的主题没有期限。	교환한 테마에는 기한이 없습니다.	Los temas canjeados no caducan.
+NE	招待のコインは、初めて使う人が対象です。	Invitation coins are for first-time users.	邀请金币仅面向首次使用的用户。	초대 코인은 처음 사용하는 분이 대상입니다.	Las monedas de invitación son para quienes usan la app por primera vez.
+NE	招待のコインを受け取りました	You received the invitation coins	已获得邀请金币	초대 코인을 받았습니다	Has recibido las monedas de invitación
+NE	次は、あなたが友達を招待できます。	Now you can invite friends too.	接下来你也可以邀请好友。	이제 친구를 초대해 보세요.	Ahora tú también puedes invitar a amigos.
+NE	コインの使い道を見る	See what coins can do	查看金币用途	코인 사용처 보기	Ver para qué sirven las monedas
+NE	コインは、確認のあと自動で届きます。	Coins arrive automatically after a check.	金币将在确认后自动发放。	코인은 확인 후 자동으로 도착합니다.	Las monedas llegan solas tras una comprobación.
+NE	夕焼け	Sunset	晚霞	노을	Atardecer
+NE	雨夜	Rainy night	雨夜	비 오는 밤	Noche de lluvia
+NE	蛍	Fireflies	萤火虫	반딧불이	Luciérnagas
+NE	雪	Snow	雪	눈	Nieve
+NE	ネオン街	Neon city	霓虹街	네온 거리	Ciudad de neón
+NE	紅葉	Autumn leaves	红叶	단풍	Hojas de otoño
+NE	銀河	Galaxy	银河	은하	Galaxia
+NE	花火	Fireworks	烟花	불꽃놀이	Fuegos artificiales
+NE	限定の着せ替えと交換できる「コイン」を追加しました。毎日のログイン、友達の招待、アプリの応援でもらえます。設定の「コイン」から確認できます。	Added coins you can trade for exclusive themes. Get them by opening the app daily, inviting friends or supporting the app. See "Coins" in Settings.	新增可兑换限定主题的“金币”。每日登录、邀请好友、支持本应用均可获得。可在设置的“金币”中查看。	한정 테마와 교환할 수 있는 '코인'을 추가했습니다. 매일 로그인, 친구 초대, 앱 응원으로 받을 수 있습니다. 설정의 '코인'에서 확인할 수 있습니다.	Añadimos monedas canjeables por temas exclusivos. Consíguelas al entrar cada día, invitar a amigos o apoyar la app. Míralas en «Monedas», en Ajustes.
+NE	コインと交換できる着せ替えを8種類追加しました。夕焼け、雨夜、蛍、雪、ネオン街、紅葉、銀河、花火です。	Added 8 themes you can unlock with coins: Sunset, Rainy night, Fireflies, Snow, Neon city, Autumn leaves, Galaxy and Fireworks.	新增8款可用金币兑换的主题：晚霞、雨夜、萤火虫、雪、霓虹街、红叶、银河和烟花。	코인으로 교환할 수 있는 테마 8종을 추가했습니다. 노을, 비 오는 밤, 반딧불이, 눈, 네온 거리, 단풍, 은하, 불꽃놀이입니다.	Añadimos 8 temas canjeables: Atardecer, Noche de lluvia, Luciérnagas, Nieve, Ciudad de neón, Hojas de otoño, Galaxia y Fuegos artificiales.
+NE	友達の招待と、アプリの応援でもらえるものを、勲章からコインに変更しました。すでに受け取った勲章は、そのまま使えます。	Inviting friends and supporting the app now give coins instead of medals. Medals you already have keep working.	邀请好友和支持本应用的奖励由勋章改为金币。已获得的勋章可继续使用。	친구 초대와 앱 응원의 보상을 훈장에서 코인으로 바꿨습니다. 이미 받은 훈장은 그대로 쓸 수 있습니다.	Invitar a amigos y apoyar la app ahora da monedas en vez de medallas. Las medallas que ya tienes siguen funcionando.
+NE	コインと、保有株の総収支に対応	Coins and total holdings profit	新增金币与持仓总收支	코인과 보유 주식 총수지 지원	Monedas y resultado total de la cartera
+NR	^あと([\d,]+)コイン$	$1 more coins	还差$1金币	$1코인 부족	Faltan $1 monedas
+NR	^([\d,]+)コイン$	$1 coins	$1金币	$1코인	$1 monedas
+NR	^1人につき([\d,]+)コイン$	$1 coins per friend	每人$1金币	1명당 $1코인	$1 monedas por amigo
+NR	^あなたと友達の両方に([\d,]+)コイン$	$1 coins each for you and your friend	你和好友各得$1金币	나와 친구 모두에게 $1코인	$1 monedas para ti y para tu amigo
+NR	^招待した人とされた人の両方が、([\d,]+)コインをもらえます。$	You and your friend each get $1 coins.	邀请人和受邀人都能获得$1金币。	초대한 사람과 초대받은 사람 모두 $1코인을 받습니다.	Tú y tu amigo recibís $1 monedas cada uno.
+NR	^Googleでログインして3日使うと、([\d,]+)コインがもらえます。$	Sign in with Google and use the app on 3 days to get $1 coins.	用Google登录并使用3天，即可获得$1金币。	Google로 로그인해 3일 사용하면 $1코인을 받습니다.	Inicia sesión con Google y usa la app 3 días para conseguir $1 monedas.
+NR	^確認が終わると、([\d,]+)コインが届きます。$	$1 coins arrive once the check is done.	确认完成后，将发放$1金币。	확인이 끝나면 $1코인이 도착합니다.	Recibirás $1 monedas cuando termine la comprobación.
+NR	^招待のコインまで、あと(\d+)日$	Days until your invitation coins: $1	距离邀请金币还有$1天	초대 코인까지 $1일 남음	Días para las monedas de invitación: $1
+NR	^友達の招待で、([\d,]+)コインがもらえます$	Get $1 coins with your friend's invitation	通过好友邀请可获得$1金币	친구 초대로 $1코인을 받을 수 있어요	Consigue $1 monedas con la invitación de tu amigo
+NR	^ログインボーナスの(\d+)コインを受け取りました。?$	Daily login: you got $1 coins.	已领取每日登录奖励$1金币。	로그인 보너스 $1코인을 받았습니다.	Has recibido $1 monedas por tu acceso diario.
+NR	^(\d{4})年(\d+)月(\d+)日まで$	Until $1-$2-$3	有效期至$1年$2月$3日	$1년 $2월 $3일까지	Hasta el $3/$2/$1
+NE	友達の招待	Invite friends	邀请好友	친구 초대	Invitar a amigos

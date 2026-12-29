@@ -141,7 +141,38 @@ service cloud.firestore {
       allow get: if request.auth != null && request.auth.uid == uid;
       allow write: if false;
     }
-    // 応援の勲章（s1〜s4）と友達招待の勲章（iw・i1・i3・i10）。もらったものが true。名前の横に出すので、ログインした人が読める。書き込みは確かめる仕組み（サービスアカウント）だけ
+    // コイン。本人だけ読める。f＝無料のコイン（毎日のログイン・招待）、a0〜a5＝買ったコインの残り、x0〜x5＝その有効期限（ミリ秒）、lt＝最後にログインの分をもらった時刻、
+    // own＝交換した着せ替え、bk＝最後に交換したもの。買った分と招待の分を足すのは scripts/adfree.mjs と scripts/invite.mjs だけ
+    // 本人ができるのは次の2つだけ：日本時間で1日に1回 f を10増やす／値段ちょうどのコインを減らして、着せ替えを1つ受け取る（期限の切れた分は使えない）
+    function coinPrice() { return {'yuyake': 300, 'amayo': 300, 'hotaru': 300, 'yuki': 300, 'neon': 500, 'momiji': 500, 'ginga': 500, 'hanabi': 1000}; }  // site/index.html の COIN_BG と同じ
+    function coinDay() {
+      return request.resource.data.lt == request.time && request.resource.data.f is int;
+    }
+    // i 番の買ったコインから使った枚数。使えない減らし方なら、値段と合わない大きな負の数にする
+    function coinCut(a, x) {
+      let b = resource.data.get(a, 0); let n = request.resource.data.get(a, 0);
+      return n == b ? 0 : (n is int && n >= 0 && n < b && resource.data.get(x, 0) > request.time.toMillis() ? b - n : -1000000);
+    }
+    function coinBuy() {
+      let o = resource.data.get('own', {}); let n = request.resource.data; let k = n.bk;
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['f', 'a0', 'a1', 'a2', 'a3', 'a4', 'a5', 'own', 'bk'])
+        && k is string && k in coinPrice() && !(k in o)
+        && n.own is map && n.own.diff(o).affectedKeys() == [k].toSet() && n.own[k] == true
+        && n.get('f', 0) is int && n.get('f', 0) >= 0 && n.get('f', 0) <= resource.data.get('f', 0)
+        && resource.data.get('f', 0) - n.get('f', 0) + coinCut('a0', 'x0') + coinCut('a1', 'x1') + coinCut('a2', 'x2') + coinCut('a3', 'x3') + coinCut('a4', 'x4') + coinCut('a5', 'x5') == coinPrice()[k];
+    }
+    match /coin/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['f', 'lt']) && coinDay() && request.resource.data.f == 10;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && ((request.resource.data.diff(resource.data).affectedKeys().hasOnly(['f', 'lt']) && coinDay()
+            && request.resource.data.f == resource.data.get('f', 0) + 10
+            && (!('lt' in resource.data) || invDay(request.time) > invDay(resource.data.lt)))
+          || coinBuy());
+      allow delete: if false;
+    }
+    // 応援の勲章（s1〜s4）と友達招待の勲章（iw・i1・i3・i10）。前に配ったもので、今はコインに替えたので増えない。もらったものが true。名前の横に出すので、ログインした人が読める。書き込みは確かめる仕組み（サービスアカウント）だけ
     match /cheer/{uid} {
       allow read: if request.auth != null;
       allow write: if false;
