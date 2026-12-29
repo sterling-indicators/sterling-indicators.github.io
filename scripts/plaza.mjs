@@ -97,27 +97,14 @@ export function overlaps(texts) {
   return bad;
 }
 
-// ===== 前の版の書き込みを、雑談に書き直す =====
-// posts（1つの板の全部）のうち、番号が done より後の古い bot の書き込みを順に直す。next(t) は新しい会話を1つ返す（なければ null）。newUid(除く人) は別の bot
-// 変えないもの：人の書き込み、人が返信・引用した書き込みとその流れ、人への返信、until より後の書き込み。会話が足りなくなったら、そこで止めて何番まで見たか（last）を返す
-export function rewrite(posts, isBot, isMe, st, next, newUid, until = Infinity, done = 0) {
-  const all = posts.slice().sort((a, b) => a.no - b.no), was = {}, keep = new Set(), out = []; let open = [], dry = false, last = done;
-  for (const p of all) was[p.no] = p;
-  for (const p of all) if (!isBot(p.uid) || +p.ts >= until) for (const s of [p.r, p.q]) for (let n = s, g = 0; n && was[n] && g++ < 99 && !keep.has(n); n = was[n].r) keep.add(n);
-  for (const p of all) {
-    if (p.no <= done) continue;
-    if (!isBot(p.uid) || +p.ts >= until || keep.has(p.no)) { last = p.no; continue; }
-    const par = p.r && was[p.r]; if (par && !isBot(par.uid) && answers(par.text, p.text, st, isMe(par.uid))) { last = p.no; continue; }
-    open = open.filter(c => c.i < c.turns.length);
-    let c = open.length && (dry || open.length >= 4 || Math.random() < 0.62) ? pick(open) : null;
-    if (!c && !dry) { const turns = next(+p.ts); if (turns) { c = { turns, i: 0, no: null, uids: [] }; open.push(c); } else dry = true; }
-    if (!c) c = open[0]; if (!c) return { out, last, end: false };
-    const w = c.turns[c.i], uid = c.uids[w.who] || (c.uids.includes(p.uid) ? newUid(c.uids) : p.uid); c.uids[w.who] = uid;
-    out.push({ no: p.no, text: w.text, uid, r: c.no }); c.no = p.no; c.i++; last = p.no;
-  }
-  return { out, last, end: true };
+// ===== 前の版の書き込みのうち、消すものを選ぶ =====
+// posts（1つの板の全部）から、until より前の bot の書き込みの番号を返す
+// 残すもの：人の書き込み、人（と until より後の書き込み）が返信・引用した書き込みとその元の流れ、人の書き込みへの bot の返信
+export function stale(posts, isBot, until) {
+  const was = {}, keep = new Set(); for (const p of posts) was[p.no] = p;
+  for (const p of posts) if (!isBot(p.uid) || +p.ts >= until) for (const s of [p.r, p.q]) for (let n = s, g = 0; n && was[n] && g++ < 99 && !keep.has(n); n = was[n].r) keep.add(n);
+  return posts.filter(p => isBot(p.uid) && +p.ts < until && !keep.has(p.no) && ![p.r, p.q].some(n => n && was[n] && !isBot(was[n].uid))).map(p => p.no);
 }
-const answers = (q, a, st, adm) => { const t = String(q).normalize("NFKC"), x = PEOPLE.find(p => (adm || !p.adm) && p.k.test(t)); return !!x && [...(x.q || []), ...(x.c || []), ...(st && x.v || [])].some(s => new RegExp("^" + s.split(/\{\w+\}/).map(z => z.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".+?") + "$").test(a)); };
 
 // 日足から、人の質問に答えるときの数字を作る
 export function values(rows, now = Date.now()) {

@@ -9,7 +9,7 @@
 // 必要なもの：環境変数 FIREBASE_SA（サービスアカウントのJSON）。ME（自分のuid、カンマ区切りで複数可）がなければ admins の全員を「自分」とする
 import crypto from "node:crypto";
 import fsys from "node:fs";
-import { parseTalks, toHuman, values, rewrite } from "./plaza.mjs";
+import { parseTalks, toHuman, values, stale } from "./plaza.mjs";
 
 const MODE = process.argv[2] || "more";
 const SA = process.env.FIREBASE_SA;
@@ -176,11 +176,10 @@ async function loadTalks() {
   TALKS = parseTalks(src); talkAt = Date.now(); console.log("雑談", TALKS.length, "本のうち、残り", TALKS.filter((_, i) => !usedAt(i)).length, "本");
 }
 const saveTalks = () => { put("bots/talk", { u: USED, h: [...SAID].slice(-500), p: JSON.stringify(talks), ts: new Date() }); };
-// c の会話を使ったことにして、書き込み先の銘柄と一緒に返す。free＝true なら広場、false なら銘柄、st があればその銘柄に合うもの。keep 本は残す
+// c の会話を使ったことにして、書き込み先の銘柄と一緒に返す。free＝true なら広場、false なら銘柄、st があればその銘柄に合うもの
 const forStock = (tag, st) => tag === st.code || tag === "*" || tag === "%" + st.sec;
-function takeTalk({ free, st, t = Date.now(), keep = 0 }) {
+function takeTalk({ free, st, t = Date.now() }) {
   const ok = TALKS.map((c, i) => [c, i]).filter(([c, i]) => !usedAt(i) && (free ? c.tag === "free" : c.tag !== "free") && t >= c.from && t < c.to && !(st && !forStock(c.tag, st)));
-  if (keep && TALKS.filter((c, i) => !usedAt(i) && (c.tag === "free") === !!free).length <= keep) return null;
   // その銘柄だけの話 → その業種の話 → どこでもの話、の順
   const rank = c => c.tag === "*" ? 2 : c.tag[0] === "%" ? 1 : 0, best = st ? Math.min(...ok.map(([c]) => rank(c))) : 0;
   const x = R(st ? ok.filter(([c]) => rank(c) === best) : ok); if (!x) return null;
@@ -412,36 +411,28 @@ async function startQuiz() {
   let n = 0; for (const i of shuffle(QZB).slice(0, 12)) n += await playQuiz(i); return n;
 }
 
-// 前の版の書き込みを、書きためた雑談に書き直す（plaza.mjs の rewrite）。人の書き込みは変えず、何も消さない
-// 広場 → 主要銘柄 → ほかの銘柄の順。新しい書き込みに使う分（KEEP 本ずつ）は残し、余っている会話だけを使う。どこまで終わったか（板 at と番号 no）を bots/rewrite に残し、続きは次の回
-const FIX_V = 3;  // 書き直しの版。上げると、全部の掲示板を最初からもう一度直す
-async function fixOld(maxW, maxR) {
-  const KEEP = { free: +(process.env.KEEP_FREE ?? 45), st: +(process.env.KEEP_ST ?? 90) };
-  let d = await get("bots/rewrite") || {}; if (d.v !== FIX_V) d = { v: FIX_V, t0: new Date(), at: "free", no: 0 }; if (d.end) return;
-  const until = +d.t0, ME = new Set(await me()), codes = ["free", ...new Set([...STOCKS.map(s => s.code), ...ALL.map(s => s.code).sort()])]; let nw = 0, nr = 0, i = Math.max(0, codes.indexOf(d.at)), no = d.no || 0, stop = false;
-  for (; i < codes.length && !stop; i += 100) {
-    const some = codes.slice(i, i + 100), left = f => TALKS.filter((c, k) => !usedAt(k) && (c.tag === "free") === f).length > (f ? KEEP.free : KEEP.st);
-    if (!left(some[0] === "free")) break;  // 余りがなければ、掲示板も読まない
-    const have = await getMany(some.map(c => "boards/" + c)); nr += some.length;
-    for (const [k, code] of some.entries()) {
-      const free = code === "free", st = free ? null : stockOf(code);
-      if (nw >= maxW || nr >= maxR || !left(free)) { i += k; stop = true; break; }
+// 前の版（同じ文を使い回していた版）の bot の書き込みを消す（Rさんの指示、2026-12-30）。何を残すかは plaza.mjs の stale
+// 広場 → 主要銘柄 → ほかの銘柄の順。1回の実行では、消すのは maxW 件・読むのは maxR 件くらいで止め（1日の無料枠：消す2万・読む5万）、次の板 at を bots/clean に残して続きは次の回
+// 書き込みの番号は振り直さない。全部終わったあとは1件読むだけ
+async function cleanOld(maxW, maxR) {
+  const d = await get("bots/clean") || { t0: new Date(), at: "free" }; if (d.end) return;
+  const until = +d.t0, codes = ["free", ...new Set([...STOCKS.map(s => s.code), ...ALL.map(s => s.code).sort()])]; let nw = 0, nr = 0, i = Math.max(0, codes.indexOf(d.at));
+  put("bots/clean", { t0: d.t0, at: codes[i] }); await flush();
+  const full = () => nw >= maxW || nr >= maxR;
+  while (i < codes.length && !full()) {
+    const some = codes.slice(i, i + 100), have = await getMany(some.map(c => "boards/" + c)); nr += some.length;
+    for (const code of some) {
+      if (full()) break;
       if (have["boards/" + code]) {
-        const posts = (await list(`boards/${code}/posts`)).filter(p => p.no); nr += posts.length;
-        const next = t => { const c = nw < maxW ? takeTalk({ free, st, t, keep: free ? KEEP.free : KEEP.st }) : null; return c && c.turns; };
-        const r = rewrite(posts, isBot, u => ME.has(u), st, next, not => { let a; do a = someone().uid; while (not.includes(a)); return a; }, until, no);
-        // 👍👎の数には触らない。文・名前・返信先だけを変える（r が null なら返信先を消す。q は消す）
-        saveTalks();
-        for (const x of r.out) W.push({ update: { name: nm(`boards/${code}/posts/${x.no}`), fields: encF({ text: x.text, uid: x.uid, name: (byName(x.uid) || {}).name || posts.find(p => p.no === x.no).name, ...(x.r ? { r: x.r } : {}) }) }, updateMask: { fieldPaths: ["text", "uid", "name", "r", "q"] }, currentDocument: { exists: true } });
-        nw += r.out.length; no = r.end ? 0 : r.last;
-        put("bots/rewrite", { v: FIX_V, t0: d.t0, at: code, no: r.last }); await flush();
-        if (!r.end) { i += k; stop = true; break; }
-      } else no = 0;
+        const posts = (await list(`boards/${code}/posts`)).filter(p => p.no), bad = stale(posts, isBot, until); nr += posts.length; nw += bad.length;
+        for (const no of bad) del(`boards/${code}/posts/${no}`);
+        if (code === "free") console.log("広場の書き込み", posts.length, "件のうち、古い bot の", bad.length, "件を消す");
+      }
+      i++;
     }
-    if (stop) break;
+    const end = i >= codes.length; put("bots/clean", { t0: d.t0, ...(end ? { end: true } : { at: codes[i] }) }); await flush();
   }
-  const end = i >= codes.length; put("bots/rewrite", { v: FIX_V, t0: d.t0, ...(end ? { end: true } : { at: codes[i], no }) }); await flush();
-  console.log("古い書き込みを直した", nw, "件", end ? "（全部終わり）" : `（${codes[i]} の ${no} 番まで。続きは次の回）`);
+  console.log("古い bot の書き込みを消した", nw, "件・読んだ", nr, "件", i >= codes.length ? "（全部終わり）" : `（次は ${codes[i]} から）`);
 }
 
 // ずっと動かす：3〜5分ごとに、どこかの掲示板に1件書く（書きためた雑談がなければ書かない）。10分ごとに自分の書き込み・DMを見て返事する
@@ -455,7 +446,7 @@ async function live() {
   // Firestoreの読み取りの無料枠（5万回／日）に余裕を残すため、見るのは広場・主要銘柄・登録銘柄の先頭20件まで、10分ごと
   const checkCodes = [...new Set(["free", ...STOCKS.map(s => s.code), ...[...watch].slice(0, 10)])];
   await loadTalks();
-  try { await fixOld(+(process.env.FIX_W ?? 2000), +(process.env.FIX_R ?? 5000)); } catch (e) { W = []; console.log("古い書き込みを直すところでエラー（続ける）:", e.message); }
+  try { await cleanOld(+(process.env.CLEAN_W ?? 3500), +(process.env.CLEAN_R ?? 6000)); } catch (e) { W = []; console.log("古い書き込みを消すところでエラー（続ける）:", e.message); }
   const pickBoard = () => { const x = Math.random(); return x < 0.3 ? "free" : x < 0.5 ? R(STOCKS).code : x < 0.6 && watch.size ? R([...watch]) : R(ALL).code; };
   while (Date.now() < end) {
     try {
