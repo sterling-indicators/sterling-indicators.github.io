@@ -571,3 +571,48 @@ NR	^資産の([\d.]+)%$	$1% of assets	占资产的$1%	자산의 $1%	$1% del patr
 NR	^預り金を([\d,]+)円にしました$	Cash set to ¥$1	现金余额已设为$1日元	예수금을 $1엔으로 저장했습니다	Efectivo guardado: ¥$1
 NE	預り金は数字で入れてください（例：500000）	Enter cash as a number (e.g. 500000)	请用数字输入现金余额（例：500000）	예수금은 숫자로 입력해 주세요(예: 500000)	Introduce el efectivo con números (p. ej., 500000)
 NE	保有株のページに、預り金（証券口座の現金）を入れられるようにしました。入れると、株と合わせた資産合計が出て、構成比の円グラフにも入ります	You can now enter cash held in your brokerage account on the Holdings page. It shows your total assets with stocks and is included in the breakdown pie chart	持仓页面现在可以输入现金余额（证券账户内的现金）。输入后会显示与股票合计的资产总额，并计入构成比饼图	보유 주식 페이지에 예수금(증권 계좌의 현금)을 넣을 수 있게 했습니다. 넣으면 주식과 합친 총자산이 나오고 구성비 원그래프에도 포함됩니다	Ahora puedes introducir el efectivo de tu cuenta de valores en Mi cartera. Verás el patrimonio total junto con las acciones y se incluirá en el gráfico de composición
+NE	成績表	Performance	成绩表	성적표	Rendimiento
+NE	資産の推移	Total assets over time	资产走势	자산 추이	Evolución del patrimonio
+NE	日経平均との比較	Compared with the Nikkei 225	与日经平均比较	닛케이 평균과 비교	Comparado con el Nikkei 225
+NE	日経平均	Nikkei 225	日经平均	닛케이 평균	Nikkei 225
+NE	日経平均との差	Gap to the Nikkei 225	与日经平均的差距	닛케이 평균과의 차이	Diferencia con el Nikkei 225
+NE	期間の増減	Change in period	期间增减	기간 증감	Cambio en el periodo
+NE	保有株の値動き	Holdings return	持仓涨跌	보유 종목 등락	Rentabilidad de la cartera
+NE	売買・入金の影響を除く	Excludes trades and deposits	不含买卖与入金的影响	매매·입금의 영향 제외	Sin compras, ventas ni ingresos
+NE	年間の予想配当	Expected yearly dividends	全年预计股息	연간 예상 배당	Dividendos anuales previstos
+NE	配当のデータがある保有株がまだありません。	None of your holdings has dividend data yet.	持仓中还没有股息数据。	배당 데이터가 있는 보유 종목이 아직 없습니다.	Ninguna de tus acciones tiene datos de dividendos todavía.
+NE	月ごとの成績	Monthly results	每月成绩	월별 성적	Resultados mensuales
+NE	月	Month	月份	월	Mes
+NE	資産（円）	Assets (¥)	资产（日元）	자산(엔)	Patrimonio (¥)
+NE	増減（円）	Change (¥)	增减（日元）	증감(엔)	Cambio (¥)
+NE	1か月	1M	1个月	1개월	1 mes
+NE	3か月	3M	3个月	3개월	3 meses
+NE	6か月	6M	6个月	6개월	6 meses
+NE	1年	1Y	1年	1년	1 año
+NE	全部	All	全部	전체	Todo
+NE	見本	Sample	示例	예시	Ejemplo
+NE	下のグラフの数字は作りものです	The numbers in the charts below are made up	下方图表中的数字为虚构	아래 그래프의 숫자는 가상입니다	Las cifras de los gráficos son inventadas
+NE	預り金も入れた資産の推移、日経平均との差、年間の予想配当をグラフで見られます。プレミアムプランの機能です。	See charts of your total assets including cash, the gap to the Nikkei 225 and expected yearly dividends. This is a Premium plan feature.	可用图表查看含现金的资产走势、与日经平均的差距和全年预计股息。这是高级方案的功能。	예수금을 포함한 자산 추이, 닛케이 평균과의 차이, 연간 예상 배당을 그래프로 볼 수 있습니다. 프리미엄 플랜 기능입니다.	Consulta en gráficos tu patrimonio con efectivo, la diferencia con el Nikkei 225 y los dividendos anuales previstos. Es una función del plan Premium.
+NE	プレミアムプランを見る	See the Premium plan	查看高级方案	프리미엄 플랜 보기	Ver el plan Premium
+NE	保有株か預り金を入れると、その日から成績の記録が始まります。	Add holdings or cash and your record starts that day.	输入持仓或现金后，将从当天开始记录成绩。	보유 종목이나 예수금을 입력하면 그날부터 기록이 시작됩니다.	Añade acciones o efectivo y el registro empezará ese día.
+NE	保有株を入れる	Add holdings	输入持仓	보유 종목 입력	Añadir acciones
+NE	まだグラフにできるデータがありません。	There is no data to chart yet.	还没有可用于图表的数据。	아직 그래프로 만들 데이터가 없습니다.	Todavía no hay datos para el gráfico.
+NE	日経平均のデータを読み込めなかったので、比較は出していません。	The Nikkei 225 data could not be loaded, so the comparison is hidden.	无法读取日经平均数据，因此未显示比较。	닛케이 평균 데이터를 불러오지 못해 비교를 표시하지 않습니다.	No se pudieron cargar los datos del Nikkei 225, así que no se muestra la comparación.
+NE	資産の増減には、入金や、保有株の追加・削除の分も入ります。日経平均は配当を含まない終値で、前の取引日までの比較です。予想配当は会社予想（なければ実績）の1株配当×株数で、税引き後は20.315%を引いた目安です。手数料と、受け取った配当は含みません。過去の成績は将来の結果を約束するものではありません。	Changes in assets include deposits and holdings you add or remove. The Nikkei 225 uses closing prices without dividends, up to the last finished trading day. Dividends are the company forecast (or last actual) per share times shares; the after-tax figure subtracts 20.315%. Fees and dividends received are not included. Past results do not guarantee future results.	资产增减包含入金以及持仓的增加和删除。日经平均为不含股息的收盘价，比较截至上一个已结束的交易日。预计股息为公司预测（无预测则为实际）每股股息×股数，税后为扣除20.315%的估算。不含手续费和已收到的股息。过去的成绩不代表未来的结果。	자산 증감에는 입금과 보유 종목 추가·삭제분도 포함됩니다. 닛케이 평균은 배당을 제외한 종가이며, 마지막으로 끝난 거래일까지 비교합니다. 예상 배당은 회사 예상(없으면 실적) 주당 배당×주식 수이고, 세후는 20.315%를 뺀 추정치입니다. 수수료와 받은 배당은 포함하지 않습니다. 과거 성적이 미래의 결과를 보장하지 않습니다.	Los cambios incluyen ingresos y acciones añadidas o quitadas. El Nikkei 225 usa cierres sin dividendos hasta la última sesión terminada. Los dividendos son la previsión de la empresa (o el último dato) por acción por número de acciones; el neto resta un 20,315%. No se incluyen comisiones ni dividendos cobrados. Los resultados pasados no garantizan resultados futuros.
+NE	記録を今日から始め直す	Restart the record from today	从今天重新开始记录	오늘부터 기록 다시 시작	Reiniciar el registro desde hoy
+NE	入れ忘れていた株を後から足したときなどに使います。これまでの記録は消えて、元に戻せません。保有株と預り金はそのまま残ります。	Use this if you added a stock you had forgotten, for example. The record so far is erased and cannot be restored. Your holdings and cash stay as they are.	例如补录了忘记输入的股票时使用。此前的记录将被删除且无法恢复。持仓和现金保持不变。	잊었던 종목을 나중에 추가했을 때 등에 사용합니다. 지금까지의 기록은 지워지며 되돌릴 수 없습니다. 보유 종목과 예수금은 그대로 남습니다.	Úsalo, por ejemplo, si añadiste una acción que habías olvidado. El registro anterior se borra y no se puede recuperar. Tus acciones y tu efectivo no cambian.
+NE	始め直す	Restart	重新开始	다시 시작	Reiniciar
+NE	もう一度押すと、記録を消します	Tap again to erase the record	再按一次将删除记录	한 번 더 누르면 기록을 지웁니다	Toca otra vez para borrar el registro
+NE	成績の記録を今日から始め直しました	The record now starts from today	已从今天重新开始记录成绩	오늘부터 기록을 다시 시작했습니다	El registro empieza de nuevo desde hoy
+NE	プレミアムプランでできること	What the Premium plan includes	高级方案的内容	프리미엄 플랜으로 할 수 있는 것	Qué incluye el plan Premium
+NE	アプリの広告が出なくなります	No ads in the app	应用内不再显示广告	앱의 광고가 나오지 않습니다	Sin anuncios en la app
+NE	資産の推移と、日経平均との差、予想配当をグラフで見られます（保有株の「成績表」）	Charts of your assets, the gap to the Nikkei 225 and expected dividends (Performance, under Holdings)	可用图表查看资产走势、与日经平均的差距和预计股息（持仓中的“成绩表”）	자산 추이, 닛케이 평균과의 차이, 예상 배당을 그래프로 볼 수 있습니다(보유 종목의 ‘성적표’)	Gráficos de tu patrimonio, la diferencia con el Nikkei 225 y los dividendos previstos (Rendimiento, en Cartera)
+NE	購入にはGoogleでのログインが必要です。	Sign in with Google to buy.	购买需要使用Google登录。	구매하려면 Google 로그인이 필요합니다.	Para comprar, inicia sesión con Google.
+NE	保有株に「成績表」を足しました。預り金も入れた資産の推移、日経平均との差、年間の予想配当をグラフで見られます（プレミアムプランの機能です）	Added Performance under Holdings: charts of your total assets including cash, the gap to the Nikkei 225 and expected yearly dividends (a Premium plan feature)	在持仓中新增“成绩表”：可用图表查看含现金的资产走势、与日经平均的差距和全年预计股息（高级方案功能）	보유 종목에 ‘성적표’를 추가했습니다. 예수금을 포함한 자산 추이, 닛케이 평균과의 차이, 연간 예상 배당을 그래프로 볼 수 있습니다(프리미엄 플랜 기능)	Nuevo apartado Rendimiento en Cartera: gráficos de tu patrimonio con efectivo, la diferencia con el Nikkei 225 y los dividendos anuales previstos (función del plan Premium)
+NR	^評価額に対して([\d.]+)%$	$1% of stock value	占市值的$1%	평가액의 $1%	$1% del valor de las acciones
+NR	^税引き後の目安 ([\d,]+)円$	About ¥$1 after tax	税后约$1日元	세후 약 $1엔	Unos ¥$1 netos
+NR	^日経平均 ([+−±][\d.]+%)$	Nikkei 225 $1	日经平均 $1	닛케이 평균 $1	Nikkei 225 $1
+NE	ポイント	␣pts	个百分点	%p	␣pts
+NR	^([\d/]+)から、この端末で保有株と預り金の変更を記録しています。加入すると、その日からの成績が見られます。$	This device has been recording changes to your holdings and cash since $1. Join to see your results from that day.	此设备自$1起记录持仓和现金的变化。加入后即可查看从那天起的成绩。	$1부터 이 기기에서 보유 종목과 예수금의 변경을 기록하고 있습니다. 가입하면 그날부터의 성적을 볼 수 있습니다.	Este dispositivo registra los cambios de tus acciones y efectivo desde el $1. Suscríbete para ver tus resultados desde ese día.
+NR	^点線は、記録を始めた日（([\d/]+)）より前です。最初に記録した保有株と預り金を、ずっと持っていたとして計算しています。$	The dotted line is before the record started ($1). It assumes you held your first recorded holdings and cash all along.	虚线为开始记录之日（$1）之前，按一直持有最初记录的持仓和现金计算。	점선은 기록을 시작한 날($1) 이전입니다. 처음 기록한 보유 종목과 예수금을 계속 가지고 있었다고 가정해 계산합니다.	La línea de puntos es anterior al inicio del registro ($1). Supone que ya tenías las acciones y el efectivo registrados al principio.
+NR	^株価のデータがない銘柄は入っていません：	Not included (no price data):␣	未包含无股价数据的股票：	주가 데이터가 없는 종목은 제외했습니다:␣	No incluidas por falta de datos:␣

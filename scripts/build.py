@@ -136,6 +136,33 @@ def build_code(code):
     return o
 
 
+def n225(now):
+    """成績表で比べる日経平均の終値（5年分）を data/n225.json に書く。取引が終わっていない日は入れない"""
+    try:
+        for h in ("query1", "query2"):
+            try:
+                req = urllib.request.Request(f"https://{h}.finance.yahoo.com/v8/finance/chart/%5EN225?range=5y&interval=1d", headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    res = json.load(r)["chart"]["result"][0]
+                break
+            except Exception as e:
+                print("  retry n225", h, e)
+        else:
+            return
+        rows = {}
+        for t, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]):
+            d = dk(t)
+            # Yahoo は遅れるので、その日の15:50より後に取ったものだけを終値とみなす
+            if c and d * 86400 - JST + 15 * 3600 + 50 * 60 <= now.timestamp():
+                rows[str(datetime.date(1970, 1, 1) + datetime.timedelta(days=d))] = round(c, 2)
+        if rows:
+            with open(os.path.join(OUT, "data", "n225.json"), "w") as f:
+                json.dump({"d": sorted(rows.items())}, f, separators=(",", ":"))
+            print("n225", len(rows), max(rows))
+    except Exception as e:
+        print("n225 failed:", e)
+
+
 def main():
     now = datetime.datetime.now(datetime.timezone.utc)
     nowj = now + datetime.timedelta(hours=9)
@@ -162,6 +189,7 @@ def main():
         asof = f"{last.month}/{last.day} " + (f"{nowj.hour}:{nowj.minute:02d}時点" if live else "終値")
         idx["codes"][code] = {"name": x[1], "market": x[2], "sector": x[3] if len(x) > 3 else "", "asof": asof, "live": live}
         print(code, {k: len(v) for k, v in o.items()})
+    n225(now)
     idx["order"] = [c for c in codes if c in idx["codes"]]
     alld = os.path.join(ROOT, "cache", "all")
     if os.path.exists(os.path.join(alld, "_meta.json")):
