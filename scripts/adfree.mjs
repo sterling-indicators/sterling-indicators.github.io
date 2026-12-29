@@ -1,6 +1,6 @@
 // 広告オフの支払いを確かめて、Firestore の adfree/{uid} を作る・直す
 // ・買い切り：支払いが済んだら life:true（ずっと広告オフ）
-// ・月額：until（ミリ秒）まで広告オフ。期限が近づいたらサブスクリプションを見て、続いていれば次の更新日まで延ばす。
+// ・月額・年間（無料お試しも）：until（ミリ秒）まで広告オフ。期限が近づいたらサブスクリプションを見て、続いていれば次の更新日まで延ばす。
 //   解約・支払い失敗で続かなくなったら、until が過ぎたところで広告が戻る（アプリは until を過ぎた人には広告を出す）
 // 支払いリンクに付けた client_reference_id（ログイン中の人の uid）で人を見分ける
 // 必要なもの：STRIPE_KEY（制限付きキー。Checkout Sessions と Subscriptions の読み取りだけでよい）、FIREBASE_SA（サービスアカウントのJSON）
@@ -53,6 +53,7 @@ for (let page = 0; page < 50; page++) {
       // 月額の sub は残す（アプリで「月額がまだ続いていたら解約して」と案内するため）
       await put(uid, { life: true, sid: x.id, amount: amt, ts: x.created * 1000 }, ["until"]); life++;
     } else if (x.mode === "subscription" && x.subscription && (x.payment_status === "paid" || x.payment_status === "no_payment_required")) {
+      if (d && d.ts > x.created * 1000) continue;  // 申し込み直した人は、新しいほうだけを見る
       const sub = typeof x.subscription === "string" ? x.subscription : x.subscription.id;
       if (d && (d.life || d.sub === sub)) continue;
       await put(uid, { sub, sid: x.id, ts: x.created * 1000, until: NOW + GRACE }); subs++;
@@ -61,20 +62,23 @@ for (let page = 0; page < 50; page++) {
   if (!j.has_more || !(j.data || []).length) break;
   after = j.data[j.data.length - 1].id;
 }
-console.log("新しい買い切り:", life, "新しい月額:", subs);
-// 月額の人で、期限まで3日を切った人は、サブスクリプションを見て延ばす（続いていなければそのまま期限で切れる）
+console.log("新しい買い切り:", life, "新しい月額・年間:", subs);
+// 月額・年間の人で、期限まで3日を切った人は、サブスクリプションを見て延ばす（続いていなければそのまま期限で切れる）
+// 無料お試し中の人は、解約したかをアプリに早く出すため毎回見る。plan（year/month）がまだない人も1回見る
+// trial お試し中／plan どのプランか／end 今の期間の終わり／cancel 解約済みで end に終わる
 let ext = 0, end = 0;
 for (const [uid, d] of Object.entries(have)) {
-  if (d.life || !d.sub || (typeof d.until === "number" && d.until - NOW > 3 * 86400e3)) continue;
-  const s = await stripe("subscriptions/" + encodeURIComponent(d.sub));
-  const pe = s.current_period_end || (s.items && s.items.data && s.items.data[0] && s.items.data[0].current_period_end) || 0;
+  if (d.life || !d.sub || (d.plan && !d.trial && typeof d.until === "number" && d.until - NOW > 3 * 86400e3)) continue;
+  const s = await stripe("subscriptions/" + encodeURIComponent(d.sub)), it = s.items && s.items.data && s.items.data[0];
+  const pe = s.current_period_end || (it && it.current_period_end) || 0;
   if ((s.status === "active" || s.status === "trialing") && pe) {
-    const u = pe * 1000 + GRACE; if (u !== d.until) { await put(uid, { until: u }); ext++; }
+    const n = { until: pe * 1000 + GRACE, end: pe * 1000, trial: s.status === "trialing", cancel: !!(s.cancel_at_period_end || s.cancel_at), plan: it && it.price && it.price.recurring && it.price.recurring.interval === "year" ? "year" : "month" };
+    if (Object.keys(n).some(k => n[k] !== d[k])) { await put(uid, n); ext++; }
   } else if (["canceled", "unpaid", "incomplete_expired", "paused"].includes(s.status)) {
-    const u = Math.min(typeof d.until === "number" ? d.until : NOW, s.ended_at ? s.ended_at * 1000 : NOW); if (u !== d.until) { await put(uid, { until: u }); end++; }
+    const u = Math.min(typeof d.until === "number" ? d.until : NOW, s.ended_at ? s.ended_at * 1000 : NOW); if (u !== d.until || d.trial) { await put(uid, { until: u, trial: false }); end++; }
   }
 }
-console.log("月額を延ばした人:", ext, "月額が終わった人:", end);
+console.log("月額・年間を延ばした人:", ext, "終わった人:", end);
 // 月額が切れた人の、プレミアム限定の名前の飾りと勲章（profiles/{uid} の fx）を消す。同じ期限で何度も消しに行かないよう、済んだ期限を clr に覚える
 let clr = 0;
 for (const [uid, d] of Object.entries(have)) {
