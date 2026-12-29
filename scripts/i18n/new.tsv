@@ -516,6 +516,25 @@ NE	株の評価額＋預り金	Stocks + cash	股票市值＋现金	주식 평가
 NR	^資産の([\d.]+)%$	$1% of assets	占资产的$1%	자산의 $1%	$1% del patrimonio
 NR	^預り金を([\d,]+)円にしました$	Cash set to ¥$1	现金余额已设为$1日元	예수금을 $1엔으로 저장했습니다	Efectivo guardado: ¥$1
 NE	預り金は数字で入れてください（例：500000）	Enter cash as a number (e.g. 500000)	请用数字输入现金余额（例：500000）	예수금은 숫자로 입력해 주세요(예: 500000)	Introduce el efectivo con números (p. ej., 500000)
+NE	プレミアム限定の背景	Premium backgrounds	高级方案专属背景	프리미엄 전용 배경	Fondos Premium
+NE	プレミアム限定の名前の飾り	Premium name styles	高级方案专属名字装饰	프리미엄 전용 이름 꾸미기	Estilos de nombre Premium
+NE	プレミアム限定の勲章	Premium medals	高级方案专属勋章	프리미엄 전용 훈장	Medallas Premium
+NE	黒金	Black & gold	黑金	블랙 골드	Negro y oro
+NE	オーロラ	Aurora	极光	오로라	Aurora
+NE	夜桜	Night sakura	夜樱	밤 벚꽃	Sakura nocturno
+NE	深海	Deep sea	深海	심해	Mar profundo
+NE	ゴールド	Gold	金色	골드	Dorado
+NE	プラチナ	Platinum	铂金	플래티넘	Platino
+NE	桜	Sakura	樱花	벚꽃	Sakura
+NE	炎	Flame	火焰	불꽃	Llama
+NE	青空	Blue sky	蓝天	푸른 하늘	Cielo azul
+NE	ルビー	Ruby	红宝石	루비	Rubí
+NE	サファイア	Sapphire	蓝宝石	사파이어	Zafiro
+NE	エメラルド	Emerald	祖母绿	에메랄드	Esmeralda
+NE	名前の飾りと勲章は、広場・掲示板・メッセージ・ランキングで、ほかの人にも見えます。	Other people can see your name style and medal in the Plaza, boards, messages and rankings.	名字装饰和勋章会在广场、论坛、消息和排行榜中显示给其他人。	이름 꾸미기와 훈장은 광장, 게시판, 메시지, 랭킹에서 다른 사람에게도 보입니다.	Los demás pueden ver tu estilo de nombre y tu medalla en la Plaza, los foros, los mensajes y las clasificaciones.
+NE	限定の背景・飾り・勲章は、プレミアムプランの人だけが選べます。押すと、プランの内容を見られます。	These backgrounds, name styles and medals are for Premium members. Tap one to see the plan.	这些背景、装饰和勋章仅限高级方案会员选择。点按可查看方案内容。	전용 배경, 꾸미기, 훈장은 프리미엄 플랜 회원만 고를 수 있습니다. 누르면 플랜 내용을 볼 수 있습니다.	Estos fondos, estilos y medallas son solo para miembros Premium. Toca uno para ver el plan.
+NE	プレミアムプランの人が付けられる勲章です。	A medal for Premium members.	高级方案会员可佩戴的勋章。	프리미엄 플랜 회원이 달 수 있는 훈장입니다.	Una medalla para miembros Premium.
+NE	先に、広場でニックネームを決めてください。	Please choose a nickname in the Plaza first.	请先在广场设置昵称。	먼저 광장에서 닉네임을 정해 주세요.	Primero elige un apodo en la Plaza.
 NE	「3,000円以上」など、銘柄ごとの条件。株価は取引時間中に届きます	Per-stock conditions such as "¥3,000 or more". Price alerts arrive during market hours	为每只股票设置「3,000日元以上」等条件。股价通知在交易时段内送达	'3,000엔 이상' 같은 종목별 조건. 주가 알림은 거래 시간 중에 옵니다	Condiciones por acción, como «¥3,000 o más». Los avisos de precio llegan en horario de mercado
 NE	通知をオンにしました。	Alerts are on.	已开启通知。	알림을 켰습니다.	Avisos activados.
 NE	通知はオンです。	Alerts are on.	通知已开启。	알림이 켜져 있습니다.	Los avisos están activados.
@@ -685,12 +704,18 @@ NE	200個	200	200个	200개	200
 NE	広告が消えて、通知は全銘柄に。資産の成績表も見られます。	No ads, alerts for every stock, and a performance report.	无广告，所有股票都有通知，还能查看资产成绩单。	광고 없이 모든 종목 알림과 자산 성적표까지.	Sin anuncios, alertas para todos los valores e informe de resultados.
 NE	資産の成績表	Performance report	资产成绩单	자산 성적표	Informe de resultados
 NE	預り金も入れた資産の推移、日経平均との差、年間の予想配当をグラフで見られます。	Charts of your assets including cash, how you compare with the Nikkei 225, and expected yearly dividends.	用图表查看含现金的资产走势、与日经平均的差距和全年预计股息。	예수금을 포함한 자산 추이, 닛케이 평균과의 차이, 연간 예상 배당을 그래프로 볼 수 있습니다.	Gráficos de tu patrimonio con efectivo, tu diferencia con el Nikkei 225 y los dividendos previstos del año.
+NE	限定の着せ替え	Exclusive themes	专属主题	전용 테마	Temas exclusivos
+NE	黒金・オーロラ・夜桜・深海の4種類から選べます。	Choose from Black & gold, Aurora, Night sakura and Deep sea.	可从黑金、极光、夜樱、深海4种中选择。	블랙 골드, 오로라, 밤 벚꽃, 심해 4종 중에서 고를 수 있습니다.	Elige entre Negro y oro, Aurora, Sakura nocturno y Mar profundo.
+NE	名前の飾りと宝石の勲章	Name styles and jewel medals	名字装饰和宝石勋章	이름 꾸미기와 보석 훈장	Estilos de nombre y medallas de gemas
+NE	名前の飾り・宝石の勲章	Name styles, jewel medals	名字装饰、宝石勋章	이름 꾸미기·보석 훈장	Estilos de nombre y medallas
+NE	広場や掲示板の名前に、6種類の色と、ルビー・サファイア・エメラルドの勲章を付けられます。	Give your name in the Plaza and boards one of 6 color styles and a ruby, sapphire or emerald medal.	可为广场和论坛中的名字添加6种颜色装饰，以及红宝石、蓝宝石、祖母绿勋章。	광장과 게시판의 이름에 6가지 색과 루비, 사파이어, 에메랄드 훈장을 달 수 있습니다.	Añade a tu nombre en la Plaza y los foros uno de 6 colores y una medalla de rubí, zafiro o esmeralda.
 NE	新機能	New features	新功能	새 기능	Novedades
 NE	改善	Improvements	改进	개선	Mejoras
 NE	不具合の修正	Bug fixes	问题修复	오류 수정	Correcciones
 NE	最新	Latest	最新	최신	Actual
 NE	プレミアムプランと資産管理の拡充	Expanded Premium plan and asset management	高级方案与资产管理功能升级	프리미엄 플랜 및 자산 관리 확대	Más opciones Premium y de patrimonio
 NE	プレミアムプランに、年間プラン（1,980円）と、月額・年間の7日間無料お試しを追加しました。買い切りの価格は2,980円に改定しました。購入済みの方は、引き続きご利用いただけます。	Premium now offers a yearly plan (¥1,980) and a 7-day free trial for monthly and yearly plans. The lifetime price is now ¥2,980. Existing purchases remain valid.	高级方案新增年度方案（1,980日元）以及月度、年度方案的7天免费试用。买断价格调整为2,980日元。已购买的用户可继续使用。	프리미엄 플랜에 연간 플랜(1,980엔)과 월간·연간 7일 무료 체험을 추가했습니다. 평생 이용권 가격은 2,980엔으로 변경되었습니다. 이미 구매하신 분은 계속 이용하실 수 있습니다.	Premium añade un plan anual (¥1,980) y 7 días de prueba gratis en los planes mensual y anual. El precio de por vida pasa a ¥2,980. Las compras anteriores siguen siendo válidas.
+NE	プレミアムプランの特典に、限定の着せ替え、名前の飾り、宝石の勲章を追加しました。設定の「着せ替え」から選べます。	Added exclusive themes, name styles and jewel medals to the Premium benefits. Choose them under Theme in Settings.	高级方案权益新增专属主题、名字装饰和宝石勋章，可在设置的“主题”中选择。	프리미엄 플랜 혜택에 전용 테마, 이름 꾸미기, 보석 훈장을 추가했습니다. 설정의 테마에서 고를 수 있습니다.	Premium añade temas exclusivos, estilos de nombre y medallas de gemas. Elígelos en Tema, dentro de Ajustes.
 NE	保有株に「成績表」と「朝のレポート」を追加しました。資産の推移や、決算・配当の予定をまとめて確認できます。「成績表」はプレミアムプランの機能です。	Added Performance and Morning report to Holdings. Review your asset trend and upcoming earnings and dividends in one place. Performance is a Premium plan feature.	持仓新增“成绩表”和“早报”，可集中查看资产走势以及财报、股息日程。“成绩表”为高级方案功能。	보유 종목에 ‘성적표’와 ‘아침 리포트’를 추가했습니다. 자산 추이와 실적·배당 일정을 한곳에서 확인할 수 있습니다. ‘성적표’는 프리미엄 플랜 기능입니다.	Cartera incorpora Rendimiento e Informe matutino, con la evolución de tu patrimonio y los próximos resultados y dividendos. Rendimiento es una función del plan Premium.
 NE	預り金の登録に対応しました。株式と合わせた資産合計を表示します。	You can now register your cash balance. Total assets including stocks are shown.	支持登记账户现金，并显示与股票合计的总资产。	예수금 등록을 지원합니다. 주식과 합산한 총자산을 표시합니다.	Ya puedes registrar tu efectivo. Se muestra el patrimonio total junto con las acciones.
 NE	株価の条件通知を、取引時間中にお届けするようになりました。無料プランは1銘柄、プレミアムプランは全銘柄が対象です。	Price alerts are now delivered during trading hours: one stock on the free plan, all stocks on the Premium plan.	股价条件通知现可在交易时段内送达。免费方案限1只股票，高级方案适用于全部股票。	주가 조건 알림을 거래 시간 중에 보내 드립니다. 무료 플랜은 1개 종목, 프리미엄 플랜은 모든 종목이 대상입니다.	Las alertas de precio llegan ahora durante la sesión: un valor en el plan gratuito y todos en el plan Premium.
