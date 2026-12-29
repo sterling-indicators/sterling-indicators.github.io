@@ -27,3 +27,8 @@ jobs:
           STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
           STRIPE_LINK: ${{ vars.STRIPE_LINK }}
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+      # 友達招待の確認も一緒に行う（支払いの確認が失敗しても動かす）
+      - if: always()
+        run: node scripts/invite.mjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}

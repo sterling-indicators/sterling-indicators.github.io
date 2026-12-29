@@ -833,6 +833,51 @@ NE	解決しないときは	Still need help?	仍未解决时	해결되지 않을
 NE	お困りの内容を、メールでお知らせください。カード番号は書かないでください。	Tell us about the problem by email. Please don't include your card number.	请通过邮件告诉我们遇到的问题，请勿写明卡号。	곤란한 내용을 이메일로 알려 주세요. 카드 번호는 적지 마세요.	Cuéntanos el problema por correo. No incluyas el número de tu tarjeta.
 NE	お問い合わせ	Contact us	联系我们	문의	Contacto
 NE	プレミアムプランの「よくある質問」を増やし、解約の手順や返金、支払い方法を詳しく説明しました。	Expanded the Premium FAQ with details on how to cancel, refunds and payment methods.	扩充了高级方案的“常见问题”，详细说明了取消步骤、退款和付款方式。	프리미엄 '자주 묻는 질문'을 늘려 해지 방법, 환불, 결제 수단을 자세히 설명했습니다.	Ampliamos las preguntas frecuentes de Premium con detalles sobre cómo cancelar, reembolsos y métodos de pago.
+NE	友達を招待する	Invite friends	邀请好友	친구 초대하기	Invita a tus amigos
+NE	招待した人とされた人の両方が、招待限定の勲章をもらえます。	You and your friend both get medals available only through invitations.	邀请人和受邀人都能获得邀请限定勋章。	초대한 사람과 초대받은 사람 모두 초대 한정 훈장을 받습니다.	Tú y tu amigo recibís medallas exclusivas de las invitaciones.
+NE	友達の招待で来た人へ	Invited by a friend?	受好友邀请而来的你	친구 초대로 오신 분께	¿Te ha invitado un amigo?
+NE	Googleでログインして3日使うと、限定の勲章「絆」がもらえます。	Sign in with Google and use the app on 3 days to get the exclusive "Bond" medal.	用Google登录并使用3天，即可获得限定勋章“羁绊”。	Google로 로그인해 3일 사용하면 한정 훈장 '인연'을 받습니다.	Inicia sesión con Google y usa la app 3 días para conseguir la medalla exclusiva «Vínculo».
+NE	招待の対象になりませんでした	This invitation doesn't apply	不符合邀请条件	초대 대상이 아닙니다	Esta invitación no es válida para ti
+NE	この端末では、前に別のアカウントでログインしています。	Another account has signed in on this device before.	此设备之前登录过其他账号。	이 기기에서 이전에 다른 계정으로 로그인했습니다.	En este dispositivo ya se había iniciado sesión con otra cuenta.
+NE	招待の勲章は、初めて使う人が対象です。	Invitation medals are for first-time users.	邀请勋章仅面向首次使用的用户。	초대 훈장은 처음 사용하는 분이 대상입니다.	Las medallas de invitación son para quienes usan la app por primera vez.
+NE	勲章「絆」を受け取りました	You received the "Bond" medal	已获得勋章“羁绊”	훈장 '인연'을 받았습니다	Has recibido la medalla «Vínculo»
+NE	名前の横に付いています。次は、あなたが友達を招待できます。	It appears next to your name. Now you can invite friends too.	已显示在你的名字旁。接下来你也可以邀请好友。	이름 옆에 표시됩니다. 이제 친구를 초대해 보세요.	Aparece junto a tu nombre. Ahora tú también puedes invitar a amigos.
+NE	3日使いました	You've used the app on 3 days	已使用3天	3일 사용했습니다	Has usado la app 3 días
+NE	確認が終わると、勲章「絆」が届きます。	The "Bond" medal arrives once the check is done.	确认完成后，将发放勋章“羁绊”。	확인이 끝나면 훈장 '인연'이 도착합니다.	La medalla «Vínculo» llegará cuando termine la comprobación.
+NR	^勲章「絆」まで、あと(\d+)日$	Days until the "Bond" medal: $1	距离勋章“羁绊”还有$1天	훈장 '인연'까지 $1일 남음	Días para la medalla «Vínculo»: $1
+NE	別の日にアプリを開くと、1日ずつ進みます。	Open the app on another day to move one day closer.	在不同日期打开应用，每次前进一天。	다른 날 앱을 열면 하루씩 진행됩니다.	Abre la app otro día para avanzar un día más.
+NE	Googleでログインして始める	Sign in with Google to start	用Google登录并开始	Google로 로그인하고 시작하기	Inicia sesión con Google para empezar
+NE	Googleでログインして招待する	Sign in with Google to invite	用Google登录后邀请	Google로 로그인하고 초대하기	Inicia sesión con Google para invitar
+NE	招待リンクを用意できませんでした。通信状況を確認してください。	Couldn't prepare your invitation link. Check your connection.	无法生成邀请链接，请检查网络。	초대 링크를 준비하지 못했습니다. 통신 상태를 확인해 주세요.	No se pudo preparar tu enlace. Comprueba tu conexión.
+NE	あなたの招待リンク	Your invitation link	你的邀请链接	내 초대 링크	Tu enlace de invitación
+NE	リンクをコピー	Copy link	复制链接	링크 복사	Copiar enlace
+NE	LINEで送る	Send on LINE	用LINE发送	LINE으로 보내기	Enviar por LINE
+NE	Xで送る	Share on X	分享到X	X에 공유	Compartir en X
+NE	ほかの方法	More options	其他方式	다른 방법	Más opciones
+NE	コピーできませんでした。リンクを長押ししてコピーしてください	Couldn't copy. Press and hold the link to copy it	无法复制，请长按链接复制	복사하지 못했습니다. 링크를 길게 눌러 복사해 주세요	No se pudo copiar. Mantén pulsado el enlace para copiarlo
+NE	招待した人数	Friends invited	已邀请人数	초대한 인원	Amigos invitados
+NR	^次の勲章まで、あと(\d+)人$	$1 more to the next medal	距离下一枚勋章还差$1人	다음 훈장까지 $1명 남음	Faltan $1 para la próxima medalla
+NE	すべての勲章を受け取りました	You have every medal	已获得全部勋章	모든 훈장을 받았습니다	Ya tienes todas las medallas
+NE	招待した人の勲章	Medals for inviting	邀请人的勋章	초대한 사람의 훈장	Medallas por invitar
+NE	招待された人の勲章	Medal for joining by invitation	受邀人的勋章	초대받은 사람의 훈장	Medalla por aceptar una invitación
+NR	^(\d+)人を招待$	Invite $1	邀请$1人	$1명 초대	Invita a $1
+NE	3日使う	Use the app on 3 days	使用3天	3일 사용	Usa la app 3 días
+NE	友達がリンクから開き、初めてGoogleでログインして、60日以内の別々の日に3日使うと、1人と数えます。	A friend counts when they open your link, sign in with Google for the first time, and use the app on 3 separate days within 60 days.	好友通过链接打开、首次用Google登录，并在60天内的3个不同日期使用，即计为1人。	친구가 링크로 열어 처음 Google로 로그인하고 60일 안에 서로 다른 3일 동안 사용하면 1명으로 셉니다.	Un amigo cuenta cuando abre tu enlace, inicia sesión con Google por primera vez y usa la app 3 días distintos en 60 días.
+NE	リンクを開いた端末とブラウザで、そのままログインしてください。	Sign in on the same device and browser where the link was opened.	请在打开链接的同一设备和浏览器中登录。	링크를 연 기기와 브라우저에서 그대로 로그인해 주세요.	Inicia sesión en el mismo dispositivo y navegador donde se abrió el enlace.
+NE	前から使っている人、自分の別のアカウント、同じ端末で2つめのアカウントは対象になりません。	Existing users, your own other accounts and second accounts on the same device don't count.	已有用户、自己的其他账号以及同一设备上的第二个账号均不计入。	기존 사용자, 본인의 다른 계정, 같은 기기의 두 번째 계정은 대상이 아닙니다.	No cuentan los usuarios existentes, tus otras cuentas ni una segunda cuenta en el mismo dispositivo.
+NE	勲章は、確認のあと自動で届きます。広場・掲示板・ランキングで、ほかの人にも見えます。	Medals arrive automatically after a check. Others can see them in the plaza, boards and rankings.	勋章在确认后自动发放，其他人可在广场、留言板和排行榜中看到。	훈장은 확인 후 자동으로 도착하며, 광장·게시판·랭킹에서 다른 사람에게도 보입니다.	Las medallas llegan solas tras una comprobación. Los demás las ven en la plaza, los foros y las clasificaciones.
+NE	友達に、あなたの名前やメールアドレスは伝わりません。あなたにも、だれが始めたかは表示されません。	Your friend won't see your name or email, and you won't see who joined.	好友不会看到你的姓名或邮箱，你也不会看到是谁加入的。	친구에게 내 이름이나 이메일은 전달되지 않으며, 누가 시작했는지도 표시되지 않습니다.	Tu amigo no verá tu nombre ni tu correo, y tú no verás quién se ha unido.
+NE	友達の招待で、限定の勲章がもらえます	Get an exclusive medal with your friend's invitation	通过好友邀请可获得限定勋章	친구 초대로 한정 훈장을 받을 수 있어요	Consigue una medalla exclusiva con la invitación de tu amigo
+NE	友達を招待	Invited a friend	邀请好友	친구 초대	Invitó a un amigo
+NE	招待で始めた	Joined by invitation	受邀加入	초대로 시작	Se unió por invitación
+NE	友達の招待で始めた人の勲章です。	A medal for people who joined through a friend's invitation.	通过好友邀请加入的人获得的勋章。	친구 초대로 시작한 사람의 훈장입니다.	Una medalla para quienes se unieron por invitación de un amigo.
+NR	^友達を(\d+)人招待した人の勲章です。$	A medal for inviting $1 or more friends.	邀请了$1位好友的人获得的勋章。	친구를 $1명 초대한 사람의 훈장입니다.	Una medalla por invitar a $1 o más amigos.
+NE	絆	Bond	羁绊	인연	Vínculo
+NE	架け橋	Bridge	桥梁	가교	Puente
+NE	仲間	Companions	伙伴	동료	Compañeros
+NE	大使	Ambassador	大使	대사	Embajador
+NE	友達の招待に対応しました。招待した人とされた人の両方が限定の勲章をもらえます。設定の「友達を招待する」から始められます。	Added friend invitations. Both you and your friend get exclusive medals. Start from "Invite friends" in Settings.	新增好友邀请功能，邀请人和受邀人都能获得限定勋章。可从设置中的“邀请好友”开始。	친구 초대를 추가했습니다. 초대한 사람과 초대받은 사람 모두 한정 훈장을 받습니다. 설정의 '친구 초대하기'에서 시작할 수 있습니다.	Añadimos las invitaciones. Tú y tu amigo recibís medallas exclusivas. Empieza en «Invita a tus amigos», en Ajustes.
+NR	^(\d+)人$	$1	$1人	$1명	$1
 NE	成績をXに出す	Share on X	分享到 X	X에 공유	Compartir en X
 NE	Xに出す	Post to X	发布到 X	X에 올리기	Publicar en X
 NE	画像を保存	Save image	保存图片	이미지 저장	Guardar imagen

@@ -139,10 +139,40 @@ service cloud.firestore {
       allow get: if request.auth != null && request.auth.uid == uid;
       allow write: if false;
     }
-    // 応援の勲章（s1〜s4 のうち、買ったものが true）。名前の横に出すので、ログインした人が読める。書き込みは支払いを確かめる仕組み（サービスアカウント）だけ
+    // 応援の勲章（s1〜s4）と友達招待の勲章（iw・i1・i3・i10）。もらったものが true。名前の横に出すので、ログインした人が読める。書き込みは確かめる仕組み（サービスアカウント）だけ
     match /cheer/{uid} {
       allow read: if request.auth != null;
       allow write: if false;
+    }
+    // 友達招待。招待コードは uid の先頭8文字。招待ページを開いた人が自分の分だけ登録する。n（招待が成立した人数）を足すのは scripts/invite.mjs だけ
+    function invCode() { return request.auth.uid[0:8]; }
+    match /invcode/{code} {
+      allow get: if request.auth != null && code == invCode();
+      allow create: if request.auth != null && code == invCode()
+        && request.resource.data.keys().hasOnly(['uid', 'ts'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.ts == request.time;
+      allow update, delete: if false;
+    }
+    // 招待されて始めた人の記録。by は招待コード、n は使った日数（日本時間で1日に1つだけ増やせる）。3日めに st を chk にすると、scripts/invite.mjs が
+    // 新しいアカウントかどうかなどを確かめて ok か ng にする。1人1回だけで、消すことも、あとから招待した人を変えることもできない
+    function invDay(t) { return (t + duration.value(9, 'h')).date(); }
+    match /invited/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['by', 'ts', 'lt', 'n', 'st'])
+        && request.resource.data.by is string && request.resource.data.by.matches('^[A-Za-z0-9]{8}$')
+        && request.resource.data.by != invCode()
+        && exists(/databases/$(database)/documents/invcode/$(request.resource.data.by))
+        && request.resource.data.ts == request.time && request.resource.data.lt == request.time
+        && request.resource.data.n == 1 && request.resource.data.st == 'wait';
+      allow update: if request.auth != null && request.auth.uid == uid
+        && resource.data.st == 'wait'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lt', 'n', 'st'])
+        && request.resource.data.lt == request.time && invDay(request.time) > invDay(resource.data.lt)
+        && request.resource.data.n == resource.data.n + 1
+        && request.resource.data.st == (request.resource.data.n >= 3 ? 'chk' : 'wait');
+      allow delete: if false;
     }
     // 運営者の一覧。誰でも読める（運営バッジ用）。Firebaseの画面からだけ登録できる
     match /admins/{uid} {
