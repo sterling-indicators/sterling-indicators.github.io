@@ -337,10 +337,6 @@ NE	教科書の文章は、いまのところ日本語だけです。	The textbo
 NE	教科書を読み込めませんでした。通信状況を確認してください。	Couldn't load the textbook. Check your connection.	无法加载教科书。请检查网络连接。	교과서를 불러오지 못했습니다. 통신 상태를 확인하세요.	No se pudo cargar el manual. Comprueba tu conexión.
 NE	クイズに挑戦！	Try the quiz!	去挑战测验！	퀴즈에 도전!	¡Prueba el quiz!
 NE	まずは教科書から！	Start with the textbook!	先看教科书吧！	먼저 교과서부터!	¡Empieza por el manual!
-NE	「テクニカル分析の教科書」を全39章に増やしました。ダウ理論・酒田五法・エリオット波動・信用取引・注文の出し方・検証のしかた・資金管理などを、図つきで説明します	The technical analysis textbook now has 39 chapters, with figures: Dow theory, Sakata's five methods, Elliott waves, margin trading, placing orders, backtesting, money management and more	技术分析教科书增加到39章，配图讲解道氏理论、酒田五法、艾略特波浪、信用交易、下单方法、回测方法和资金管理等	기술적 분석 교과서를 39장으로 늘렸습니다. 다우 이론, 사카타 오법, 엘리엇 파동, 신용거래, 주문 방법, 검증 방법, 자금 관리 등을 그림과 함께 설명합니다	El manual de análisis técnico ahora tiene 39 capítulos con gráficos: teoría de Dow, métodos de Sakata, ondas de Elliott, operaciones a crédito, órdenes, backtesting, gestión del capital y más
-NE	ローソク足の型と有名な合図の成績を、日本株515銘柄・約10年分で数えた結果を教科書に載せました	The textbook now includes measured results for candlestick patterns and well-known signals, from 515 Japanese stocks over about 10 years	教科书收录了用515只日本股票、约10年数据统计的K线形态和常见信号的成绩	일본 주식 515종목, 약 10년치로 집계한 캔들 패턴과 유명한 신호의 성적을 교과서에 실었습니다	El manual incluye los resultados medidos de patrones de velas y señales conocidas en 515 acciones japonesas durante unos 10 años
-NE	教科書の最後に、チャートを読む総合問題と用語集を加えました	Added chart-reading exercises and a glossary at the end of the textbook	教科书末尾新增了读图综合练习和术语表	교과서 끝에 차트 읽기 종합 문제와 용어집을 추가했습니다	Se añadieron ejercicios de lectura de gráficos y un glosario al final del manual
-NE	ローソク足クイズにランキングを付けました。参加した人どうしで、今週の得点と、最高の連続正解を比べられます	The candlestick quiz now has a leaderboard. Players who join can compare this week's points and their longest streaks	K线测验新增排行榜。参加者可以比较本周得分和最长连续答对记录	캔들 퀴즈에 랭킹을 추가했습니다. 참가한 사람끼리 이번 주 점수와 최고 연속 정답을 비교할 수 있습니다	El quiz de velas ahora tiene clasificación. Quienes participen pueden comparar los puntos de la semana y su mejor racha
 NE	ランキングを見る	See the leaderboard	查看排行榜	랭킹 보기	Ver la clasificación
 NE	クイズのランキング	Quiz leaderboard	测验排行榜	퀴즈 랭킹	Clasificación del quiz
 NE	今週の得点	This week's points	本周得分	이번 주 점수	Puntos de la semana
@@ -367,8 +363,6 @@ NE	ログインできませんでした。もう一度お試しください。	C
 NE	保存できませんでした。通信状況を確認してください。	Couldn't save. Check your connection.	无法保存。请检查网络连接。	저장하지 못했습니다. 통신 상태를 확인하세요.	No se pudo guardar. Comprueba tu conexión.
 NR	^([+−]?\d+)点$	$1 pts	$1分	$1점	$1 pts
 NR	^(\d+)問連続$	$1 in a row	连续$1题	$1문제 연속	$1 seguidas
-NE	下のタブの色と枠を、「ローソク足」「教科書」「クイズ」のページでもほかのページと同じにしました	The tab bar now looks the same on the candlestick, textbook and quiz pages as everywhere else	K线、教科书和测验页面底部的标签栏现在与其他页面一致	캔들·교과서·퀴즈 페이지의 하단 탭도 다른 페이지와 같은 색과 테두리로 맞췄습니다	La barra inferior ahora se ve igual en las páginas de velas, manual y quiz que en las demás
-NE	クイズの「買い」「売り」ボタンを赤と緑にしました。設定のカラーで上昇・下落の色を入れ替えると、ボタンの色も入れ替わります	The Buy and Sell buttons in the quiz are now red and green. If you swap the up/down colors in Settings → Colors, the buttons swap too.	测验的“买入”“卖出”按钮改为红色和绿色。在设置的“颜色”中互换上涨与下跌的颜色后，按钮颜色也会一起互换	퀴즈의 「매수」「매도」 버튼을 빨강과 초록으로 바꿨습니다. 설정의 색상에서 상승·하락 색을 서로 바꾸면 버튼 색도 함께 바뀝니다	Los botones de compra y venta del quiz ahora son rojo y verde. Si intercambias los colores de subida y bajada en Ajustes, los botones también cambian
 NE	これまでの問題	Past questions	做过的题	지난 문제	Preguntas anteriores
 NE	← これまでの問題へ	← Past questions	← 返回做过的题	← 지난 문제로	← Preguntas anteriores
 NE	クイズの振り返り	Quiz review	测验回顾	퀴즈 다시 보기	Repaso del quiz
@@ -388,43 +382,26 @@ NE	保存した問題はまだありません。答えたあとに「この問�
 NE	まちがえた問題はありません。	No wrong answers.	没有答错的题。	틀린 문제가 없습니다.	No hay preguntas falladas.
 NE	まだ記録がありません。クイズに答えると、ここに残ります。	No record yet. Questions you answer will be kept here.	还没有记录。答题后会保留在这里。	아직 기록이 없습니다. 퀴즈에 답하면 여기에 남습니다.	Aún no hay registro. Las preguntas que respondas quedarán aquí.
 NE	新しい順に200問まで残ります。保存した問題はこの数に入りません（100問まで）。	The latest 200 questions are kept. Saved questions do not count toward this (up to 100).	保留最近的200道题。已保存的题不计入此数（最多100道）。	최근 200문제까지 남습니다. 저장한 문제는 이 수에 포함되지 않습니다(최대 100문제).	Se conservan las últimas 200 preguntas. Las guardadas no cuentan (hasta 100).
-NE	クイズで解いた問題を、あとから見直せるようにしました。「これまでの問題」から、チャートと解説をもう一度開けます	You can now review quiz questions you have answered. Open “Past questions” to see the chart and explanation again	现在可以回顾做过的测验题。在“做过的题”中可再次打开图表和解说	퀴즈에서 푼 문제를 나중에 다시 볼 수 있습니다. 「지난 문제」에서 차트와 해설을 다시 열 수 있습니다	Ahora puedes repasar las preguntas del quiz que ya respondiste. Abre «Preguntas anteriores» para ver de nuevo el gráfico y la explicación
-NE	クイズの問題を保存できるようにしました。保存した問題だけを並べて見られます	You can now save quiz questions and list only the saved ones	现在可以保存测验题，并只查看已保存的题	퀴즈 문제를 저장할 수 있습니다. 저장한 문제만 모아 볼 수 있습니다	Ahora puedes guardar preguntas del quiz y ver solo las guardadas
 NE	初めて答える	Answer for the first time	首次答题	처음 답하기	Responde por primera vez
 NE	あなたの称号	Your titles	你的称号	내 칭호	Tus títulos
 NE	もらえる称号	Titles you can earn	可获得的称号	받을 수 있는 칭호	Títulos que puedes ganar
 NE	クイズの称号	Quiz titles	测验称号	퀴즈 칭호	Títulos del quiz
-NE	クイズのランキングで今週の1〜3位になると、広場やプロフィールの名前の横に、金・銀・銅の王冠がつくようになりました	The top 3 of the weekly quiz leaderboard now get a gold, silver or bronze crown next to their name on the board and their profile	测验排行榜本周前3名的名字旁，现在会在广场和个人资料中显示金、银、铜王冠	퀴즈 랭킹 이번 주 1~3위에게 광장과 프로필의 이름 옆에 금·은·동 왕관이 붙습니다	Los 3 primeros de la clasificación semanal del quiz llevan ahora una corona de oro, plata o bronce junto a su nombre
-NE	クイズの称号を10個作りました。続けて正解したり、毎週参加したりするともらえて、プロフィールに残ります	Added 10 quiz titles. Earn them with correct streaks or by joining every week, and they stay on your profile	新增10个测验称号。连续答对或每周参加即可获得，并保留在个人资料中	퀴즈 칭호 10개를 추가했습니다. 연속으로 맞히거나 매주 참가하면 받을 수 있고 프로필에 남습니다	Hay 10 títulos nuevos del quiz. Se ganan con rachas de aciertos o participando cada semana, y quedan en tu perfil
 NR	^(\d+)問続けて正解$	$1 correct in a row	连续答对$1题	$1문제 연속 정답	$1 aciertos seguidos
 NR	^(\d+)週参加$	Join $1 weeks	参加$1周	$1주 참가	Participa $1 semanas
-NE	教科書を39章から50章に増やしました。相場の4つの段階、週足と日足の重ね方、銘柄の探し方、空売りなどを足しています	The textbook has grown from 39 to 50 chapters, adding the four stages of a trend, combining weekly and daily charts, finding stocks, short selling and more	教科书从39章增加到50章，新增行情的四个阶段、周线与日线的配合、选股方法、卖空等内容	교과서를 39장에서 50장으로 늘렸습니다. 시세의 네 단계, 주봉과 일봉 겹쳐 보기, 종목 찾는 법, 공매도 등을 추가했습니다	El manual pasa de 39 a 50 capítulos: las cuatro fases del mercado, combinar gráficos semanales y diarios, cómo buscar acciones, ventas en corto y más
-NE	実際にあった6つの場面（2020年と2024年の急落など）を、本物の株価で読む章ができました	A new chapter reads six real situations, including the 2020 and 2024 crashes, using actual prices	新增一章，用真实股价解读六个实际场景（包括2020年和2024年的暴跌）	실제 있었던 여섯 장면(2020년과 2024년 급락 등)을 실제 주가로 읽는 장이 생겼습니다	Un capítulo nuevo analiza seis situaciones reales, como las caídas de 2020 y 2024, con precios auténticos
-NE	損切りや利益確定のやり方を変えると結果がどう変わるかを、10年分の株価で数えた章もあります	Another chapter uses 10 years of prices to count how results change with different stop-loss and profit-taking methods	另有一章用10年股价统计不同止损和止盈方法对结果的影响	손절과 이익 실현 방법에 따라 결과가 어떻게 달라지는지 10년 치 주가로 세어 본 장도 있습니다	Otro capítulo cuenta, con 10 años de precios, cómo cambian los resultados según el método de stop y toma de beneficios
-NE	メニューから開くページ（強いサイン・条件検索・ランキング・的中率・仮想売買・保有株・決算カレンダー・売買ルール）を、「ローソク足」のページと同じ見た目にしました	Pages opened from the menu (strong signs, screener, rankings, hit rate, simulation, holdings, earnings calendar, trading rules) now look like the candlestick page	从菜单打开的页面（强信号、条件选股、排行榜、命中率、模拟交易、持仓、财报日历、买卖规则）已与K线页面外观统一	메뉴에서 여는 페이지(강한 신호, 조건 검색, 랭킹, 적중률, 모의 매매, 보유 주식, 실적 캘린더, 매매 규칙)를 캔들 페이지와 같은 모습으로 바꿨습니다	Las páginas del menú (señales fuertes, buscador, rankings, aciertos, simulación, cartera, calendario de resultados y reglas) ahora tienen el mismo aspecto que la de velas
-NE	メニューの一覧も、「ローソク足」のページと同じ見た目にしました	The menu list now looks like the candlestick page too	菜单列表也已与K线页面外观统一	메뉴 목록도 캔들 페이지와 같은 모습으로 바꿨습니다	La lista del menú también tiene ahora el aspecto de la página de velas
-NE	保有株の構成比を円グラフにしました	The holdings breakdown is now a pie chart	持仓构成比改为饼图	보유 주식 구성비를 원그래프로 바꿨습니다	La composición de la cartera ahora es un gráfico circular
 NE	評価額	Market value	市值	평가액	Valor actual
 NE	含み損益	Unrealized gain/loss	浮动盈亏	평가손익	Ganancia latente
 NE	今日の損益	Today's gain/loss	今日盈亏	오늘 손익	Ganancia de hoy
 NE	構成比	Breakdown	构成比	구성비	Composición
-NE	設定・お知らせ・自分で決める通知のページも、メニューと同じ見た目にしました	Settings, news and custom alerts now match the look of the menu	设置、公告和自定义通知页面也已与菜单外观统一	설정, 공지, 직접 정하는 알림 페이지도 메뉴와 같은 모습으로 바꿨습니다	Ajustes, novedades y alertas propias ahora tienen el mismo aspecto que el menú
 NE	通算	All time	累计	통산	Total
 NE	今週	This week	本周	이번 주	Esta semana
 NE	参加してから今までの合計です。正解で+1点、不正解で−1点です。	Your total since joining: +1 for a correct answer, −1 for a wrong one.	参加以来的总分。答对+1分，答错−1分。	참가한 뒤 지금까지의 합계입니다. 정답은 +1점, 오답은 −1점입니다.	Total desde que participas: +1 por acierto y −1 por fallo.
-NE	クイズのランキングに「通算」を足しました。今週・通算・連続正解を切り替えて見られます	Added an all-time quiz ranking. Switch between this week, all time and streak	测验排行榜新增“累计”，可切换本周、累计和连续答对	퀴즈 랭킹에 '통산'을 추가했습니다. 이번 주, 통산, 연속 정답을 바꿔 볼 수 있습니다	Nueva clasificación total del quiz. Cambia entre esta semana, total y racha
-NE	ローソク足のページに、教科書・クイズと並べて「ランキング」のボタンを置きました	The Candlesticks page now has a Ranking button next to the textbook and quiz	K线页面在教科书和测验旁新增了“排行榜”按钮	캔들 페이지에 교과서·퀴즈와 나란히 '랭킹' 버튼을 두었습니다	La página de velas tiene ahora un botón de clasificación junto al manual y el quiz
 NE	今週・通算	Weekly / all time	本周・累计	이번 주·통산	Semana y total
-NE	クイズのランキングに表彰台を作りました。上位3人のアイコンと点が大きく出ます	The quiz ranking now has a podium with large icons and scores for the top three	测验排行榜新增领奖台，大图显示前三名的头像和得分	퀴즈 랭킹에 시상대를 만들었습니다. 상위 3명의 아이콘과 점수가 크게 나옵니다	La clasificación del quiz tiene ahora un podio con los iconos y puntos de los tres primeros
-NE	自分の順位と、1つ上の人までの差がすぐわかるようにしました	You can see your rank and the gap to the next player at a glance	可一眼看到自己的排名及与上一名的差距	내 순위와 바로 위 사람과의 차이를 한눈에 볼 수 있습니다	Verás de un vistazo tu puesto y la distancia con el siguiente
 NE	1つ上まで	To next rank:	距上一名	한 계단 위까지	Al siguiente puesto:
 NR	あと(\d+)点	$1 pt	还差$1分	$1점	$1 pts
 NR	あと(\d+)問	$1 more	还差$1题	$1문제	$1 más
-NE	ランキングをメニューから検索画面に移しました。検索欄の下の並び順で「ランキング」を選ぶと見られます	Rankings moved from the menu to the search screen. Choose "Rankings" in the sort options below the search box	排行榜已从菜单移到搜索页面。在搜索框下方的排序中选择“排行榜”即可查看	랭킹을 메뉴에서 검색 화면으로 옮겼습니다. 검색창 아래 정렬에서 '랭킹'을 선택하면 볼 수 있습니다	Los rankings pasaron del menú a la pantalla de búsqueda. Elige «Rankings» en el orden bajo el buscador
 NE	銘柄を探す	Find stocks	寻找股票	종목 찾기	Buscar acciones
 NE	売買を試す	Try trading	模拟买卖	매매 해보기	Probar operaciones
 NE	保有株・決算	Holdings & earnings	持仓与财报	보유 주식·실적	Cartera y resultados
-NE	メニューの項目を4つにまとめました。「銘柄を探す」などを開くと、ページの上のボタンで強いサイン・条件検索・的中率を切り替えられます	The menu is now grouped into 4 items. Open one, such as Find stocks, and use the buttons at the top to switch between top signals, screener and hit rate	菜单已合并为4项。打开“寻找股票”等项目后，可用页面上方的按钮切换强势信号、条件选股和命中率	메뉴를 4개로 묶었습니다. '종목 찾기' 등을 열면 페이지 위의 버튼으로 강한 신호, 조건 검색, 적중률을 바꿔 볼 수 있습니다	El menú ahora tiene 4 grupos. Abre uno, como Buscar acciones, y usa los botones de arriba para cambiar entre señales, filtro y tasa de acierto
 NE	三連撃	Triple	三连击	삼연격	Triple
 NE	烈火	Blaze	烈火	열화	Llamarada
 NE	千里眼	Eagle Eye	千里眼	천리안	Ojo de águila
@@ -435,13 +412,9 @@ NE	剣客	Fighter	剑客	검객	Espadachín
 NE	一番星	Star	启明星	샛별	Estrella
 NE	金剛	Diamond	金刚	금강	Diamante
 NE	不滅	Eternal	不灭	불멸	Eterno
-NE	クイズの称号を作り直しました。名前を新しくして、10個それぞれに形の違う紋章を付けています	Quiz titles have been redone: new names and a different emblem for each of the 10	测验称号全新改版：名称更新，10个称号各有不同的徽章	퀴즈 칭호를 새로 만들었습니다. 이름을 바꾸고 10개 모두 모양이 다른 문장을 붙였습니다	Títulos del quiz renovados: nombres nuevos y un emblema distinto para cada uno de los 10
-NE	広場やランキングの名前の横に、クイズの称号の紋章が付くようにしました。付ける称号は、ランキングかプロフィールで選べます	Quiz title emblems now appear next to names on the board and in the ranking. Choose which one to wear in the ranking or your profile	广场和排行榜的名字旁现在会显示测验称号徽章。可在排行榜或个人资料中选择要佩戴的称号	광장과 랭킹의 이름 옆에 퀴즈 칭호 문장이 표시됩니다. 달 칭호는 랭킹이나 프로필에서 고를 수 있습니다	Los emblemas del quiz aparecen junto a los nombres en la plaza y la clasificación. Elige cuál llevar en la clasificación o en tu perfil
-NE	「ローソク足」をメニューから下のタブに移しました。教科書・クイズ・ランキングをすぐ開けます	Candles moved from the menu to the tab bar, so the textbook, quiz and ranking are one tap away	“K线”已从菜单移至底部标签栏，可直接打开教科书、测验和排行榜	'캔들'을 메뉴에서 아래 탭으로 옮겼습니다. 교과서·퀴즈·랭킹을 바로 열 수 있습니다	Velas pasa del menú a la barra inferior: manual, quiz y clasificación a un toque
 NE	称号を選ぶ	Choose title	选择称号	칭호 고르기	Elegir título
 NE	付ける称号	Title to wear	佩戴的称号	달 칭호	Título que llevas
 NE	順位の称号は、毎週月曜日に前の週の結果で付きます。	Weekly rank titles are awarded every Monday from the previous week's results.	每周排名称号于每周一根据上一周的结果颁发。	주간 순위 칭호는 매주 월요일에 지난주 결과로 정해집니다.	Los títulos por puesto semanal se dan cada lunes según la semana anterior.
-NE	クイズの週間ランキングの順位でもらえる称号を5つ足しました。毎週月曜日に、前の週の10位以内の人に付きます	Five new quiz titles for weekly ranking results, awarded every Monday to the previous week's top 10	新增5个按测验每周排名颁发的称号，每周一授予上一周前10名	퀴즈 주간 랭킹 순위로 받는 칭호 5개를 추가했습니다. 매주 월요일에 지난주 10위 이내에게 붙습니다	Cinco títulos nuevos por la clasificación semanal del quiz; cada lunes para los 10 primeros de la semana anterior
 NE	猛者	Contender	猛者	맹자	Guerrero
 NE	三傑	Top Three	三杰	삼걸	Podio
 NE	天下人	Champion	天下人	천하인	Campeón
@@ -453,23 +426,15 @@ NE	週間1位	Weekly No. 1	周榜第1名	주간 1위	1.º semanal
 NE	週間1位を3回	Weekly No. 1, 3 times	3次周榜第1名	주간 1위 3회	1.º semanal, 3 veces
 NE	週間1位を10回	Weekly No. 1, 10 times	10次周榜第1名	주간 1위 10회	1.º semanal, 10 veces
 NE	続けて正解したり、毎週参加したり、週間の順位で上位に入ったりすると、名前の横に付けられる称号がもらえます。	Answer correctly in a row, take part every week or finish near the top of the weekly ranking to earn titles you can wear next to your name.	连续答对、每周参加或进入每周排行榜前列，即可获得可显示在名字旁的称号。	연속으로 맞히거나 매주 참가하거나 주간 순위 상위에 들면 이름 옆에 달 수 있는 칭호를 받습니다.	Acierta seguidas, participa cada semana o acaba entre los primeros para ganar títulos que puedes llevar junto a tu nombre.
-NE	名前の横の王冠をなくしました。ランキングの上位の人には、毎週月曜日に順位の称号が付きます	Removed the crown next to names. Top players in the ranking now get a rank title every Monday	取消了名字旁的皇冠。排行榜前列的用户将在每周一获得排名称号	이름 옆의 왕관을 없앴습니다. 랭킹 상위에 든 사람에게는 매주 월요일에 순위 칭호가 붙습니다	Se ha quitado la corona junto a los nombres. Los primeros de la clasificación reciben un título cada lunes
 NE	手に入れた称号を押すと、付けたり外したりできます。プロフィールには全部、名前の横には3つまで出ます。	Tap a title you have earned to wear it or take it off. Your profile shows them all; up to 3 appear next to your name.	点按已获得的称号即可佩戴或取下。个人资料中全部显示，名字旁最多显示3个。	받은 칭호를 누르면 달거나 뗄 수 있습니다. 프로필에는 모두, 이름 옆에는 3개까지 나옵니다.	Toca un título conseguido para ponértelo o quitártelo. En tu perfil salen todos; junto a tu nombre, hasta 3.
 NE	全部外す	Remove all	全部取下	모두 떼기	Quitar todos
 NE	全部付ける	Wear all	全部佩戴	모두 달기	Llevar todos
-NE	称号をいくつでも付けられるようにしました。付けた称号は、プロフィールに全部、名前の横に3つまで出ます	You can now wear as many titles as you like. All of them show in your profile, and up to 3 next to your name	现在可以佩戴任意数量的称号。个人资料中全部显示，名字旁最多显示3个	칭호를 몇 개든 달 수 있습니다. 프로필에는 모두, 이름 옆에는 3개까지 나옵니다	Ahora puedes llevar todos los títulos que quieras. En tu perfil salen todos y junto a tu nombre, hasta 3
-NE	称号の紋章を、名前のすぐ右に文字と同じくらいの大きさで付けるようにしました	Title emblems now sit right after the name, about the size of the text	称号徽章现在紧跟在名字右侧，大小与文字相近	칭호 문장이 이름 바로 오른쪽에 글자와 비슷한 크기로 붙습니다	Los emblemas van ahora justo a la derecha del nombre, con el tamaño del texto
-NE	称号の名前の字体を、読みやすい明朝体に替えました	Title names now use a cleaner serif typeface	称号名称改用更易读的明朝体	칭호 이름을 읽기 쉬운 명조체로 바꿨습니다	Los nombres de los títulos usan ahora una letra con serifa más legible
-NE	クイズの称号15個の絵を、勲章に描き直しました	All 15 quiz titles have been redrawn as medals	15个测验称号的图案已重新绘制为勋章	퀴즈 칭호 15개의 그림을 훈장으로 새로 그렸습니다	Los 15 títulos del quiz se han redibujado como medallas
-NE	称号「千里眼」の絵を羅針盤に、「雷神」の絵を稲妻をつかんだ鷲に替えました	The “千里眼” title now shows a compass, and “雷神” shows an eagle gripping lightning bolts	称号“千里眼”的图案改为罗盘，“雷神”改为抓着闪电的鹰	칭호 「千里眼」의 그림을 나침반으로, 「雷神」의 그림을 번개를 쥔 독수리로 바꿨습니다	El título «千里眼» ahora muestra una brújula y «雷神», un águila que sujeta rayos
-NE	称号の勲章の形を、連続正解は十字、参加した週は花、週間の順位は星に揃えました	Title medals now share one shape per theme: crosses for answer streaks, flowers for weeks played, stars for weekly rank	称号勋章的形状已按主题统一：连续答对为十字，参加周数为花形，周排名为星形	칭호 훈장의 모양을 주제별로 맞췄습니다. 연속 정답은 십자, 참가한 주는 꽃, 주간 순위는 별입니다	Las medallas de los títulos comparten forma por tema: cruz para rachas de aciertos, flor para semanas jugadas y estrella para la clasificación semanal
 NE	管理人	Admin	管理员	관리자	Administrador
 NE	管理人だけ	Admin only	管理员专属	관리자 전용	Solo admin
 NE	クリエイター	Creator	创作者	크리에이터	Creador
 NE	運営が認定	Team pick	官方认定	운영진 인정	Elegido por el equipo
 NE	クリエイターの勲章を渡す	Give the Creator medal	授予创作者勋章	크리에이터 훈장 주기	Dar la medalla de Creador
 NE	クリエイターの勲章を取り消す	Take back the Creator medal	收回创作者勋章	크리에이터 훈장 취소	Retirar la medalla de Creador
-NE	運営が認めた人に、クリエイターの勲章が付くようになりました	People recognized by the team now carry a Creator medal	获官方认可的用户现在会带有创作者勋章	운영진이 인정한 사람에게 크리에이터 훈장이 붙습니다	Las personas reconocidas por el equipo ahora llevan la medalla de Creador
 NE	クリエイターの勲章を申請	Apply for the Creator medal	申请创作者勋章	크리에이터 훈장 신청	Solicitar la medalla de creador
 NE	クリエイターの申請	Creator applications	创作者申请	크리에이터 신청 목록	Solicitudes de creador
 NE	クリエイターとして認められました	You are now a verified creator	您已被认定为创作者	크리에이터로 인정되었습니다	Ya eres creador verificado
@@ -519,13 +484,9 @@ NE	活動名・活動の内容・公式アカウントを入れてください	E
 NE	公式アカウントのURLが正しくありません	The official account URL is not valid	官方账号网址不正确	공식 계정 URL이 올바르지 않습니다	La URL de la cuenta oficial no es válida
 NE	身分証の画像を選んでください	Choose an image of your ID	请选择证件图片	신분증 이미지를 선택해 주세요	Elige una imagen de tu documento
 NE	身分証の画像を送るには、同意のチェックが要ります	Tick the consent box to send your ID image	发送证件图片需要勾选同意	신분증 이미지를 보내려면 동의에 체크해야 합니다	Marca la casilla de consentimiento para enviar la imagen
-NE	公に活動している人が、自分のプロフィールからクリエイターの勲章を申請できるようにしました	People with a public presence can now apply for the Creator medal from their profile	公开活动的人士现在可以从自己的个人资料申请创作者勋章	공개적으로 활동하는 사람이 자신의 프로필에서 크리에이터 훈장을 신청할 수 있게 했습니다	Las personas con actividad pública ya pueden solicitar la medalla de creador desde su perfil
 NE	クリエイターの勲章	Creator medal	创作者勋章	크리에이터 훈장	Medalla de creador
-NE	クイズのランキングに「称号」のタブを作り、付ける称号をそこで選べるようにしました	The quiz ranking has a new Titles tab where you choose which titles to wear	测验排行榜新增“称号”标签，可在那里选择要佩戴的称号	퀴즈 랭킹에 「칭호」 탭을 만들어 달 칭호를 거기서 고를 수 있습니다	El ranking del quiz tiene una pestaña de títulos donde eliges cuáles llevar
 NE	称号をもらうには、Googleでログインしてください。	Sign in with Google to earn titles.	要获得称号，请使用 Google 登录。	칭호를 받으려면 Google로 로그인하세요.	Inicia sesión con Google para conseguir títulos.
 NE	称号	Titles	称号	칭호	Títulos
-NE	クイズのランキングは、50位までを載せるようにしました	The quiz ranking now lists the top 50	测验排行榜现在显示前50名	퀴즈 랭킹은 이제 50위까지 보여 줍니다	El ranking del quiz muestra ahora los 50 primeros
-NE	名前の横に出るIDの4文字を、# から @ に変えました	The four-character ID next to names now starts with @ instead of #	名字旁的4位ID，开头由 # 改为 @	이름 옆에 나오는 ID 네 글자의 앞 기호를 #에서 @로 바꿨습니다	El ID de cuatro caracteres junto al nombre ahora empieza con @ en lugar de #
 NE	管理人だけが持っている勲章です。	Only the admin has this medal.	只有管理员拥有的勋章。	관리자만 가진 훈장입니다.	Solo el administrador tiene esta medalla.
 NE	運営が認めたクリエイターに付く勲章です。	Given to creators recognized by the team.	授予官方认可的创作者的勋章。	운영진이 인정한 크리에이터에게 붙는 훈장입니다.	Se otorga a creadores reconocidos por el equipo.
 NE	クイズに初めて答えるともらえます。	Earned by answering the quiz for the first time.	首次回答测验即可获得。	퀴즈에 처음 답하면 받을 수 있습니다.	Se consigue al responder al quiz por primera vez.
@@ -543,26 +504,11 @@ NE	クイズの週間ランキングで10位以内に入るともらえます。
 NE	クイズの週間ランキングで3位以内に入るともらえます。	Earned by finishing in the top 3 of the weekly quiz ranking.	在测验周榜进入前3名即可获得。	퀴즈 주간 랭킹에서 3위 안에 들면 받을 수 있습니다.	Se consigue al quedar entre los 3 primeros del ranking semanal del quiz.
 NE	クイズの週間ランキングで1位に3回なるともらえます。	Earned by finishing No. 1 in the weekly quiz ranking 3 times.	在测验周榜获得3次第1名即可获得。	퀴즈 주간 랭킹에서 1위를 3번 하면 받을 수 있습니다.	Se consigue al quedar 1.º 3 veces en el ranking semanal del quiz.
 NE	クイズの週間ランキングで1位に10回なるともらえます。	Earned by finishing No. 1 in the weekly quiz ranking 10 times.	在测验周榜获得10次第1名即可获得。	퀴즈 주간 랭킹에서 1위를 10번 하면 받을 수 있습니다.	Se consigue al quedar 1.º 10 veces en el ranking semanal del quiz.
-NE	プロフィールの勲章を押すと、もらえる条件が出るようにしました	Tap a medal on a profile to see how it is earned	点击个人资料中的勋章即可查看获得条件	프로필의 훈장을 누르면 받는 조건이 나옵니다	Toca una medalla en un perfil para ver cómo se consigue
-NE	名前の横の@を、プロフィールの編集で自分の好きな文字に決められるようにしました	You can now choose your own @ next to your name when editing your profile	现在可以在编辑个人资料时，自定名字旁的 @	프로필 편집에서 이름 옆의 @를 원하는 글자로 정할 수 있게 했습니다	Ahora puedes elegir tu propio @ junto al nombre al editar tu perfil
 NE	ほかの人が使っている@は使えません。空にすると、自動で付いた4文字に戻ります。	You can't use an @ that someone else has. Leave it empty to go back to your automatic four characters.	不能使用他人已用的 @。留空则恢复为自动分配的4位字符。	다른 사람이 쓰는 @는 쓸 수 없습니다. 비워 두면 자동으로 붙은 네 글자로 돌아갑니다.	No puedes usar un @ que ya tenga otra persona. Déjalo vacío para volver a tus cuatro caracteres automáticos.
 NE	この@は、ほかの人が使っています	Someone else is already using this @	此 @ 已被他人使用	다른 사람이 이미 쓰고 있는 @입니다	Otra persona ya usa este @
-NE	検索・広場・メッセージのページの見た目を、落ち着いた紺に新しくしました	Search, Plaza and Messages have a new look in a calm navy	搜索、广场和消息页面换成了沉稳的藏青色新外观	검색·광장·메시지 페이지를 차분한 남색의 새 디자인으로 바꿨습니다	Buscar, Plaza y Mensajes tienen un nuevo aspecto en azul marino sobrio
-NE	検索のページの赤い数字を、前の濃さに戻しました	Red numbers on the Search page are back to their original strength	搜索页面的红色数字恢复为原来的深度	검색 페이지의 빨간 숫자를 이전 진하기로 되돌렸습니다	Los números rojos de Buscar vuelven a su intensidad original
-NE	広場のいちばん上に、アプリ名をまた表示するようにしました	The app name is back at the top of the Plaza	广场顶部重新显示应用名称	광장 맨 위에 앱 이름을 다시 표시합니다	El nombre de la app vuelve a aparecer arriba en la Plaza
 NE	@（20文字まで）	@ (up to 20 characters)	@（最多20个字符）	@(20자까지)	@ (hasta 20 caracteres)
 NE	@は20文字までで、空白と / と @ は使えません	Your @ can be up to 20 characters, without spaces, / or @	@ 最多20个字符，不能包含空格、/ 和 @	@는 20자까지이며 공백, /, @는 쓸 수 없습니다	Tu @ puede tener hasta 20 caracteres, sin espacios, / ni @
-NE	名前の横の@を、日本語や1文字でも、20文字まで自由に決められるようにしました	You can now choose any @ you like next to your name, up to 20 characters in any language	名字旁的 @ 现在可自由设定，支持任何语言，最多20个字符	이름 옆의 @를 어떤 언어로든 20자까지 자유롭게 정할 수 있게 했습니다	Ahora puedes elegir libremente tu @, en cualquier idioma y de hasta 20 caracteres
-NE	クイズのランキングの見た目を作り直しました。上位3人は、金・銀・銅の月桂樹の輪で表示します	Redesigned the quiz leaderboard. The top three now appear in gold, silver and bronze laurel wreaths	重新设计了测验排行榜。前三名以金、银、铜月桂花环展示	퀴즈 랭킹 화면을 새로 디자인했습니다. 상위 3명은 금·은·동 월계관으로 표시합니다	Rediseñamos la clasificación del quiz. Los tres primeros aparecen con coronas de laurel de oro, plata y bronce
 NE	長押しで上下に移動できます	Press and hold to move up or down	长按即可上下移动	길게 눌러 위아래로 옮길 수 있어요	Mantén pulsado para subir o bajar
-NE	検索の画面に、銘柄を長押しすると上下に移動できることを知らせる案内を付けました	Added a hint on the Search screen showing that you can press and hold a stock to move it up or down	在搜索页面新增提示，告知长按股票即可上下移动	검색 화면에 종목을 길게 누르면 위아래로 옮길 수 있다는 안내를 추가했습니다	Añadimos una ayuda en la pantalla de búsqueda: mantén pulsada una acción para subirla o bajarla
-NE	書き込みを開いたときの返信の一覧で、どの返信がだれへの返信か、左の枝分かれの線でわかるようにしました	When you open a post, branch lines on the left now show who each reply is answering	打开帖子后，回复列表左侧的分支线会显示每条回复是在回复谁	글을 열었을 때 답글 목록 왼쪽의 가지 선으로 어떤 답글이 누구에게 단 것인지 알 수 있게 했습니다	Al abrir una publicación, las líneas ramificadas de la izquierda muestran a quién responde cada respuesta
-NE	設定の「カラー」を「着せ替え」に変え、「ホワイト」を足しました。選ぶと、チャートや教科書も含めて全部の画面が白でそろいます	Colors in Settings is now Theme, with a new White option. Choose it to make every screen white, including charts and the textbook	设置中的“颜色”改名为“主题”，并新增“白色”。选择后，包括图表和教科书在内的所有页面都会统一为白色	설정의 “색상”을 “테마”로 바꾸고 “화이트”를 추가했습니다. 고르면 차트와 교과서까지 모든 화면이 흰색으로 통일됩니다	Colores, en Ajustes, ahora se llama Tema e incluye Blanco. Elígelo para ver todas las pantallas en blanco, incluidos los gráficos y el manual
-NE	全部の画面を、同じ色の角丸の札にそろえました。最初の色は今までと同じ紺です	Every screen now uses the same rounded cards and colors. The default is still navy	所有页面统一为相同颜色的圆角卡片。默认颜色仍为藏青色	모든 화면을 같은 색의 둥근 카드로 통일했습니다. 기본 색은 지금까지와 같은 남색입니다	Todas las pantallas usan ahora las mismas tarjetas redondeadas y colores. El color inicial sigue siendo azul marino
-NE	メニューから、保有株や条件検索などのページを1回押すだけで開けるようにしました	Pages such as Holdings and Screener now open with one tap from the Menu	现在从菜单只需点按一次即可打开持仓、条件选股等页面	메뉴에서 보유 주식, 조건 검색 등의 페이지를 한 번만 눌러 열 수 있게 했습니다	Páginas como Cartera y Filtro se abren ahora con un solo toque desde el menú
-NE	銘柄の掲示板で、自分のアイコンが大きくはみ出すことがあるのを直しました	Fixed your icon sometimes appearing far too large on stock boards	修复了在股票讨论区中自己的头像有时显示过大的问题	종목 게시판에서 내 아이콘이 크게 삐져나오는 일이 있던 문제를 고쳤습니다	Corregimos que tu icono a veces apareciera demasiado grande en los foros de acciones
-NE	広場と銘柄の掲示板で、@を打つと相手の候補が出て、メンションできるようになりました。書き込みの中の@を押すと、その人のプロフィールが開きます	On the Plaza and stock boards, type @ to pick someone and mention them. Tap an @ in a post to open that person's profile	在广场和股票讨论区输入 @ 会显示候选用户，可以提及对方。点按帖子中的 @ 即可打开该用户的资料	광장과 종목 게시판에서 @를 입력하면 상대 후보가 나와 멘션할 수 있습니다. 글 속의 @를 누르면 그 사람의 프로필이 열립니다	En la Plaza y los foros de acciones, escribe @ para elegir a alguien y mencionarlo. Toca un @ en una publicación para abrir su perfil
-NE	自分がメンションされると、下の「広場」のタブに数が出ます。広場の「メンション」で一覧を見て、そのまま返信できます	When someone mentions you, a count appears on the Plaza tab. See them all under Mentions in the Plaza and reply from there	有人提及你时，底部“广场”标签会显示数量。可在广场的“提及”中查看列表并直接回复	누군가 나를 멘션하면 아래 '광장' 탭에 숫자가 표시됩니다. 광장의 '멘션'에서 목록을 보고 바로 답글을 쓸 수 있습니다	Cuando alguien te menciona, aparece un número en la pestaña Plaza. Míralas en Menciones, dentro de la Plaza, y responde desde ahí
 NE	資産合計	Total assets	资产合计	총자산	Patrimonio total
 NE	預り金	Cash	现金余额	예수금	Efectivo
 NE	預り金（証券口座の現金）	Cash in your brokerage account	现金余额（证券账户内的现金）	예수금(증권 계좌의 현금)	Efectivo en tu cuenta de valores
@@ -570,7 +516,6 @@ NE	株の評価額＋預り金	Stocks + cash	股票市值＋现金	주식 평가
 NR	^資産の([\d.]+)%$	$1% of assets	占资产的$1%	자산의 $1%	$1% del patrimonio
 NR	^預り金を([\d,]+)円にしました$	Cash set to ¥$1	现金余额已设为$1日元	예수금을 $1엔으로 저장했습니다	Efectivo guardado: ¥$1
 NE	預り金は数字で入れてください（例：500000）	Enter cash as a number (e.g. 500000)	请用数字输入现金余额（例：500000）	예수금은 숫자로 입력해 주세요(예: 500000)	Introduce el efectivo con números (p. ej., 500000)
-NE	保有株のページに、預り金（証券口座の現金）を入れられるようにしました。入れると、株と合わせた資産合計が出て、構成比の円グラフにも入ります	You can now enter cash held in your brokerage account on the Holdings page. It shows your total assets with stocks and is included in the breakdown pie chart	持仓页面现在可以输入现金余额（证券账户内的现金）。输入后会显示与股票合计的资产总额，并计入构成比饼图	보유 주식 페이지에 예수금(증권 계좌의 현금)을 넣을 수 있게 했습니다. 넣으면 주식과 합친 총자산이 나오고 구성비 원그래프에도 포함됩니다	Ahora puedes introducir el efectivo de tu cuenta de valores en Mi cartera. Verás el patrimonio total junto con las acciones y se incluirá en el gráfico de composición
 NE	「3,000円以上」など、銘柄ごとの条件。株価は取引時間中に届きます	Per-stock conditions such as "¥3,000 or more". Price alerts arrive during market hours	为每只股票设置「3,000日元以上」等条件。股价通知在交易时段内送达	'3,000엔 이상' 같은 종목별 조건. 주가 알림은 거래 시간 중에 옵니다	Condiciones por acción, como «¥3,000 o más». Los avisos de precio llegan en horario de mercado
 NE	通知をオンにしました。	Alerts are on.	已开启通知。	알림을 켰습니다.	Avisos activados.
 NE	通知はオンです。	Alerts are on.	通知已开启。	알림이 켜져 있습니다.	Los avisos están activados.
@@ -588,8 +533,6 @@ NE	にすると、全部の銘柄を取引時間中に通知します。	␣cove
 NE	取引時間中に通知	Alert during market hours	交易时段内通知	거래 시간 중 알림	Aviso en horario de mercado
 NE	引け後に通知	Alert after the close	收盘后通知	장 마감 후 알림	Aviso tras el cierre
 NE	同じ条件の通知は1日1回までです。「以上になった」「以下になった」は、前の日の終値かその日の途中で届いていなかったときだけ通知します。RSIは設定の期間で計算します。	Each condition alerts at most once a day. "At or above" and "at or below" alert only if the condition was unmet at the previous close or at some point that day. RSI uses the period in your settings.	同一条件每天最多通知一次。「达到以上」「跌至以下」仅在前一日收盘或当日盘中曾未达到时通知。RSI按设置的周期计算。	같은 조건의 알림은 하루 한 번까지입니다. '이상'과 '이하'는 전일 종가나 당일 중에 조건에 도달하지 않았던 경우에만 알립니다. RSI는 설정한 기간으로 계산합니다.	Cada condición avisa como máximo una vez al día. «Igual o superior» e «igual o inferior» avisan solo si no se cumplía al cierre anterior o en algún momento del día. El RSI usa el periodo de tus ajustes.
-NE	「自分で決める通知」の株価の条件を、取引時間中に届いたときに通知するようにしました。無料は1銘柄、プレミアムプランは全部の銘柄が対象です	Price conditions in Custom alerts now notify you during market hours. Free covers one stock; Premium covers all of them	「自定义通知」的股价条件现在会在交易时段内达到时通知。免费版限1只股票，高级方案适用于全部股票	'직접 정하는 알림'의 주가 조건을 거래 시간 중에 도달하면 알리도록 했습니다. 무료는 1종목, 프리미엄 플랜은 모든 종목이 대상입니다	Las condiciones de precio de Alertas personalizadas avisan ahora en horario de mercado. Gratis para una acción; Premium para todas
-NE	プレミアムプランでは、通知の条件を200個まで作れるようにしました	Premium now allows up to 200 alert conditions	高级方案最多可创建200个通知条件	프리미엄 플랜에서는 알림 조건을 200개까지 만들 수 있습니다	Premium permite ahora hasta 200 condiciones de aviso
 NE	プレミアムプラン	Premium plan	高级方案	프리미엄 플랜	Plan Premium
 NE	成績表	Performance	成绩表	성적표	Rendimiento
 NE	資産の推移	Total assets over time	资产走势	자산 추이	Evolución del patrimonio
@@ -625,7 +568,6 @@ NE	始め直す	Restart	重新开始	다시 시작	Reiniciar
 NE	もう一度押すと、記録を消します	Tap again to erase the record	再按一次将删除记录	한 번 더 누르면 기록을 지웁니다	Toca otra vez para borrar el registro
 NE	成績の記録を今日から始め直しました	The record now starts from today	已从今天重新开始记录成绩	오늘부터 기록을 다시 시작했습니다	El registro empieza de nuevo desde hoy
 NE	資産の推移と、日経平均との差、予想配当をグラフで見られます（保有株の「成績表」）	Charts of your assets, the gap to the Nikkei 225 and expected dividends (Performance, under Holdings)	可用图表查看资产走势、与日经平均的差距和预计股息（持仓中的“成绩表”）	자산 추이, 닛케이 평균과의 차이, 예상 배당을 그래프로 볼 수 있습니다(보유 종목의 ‘성적표’)	Gráficos de tu patrimonio, la diferencia con el Nikkei 225 y los dividendos previstos (Rendimiento, en Cartera)
-NE	保有株に「成績表」を足しました。預り金も入れた資産の推移、日経平均との差、年間の予想配当をグラフで見られます（プレミアムプランの機能です）	Added Performance under Holdings: charts of your total assets including cash, the gap to the Nikkei 225 and expected yearly dividends (a Premium plan feature)	在持仓中新增“成绩表”：可用图表查看含现金的资产走势、与日经平均的差距和全年预计股息（高级方案功能）	보유 종목에 ‘성적표’를 추가했습니다. 예수금을 포함한 자산 추이, 닛케이 평균과의 차이, 연간 예상 배당을 그래프로 볼 수 있습니다(프리미엄 플랜 기능)	Nuevo apartado Rendimiento en Cartera: gráficos de tu patrimonio con efectivo, la diferencia con el Nikkei 225 y los dividendos anuales previstos (función del plan Premium)
 NR	^評価額に対して([\d.]+)%$	$1% of stock value	占市值的$1%	평가액의 $1%	$1% del valor de las acciones
 NR	^税引き後の目安 ([\d,]+)円$	About ¥$1 after tax	税后约$1日元	세후 약 $1엔	Unos ¥$1 netos
 NR	^日経平均 ([+−±][\d.]+%)$	Nikkei 225 $1	日经平均 $1	닛케이 평균 $1	Nikkei 225 $1
@@ -655,7 +597,6 @@ NE	配当の日付のデータがまだありません。	No dividend dates yet.
 NE	決算の日付のデータがまだありません。	No earnings dates yet.	暂无财报日期数据。	실적 날짜 데이터가 아직 없습니다.	Aún no hay fechas de resultados.
 NE	出来高が急に増えて上昇	Up on a volume surge	放量上涨	거래량 급증과 함께 상승	Sube con fuerte volumen
 NE	出来高が急に増えて下落	Down on a volume surge	放量下跌	거래량 급증과 함께 하락	Baja con fuerte volumen
-NE	「朝のレポート」を足しました。保有株の資産の増減、前の営業日に出たサイン、決算と配当の予定が1枚で見られます。メニューの「保有株・決算」から開けます	New Morning report: changes in your holdings, signals from the last trading day, and upcoming earnings and dividends on one page. Open it from Holdings & earnings in the Menu	新增"早报"：持仓资产增减、上一交易日的信号、财报与股息日程一页看全。可从菜单的"持仓与财报"打开	'아침 리포트'를 추가했습니다. 보유 주식의 자산 증감, 직전 거래일에 나온 신호, 실적·배당 일정을 한 장으로 볼 수 있습니다. 메뉴의 '보유 주식·실적'에서 열 수 있습니다	Nuevo Informe matutino: cambios de tu cartera, señales del último día de bolsa y próximos resultados y dividendos en una página. Ábrelo desde Cartera y resultados en el Menú
 NR	^([\d/]+)の終値でまとめています$	Based on the $1 close	根据$1收盘价汇总	$1 종가 기준	Según el cierre del $1
 NR	^(\d+)銘柄は読み込み中$	$1 stocks still loading	$1只股票加载中	$1개 종목 불러오는 중	Cargando $1 acciones
 NR	^(\d+)銘柄は株価を読み込めなかったので、入っていません。$	$1 stocks are not included because their prices could not be loaded.	$1只股票因无法加载股价而未计入。	$1개 종목은 주가를 불러오지 못해 포함되지 않았습니다.	$1 acciones no están incluidas porque no se pudieron cargar sus precios.
@@ -667,4 +608,52 @@ NR	^あと(\d+)日$	in $1 days	还有$1天	$1일 남음	en $1 días
 NR	^この先(\d+)日に予定はありません。$	Nothing scheduled in the next $1 days.	未来$1天内没有日程。	앞으로 $1일 안에 일정이 없습니다.	Nada previsto en los próximos $1 días.
 D	保有株の資産の増減、前の営業日に出たサイン、決算と配当の予定を、毎朝1枚にまとめます。	-	每天早上用一页汇总持仓资产增减、上一交易日的信号以及财报和股息日程。	보유 주식의 자산 증감, 직전 거래일에 나온 신호, 실적·배당 일정을 매일 아침 한 장으로 정리합니다.	Cada mañana, en una página: cambios de tu cartera, señales del último día de bolsa y próximos resultados y dividendos.
 D	増減は、今の株数と預り金のまま変わらなかったとして計算しています。サインは過去の株価から機械的に出したもので、売買をすすめるものではありません。配当の日付と金額の「見込み」は前の年の配当から出しているので、会社の発表で確かめてください。	-	增减按当前股数和现金余额不变计算。信号由历史股价机械得出，并非买卖建议。股息日期和金额的"预计"基于去年的股息，请以公司公告为准。	증감은 현재 주식 수와 예수금이 그대로였다고 보고 계산합니다. 신호는 과거 주가에서 기계적으로 나온 것이며 매매를 권하는 것이 아닙니다. 배당 날짜와 금액의 '예상'은 작년 배당을 바탕으로 하므로 회사 발표로 확인하세요.	Los cambios suponen que tus acciones y efectivo no han variado. Las señales se calculan de forma mecánica con precios pasados y no son una recomendación. Las fechas e importes previstos de dividendos se basan en el año anterior; confírmalos con el anuncio de la empresa.
-NE	「朝のレポート」ができたことを、営業日の朝7時ごろに通知で受け取れるようにしました。設定の「通知」で選べます	You can now be notified around 7 a.m. Japan time on trading days when the Morning report is ready. Choose it in Settings > Notifications	现在可在交易日日本时间早上7点左右收到早报已生成的通知，可在设置的「通知」中选择	영업일 일본 시간 아침 7시쯤 아침 리포트가 완성되면 알림을 받을 수 있습니다. 설정의 알림에서 선택할 수 있습니다	Ya puedes recibir un aviso hacia las 7:00 (hora de Japón) los días de mercado cuando el informe matutino esté listo. Actívalo en Ajustes > Notificaciones
+NE	新機能	New features	新功能	새 기능	Novedades
+NE	改善	Improvements	改进	개선	Mejoras
+NE	不具合の修正	Bug fixes	问题修复	오류 수정	Correcciones
+NE	最新	Latest	最新	최신	Actual
+NE	資産管理と通知機能の拡充	Expanded asset management and alerts	资产管理与通知功能升级	자산 관리 및 알림 기능 확대	Más funciones de patrimonio y alertas
+NE	保有株に「成績表」と「朝のレポート」を追加しました。資産の推移や、決算・配当の予定をまとめて確認できます。「成績表」はプレミアムプランの機能です。	Added Performance and Morning report to Holdings. Review your asset trend and upcoming earnings and dividends in one place. Performance is a Premium plan feature.	持仓新增“成绩表”和“早报”，可集中查看资产走势以及财报、股息日程。“成绩表”为高级方案功能。	보유 종목에 ‘성적표’와 ‘아침 리포트’를 추가했습니다. 자산 추이와 실적·배당 일정을 한곳에서 확인할 수 있습니다. ‘성적표’는 프리미엄 플랜 기능입니다.	Cartera incorpora Rendimiento e Informe matutino, con la evolución de tu patrimonio y los próximos resultados y dividendos. Rendimiento es una función del plan Premium.
+NE	預り金の登録に対応しました。株式と合わせた資産合計を表示します。	You can now register your cash balance. Total assets including stocks are shown.	支持登记账户现金，并显示与股票合计的总资产。	예수금 등록을 지원합니다. 주식과 합산한 총자산을 표시합니다.	Ya puedes registrar tu efectivo. Se muestra el patrimonio total junto con las acciones.
+NE	株価の条件通知を、取引時間中にお届けするようになりました。無料プランは1銘柄、プレミアムプランは全銘柄が対象です。	Price alerts are now delivered during trading hours: one stock on the free plan, all stocks on the Premium plan.	股价条件通知现可在交易时段内送达。免费方案限1只股票，高级方案适用于全部股票。	주가 조건 알림을 거래 시간 중에 보내 드립니다. 무료 플랜은 1개 종목, 프리미엄 플랜은 모든 종목이 대상입니다.	Las alertas de precio llegan ahora durante la sesión: un valor en el plan gratuito y todos en el plan Premium.
+NE	広場と銘柄の掲示板に、画像の投稿、メンション、書き込みの検索を追加しました。	Added photo posts, mentions and post search to the Plaza and stock boards.	广场和个股留言板新增图片发布、提及和帖子搜索功能。	광장과 종목 게시판에 이미지 게시, 멘션, 글 검색을 추가했습니다.	La Plaza y los foros de valores incorporan fotos, menciones y búsqueda de mensajes.
+NE	画面のデザインを統一し、「着せ替え」に「ホワイト」を追加しました。	Unified the design across all screens and added a White theme.	统一了各页面的设计，并在主题中新增“白色”。	화면 디자인을 통일하고 테마에 ‘화이트’를 추가했습니다.	Diseño unificado en todas las pantallas y nuevo tema Blanco.
+NE	パソコンの横長画面に合わせた表示に対応しました。	Optimized the layout for wide desktop screens.	优化了电脑宽屏下的显示。	PC의 가로로 넓은 화면에 맞춘 표시를 지원합니다.	Diseño adaptado a las pantallas anchas de ordenador.
+NE	botの書き込みを含む掲示板に、その旨を表示するようにしました。	Boards that include bot posts now say so.	包含机器人帖子的留言板现会注明。	봇의 글이 포함된 게시판에 해당 사실을 표시합니다.	Los foros con mensajes de bots ahora lo indican.
+NE	掲示板でアイコンの表示が崩れることがある不具合を修正しました。	Fixed an issue where icons could display incorrectly on the boards.	修复了留言板中头像可能显示异常的问题。	게시판에서 아이콘이 잘못 표시될 수 있는 문제를 수정했습니다.	Se corrigió un error por el que los iconos podían mostrarse mal en los foros.
+NE	ローソク足の学習機能の拡充	Expanded candlestick learning	K线学习功能升级	캔들 학습 기능 확대	Más contenido para aprender velas
+NE	教科書を全50章に拡充しました。実際の相場の局面を、当時の株価で学べます。	The textbook now has 50 chapters, including real market episodes with the actual prices.	教科书扩充至全50章，可通过当时的真实股价学习实际行情。	교과서를 전 50장으로 확대했습니다. 실제 시장 국면을 당시 주가로 배울 수 있습니다.	El manual llega a 50 capítulos, con episodios reales del mercado y sus precios.
+NE	クイズに、週間・通算・連続正解のランキングと称号を追加しました。	Added weekly, all-time and streak rankings, plus titles, to the quiz.	测验新增每周、累计、连续答对排行榜及称号。	퀴즈에 주간·통산·연속 정답 랭킹과 칭호를 추가했습니다.	El test incorpora clasificaciones semanal, total y de rachas, además de títulos.
+NE	クリエイターの勲章を新設しました。プロフィールから申請できます。	Introduced the Creator medal. Apply from your profile.	新设创作者勋章，可从个人资料页申请。	크리에이터 훈장을 신설했습니다. 프로필에서 신청할 수 있습니다.	Nueva medalla de Creador. Solicítala desde tu perfil.
+NE	名前の横に表示する@を、自由に設定できるようになりました。	You can now choose the @ handle shown next to your name.	现可自由设置显示在名字旁的@。	이름 옆에 표시되는 @를 자유롭게 설정할 수 있습니다.	Ya puedes elegir el @ que aparece junto a tu nombre.
+NE	クイズで解いた問題の見直しと保存に対応しました。	You can now review and save quiz questions you have answered.	支持回顾和保存已作答的测验题目。	퀴즈에서 푼 문제의 복습과 저장을 지원합니다.	Ya puedes repasar y guardar las preguntas del test que has respondido.
+NE	保有株の構成比を円グラフで表示するようにしました。	Your portfolio breakdown is now shown as a pie chart.	持仓占比现以饼图显示。	보유 종목의 구성비를 원그래프로 표시합니다.	La composición de tu cartera se muestra ahora en un gráfico circular.
+NE	「ローソク足」と「強いサイン」の提供開始	Introducing Candlesticks and Strong signals	“K线”与“强势信号”上线	‘캔들’과 ‘강한 신호’ 제공 시작	Llegan Velas y Señales fuertes
+NE	ローソク足の見方を学べる教科書とクイズを追加しました。	Added a textbook and a quiz for learning to read candlesticks.	新增学习K线看法的教科书和测验。	캔들 보는 법을 배우는 교과서와 퀴즈를 추가했습니다.	Nuevo manual y test para aprender a leer velas.
+NE	「強いサイン」を追加しました。24種類のサインの成績を毎営業日集計し、成績順に該当銘柄とともに表示します。	Added Strong signals: 24 signals are re-evaluated every trading day and ranked by results, with the matching stocks.	新增“强势信号”：每个交易日统计24种信号的表现，按成绩排序并显示对应股票。	‘강한 신호’를 추가했습니다. 24가지 신호의 성적을 매 거래일 집계해 성적순으로 해당 종목과 함께 표시합니다.	Nuevo apartado Señales fuertes: 24 señales evaluadas cada día de bolsa y ordenadas por resultados, con sus valores.
+NE	メニューと設定の項目を、長押しで並べ替えられるようになりました。	Menu and Settings items can now be reordered with a long press.	菜单和设置项目现可长按排序。	메뉴와 설정 항목을 길게 눌러 순서를 바꿀 수 있습니다.	Ya puedes reordenar los elementos del Menú y Ajustes con una pulsación larga.
+NE	仮想売買のシミュレーションが途中で停止することがある不具合を修正しました。	Fixed an issue where the paper trading simulation could stop partway.	修复了模拟交易的模拟过程可能中途停止的问题。	모의 매매 시뮬레이션이 도중에 멈출 수 있는 문제를 수정했습니다.	Se corrigió un error por el que la simulación podía detenerse a medias.
+NE	保有株・決算カレンダー・売買ルールの提供開始	Introducing Holdings, Earnings calendar and Trading rules	持仓、财报日历、交易规则上线	보유 종목·실적 캘린더·매매 규칙 제공 시작	Llegan Cartera, Calendario de resultados y Reglas
+NE	「保有株」を追加しました。評価額、損益、予想配当、構成比を確認できます。	Added Holdings: check market value, profit and loss, expected dividends and breakdown.	新增“持仓”，可查看市值、盈亏、预计股息和占比。	‘보유 종목’을 추가했습니다. 평가액, 손익, 예상 배당, 구성비를 확인할 수 있습니다.	Nuevo apartado Cartera: valor, ganancias y pérdidas, dividendos previstos y composición.
+NE	「決算カレンダー」を追加しました。登録銘柄と保有株の決算発表日を表示します。	Added the Earnings calendar with report dates for your saved stocks and holdings.	新增“财报日历”，显示自选股和持仓的财报发布日。	‘실적 캘린더’를 추가했습니다. 등록 종목과 보유 종목의 실적 발표일을 표시합니다.	Nuevo Calendario de resultados con las fechas de tus valores guardados y tu cartera.
+NE	「売買ルール」を追加しました。指標を組み合わせた独自のルールを、過去約2年の株価で検証できます。	Added Trading rules: combine indicators into your own rule and test it on about two years of prices.	新增“交易规则”，可将指标组合成自己的规则，并用过去约2年的股价验证。	‘매매 규칙’을 추가했습니다. 지표를 조합한 나만의 규칙을 과거 약 2년의 주가로 검증할 수 있습니다.	Nuevas Reglas: combina indicadores y prueba tu regla con unos dos años de precios.
+NE	銘柄ごとに条件を設定できる「自分で決める通知」を追加しました。	Added custom alerts with conditions you set for each stock.	新增可按股票设置条件的自定义通知。	종목별로 조건을 설정하는 ‘직접 정하는 알림’을 추가했습니다.	Nuevas alertas propias con condiciones para cada valor.
+NE	中国語（簡体字・繁体字）、韓国語、スペイン語に対応しました。	Added support for Chinese (Simplified and Traditional), Korean and Spanish.	新增中文（简体、繁体）、韩语和西班牙语。	중국어(간체·번체), 한국어, 스페인어를 지원합니다.	Disponible en chino (simplificado y tradicional), coreano y español.
+NE	プロフィールの項目を拡充し、画面の配色を選べるようになりました。	Profiles have more fields, and you can now choose the app's colors.	丰富了个人资料项目，并可选择界面配色。	프로필 항목을 늘리고 화면 색상을 선택할 수 있게 했습니다.	Perfiles más completos y colores de la app a tu elección.
+NE	銘柄検索と安定性の向上	Better stock search and stability	股票搜索与稳定性提升	종목 검색 및 안정성 향상	Mejor búsqueda y estabilidad
+NE	銘柄検索が、ひらがなや英字交じりの入力に対応しました。	Stock search now accepts hiragana and mixed Latin input.	股票搜索支持平假名及混合英文字母的输入。	종목 검색이 히라가나와 영문 혼합 입력을 지원합니다.	La búsqueda admite hiragana y texto mezclado con letras latinas.
+NE	日本株の株価の更新が、朝に始まらないことがある不具合を修正しました。	Fixed an issue where Japanese stock prices sometimes did not start updating in the morning.	修复了日本股票股价早间可能未开始更新的问题。	일본 주식의 주가 업데이트가 아침에 시작되지 않을 수 있는 문제를 수정했습니다.	Se corrigió un error por el que los precios japoneses a veces no empezaban a actualizarse por la mañana.
+NE	プロフィールを読み込めない場合に、「名無し」と表示される不具合を修正しました。	Fixed an issue where users appeared as unnamed when their profile could not be loaded.	修复了无法读取个人资料时显示为“无名”的问题。	프로필을 불러오지 못하면 ‘이름 없음’으로 표시되는 문제를 수정했습니다.	Se corrigió un error por el que aparecían usuarios sin nombre al no cargarse su perfil.
+NE	仮想売買とメッセージの機能向上	Improved paper trading and messages	模拟交易与消息功能提升	모의 매매 및 메시지 기능 향상	Mejoras en la simulación y los mensajes
+NE	仮想売買で、銘柄と株数を選べるようになりました。	You can now choose the stock and number of shares in paper trading.	模拟交易现可选择股票和股数。	모의 매매에서 종목과 주식 수를 선택할 수 있습니다.	Ya puedes elegir el valor y el número de acciones en la simulación.
+NE	メッセージに、既読の表示と本文の検索を追加しました。	Added read receipts and full-text search to messages.	消息新增已读显示和正文搜索。	메시지에 읽음 표시와 본문 검색을 추가했습니다.	Los mensajes incorporan confirmación de lectura y búsqueda en el texto.
+NE	各機能を「メニュー」にまとめ、下のタブから開けるようになりました。	Features are now gathered under Menu in the bottom tabs.	各项功能已汇总至底部标签的“菜单”。	각 기능을 하단 탭의 ‘메뉴’에 모았습니다.	Las funciones se reúnen ahora en Menú, en las pestañas inferiores.
+NE	条件検索などで銘柄を開くと、登録銘柄に自動で追加される不具合を修正しました。	Fixed an issue where opening a stock from the screener and similar pages saved it automatically.	修复了从条件搜索等页面打开股票时自动加入自选股的问题。	조건 검색 등에서 종목을 열면 등록 종목에 자동으로 추가되는 문제를 수정했습니다.	Se corrigió un error por el que abrir un valor desde el buscador por condiciones lo guardaba automáticamente.
+NE	コミュニティ機能と米国株への対応	Community features and US stocks	社区功能与美股支持	커뮤니티 기능 및 미국 주식 지원	Comunidad y acciones de EE. UU.
+NE	アプリ名を「Sterling Indicators」に変更しました。	The app is now called Sterling Indicators.	应用名称更改为“Sterling Indicators”。	앱 이름을 ‘Sterling Indicators’로 변경했습니다.	La app pasa a llamarse Sterling Indicators.
+NE	「広場」、プロフィール、フォロー、メッセージを追加しました。	Added the Plaza, profiles, follows and messages.	新增“广场”、个人资料、关注和消息。	‘광장’, 프로필, 팔로우, 메시지를 추가했습니다.	Nuevos: Plaza, perfiles, seguidores y mensajes.
+NE	米国株と米国ETFに対応しました。	Added US stocks and ETFs.	新增美股和美国ETF。	미국 주식과 미국 ETF를 지원합니다.	Se añaden acciones y ETF de EE. UU.
+NE	条件検索、ランキング、判定の的中率を追加しました。	Added the screener, rankings and signal hit rates.	新增条件搜索、排行榜和判定命中率。	조건 검색, 랭킹, 판정 적중률을 추가했습니다.	Nuevos: búsqueda por condiciones, clasificaciones y tasa de acierto.
+NE	判定の変化をお伝えするプッシュ通知と、Googleログインによる端末間の同期に対応しました。	Added push notifications for signal changes and syncing across devices with Google sign-in.	支持判定变化的推送通知，以及通过Google登录在设备间同步。	판정 변화를 알리는 푸시 알림과 Google 로그인을 통한 기기 간 동기화를 지원합니다.	Notificaciones cuando cambia una señal y sincronización entre dispositivos con Google.
+NE	サービス提供開始	Service launch	服务上线	서비스 제공 시작	Lanzamiento del servicio
+NE	東証の全上場銘柄を、16のテクニカル指標で判定するサービスの提供を開始しました。	Launched: every stock listed on the Tokyo Stock Exchange, rated with 16 technical indicators.	正式上线：以16项技术指标判定东证全部上市股票。	도쿄증권거래소의 모든 상장 종목을 16가지 기술 지표로 판정하는 서비스를 시작했습니다.	Lanzamiento: todos los valores de la Bolsa de Tokio, evaluados con 16 indicadores técnicos.
