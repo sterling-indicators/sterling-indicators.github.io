@@ -36,9 +36,11 @@ service cloud.firestore {
       allow read: if request.auth != null;
       allow create: if request.auth != null
         && okCode(code)
-        && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'ts', 'no', 'q', 'r', 'im'])
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'ts', 'no', 'q', 'r', 'm', 'im'])
         // im は画像の枚数（4枚まで）。中身は下の media に入れる
         && (!('im' in request.resource.data) || (request.resource.data.im is int && request.resource.data.im >= 1 && request.resource.data.im <= 4))
+        // @メンション：@のあとの文字 → uid。1つの書き込みに5人まで
+        && (!('m' in request.resource.data) || (request.resource.data.m is map && request.resource.data.m.size() >= 1 && request.resource.data.m.size() <= 5))
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
@@ -79,6 +81,25 @@ service cloud.firestore {
         && request.resource.data.v in [1, -1]
         && postCountsChanged(code, id);
       allow delete: if request.auth != null && request.auth.uid == uid && postCountsChanged(code, id);
+    }
+    // メンションのお知らせ。{uid} あての一覧で、読めるのも既読にできるのも本人だけ
+    // 作れるのは、その人を m に入れた自分の書き込みと同時のときだけ（書き込みのない知らせは送れない）
+    function mentOk(uid, id, d) {
+      let p = getAfter(postPath(d.code, string(d.no))).data;
+      return id == d.code + '_' + string(d.no) && p.uid == request.auth.uid && p.ts == request.time && uid in p.m.values();
+    }
+    match /ment/{uid}/i/{id} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid != uid
+        && request.resource.data.keys().hasOnly(['by', 'code', 'no', 'ts'])
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.code is string && okCode(request.resource.data.code)
+        && request.resource.data.no is int
+        && request.resource.data.ts == request.time
+        && mentOk(uid, id, request.resource.data);
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rd'])
+        && request.resource.data.rd == true;
     }
     // みんなの予想（銘柄ごとの強気・弱気）。数は誰でも読める。数は自分の票の変化と同時にしか変えられない
     function sentPath(code) { return /databases/$(database)/documents/sent/$(code); }
