@@ -146,7 +146,7 @@ export async function morning(db, T16, html, site, clock = Date.now) {
     try {
       if (!u.subs.length) continue;
       const log = await db.sentLog(u.uid); if (log.includes(key)) continue;
-      if (!await db.send(u, { title: "今朝のレポートができました", body: "保有株の動きと、これからの予定をまとめました。", url: site + "#report", tag: "report" }, 6 * 3600)) continue;
+      if (!await db.send(u, { title: "今朝のレポートができました", body: "保有資産の動きと、これからの予定をまとめました。", url: site + "#report", tag: "report" }, 6 * 3600)) continue;
       n++; await db.saveLog(u.uid, [...log, key]);
     } catch (e) { console.log("通知エラー", e.message); }
   }
