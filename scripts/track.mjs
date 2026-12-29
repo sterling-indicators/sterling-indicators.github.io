@@ -2,6 +2,7 @@
 // （build.py がサイトの data/track.json に置く。全銘柄データを取り直した日だけ計算し直す）
 // あわせて、日本株の19指標と組み合わせ5つについて、直近60営業日の「同じ日に全銘柄を買った場合」との勝率の差を出して並べ、
 // 上位のサインが最新の営業日に点灯した銘柄も書く（sig。画面の「強いサイン」）
+// 日本株の「きょう総合判定が変わった銘柄」と「5営業日前に変わった銘柄のその後」は _xsrc.json に書く（scripts/xpost.mjs がXの投稿文にする）
 // 入り＝点灯した翌日の始値、5日後・20日後の終値で比べる（売りシグナルは下がったら的中）。基準値はサイトの初期値
 import fs from "node:fs";
 import os from "node:os";
@@ -24,7 +25,7 @@ function work(files) {
   const T16 = loadT16();
   const jp = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, "site", "stocks.json"), "utf8")).filter(x => JP_MK.has(x[2])).map(x => x[0]));
   const day = {}, lit = [];  // day[サイン][日付]、lit＝その銘柄の最後の営業日に点灯したサイン
-  const st = Object.fromEntries(KEYS.map(k => [k, { 買: z(), 売: z() }])), base = z(), mon = {}, ev = [];
+  const st = Object.fromEntries(KEYS.map(k => [k, { 買: z(), 売: z() }])), base = z(), mon = {}, ev = [], xs = [];
   let last = "", cnt = 0, ng = 0;
   for (const f of files) {
     try {
@@ -48,6 +49,9 @@ function work(files) {
           put("up", g); put("dn", -g);
           for (const k in bt.hist) { if (k === "ov") continue; const a = bt.hist[k]; if (a[T] !== a[T - 1]) { if (a[T] === "買") put(k + "b", g); else if (a[T] === "売") put(k + "s", -g); } }
         }
+        // Xの投稿用：[コード, 最後の日, 5営業日前, 最後の日に変わった向き, 5営業日前に変わった向き, 5営業日前の翌日の始値からの値動き%]
+        const N5 = n - 6, e5 = ok(N5), turn = T => { const a = bt.hist.ov, v = a[T]; return v === a[T - 1] ? 0 : v === "買" ? 1 : v === "売" ? -1 : 0; };
+        if (e5 && C[n - 1] > C[n - 2] * 0.5 && C[n - 1] < C[n - 2] * 2) xs.push([code, d[n - 1], d[N5], turn(n - 1), turn(N5), +((C[n - 1] / e5 - 1) * 100).toFixed(2)]);
         // 前の日の半分以下・2倍以上になっている銘柄は、株価データの乱れとみなして今日の銘柄に入れない
         if (C[n - 1] > C[n - 2] * 0.5 && C[n - 1] < C[n - 2] * 2) for (const k in bt.hist) { if (k === "ov") continue; const a = bt.hist[k], v = a[n - 1]; if (v !== a[n - 2] && (v === "買" || v === "売")) lit.push([k + (v === "買" ? "b" : "s"), code, d[n - 1]]); }
       }
@@ -65,7 +69,7 @@ function work(files) {
       }
     } catch (e) { ng++; }
   }
-  return { st, base, mon, ev, last, cnt, ng, day, lit };
+  return { st, base, mon, ev, last, cnt, ng, day, lit, xs };
 }
 
 // サインごとに、同じ日・同じ銘柄数で全銘柄を買った（売りは、下がった）場合の勝率と比べる
@@ -94,7 +98,7 @@ else {
   const W = +process.env.TRACK_W || Math.max(1, Math.min(8, os.availableParallelism ? os.availableParallelism() : os.cpus().length)), parts = Array.from({ length: W }, (_, i) => files.filter((f, j) => j % W === i));
   const rs = await Promise.all(parts.map(p => new Promise((ok, ng) => { const w = new Worker(fileURLToPath(import.meta.url), { workerData: p }); w.once("message", ok); w.once("error", ng); })));
   // 各ワーカーの集計を合わせる
-  const st = Object.fromEntries(KEYS.map(k => [k, { 買: z(), 売: z() }])), base = z(), mon = {}, ev = [], day = {}, lit = [];
+  const st = Object.fromEntries(KEYS.map(k => [k, { 買: z(), 売: z() }])), base = z(), mon = {}, ev = [], day = {}, lit = [], xs = [];
   const mg = (a, b) => { a.n += b.n; a.win += b.win; a.sum += b.sum; };
   let last = "", cnt = 0, ng = 0;
   for (const r of rs) {
@@ -102,7 +106,7 @@ else {
     for (const h of HS) mg(base[h], r.base[h]);
     for (const m in r.mon) { const o = (mon[m] = mon[m] || { 買: { n: 0, win: 0, sum: 0 }, 売: { n: 0, win: 0, sum: 0 } }); mg(o["買"], r.mon[m]["買"]); mg(o["売"], r.mon[m]["売"]); }
     for (const k in r.day) for (const d in r.day[k]) { const c = cell(day, k, d); r.day[k][d].forEach((v, i) => { c[i] += v; }); }
-    lit.push(...r.lit);
+    lit.push(...r.lit); xs.push(...r.xs);
     for (const e of r.ev) ev.push(e); if (r.last > last) last = r.last; cnt += r.cnt; ng += r.ng;
   }
   const fin = s => ({ n: s.n, win: s.n ? +(s.win / s.n * 100).toFixed(1) : null, avg: s.n ? +(s.sum / s.n * 100).toFixed(2) : null });
@@ -119,5 +123,10 @@ else {
     sig: signals(day, lit),
   };
   fs.writeFileSync(out, JSON.stringify(res));
+  // 売買のない日があって日付がずれている銘柄は入れない（いちばん多い「5営業日前」にそろえる）
+  const xa = xs.reduce((a, x) => x[1] > a ? x[1] : a, ""), xt = xs.filter(x => x[1] === xa), nd = {};
+  for (const x of xt) nd[x[2]] = (nd[x[2]] || 0) + 1;
+  const from = Object.keys(nd).sort((a, b) => nd[b] - nd[a])[0] || "";
+  fs.writeFileSync(path.join(dir, "_xsrc.json"), JSON.stringify({ asof: xa, from, d: xt.filter(x => x[2] === from).map(x => [x[0], x[3], x[4], x[5]]) }));
   console.log("track:", cnt, "stocks,", ng, "errors,", ev.length, "signals,", res.recent.length, "recent,", W, "workers,", Date.now() - t0, "ms");
 }
