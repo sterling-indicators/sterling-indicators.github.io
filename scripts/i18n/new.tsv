@@ -103,7 +103,7 @@ D	上の欄で銘柄を選んで、株数を入れて「追加」を押してく
 D	仮想の成績で、実際の売買ではありません。手数料・税金・配当は含みません。過去の成績は将来の結果を約束するものではありません。	-	这是虚拟成绩，并非实际交易。不含手续费、税费和股息。过去的成绩不代表未来的结果。	가상 성적이며 실제 매매가 아닙니다. 수수료·세금·배당은 포함하지 않습니다. 과거 성적이 미래 결과를 보장하지 않습니다.	Resultados virtuales, no operaciones reales. No incluye comisiones, impuestos ni dividendos. Los resultados pasados no garantizan resultados futuros.
 D	持っている株の株数と取得単価を入れると、今の評価額・損益・予想配当と、16指標の判定をまとめて表示します。預り金も入れると、株と合わせた資産合計がわかります。保有株と預り金はこの端末に保存し、Googleでログインしているときはアカウントにも保存して、ほかの端末でも同じにします。	-	输入所持股票的股数和买入均价，即可一并查看当前市值、盈亏、预计股息以及16项指标的判定。再输入现金余额，还能看到股票与现金的资产合计。持仓和现金余额保存在本设备中，使用 Google 登录时也会保存到账户，在其他设备上保持一致。	보유 주식의 주식 수와 매입 단가를 넣으면 현재 평가액·손익·예상 배당과 16개 지표 판정을 한눈에 보여 줍니다. 예수금도 넣으면 주식과 합친 총자산을 알 수 있습니다. 보유 주식과 예수금은 이 기기에 저장되며, Google로 로그인한 경우 계정에도 저장되어 다른 기기에서도 똑같이 볼 수 있습니다.	Introduce las acciones y el coste medio de lo que tienes para ver su valor, ganancia o pérdida, dividendos previstos y la señal de los 16 indicadores. Añade tu efectivo para ver el patrimonio total. Tu cartera y tu efectivo se guardan en este dispositivo y, si has iniciado sesión con Google, también en tu cuenta para que coincida en tus otros dispositivos.
 D	指標を組み合わせて「こう買って、こう売る」ルールを作り、過去約2年の成績を確かめます。良いルールは広場で公開して、ほかの人にも試してもらえます。	-	组合指标制定自己的买卖规则，检验其过去约2年的成绩。好的规则可以在广场公开，让其他人也来试试。	지표를 조합해 '이렇게 사고 이렇게 판다'는 규칙을 만들고 지난 약 2년의 성적을 확인합니다. 좋은 규칙은 광장에 공개해 다른 사람도 써 볼 수 있습니다.	Combina indicadores en tu propia regla de compra y venta, comprueba cómo le fue en los últimos 2 años aprox. y comparte las buenas en la Plaza para que otros las prueben.
-D	株価は最新の値（取引時間中は途中の値）、配当は会社予想（なければ実績）の1株配当×株数です。手数料・税金は含みません。保有株は通知の対象にも入ります（設定の通知がオンのとき）。	-	股价为最新价格（交易时段内为盘中价），股息为公司预测（无预测时为实际）的每股股息×股数。不含手续费和税费。通知开启时，持仓也在通知范围内。	주가는 최신 값(거래 시간 중에는 장중 값), 배당은 회사 예상(없으면 실적) 주당 배당×주식 수입니다. 수수료·세금은 포함하지 않습니다. 알림이 켜져 있으면 보유 주식도 알림 대상입니다.	Los precios son los últimos (intradía en horario de mercado). Los dividendos son el dividendo previsto (o el último) por acción × acciones. No incluye comisiones ni impuestos. Si las notificaciones están activadas, también cubren tu cartera.
+D	株価は最新の値（取引時間中は途中の値）、配当は会社予想（なければ実績）の1株配当×株数です。総収支は、今の保有株の含み損益に、記録した売却の損益と、入力したこれまでの損益を足した額です。手数料・税金は含みません。保有株は通知の対象にも入ります（設定の通知がオンのとき）。	-	股价为最新价格（交易时段内为盘中价），股息为公司预测（无预测时为实际）的每股股息×股数。总盈亏为当前持仓的浮动盈亏，加上已记录的卖出盈亏和输入的过往盈亏。不含手续费和税费。通知开启时，持仓也在通知范围内。	주가는 최신 값(거래 시간 중에는 장중 값), 배당은 회사 예상(없으면 실적) 주당 배당×주식 수입니다. 총손익은 현재 보유 주식의 평가손익에 기록한 매도 손익과 입력한 과거 손익을 더한 금액입니다. 수수료·세금은 포함하지 않습니다. 알림이 켜져 있으면 보유 주식도 알림 대상입니다.	Los precios son los últimos (intradía en horario de mercado). Los dividendos son el dividendo previsto (o el último) por acción × acciones. El resultado total suma la ganancia latente de tu cartera, las ventas registradas y el resultado anterior que hayas introducido. No incluye comisiones ni impuestos. Si las notificaciones están activadas, también cubren tu cartera.
 D	登録銘柄と保有株の決算発表日を、近い順に並べます。	-	按日期由近到远列出自选股和持仓的财报发布日。	등록 종목과 보유 주식의 실적 발표일을 가까운 순으로 보여 줍니다.	Próximas fechas de resultados de tu lista y cartera, de la más cercana a la más lejana.
 D	過去の成績は将来の結果を約束するものではありません。判定は初期の基準値・期間で計算しています。手数料や税金は含みません。	-	过去的成绩不代表未来的结果。判定使用初始阈值和周期计算。不含手续费和税费。	과거 성적이 미래 결과를 보장하지 않습니다. 판정은 초기 기준값·기간으로 계산합니다. 수수료와 세금은 포함하지 않습니다.	Los resultados pasados no garantizan resultados futuros. Las señales usan los umbrales y periodos predeterminados. No incluye comisiones ni impuestos.
 D	銘柄と株数を選び終わったら「シミュレーション開始」を押してください。	-	选好股票和股数后，请点按「开始模拟」。	종목과 주식 수를 다 고르면 '시뮬레이션 시작'을 누르세요.	Cuando hayas elegido acciones y cantidades, toca Iniciar simulación.
@@ -892,21 +892,16 @@ NE	共有の画面を開けませんでした。もう一度押すと、Xの投�
 NE	画像をコピーしました。Xの投稿の欄に貼り付けてください。	Image copied. Paste it into your post on X.	已复制图片，请粘贴到 X 的帖子中。	이미지를 복사했습니다. X 게시물에 붙여넣어 주세요.	Imagen copiada. Pégala en tu publicación de X.
 NE	画像を保存しました。Xの投稿に付けてください。	Image saved. Attach it to your post on X.	已保存图片，请添加到 X 的帖子中。	이미지를 저장했습니다. X 게시물에 첨부해 주세요.	Imagen guardada. Adjúntala a tu publicación de X.
 NE	Xの投稿画面を開く	Open X	打开 X 的发帖画面	X 게시 화면 열기	Abrir X
-NE	保有株の成績	My holdings	持仓成绩	보유 주식 성적	Mi cartera
 NE	株の成績表	My stock results	股票成绩单	주식 성적표	Mis resultados
-NE	含み損益（取得額に対する割合）	Unrealized return on cost	浮动盈亏（相对买入金额）	평가손익(매수 금액 대비)	Rentabilidad latente sobre el coste
-NE	プラスの銘柄	Stocks in profit	盈利的股票	수익 중인 종목	En ganancias
 NE	最近の答え	Recent answers	最近的答题	최근 답	Últimas respuestas
-NE	手数料・税金は含みません	Excludes fees and taxes	不含手续费和税金	수수료·세금 제외	Sin comisiones ni impuestos
 NE	点線は、記録を始める前の試算です	Dotted line: estimate before tracking began	虚线为开始记录之前的估算	점선은 기록 시작 전의 추산입니다	Línea de puntos: estimación previa al registro
 NE	売買・入金の影響を除いた値動きです	Excludes the effect of trades and deposits	已剔除买卖和入金的影响	매매·입금의 영향을 제외한 등락입니다	Sin el efecto de operaciones ni depósitos
 NE	10日後の株価、上がるか下がるか当てられる？	Can you guess if the price will be up or down in 10 days?	你能猜中10天后股价是涨还是跌吗？	10일 뒤 주가, 오를지 내릴지 맞힐 수 있나요?	¿Adivinas si la acción subirá o bajará en 10 días?
-NE	クイズの成績、保有株、成績表に「成績をXに出す」を追加しました。成績を1枚の画像にして、Xへの投稿や保存ができます。金額、株数、銘柄名は画像に入りません。	Added "Share on X" to the quiz, Holdings and Performance. Turn your results into an image to post on X or save. Amounts, share counts and stock names are not included.	在测验、持仓和成绩单中新增了“分享到 X”。可将成绩生成一张图片，发布到 X 或保存。图片中不包含金额、股数和股票名称。	퀴즈, 보유 주식, 성적표에 'X에 공유'를 추가했습니다. 성적을 이미지 한 장으로 만들어 X에 올리거나 저장할 수 있습니다. 금액, 주식 수, 종목명은 이미지에 들어가지 않습니다.	Añadimos «Compartir en X» al quiz, la cartera y los resultados. Convierte tus resultados en una imagen para publicarla en X o guardarla. No se incluyen importes, cantidades ni nombres de acciones.
+NE	クイズの成績と成績表に「成績をXに出す」を追加しました。成績を1枚の画像にして、Xへの投稿や保存ができます。金額、株数、銘柄名は画像に入りません。	Added "Share on X" to the quiz and Performance. Turn your results into an image to post on X or save. Amounts, share counts and stock names are not included.	在测验和成绩单中新增了“分享到 X”。可将成绩生成一张图片，发布到 X 或保存。图片中不包含金额、股数和股票名称。	퀴즈와 성적표에 'X에 공유'를 추가했습니다. 성적을 이미지 한 장으로 만들어 X에 올리거나 저장할 수 있습니다. 금액, 주식 수, 종목명은 이미지에 들어가지 않습니다.	Añadimos «Compartir en X» al quiz y los resultados. Convierte tus resultados en una imagen para publicarla en X o guardarla. No se incluyen importes, cantidades ni nombres de acciones.
 NR	^(\d+)問連続正解$	$1 in a row	连续答对$1题	$1문제 연속 정답	$1 seguidas
 NR	^正解率(\d+)%$	$1% correct	正确率$1%	정답률 $1%	$1% de aciertos
 NR	^ローソク足クイズで(\d+)問連続正解中！$	I'm on a $1-answer streak in the candlestick quiz!	我在K线测验中连续答对$1题！	캔들 퀴즈에서 $1문제 연속 정답 중!	¡Llevo $1 aciertos seguidos en el quiz de velas!
 NR	^ローソク足クイズの正解率は(\d+)%（(\d+)\/(\d+)）$	My candlestick quiz accuracy: $1% ($2/$3)	我的K线测验正确率：$1%（$2/$3）	캔들 퀴즈 정답률 $1% ($2/$3)	Mis aciertos en el quiz de velas: $1% ($2/$3)
-NR	^保有株の含み損益は(.+?)（前日比(.+?)）$	My holdings: $1 unrealized ($2 on the day)	我的持仓浮动盈亏：$1（较前一日$2）	보유 주식 평가손익 $1 (전일 대비 $2)	Mi cartera: $1 latente ($2 en el día)
 NR	^保有株の値動き（1か月）は(.+)$	My holdings over 1 month: $1	我的持仓涨跌（1个月）：$1	보유 주식 등락(1개월): $1	Mi cartera en 1 mes: $1
 NR	^保有株の値動き（(3|6)か月）は(.+)$	My holdings over $1 months: $2	我的持仓涨跌（$1个月）：$2	보유 주식 등락($1개월): $2	Mi cartera en $1 meses: $2
 NR	^保有株の値動き（1年）は(.+)$	My holdings over 1 year: $1	我的持仓涨跌（1年）：$1	보유 주식 등락(1년): $1	Mi cartera en 1 año: $1
@@ -917,3 +912,31 @@ NE	期間	Period	期间	기간	Periodo
 NE	10日後の株価は、上がる？下がる？	Up or down in 10 days?	10天后，涨还是跌？	10일 뒤, 오를까 내릴까?	¿Subirá o bajará en 10 días?
 NE	正解数	Correct	答对题数	정답 수	Aciertos
 NE	東証プライムの銘柄ごとの分析ページと、教科書の各章のページを公開しました。リンクを送るだけで、アプリを開かなくても読めます。	Published an analysis page for each TSE Prime stock and a page for each textbook chapter (in Japanese). Share a link and anyone can read it without opening the app.	已发布东证Prime各股票的分析页面和教科书各章节的页面（日语）。只需发送链接，无需打开应用即可阅读。	도쿄증권거래소 프라임 종목별 분석 페이지와 교과서 각 장의 페이지(일본어)를 공개했습니다. 링크만 보내면 앱을 열지 않아도 읽을 수 있습니다.	Publicamos una página de análisis por cada acción del mercado Prime de Tokio y una página por capítulo del manual (en japonés). Basta con compartir el enlace para leerlas sin abrir la app.
+NE	総収支	Total P/L	总盈亏	총손익	Resultado total
+NE	含み損益＋確定損益	Unrealized + realized	浮动盈亏＋已实现盈亏	평가손익 + 실현손익	Latente + realizado
+NE	確定損益	Realized P/L	已实现盈亏	실현손익	Resultado realizado
+NE	売却などで確定した分	From sales and past results	卖出等已实现的部分	매도 등으로 확정된 금액	De ventas y resultados anteriores
+NE	売却の記録なし	No sales recorded	暂无卖出记录	매도 기록 없음	Sin ventas registradas
+NE	売却を記録する	Record a sale	记录卖出	매도 기록하기	Registrar una venta
+NE	売った銘柄	Stock sold	卖出的股票	매도한 종목	Acción vendida
+NE	売値	Sale price	卖出价	매도가	Precio de venta
+NE	売った代金を預り金に足す	Add the proceeds to cash	将卖出金额计入现金余额	매도 대금을 예수금에 더하기	Sumar el importe al efectivo
+NE	記録する	Record	记录	기록	Registrar
+NE	売却の記録	Sales recorded	卖出记录	매도 기록	Ventas registradas
+NE	取り消す	Undo	撤销	취소	Deshacer
+NE	これまでの損益を足す	Add past results	加入过往盈亏	지금까지의 손익 더하기	Añadir resultados anteriores
+NE	これまでの損益	Past result	过往盈亏	지금까지의 손익	Resultado anterior
+NE	未入力	Not entered	未输入	미입력	Sin introducir
+NE	利益か損失か	Profit or loss	盈利或亏损	이익 또는 손실	Ganancia o pérdida
+NE	利益	Profit	盈利	이익	Ganancia
+NE	損失	Loss	亏损	손실	Pérdida
+NE	ここに記録する前に売って確定した損益や、受け取った配当があれば、合計を入れてください。総収支に足します。	Enter the total of any gains or losses realized before you started recording here, plus dividends received. It is added to Total P/L.	如有在此记录之前已实现的盈亏或收到的股息，请输入合计金额，将计入总盈亏。	여기에 기록하기 전에 확정된 손익이나 받은 배당이 있으면 합계를 입력하세요. 총손익에 더해집니다.	Introduce el total de ganancias o pérdidas realizadas antes de empezar a registrar aquí y los dividendos cobrados. Se suma al resultado total.
+NE	これまでの損益を保存しました	Past result saved	已保存过往盈亏	지금까지의 손익을 저장했습니다	Resultado anterior guardado
+NE	損益は数字で入れてください（例：500000）	Enter the amount as a number (e.g. 500000)	请用数字输入盈亏（例：500000）	손익은 숫자로 입력해 주세요(예: 500000)	Introduce el importe con números (p. ej., 500000)
+NE	売値は数字で入れてください（例：2512.5）	Enter the sale price as a number (e.g. 2512.5)	请用数字输入卖出价（例：2512.5）	매도가는 숫자로 입력해 주세요(예: 2512.5)	Introduce el precio de venta con números (p. ej., 2512.5)
+NR	^(\d+)件$	$1	$1笔	$1건	$1
+NR	^持っている株数（([\d,]+)株）より多く売ることはできません$	You only hold $1 shares	卖出数量不能超过持有的$1股	보유한 $1주보다 많이 매도할 수 없습니다	Solo tienes $1 acciones
+NR	^(.+)の売却を記録しました（(.+)円）$	Sale of $1 recorded (¥$2)	已记录$1的卖出（$2日元）	$1 매도를 기록했습니다($2엔)	Venta de $1 registrada (¥$2)
+NR	^(.+)の売却を取り消し、([\d,]+)株を保有株に戻しました$	Sale of $1 undone; $2 shares restored	已撤销$1的卖出，$2股已恢复到持仓	$1 매도를 취소하고 $2주를 보유 주식으로 되돌렸습니다	Venta de $1 deshecha; $2 acciones restauradas
+NE	保有株の総収支に対応	Total P/L for Holdings	持仓支持总盈亏	보유 주식 총손익 지원	Resultado total en Mi cartera
+NE	保有株に「総収支」を追加しました。含み損益と、売却して確定した損益の合計を表示します。売却の記録と、これまでの損益の入力にも対応しました。	Added Total P/L to Holdings, combining unrealized gains and losses with those realized from sales. You can also record sales and enter past results.	持仓新增“总盈亏”，显示浮动盈亏与卖出后已实现盈亏的合计。还支持记录卖出和输入过往盈亏。	보유 주식에 ‘총손익’을 추가했습니다. 평가손익과 매도로 확정된 손익의 합계를 표시합니다. 매도 기록과 지금까지의 손익 입력도 지원합니다.	Añadimos el resultado total a Mi cartera: suma la ganancia latente y lo realizado con las ventas. También puedes registrar ventas e introducir resultados anteriores.
