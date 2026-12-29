@@ -546,6 +546,7 @@ html.hcen.hme .tme:not([hidden]){display:block;grid-column:1;justify-self:start}
 /* マークも文字と同じ光の帯で光らせる。帯の大きさ・角度・動きは文字（h1）と同じで、マークの位置（文字の左 1.29em、上 0.025em）だけずらす */
 .brandmk::after{content:"";position:absolute;inset:0;-webkit-mask:url(mark.svg) 0 0/100% 100% no-repeat;mask:url(mark.svg) 0 0/100% 100% no-repeat;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat;background-size:19.01em 1.349em;background-position:-12.4em -.025em;animation:t16mkshine 7s ease-in-out infinite}
 @keyframes t16mkshine{0%,70%{background-position:-12.4em -.025em}100%{background-position:3.57em -.025em}}@media (prefers-reduced-motion:reduce){.brandmk::after{animation:none}}
+.botb{flex:none;font-size:11px;font-weight:700;line-height:1;padding:3px 6px;border-radius:6px;border:1px solid currentColor;opacity:.8}
 .atid{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .upd{font-size:12px}
 /* 検索欄の×ボタン */
@@ -2184,6 +2185,10 @@ const menuList = () => sortOf("t16menu").filter(k => k !== "candle" || candleInM
 // ===== お知らせ（アプリの更新内容）=====
 // アプリを更新したら、この配列の「先頭」に1つ足す。v: バージョン、d: 日付（YYYY/MM/DD）、t: 変更点の箇条書き
 const NEWS = [
+  { v: "1.45.0", d: "2026/12/29", t: [
+    "広場と銘柄の掲示板で、自動で書き込むアカウントの名前の横に「bot」と出すようにしました",
+    "botの会話を作り直しました。返信が、元の書き込みの話とつながるようになります"
+  ] },
   { v: "1.44.1", d: "2026/12/29", t: [
     "銘柄の掲示板で、自分のアイコンが大きくはみ出すことがあるのを直しました"
   ] },
@@ -5615,7 +5620,16 @@ const whoName = (uid, name) => admins.has(uid) ? admName(uid) : name || "名無�
 const okAt = v => typeof v === "string" && /^[^\s/@\p{C}\p{Z}]{1,20}$/u.test(v) && !/^([.]{1,2}|__.*__)$/.test(v);
 const ownAt = uid => { const p = getProf(uid); return p && okAt(p.at) ? p.at : ""; };
 const atOf = uid => ownAt(uid) || String(uid || "").slice(0, 4);
-const idTag = uid => `<span class="note atid" data-notr>@${esc(atOf(uid))}</span>`;
+// 自動で書き込むアカウント（scripts/testbots.mjs）には、名前の横に必ず「bot」と出す。uid は番号から決まるので、同じ計算で見分ける
+let bots = new Set();
+async function loadBots() {
+  const B = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", e = new TextEncoder();
+  bots = new Set(await Promise.all(Array.from({ length: 1500 }, async (_, i) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", e.encode("sterling-testbot:" + i)))].slice(0, 28).map(x => B[x % 62]).join(""))));
+  paint(); if (pv && !pv.edit) pvPaint(); if (location.hash === "#quizrank") xRepaint();
+}
+const isBot = uid => bots.has(uid) || /^testbot\d+$/.test(uid || "");
+const botTag = uid => isBot(uid) ? `<span class="botb" data-notr>bot</span>` : "";
+const idTag = uid => botTag(uid) + `<span class="note atid" data-notr>@${esc(atOf(uid))}</span>`;
 const tag = uid => emblem(uid) + idTag(uid);
 const myName = () => admin ? admName(user.uid) : (prof && prof.name) || "";
 const nameTag = (uid, name) => `<b>${esc(name)}</b>` + tag(uid);
@@ -5704,6 +5718,7 @@ async function init() {
   const a = app.initializeApp(FB_CONFIG);
   fb = { auth, fs, A: auth.getAuth(a), D: fs.getFirestore(a) };
   fs.getDocs(fs.collection(fb.D, "admins")).then(q => { admins = new Set(q.docs.map(d => d.id)); paint(); if (location.hash === "#quizrank") xRepaint(); return loadCreators(); }).catch(x => console.warn("admins", x));
+  loadBots().catch(x => console.warn("bots", x));
   let pu = null;
   auth.onAuthStateChanged(fb.A, u => {
     user = u; prof = u ? null : undefined; admin = false; fset = new Set(); fsetUid = null; if (pu) { pu(); pu = null; }
@@ -6923,7 +6938,7 @@ paint();
     },
     face: uid => avatar(uid, profName(uid)) || "",
     name: uid => admins.has(uid) ? admName(uid) : profName(uid),
-    emblem: uid => emblem(uid),
+    emblem: uid => emblem(uid) + botTag(uid),
     sel() { const p = user && getProf(user.uid); return p && p !== "loading" ? p.ti : undefined; },
     async flip(k) { const d = this.mine(); if (d) await flipTitle(d, k); },
     hidden: uid => blocked().has(uid),
