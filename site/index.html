@@ -1037,7 +1037,7 @@ html[data-updn=g] .qz-b button{background:#138a34}html[data-updn=g] .qz-b button
 .menu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px}
 .setp{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));align-items:start}
 .info-l{display:block;columns:3 400px;column-gap:14px}.info-c{break-inside:avoid;margin:0 0 14px}
-.tk-g{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tk-g{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.tk-g.tk-6{grid-template-columns:repeat(3,1fr)}
 .lay2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
 .bt.tk-t>div{grid-template-columns:minmax(0,1fr) 24% 24%}
 .lay3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;align-items:start}
@@ -4499,7 +4499,7 @@ function holdView() {
   const pv = val - day, all = val + cash;
   const cashCards = cash ? `<div class="tk-c"><div class="tk-l">資産合計</div><div class="tk-n pf-yen dgt" data-dk="ha" data-dv="${Math.round(all)}">${dgH(Math.round(all).toLocaleString() + "円")}</div><div class="tk-s">株の評価額＋預り金</div></div>
     <div class="tk-c"><div class="tk-l">預り金</div><div class="tk-n pf-yen dgt" data-dk="hc" data-dv="${cash}">${dgH(cash.toLocaleString() + "円")}</div><div class="tk-s">${wait ? "" : `資産の${(cash / all * 100).toFixed(1)}%`}</div></div>` : "";
-  const cards = `<div class="tk-g">${cashCards}<div class="tk-c"><div class="tk-l">評価額</div><div class="tk-n pf-yen dgt" data-dk="hv" data-dv="${Math.round(val)}">${dgH(Math.round(val).toLocaleString() + "円")}</div><div class="tk-s">${ok.length}銘柄${wait ? `（${wait}銘柄は読み込み中）` : ""}</div></div>
+  const cards = `<div class="tk-g${cash ? " tk-6" : ""}">${cashCards}<div class="tk-c"><div class="tk-l">評価額</div><div class="tk-n pf-yen dgt" data-dk="hv" data-dv="${Math.round(val)}">${dgH(Math.round(val).toLocaleString() + "円")}</div><div class="tk-s">${ok.length}銘柄${wait ? `（${wait}銘柄は読み込み中）` : ""}</div></div>
     <div class="tk-c ${pl >= 0 ? "b" : "s"}"><div class="tk-l">含み損益</div><div class="tk-n pf-yen dgt ${clX(pl)}" data-dk="hp" data-dv="${Math.round(pl)}">${dgH(yenX(pl))}</div><div class="tk-s">${base > 0 ? pctX(pl / base * 100) : ""}</div></div>
     <div class="tk-c ${day >= 0 ? "b" : "s"}"><div class="tk-l">今日の損益</div><div class="tk-n pf-yen dgt ${clX(day)}" data-dk="hd" data-dv="${Math.round(day)}">${dgH(yenX(day))}</div><div class="tk-s">${pv > 0 ? pctX(day / pv * 100, 2) : ""}</div></div>
     <div class="tk-c"><div class="tk-l">予想配当（年）</div><div class="tk-n pf-yen dgt" data-dk="hdv" data-dv="${Math.round(div)}">${dgH(Math.round(div).toLocaleString() + "円")}</div><div class="tk-s">${base > 0 && div ? `取得額に対して${(div / base * 100).toFixed(2)}%` : "配当データなし"}</div></div></div>`;
