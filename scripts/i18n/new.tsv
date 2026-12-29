@@ -616,3 +616,37 @@ NE	ポイント	␣pts	个百分点	%p	␣pts
 NR	^([\d/]+)から、この端末で保有株と預り金の変更を記録しています。加入すると、その日からの成績が見られます。$	This device has been recording changes to your holdings and cash since $1. Join to see your results from that day.	此设备自$1起记录持仓和现金的变化。加入后即可查看从那天起的成绩。	$1부터 이 기기에서 보유 종목과 예수금의 변경을 기록하고 있습니다. 가입하면 그날부터의 성적을 볼 수 있습니다.	Este dispositivo registra los cambios de tus acciones y efectivo desde el $1. Suscríbete para ver tus resultados desde ese día.
 NR	^点線は、記録を始めた日（([\d/]+)）より前です。最初に記録した保有株と預り金を、ずっと持っていたとして計算しています。$	The dotted line is before the record started ($1). It assumes you held your first recorded holdings and cash all along.	虚线为开始记录之日（$1）之前，按一直持有最初记录的持仓和现金计算。	점선은 기록을 시작한 날($1) 이전입니다. 처음 기록한 보유 종목과 예수금을 계속 가지고 있었다고 가정해 계산합니다.	La línea de puntos es anterior al inicio del registro ($1). Supone que ya tenías las acciones y el efectivo registrados al principio.
 NR	^株価のデータがない銘柄は入っていません：	Not included (no price data):␣	未包含无股价数据的股票：	주가 데이터가 없는 종목은 제외했습니다:␣	No incluidas por falta de datos:␣
+NE	朝のレポート	Morning report	早报	아침 리포트	Informe matutino
+NE	保有株を登録すると、ここにレポートが出ます。	Add your holdings and your report will appear here.	登记持仓后，早报会显示在这里。	보유 주식을 등록하면 여기에 리포트가 나옵니다.	Añade tu cartera y tu informe aparecerá aquí.
+NE	保有株を登録する	Add holdings	登记持仓	보유 주식 등록하기	Añadir cartera
+NE	株価を読み込めませんでした。時間をおいて開き直してください。	Could not load prices. Please try again later.	无法加载股价，请稍后重试。	주가를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.	No se pudieron cargar los precios. Inténtalo más tarde.
+NE	前の日から	vs. previous day	较前一日	전일 대비	Frente al día anterior
+NE	1週間前から	vs. 1 week ago	较1周前	1주 전 대비	Frente a hace 1 semana
+NE	1か月前から	vs. 1 month ago	较1个月前	1개월 전 대비	Frente a hace 1 mes
+NE	出たサイン	New signals	新出现的信号	나온 신호	Señales nuevas
+NE	この日に新しく出たサインはありません。	No new signals that day.	当日没有新信号。	이날 새로 나온 신호는 없습니다.	Sin señales nuevas ese día.
+NE	これからの予定	Coming up	近期日程	앞으로의 일정	Próximas fechas
+NE	銘柄ごとの増減	Change by stock	各股增减	종목별 증감	Cambio por acción
+NE	決算発表の予定（見込み）	Earnings (expected date)	财报发布（预计）	실적 발표 예정(예상)	Resultados (fecha prevista)
+NE	決算発表	Earnings	财报发布	실적 발표	Resultados
+NE	配当の権利付き最終日	Last day to buy for the dividend	股息登记前最后买入日	배당 권리부 최종일	Último día para comprar con dividendo
+NE	配当の権利付き最終日（見込み）	Last day to buy for the dividend (expected)	股息登记前最后买入日（预计）	배당 권리부 최종일(예상)	Último día para comprar con dividendo (previsto)
+NE	配当の権利付き最終日（おおよそ）	Last day to buy for the dividend (approx.)	股息登记前最后买入日（大致）	배당 권리부 최종일(대략)	Último día para comprar con dividendo (aprox.)
+NE	明日	Tomorrow	明天	내일	Mañana
+NE	決算と配当の日付のデータがまだありません。	No earnings or dividend dates yet.	暂无财报和股息日期数据。	실적·배당 날짜 데이터가 아직 없습니다.	Aún no hay fechas de resultados ni dividendos.
+NE	配当の日付のデータがまだありません。	No dividend dates yet.	暂无股息日期数据。	배당 날짜 데이터가 아직 없습니다.	Aún no hay fechas de dividendos.
+NE	決算の日付のデータがまだありません。	No earnings dates yet.	暂无财报日期数据。	실적 날짜 데이터가 아직 없습니다.	Aún no hay fechas de resultados.
+NE	出来高が急に増えて上昇	Up on a volume surge	放量上涨	거래량 급증과 함께 상승	Sube con fuerte volumen
+NE	出来高が急に増えて下落	Down on a volume surge	放量下跌	거래량 급증과 함께 하락	Baja con fuerte volumen
+NE	「朝のレポート」を足しました。保有株の資産の増減、前の営業日に出たサイン、決算と配当の予定が1枚で見られます。メニューの「保有株・決算」から開けます	New Morning report: changes in your holdings, signals from the last trading day, and upcoming earnings and dividends on one page. Open it from Holdings & earnings in the Menu	新增"早报"：持仓资产增减、上一交易日的信号、财报与股息日程一页看全。可从菜单的"持仓与财报"打开	'아침 리포트'를 추가했습니다. 보유 주식의 자산 증감, 직전 거래일에 나온 신호, 실적·배당 일정을 한 장으로 볼 수 있습니다. 메뉴의 '보유 주식·실적'에서 열 수 있습니다	Nuevo Informe matutino: cambios de tu cartera, señales del último día de bolsa y próximos resultados y dividendos en una página. Ábrelo desde Cartera y resultados en el Menú
+NR	^([\d/]+)の終値でまとめています$	Based on the $1 close	根据$1收盘价汇总	$1 종가 기준	Según el cierre del $1
+NR	^(\d+)銘柄は読み込み中$	$1 stocks still loading	$1只股票加载中	$1개 종목 불러오는 중	Cargando $1 acciones
+NR	^(\d+)銘柄は株価を読み込めなかったので、入っていません。$	$1 stocks are not included because their prices could not be loaded.	$1只股票因无法加载股价而未计入。	$1개 종목은 주가를 불러오지 못해 포함되지 않았습니다.	$1 acciones no están incluidas porque no se pudieron cargar sus precios.
+NR	^総合判定：(.+) → (.+)$	Overall: $1 → $2	综合判断：$1 → $2	종합 판정: $1 → $2	General: $1 → $2
+NR	^(.+)がそろった$	$1 agree	$1 一致	$1 일치	$1 coinciden
+NR	^前の年と同じなら ([\d,]+)円$	¥$1 if same as last year	若与去年相同：$1日元	작년과 같다면 $1엔	¥$1 si es igual que el año pasado
+NR	^配当 ([\d,]+)円$	Dividend ¥$1	股息 $1日元	배당 $1엔	Dividendo ¥$1
+NR	^あと(\d+)日$	in $1 days	还有$1天	$1일 남음	en $1 días
+NR	^この先(\d+)日に予定はありません。$	Nothing scheduled in the next $1 days.	未来$1天内没有日程。	앞으로 $1일 안에 일정이 없습니다.	Nada previsto en los próximos $1 días.
+D	保有株の資産の増減、前の営業日に出たサイン、決算と配当の予定を、毎朝1枚にまとめます。	-	每天早上用一页汇总持仓资产增减、上一交易日的信号以及财报和股息日程。	보유 주식의 자산 증감, 직전 거래일에 나온 신호, 실적·배당 일정을 매일 아침 한 장으로 정리합니다.	Cada mañana, en una página: cambios de tu cartera, señales del último día de bolsa y próximos resultados y dividendos.
+D	増減は、今の株数と預り金のまま変わらなかったとして計算しています。サインは過去の株価から機械的に出したもので、売買をすすめるものではありません。配当の日付と金額の「見込み」は前の年の配当から出しているので、会社の発表で確かめてください。	-	增减按当前股数和现金余额不变计算。信号由历史股价机械得出，并非买卖建议。股息日期和金额的"预计"基于去年的股息，请以公司公告为准。	증감은 현재 주식 수와 예수금이 그대로였다고 보고 계산합니다. 신호는 과거 주가에서 기계적으로 나온 것이며 매매를 권하는 것이 아닙니다. 배당 날짜와 금액의 '예상'은 작년 배당을 바탕으로 하므로 회사 발표로 확인하세요.	Los cambios suponen que tus acciones y efectivo no han variado. Las señales se calculan de forma mecánica con precios pasados y no son una recomendación. Las fechas e importes previstos de dividendos se basan en el año anterior; confírmalos con el anuncio de la empresa.
