@@ -993,6 +993,30 @@ html[data-updn=g] .qz-b button{background:#138a34}html[data-updn=g] .qz-b button
 .tb-pg .tb-h{padding-left:12px;border-left:4px solid var(--acc);font-weight:800}
 .tb-t th{background:var(--card2)}body.gm .bk-i.on{outline:4px solid #ffb300;outline-offset:4px}
 .qz-tag{padding:1px 10px;border-radius:999px;font-size:12px;background:var(--upbg);color:var(--up)}.qz-tag.d{background:var(--dnbg);color:var(--dn)}
+/* 教科書・クイズ・これまでの問題だけは、ゲーム風の枠の見た目にする（body.gk）。着せ替えは背景とタイトルの帯に効く。クイズのランキング（.qk）には当てない */
+body.gk #view{--gl:#0b0f3a;--card:#111a66;--card2:#1b2680;--ink:#fff;--inkr:255,255,255;--mute:#c3ccf5;--line:#3a49a8;--ntbg:#26348f;--on:#3a49a8;--acc:#ffd21f;--accr:255,210,31;--onac:#0a0c0f;--plot:#0d1338;color:var(--ink)}
+.gk #view .back{min-height:38px;padding:0 14px;border:3px solid #fff;border-radius:10px;background:#0d5a4c;color:#fff;font-size:13px;font-weight:800;box-shadow:0 0 0 2px var(--gl)}
+.gk #view .scr-h{margin:14px 0 10px;border-radius:6px}
+.gk #view .note{color:#fff;font-weight:600;text-shadow:0 1px 3px rgba(0,20,60,.75)}
+.gk #view .pf-go{border:3px solid var(--gl);border-radius:12px;background:#ffd21f;color:#15183f;box-shadow:0 0 0 2px #fff,0 6px 0 2px var(--gl);transition:transform .08s}.gk #view .pf-go.tb-w{background:#fff}
+.gk #view :is(.pf-go,.qz-b button,.tb-c):active{transform:translateY(4px)}
+.gk #view .chip{border:3px solid #fff;background:#1d2bb0;color:#fff;font-weight:800}
+.gk #view .qz-sc div{padding:5px 12px;border:2px solid #fff;border-radius:0}.gk #view .qz-sc span{font-weight:700}.gk #view .qz-sc b{font-style:italic;font-weight:900}
+.gk #view .qz-ch{border:3px solid #fff;border-radius:6px;box-shadow:0 0 0 3px var(--gl)}.gk #view .qz-lg{color:var(--ink);font-weight:600}
+.gk #view .qz-ask .qz-q{background:#0d2fd0;border:4px solid #1b1464;border-radius:0}.gk #view .qz-ask .qz-q::before{background:#1b1464}
+.gk #view .qz-b{gap:14px;padding:0 4px}.gk #view .qz-b button{min-height:66px;border:3px solid var(--gl);border-radius:8px;box-shadow:0 0 0 2px #fff,0 6px 0 2px var(--gl);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.gk #view .qz-r{border:3px solid #fff;border-radius:6px;box-shadow:0 0 0 3px var(--gl)}.gk #view :is(.qz-p,.scr-list){border:2px solid #fff;border-radius:6px}
+.gk #view .tb-p{height:18px;border:3px solid #fff;outline:3px solid var(--gl);border-radius:0;margin:14px 4px 10px}
+.gk #view .tb-pt{display:table;margin:26px 0 10px;padding:4px 20px;background:var(--pc);border:3px solid var(--gl);outline:2px solid #fff;color:#fff;font-size:16px;font-weight:900;text-shadow:0 0 3px rgba(10,14,50,.95),0 1px 2px rgba(10,14,50,.95)}
+.gk #view .mcard{overflow:visible;border-radius:0;background:none;box-shadow:none;column-gap:16px}.gk #view .tb-c::before{display:none}
+.gk #view .tb-c{gap:12px;margin:0 0 11px;padding:0 12px 0 0;min-height:64px;overflow:hidden;border:3px solid var(--gl);border-radius:6px;background:#fff;color:#1b1f45;box-shadow:0 0 0 2px #fff}.gk #view .tb-c small{color:#565c7c;font-weight:400}
+.gk #view .tb-c i{align-self:stretch;width:56px;height:auto;border-radius:0;background:var(--pc);color:#fff;font:italic 900 22px/1 var(--num);text-shadow:0 0 3px rgba(10,14,50,.95),0 1px 2px rgba(10,14,50,.95)}.gk #view .tb-c>span{padding:8px 0}.gk #view .tb-c em{padding:3px 7px;border:2.5px solid #d81e2c;border-radius:4px;background:none;color:#d81e2c;font-weight:900}
+.gk #view .tb-pg{--card:#fff;--card2:#e9edfa;--ink:#23263d;--inkr:35,38,61;--mute:#5a6078;--line:#cfd5e4;--ntbg:#e3e8f4;--acc:#c94c00;--up:#d92316;--dn:#138a34;padding:8px 16px 16px;border:3px solid var(--gl);border-radius:6px;color:var(--ink);box-shadow:0 0 0 2px #fff;color-scheme:light}html[data-updn=g] .gk #view .tb-pg{--up:#138a34;--dn:#d92316}
+.gk #view .tb-pg .tb-f{border:0}.gk #view .tb-pg .tb-h{display:table;padding:0 8px 1px 2px;border:0;color:var(--ink);background:linear-gradient(transparent 62%,#ffd84a 62%);font-weight:900}
+.gk #view .tb-side{border:2px solid #fff;border-radius:6px}
+/* 白の着せ替え：背景にじかに乗る文字は濃くし、チャートと図の地は明るいままにする（線の色も白い地に合わせてあるため） */
+html[data-bg=white] .gk #view{--plot:#f7f9fd}html[data-bg=white] .gk #view :is(.scr-h,.note,.qz-lg){color:#18213c;text-shadow:none}html[data-bg=white] .gk #view{--up:#ff3b2f;--upbg:#45201d;--dn:#3ad14a;--dnbg:#173a1d}html[data-bg=white][data-updn=g] .gk #view{--up:#3ad14a;--upbg:#173a1d;--dn:#ff3b2f;--dnbg:#45201d}
+html[data-bg=white] .gk #view .ql-a{--up:#d92316;--dn:#12803a;color:#18213c}html[data-bg=white][data-updn=g] .gk #view .ql-a{--up:#12803a;--dn:#d92316}
 .x-alink{width:100%;margin-top:12px}.x-alink .menu-t{flex-direction:column!important;align-items:flex-start!important;gap:0!important}.x-alink .menu-t small{font-size:12px;color:var(--mute);font-weight:400}.x-alink .note{margin-left:auto;flex:0 0 auto}
 .aff{margin:18px 0 8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.aff-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.aff-pr{font-size:11px;padding:0 6px;border:1px solid var(--mute);border-radius:4px;color:var(--mute)}
 .aff-b{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 8px}.rows .adrow{display:flex;height:var(--cardh,150px);background:var(--card);border-bottom:1px solid var(--line);overflow:hidden}.rows .adrow .aff-b{margin:0;width:100%;height:100%;gap:0}.rows .adrow .aff-ba{height:100%;max-width:none!important}.rows .adrow .aff-ba img{width:100%;height:100%;object-fit:contain;border-radius:0}.rows .adrow:last-child{border-bottom:0}.blist>.aff-b{margin:0}.secb>.ads-box:first-child{margin-top:0;padding-top:0;border-top:0}.ads-box{margin:14px 0 4px;padding-top:12px;border-top:1px solid rgba(var(--inkr),.12)}.ads-box>b{display:block;margin-bottom:4px}.ads-buy{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:4px 0}.ads-opt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aff-b{align-items:center}.aff-ba{position:relative;display:block;width:100%;line-height:0}.aff-ba img{display:block;width:100%;height:auto;border-radius:14px}.aff-ba .aff-pr{position:absolute;top:4px;right:4px;z-index:1;line-height:1.5;background:rgba(0,0,0,.55);color:#fff;border-color:rgba(var(--inkr),.7)}
@@ -3587,7 +3611,7 @@ function render() {
   if (bd && bd.contains(document.activeElement) && v.contains(bd) && S.lastH === h) { paintLed(); return; }
   if (bd && v.contains(bd)) v.after(bd);
   S.lastH = h; const mg = /^(premium|sig|screen|track|pf|hold|report|rec|earn|rule|quizrank|alert|info)(=|$)/.test(h); document.body.classList.toggle("gs", h === "set"); const wide = WIDE.matches, home = !wide && !/^(free|menu|set|info|s.+)$/.test(h) && !mg && !xHas(h);
-  document.body.classList.toggle("gm", mg || home || /^(free|menu|set|candle|quiz|quizlog|book)(=|$)/.test(h)); document.body.classList.toggle("mg", mg || home);
+  document.body.classList.toggle("gm", mg || home || /^(free|menu|set|candle|quiz|quizlog|book)(=|$)/.test(h)); document.body.classList.toggle("mg", mg || home); document.body.classList.toggle("gk", /^(quiz|quizlog|book)(=|$)/.test(h));
   document.body.classList.toggle("pg-home", home); document.body.classList.toggle("pg-free", h === "free");
   // 横長の画面では一覧だけの画面を出さず、先頭の銘柄を右側に開く
   if (wide && !h && S.loaded && S.items.length) { const f = S.items[0]; h = "s" + (f.code || f.id); history.replaceState(null, "", "#" + h); S.lastH = h; }
@@ -5260,13 +5284,14 @@ function bookView(h) {
     return back("#candle", "ローソク足へ") + (S.bk === "err" ? `<p class="note">教科書を読み込めませんでした。通信状況を確認してください。</p><button type="button" class="pf-go" data-bkretry>もう一度読み込む</button>` : `<p class="note">読み込み中…</p>`);
   }
   const L = T16Book.list, k = L.findIndex(c => c.id === id), rd = new Set(bkRead());
+  const pc = t => ["#f5b800", "#f0338a", "#22b14c", "#18a5d6", "#7b5cf0", "#ff7a2f", "#14b8a0"][+t[1] - 1] || "#f5b800";  // 部ごとの色
   const ja = document.documentElement.lang === "ja" ? "" : `<p class="note">教科書の文章は、いまのところ日本語だけです。</p>`;
   if (k < 0) {
     const nx = L.find(c => !rd.has(c.id)); let part = "";
     return `<div data-bk="${esc(h)}">${back("#candle", "ローソク足へ")}<h2 class="scr-h">テクニカル分析の教科書</h2>${ja}<div data-notr><p class="note scr-lead">はじめての人が上から順に読んで、プロが使う考え方まで身につけられる教科書です。</p>
     <div class="tb-p" role="img" aria-label="${L.length}章のうち${rd.size}章を読みました"><i style="width:${rd.size / L.length * 100}%"></i></div><p class="note">${rd.size ? `${L.length}章のうち${rd.size}章を読みました` : `全${L.length}章`}</p>
     <button type="button" class="pf-go" data-go="#book=${(nx || L[0]).id}">${!rd.size ? "第1章から読む" : nx ? `続きから読む（第${L.indexOf(nx) + 1}章）` : "もう一度最初から読む"}</button>
-    ${L.map((c, i) => `${c.part !== part ? `${part ? "</div>" : ""}<h3 class="tb-pt">${part = c.part}</h3><div class="mcard">` : ""}<button type="button" class="mrow tb-c${rd.has(c.id) ? " ok" : ""}" data-go="#book=${c.id}"><i>${i + 1}</i><span><b>${c.t}</b><small>${c.d}</small></span>${rd.has(c.id) ? "<em>読んだ</em>" : ""}</button>`).join("")}</div></div></div>`;
+    ${L.map((c, i) => `${c.part !== part ? `${part ? "</div>" : ""}<h3 class="tb-pt" style="--pc:${pc(c.part)}">${part = c.part}</h3><div class="mcard">` : ""}<button type="button" class="mrow tb-c${rd.has(c.id) ? " ok" : ""}" style="--pc:${pc(c.part)}" data-go="#book=${c.id}"><i>${i + 1}</i><span><b>${c.t}</b><small>${c.d}</small></span>${rd.has(c.id) ? "<em>読んだ</em>" : ""}</button>`).join("")}</div></div></div>`;
   }
   const c = L[k], pv = L[k - 1], nx = L[k + 1], own = T16Book.html(id);
   const side = WIDE.matches ? `<nav class="tb-side" data-notr aria-label="目次">${L.map((x, i) => `<button type="button" data-go="#book=${x.id}"${i === k ? ' class="cur" aria-current="page"' : ""}>${i + 1}. ${x.t}</button>`).join("")}</nav>` : "";
