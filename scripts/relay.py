@@ -4,6 +4,7 @@
 終わったら次の回を自分で起動して引き継ぐ（live.yml の最後のステップ）。
 
   日本株  平日 8:55〜11:35 / 12:25〜15:55 JST   … live.py を動かす（1分ごとに live ブランチへ）
+  朝      平日 7:00〜9:00 JST のどこかで1回      … push.mjs morning（「朝のレポート」の知らせ）
   米国株  平日 9:25〜16:05 ニューヨーク時間        … live.py us を動かす
   引け後  平日 16:15 JST 以降                     … update.yml を kind=引け後 で起動（全銘柄の日足・通知）
           平日 18:00 JST 以降                     … update.yml を kind=18時 で起動（念のための再作成）
@@ -70,6 +71,15 @@ def kick_update(kind):
     log("update.yml を起動:", kind, r.returncode, (r.stdout + r.stderr).strip()[:200])
 
 
+def morning():
+    """朝のレポートの知らせ。同じ日に2回動いても、送った記録があるので二重には届かない"""
+    try:
+        r = subprocess.run(["node", os.path.join(HERE, "push.mjs"), "morning"], timeout=600)
+        log("朝のレポートの知らせ", r.returncode)
+    except Exception as e:
+        log("朝のレポートの知らせに失敗", e)
+
+
 def main():
     minutes = int(sys.argv[1]) if len(sys.argv) > 1 else 340
     deadline = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=minutes)
@@ -97,6 +107,9 @@ def main():
             continue
         if REPO and jp.weekday() < 5:
             hm, day = jp.strftime("%H%M"), jp.strftime("%Y-%m-%d")
+            if "0700" <= hm < "0900" and checked.get("朝") != day:
+                checked["朝"] = day
+                morning()
             for kind, at in (("引け後", "1615"), ("18時", "1800")):
                 if hm >= at and checked.get(kind) != day:
                     checked[kind] = day
