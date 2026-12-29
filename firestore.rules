@@ -31,6 +31,8 @@ service cloud.firestore {
         && existsAfter(/databases/$(database)/documents/boards/$(code)/posts/$(string(request.resource.data.n)));
       allow delete: if false;
     }
+    // 名前は20文字まで。運営者（公式）だけは40文字まで（site/index.html の nameMax と同じ）
+    function nameLen(n, uid) { return n.size() <= 20 || (n.size() <= 40 && exists(/databases/$(database)/documents/admins/$(uid))); }
     // 掲示板の書き込み。読めるのはログインした人だけ。番号は1から順番、消せるのは運営者だけ、直すことは誰にもできない
     match /boards/{code}/posts/{id} {
       allow read: if request.auth != null;
@@ -44,7 +46,7 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
-        && request.resource.data.name.size() <= 20
+        && nameLen(request.resource.data.name, request.auth.uid)
         && request.resource.data.text is string
         && (request.resource.data.text.size() > 0 || 'im' in request.resource.data)
         && request.resource.data.text.size() <= 500
@@ -188,7 +190,7 @@ service cloud.firestore {
         && request.resource.data.by == request.auth.uid
         && request.resource.data.reason is string && request.resource.data.reason.size() <= 30
         && request.resource.data.text is string && request.resource.data.text.size() <= 500
-        && request.resource.data.name is string && request.resource.data.name.size() <= 20
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
         && exists(/databases/$(database)/documents/boards/$(request.resource.data.code)/posts/$(request.resource.data.post))
         && request.resource.data.ts == request.time;
     }
@@ -222,7 +224,7 @@ service cloud.firestore {
         && fxOk(uid)
         && atOk(uid) && oldAtFreed(request.resource.data.get('at', ''))
         && request.resource.data.name is string
-        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 20
+        && request.resource.data.name.size() > 0 && nameLen(request.resource.data.name, uid)
         && (!('bio' in request.resource.data) || (request.resource.data.bio is string && request.resource.data.bio.size() <= 160))
         && (!('bioEn' in request.resource.data) || (request.resource.data.bioEn is string && request.resource.data.bioEn.size() <= 300))
         && (!('icon' in request.resource.data) || (request.resource.data.icon is string && request.resource.data.icon.size() <= 40000
