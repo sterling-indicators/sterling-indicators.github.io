@@ -21,7 +21,10 @@ a{color:#7fd8c6}
 h1+.mute{margin-top:0}
 .lang a{display:inline-block;padding:4px 12px;border:1px solid #26304d;border-radius:999px;text-decoration:none;font-size:13px}
 .back{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:10px;background:#fff;color:#0a0c0f;text-decoration:none;font-weight:600;margin-bottom:18px}
+/* アプリの着せ替えで「ホワイト」を選んでいる人には、このページも白で出す */
+html[data-bg=white]{color-scheme:light}html[data-bg=white] body{background:#eef1f7;color:#18213c}html[data-bg=white] :is(p,li,td,th){color:#2c3654}html[data-bg=white] a{color:#0b7f6c}html[data-bg=white] :is(h2,th,td,.lang a){border-color:#cfd7e6}html[data-bg=white] :is(code,.lang a.on){background:#dfe5f1;color:#18213c}html[data-bg=white] .mute{color:#5b6580}html[data-bg=white] .back{background:#16213c;color:#fff}
 </style>
+<script>try{if(JSON.parse(localStorage.getItem("t16color")||"{}").bg==="white")document.documentElement.dataset.bg="white"}catch(e){}</script>
 </head>
 <body>
 <main>
