@@ -1,11 +1,16 @@
 {
  "_": "証券会社のアフィリエイトリンク。u にASPで発行したリンクのURLを入れると、銘柄ページ・保有株・仮想売買・検索の一覧・広場に「PR」付きで表示される。img（バナー画像のURL）があれば、枠や説明文なしでバナー画像と「PR」だけを出す。ban（狭い欄用）と wban（広い欄用）に絵柄を並べると、置き場所ごと・広場の10件ごとに順に替えて出す（同じ絵を何回か入れると多めに出る。続けて同じ絵にならないよう間に別の絵をはさむ）。横幅は上下の札にそろえるので、大きさをそろえるため、ban は 555×120、wban は 728×90 のバナーだけにする（欄が600px以上なら wban を使う）。u が空の会社は出さない。",
  "adfree": {
-  "_": "広告オフ。url に買い切りの Stripe 支払いリンク、subUrl に月額の支払いリンク（https://buy.stripe.com/...）、portal にカスタマーポータルのログインリンク（https://billing.stripe.com/p/login/...）を入れると、設定の「プレミアムプラン」に購入ボタンと解約の入口が出る。空のものは出さない。",
-  "url": "https://buy.stripe.com/8x26oI2Fn2o2eCtf126J200",
-  "price": "1,500円",
-  "subUrl": "https://buy.stripe.com/9B6cN693L4wacul8CE6J201",
+  "_": "プレミアム。url に買い切り、subUrl に月額、yearUrl に年間の Stripe 支払いリンク（https://buy.stripe.com/...）、subTrialUrl・yearTrialUrl に trialDays 日間の無料お試し付きのリンク（初めての人に出す。前に月額・年間を使った人には、お試しなしのほうを出す）、portal にカスタマーポータルのログインリンク（https://billing.stripe.com/p/login/...）を入れると、「プレミアムプラン」のページ（#premium）に購入ボタンと解約の入口が出る。空のものは出さない。",
+  "url": "https://buy.stripe.com/9B64gA6VD9Qudyp9GI6J205",
+  "price": "2,980円",
+  "subUrl": "https://buy.stripe.com/8x27sM7ZHgeSfGx5qs6J206",
+  "subTrialUrl": "https://buy.stripe.com/aFa3cw7ZH0fU51T3ik6J204",
   "subPrice": "月300円",
+  "yearUrl": "https://buy.stripe.com/6oU14o6VD6EigKB1ac6J203",
+  "yearTrialUrl": "https://buy.stripe.com/dRm28sbbTe6K0LDf126J202",
+  "yearPrice": "年1,980円",
+  "trialDays": 7,
   "portal": "https://billing.stripe.com/p/login/8x26oI2Fn2o2eCtf126J200"
  },
  "list": [

@@ -575,9 +575,6 @@ NE	「3,000円以上」など、銘柄ごとの条件。株価は取引時間中
 NE	通知をオンにしました。	Alerts are on.	已开启通知。	알림을 켰습니다.	Avisos activados.
 NE	通知はオンです。	Alerts are on.	通知已开启。	알림이 켜져 있습니다.	Los avisos están activados.
 NE	朝のレポートができた（営業日の朝7時ごろ）	Morning report is ready (around 7 a.m. Japan time on trading days)	早间报告已生成（交易日日本时间早上7点左右）	아침 리포트 완성(영업일 일본 시간 아침 7시쯤)	Informe matinal listo (hacia las 7:00 hora de Japón, días de mercado)
-NE	プレミアムプランの特典	Premium plan benefits	高级方案的权益	프리미엄 플랜 혜택	Ventajas del plan Premium
-NE	アプリの広告が出なくなります	No ads in the app	应用内不再显示广告	앱 광고가 나오지 않습니다	Sin anuncios en la app
-NE	取引時間中の株価の通知を、1銘柄だけでなく全部の銘柄で受け取れます	Price alerts during market hours for all your stocks, not just one	交易时段内的股价通知不再限于1只股票，全部股票均可接收	거래 시간 중 주가 알림을 1종목이 아니라 모든 종목에서 받을 수 있습니다	Avisos de precio en horario de mercado para todas tus acciones, no solo una
 NE	月額か買い切りで購入できます。購入にはGoogleでのログインが必要です。	Buy monthly or as a one-time purchase. Google sign-in is required.	可按月订阅或一次性买断。购买需使用Google登录。	월정액 또는 일회성 구매가 가능합니다. 구매하려면 Google 로그인이 필요합니다.	Disponible como cuota mensual o pago único. Se requiere iniciar sesión con Google.
 NE	株価・値動き	Price and daily move	股价・涨跌	주가·등락	Precio y variación
 NE	RSI・総合判定	RSI and overall signal	RSI・综合判定	RSI·종합 판정	RSI y señal general
@@ -624,7 +621,6 @@ NE	入れ忘れていた株を後から足したときなどに使います。�
 NE	始め直す	Restart	重新开始	다시 시작	Reiniciar
 NE	もう一度押すと、記録を消します	Tap again to erase the record	再按一次将删除记录	한 번 더 누르면 기록을 지웁니다	Toca otra vez para borrar el registro
 NE	成績の記録を今日から始め直しました	The record now starts from today	已从今天重新开始记录成绩	오늘부터 기록을 다시 시작했습니다	El registro empieza de nuevo desde hoy
-NE	資産の推移と、日経平均との差、予想配当をグラフで見られます（保有株の「成績表」）	Charts of your assets, the gap to the Nikkei 225 and expected dividends (Performance, under Holdings)	可用图表查看资产走势、与日经平均的差距和预计股息（持仓中的“成绩表”）	자산 추이, 닛케이 평균과의 차이, 예상 배당을 그래프로 볼 수 있습니다(보유 종목의 ‘성적표’)	Gráficos de tu patrimonio, la diferencia con el Nikkei 225 y los dividendos previstos (Rendimiento, en Cartera)
 NE	保有株に「成績表」を足しました。預り金も入れた資産の推移、日経平均との差、年間の予想配当をグラフで見られます（プレミアムプランの機能です）	Added Performance under Holdings: charts of your total assets including cash, the gap to the Nikkei 225 and expected yearly dividends (a Premium plan feature)	在持仓中新增“成绩表”：可用图表查看含现金的资产走势、与日经平均的差距和全年预计股息（高级方案功能）	보유 종목에 ‘성적표’를 추가했습니다. 예수금을 포함한 자산 추이, 닛케이 평균과의 차이, 연간 예상 배당을 그래프로 볼 수 있습니다(프리미엄 플랜 기능)	Nuevo apartado Rendimiento en Cartera: gráficos de tu patrimonio con efectivo, la diferencia con el Nikkei 225 y los dividendos anuales previstos (función del plan Premium)
 NR	^評価額に対して([\d.]+)%$	$1% of stock value	占市值的$1%	평가액의 $1%	$1% del valor de las acciones
 NR	^税引き後の目安 ([\d,]+)円$	About ¥$1 after tax	税后约$1日元	세후 약 $1엔	Unos ¥$1 netos
@@ -668,3 +664,86 @@ NR	^この先(\d+)日に予定はありません。$	Nothing scheduled in the ne
 D	保有株の資産の増減、前の営業日に出たサイン、決算と配当の予定を、毎朝1枚にまとめます。	-	每天早上用一页汇总持仓资产增减、上一交易日的信号以及财报和股息日程。	보유 주식의 자산 증감, 직전 거래일에 나온 신호, 실적·배당 일정을 매일 아침 한 장으로 정리합니다.	Cada mañana, en una página: cambios de tu cartera, señales del último día de bolsa y próximos resultados y dividendos.
 D	増減は、今の株数と預り金のまま変わらなかったとして計算しています。サインは過去の株価から機械的に出したもので、売買をすすめるものではありません。配当の日付と金額の「見込み」は前の年の配当から出しているので、会社の発表で確かめてください。	-	增减按当前股数和现金余额不变计算。信号由历史股价机械得出，并非买卖建议。股息日期和金额的"预计"基于去年的股息，请以公司公告为准。	증감은 현재 주식 수와 예수금이 그대로였다고 보고 계산합니다. 신호는 과거 주가에서 기계적으로 나온 것이며 매매를 권하는 것이 아닙니다. 배당 날짜와 금액의 '예상'은 작년 배당을 바탕으로 하므로 회사 발표로 확인하세요.	Los cambios suponen que tus acciones y efectivo no han variado. Las señales se calculan de forma mecánica con precios pasados y no son una recomendación. Las fechas e importes previstos de dividendos se basan en el año anterior; confírmalos con el anuncio de la empresa.
 NE	「朝のレポート」ができたことを、営業日の朝7時ごろに通知で受け取れるようにしました。設定の「通知」で選べます	You can now be notified around 7 a.m. Japan time on trading days when the Morning report is ready. Choose it in Settings > Notifications	现在可在交易日日本时间早上7点左右收到早报已生成的通知，可在设置的「通知」中选择	영업일 일본 시간 아침 7시쯤 아침 리포트가 완성되면 알림을 받을 수 있습니다. 설정의 알림에서 선택할 수 있습니다	Ya puedes recibir un aviso hacia las 7:00 (hora de Japón) los días de mercado cuando el informe matutino esté listo. Actívalo en Ajustes > Notificaciones
+NE	広告オフ	Ad-free	无广告	광고 제거	Sin anuncios
+NE	買い切り購入済み	Lifetime purchased	已买断	평생 이용권 구매 완료	De por vida, comprado
+NE	無料お試し中	Free trial	免费试用中	무료 체험 중	Prueba gratis
+NE	年間で加入中	Yearly member	年度会员	연간 이용 중	Suscripción anual
+NE	月額で加入中	Monthly member	月度会员	월간 이용 중	Suscripción mensual
+NE	購入済み	Purchased	已购买	구매 완료	Comprado
+NR	^(\d+)日間無料$	$1 days free	免费$1天	$1일 무료	$1 días gratis
+NR	^(\d+)日間無料で試す$	Try free for $1 days	免费试用$1天	$1일 무료로 체험하기	Prueba $1 días gratis
+NR	^最初の(\d+)日間は無料$	First $1 days free	前$1天免费	처음 $1일은 무료	Primeros $1 días gratis
+NE	相場だけに、集中する。	Just you and the market.	只专注于行情。	시장에만 집중하세요.	Solo tú y el mercado.
+NE	プランを見る	See plans	查看方案	플랜 보기	Ver planes
+NE	プランを選ぶ	Choose a plan	选择方案	플랜 선택	Elige un plan
+NE	プレミアムの特典	Premium benefits	高级方案权益	프리미엄 혜택	Ventajas Premium
+NE	広告がすべて消える	No ads at all	所有广告都消失	모든 광고가 사라집니다	Adiós a todos los anuncios
+NE	一覧にも広場にも、広告が出なくなります。チャートと判定だけに集中できます。	No more ads in your list or the Plaza, so you can focus on charts and signals.	列表和广场都不再显示广告，可以专心看图表和判断。	목록에도 광장에도 광고가 나오지 않습니다. 차트와 판정에만 집중할 수 있습니다.	Sin anuncios en tu lista ni en la Plaza: céntrate en gráficos y señales.
+NE	広告なし	No ads	无广告	광고 없음	Sin anuncios
+NE	年間プラン	Yearly	年度方案	연간 플랜	Anual
+NE	月額プラン	Monthly	月度方案	월간 플랜	Mensual
+NE	買い切り	Lifetime	买断	평생 이용권	De por vida
+NE	一度買えば、ずっと使えます	Pay once, keep it	一次购买，长期使用	한 번 사면 계속 쓸 수 있습니다	Paga una vez y es tuyo
+NR	^1か月あたり([\d,]+)円$	¥$1 per month	每月约$1日元	한 달에 $1엔	¥$1 al mes
+NR	^(\d+)%お得$	Save $1%	省$1%	$1% 할인	Ahorra $1%
+NE	／年	/year	/年	/년	/año
+NE	／月	/month	/月	/월	/mes
+NE	このプランに申し込む	Subscribe	订阅此方案	이 플랜 신청하기	Suscribirme
+NE	買い切りで購入する	Buy lifetime	买断购买	평생 이용권 구매하기	Comprar de por vida
+NE	Googleでログインして申し込む	Sign in with Google to continue	用Google登录后订阅	Google로 로그인하고 신청하기	Inicia sesión con Google para continuar
+NE	1回だけの支払いです。自動の更新はありません。	One payment only. It never renews.	仅需支付一次，不会自动续费。	한 번만 결제합니다. 자동 갱신은 없습니다.	Un solo pago. No se renueva.
+NR	^(\d+)日間は無料です。その後は年([\d,]+)円で自動で更新します。お試し中に解約すれば、料金はかかりません。$	Free for $1 days, then renews automatically at ¥$2 per year. Cancel during the trial and you pay nothing.	前$1天免费，之后按每年$2日元自动续费。试用期内取消则不收费。	$1일은 무료이며 이후 연 $2엔으로 자동 갱신됩니다. 체험 중에 해지하면 요금이 없습니다.	Gratis $1 días; después se renueva automáticamente por ¥$2 al año. Si cancelas durante la prueba, no pagas nada.
+NR	^(\d+)日間は無料です。その後は月([\d,]+)円で自動で更新します。お試し中に解約すれば、料金はかかりません。$	Free for $1 days, then renews automatically at ¥$2 per month. Cancel during the trial and you pay nothing.	前$1天免费，之后按每月$2日元自动续费。试用期内取消则不收费。	$1일은 무료이며 이후 월 $2엔으로 자동 갱신됩니다. 체험 중에 해지하면 요금이 없습니다.	Gratis $1 días; después se renueva automáticamente por ¥$2 al mes. Si cancelas durante la prueba, no pagas nada.
+NR	^年([\d,]+)円で自動で更新します。いつでも解約できます。$	Renews automatically at ¥$1 per year. Cancel anytime.	按每年$1日元自动续费，可随时取消。	연 $1엔으로 자동 갱신됩니다. 언제든 해지할 수 있습니다.	Se renueva automáticamente por ¥$1 al año. Cancela cuando quieras.
+NR	^月([\d,]+)円で自動で更新します。いつでも解約できます。$	Renews automatically at ¥$1 per month. Cancel anytime.	按每月$1日元自动续费，可随时取消。	월 $1엔으로 자동 갱신됩니다. 언제든 해지할 수 있습니다.	Se renueva automáticamente por ¥$1 al mes. Cancela cuando quieras.
+NE	税込の値段です。支払いはStripeの画面で行い、反映まで最大30分ほどかかります。	Prices include tax. You pay on Stripe's page, and it can take up to 30 minutes to apply.	价格含税。在Stripe页面付款，最多约30分钟后生效。	세금 포함 가격입니다. Stripe 화면에서 결제하며 반영까지 최대 30분 정도 걸립니다.	Impuestos incluidos. Pagas en la página de Stripe y puede tardar hasta 30 minutos en aplicarse.
+NE	いまは購入できません。しばらくしてからもう一度開いてください。	Not available right now. Please try again later.	目前无法购买，请稍后再打开。	지금은 구매할 수 없습니다. 잠시 후 다시 열어 주세요.	No disponible ahora. Inténtalo más tarde.
+NE	無料版との違い	Free vs Premium	与免费版的区别	무료 버전과의 차이	Gratis y Premium
+NE	無料	Free	免费	무료	Gratis
+NE	プレミアム	Premium	高级方案	프리미엄	Premium
+NE	チャートと指標の判定	Charts and signals	图表和指标判断	차트와 지표 판정	Gráficos y señales
+NE	保有株・仮想売買	Holdings, paper trading	持仓、模拟交易	보유 주식·모의 매매	Cartera y simulador
+NE	広場・掲示板・メッセージ	Plaza, boards, messages	广场、留言板、私信	광장·게시판·메시지	Plaza, foros y mensajes
+NE	教科書・クイズ	Textbook, quizzes	教科书、测验	교과서·퀴즈	Manual y tests
+NE	よくある質問	FAQ	常见问题	자주 묻는 질문	Preguntas frecuentes
+NE	お試しの途中でやめたら、料金はかかりますか？	Will I be charged if I cancel during the trial?	试用期间取消会收费吗？	체험 중에 그만두면 요금이 드나요?	¿Me cobran si cancelo durante la prueba?
+NR	^かかりません。(\d+)日間のうちに解約すれば無料です。お試しは1人1回です。$	No. Cancel within the $1 days and it's free. One trial per person.	不会。在$1天内取消即免费。每人限试用一次。	아니요. $1일 안에 해지하면 무료입니다. 체험은 1인 1회입니다.	No. Si cancelas en esos $1 días, es gratis. Una prueba por persona.
+NE	いつでも解約できますか？	Can I cancel anytime?	可以随时取消吗？	언제든 해지할 수 있나요?	¿Puedo cancelar cuando quiera?
+NE	はい。月額と年間は、このページの「解約・支払い方法の変更」から解約できます。支払い済みの期間が終わるまでは、そのまま使えます。	Yes. Cancel a monthly or yearly plan with "Cancel or change payment" on this page. You keep Premium until the paid period ends.	可以。月度和年度方案可通过本页的“取消或更改付款方式”取消。已付费期间结束前可继续使用。	네. 월간과 연간은 이 페이지의 '해지·결제 수단 변경'에서 해지할 수 있습니다. 결제한 기간이 끝날 때까지 그대로 쓸 수 있습니다.	Sí. Cancela el plan mensual o anual en «Cancelar o cambiar el pago» de esta página. Conservas Premium hasta que acabe el periodo pagado.
+NE	ほかの端末でも使えますか？	Can I use it on other devices?	其他设备也能用吗？	다른 기기에서도 쓸 수 있나요?	¿Puedo usarlo en otros dispositivos?
+NE	はい。同じGoogleアカウントでログインすれば、スマホでもパソコンでも使えます。	Yes. Sign in with the same Google account on your phone or computer.	可以。用同一个Google账号登录，手机和电脑都能使用。	네. 같은 Google 계정으로 로그인하면 스마트폰과 PC 모두에서 쓸 수 있습니다.	Sí. Inicia sesión con la misma cuenta de Google en el móvil o el ordenador.
+NE	あとから買い切りに変えられますか？	Can I switch to lifetime later?	之后可以改为买断吗？	나중에 평생 이용권으로 바꿀 수 있나요?	¿Puedo pasar a de por vida más tarde?
+NE	はい。買い切りを買ったあとで、月額や年間を解約してください。自動では止まりません。	Yes. After buying lifetime, cancel your monthly or yearly plan. It does not stop automatically.	可以。购买买断后，请取消月度或年度方案，它不会自动停止。	네. 평생 이용권을 산 뒤 월간이나 연간을 해지해 주세요. 자동으로 멈추지 않습니다.	Sí. Tras comprar de por vida, cancela tu plan mensual o anual. No se detiene solo.
+NE	支払いは安全ですか？	Is payment secure?	付款安全吗？	결제는 안전한가요?	¿Es seguro el pago?
+NE	支払いはStripeの画面で行います。カード番号がこのアプリに伝わることはありません。	You pay on Stripe's page. Your card number never reaches this app.	付款在Stripe页面进行，卡号不会传到本应用。	결제는 Stripe 화면에서 합니다. 카드 번호가 이 앱에 전달되지 않습니다.	Pagas en la página de Stripe. El número de tu tarjeta nunca llega a esta app.
+NE	申し込んだのに、特典が使えません	I subscribed but don't have the benefits	订阅后仍无法使用权益	신청했는데 혜택을 쓸 수 없어요	Me suscribí y no tengo las ventajas
+NE	反映まで最大30分ほどかかります。時間をおいて、アプリを開き直してください。	It can take up to 30 minutes. Wait a little, then reopen the app.	最多约需30分钟生效。请稍后重新打开应用。	반영까지 최대 30분 정도 걸립니다. 잠시 후 앱을 다시 열어 주세요.	Puede tardar hasta 30 minutos. Espera un poco y vuelve a abrir la app.
+NE	解約・支払い方法の変更	Cancel or change payment	取消或更改付款方式	해지·결제 수단 변경	Cancelar o cambiar el pago
+NE	買い切りを購入済みです	You own lifetime Premium	您已买断	평생 이용권을 구매했습니다	Tienes Premium de por vida
+NE	すべての特典を、ずっと使えます。	Every benefit is yours to keep.	所有权益可长期使用。	모든 혜택을 계속 쓸 수 있습니다.	Todas las ventajas son tuyas para siempre.
+NE	すべての特典を使えます。	You have every benefit.	可使用所有权益。	모든 혜택을 쓸 수 있습니다.	Tienes todas las ventajas.
+NE	月額や年間を申し込んでいた場合、自動では止まりません。二重に払わないよう、下から解約してください。	A monthly or yearly plan does not stop automatically. Cancel it below so you don't pay twice.	如果曾订阅月度或年度方案，它不会自动停止。为避免重复付费，请在下方取消。	월간이나 연간을 신청했다면 자동으로 멈추지 않습니다. 이중 결제가 되지 않도록 아래에서 해지해 주세요.	Un plan mensual o anual no se detiene solo. Cancélalo abajo para no pagar dos veces.
+NE	プレミアムに加入中です	You have Premium	您正在使用高级方案	프리미엄 이용 중입니다	Tienes Premium
+NE	無料お試し中です	You're on a free trial	正在免费试用	무료 체험 중입니다	Estás en la prueba gratis
+NE	年間プランに加入中です	You're on the yearly plan	您已订阅年度方案	연간 플랜 이용 중입니다	Tienes el plan anual
+NE	月額プランに加入中です	You're on the monthly plan	您已订阅月度方案	월간 플랜 이용 중입니다	Tienes el plan mensual
+NR	^お試しは(\d+)\/(\d+)までです。それまでに解約すれば、料金はかかりません。$	Your trial ends $1/$2. Cancel before then and you pay nothing.	试用至$1/$2。在此之前取消则不收费。	체험은 $1/$2까지입니다. 그 전에 해지하면 요금이 없습니다.	Tu prueba acaba el $2/$1. Si cancelas antes, no pagas nada.
+NR	^お試しは(\d+)\/(\d+)に終わります。料金はかかりません。$	Your trial ends $1/$2. You won't be charged.	试用将于$1/$2结束，不会收费。	체험은 $1/$2에 끝납니다. 요금은 없습니다.	Tu prueba acaba el $2/$1. No se te cobrará.
+NR	^解約済みです。(\d+)\/(\d+)まで使えます。$	Canceled. You have Premium until $1/$2.	已取消，可使用至$1/$2。	해지되었습니다. $1/$2까지 쓸 수 있습니다.	Cancelado. Tienes Premium hasta el $2/$1.
+NE	買い切りにする	Switch to lifetime	改为买断	평생 이용권으로 바꾸기	Pasar a de por vida
+NE	買い切りを買っても、いまのプランは自動では止まりません。買ったあとで、上から解約してください。	Buying lifetime does not stop your current plan. Cancel it above after you buy.	购买买断后，当前方案不会自动停止。购买后请在上方取消。	평생 이용권을 사도 지금 플랜은 자동으로 멈추지 않습니다. 구매 후 위에서 해지해 주세요.	Comprar de por vida no detiene tu plan actual. Cancélalo arriba después de comprar.
+NR	^買い切り ([\d,]+)円$	Lifetime ¥$1	买断 $1日元	평생 이용권 $1엔	De por vida ¥$1
+NE	プレミアムプランのページを新しくしました。特典、料金、無料版との違い、よくある質問をまとめて見られます	The Premium plan page is new. See benefits, prices, how it differs from the free version and FAQs in one place	高级方案页面已更新，可集中查看权益、价格、与免费版的区别和常见问题	프리미엄 플랜 페이지를 새로 만들었습니다. 혜택, 요금, 무료 버전과의 차이, 자주 묻는 질문을 한곳에서 볼 수 있습니다	Nueva página del plan Premium: ventajas, precios, diferencias con la versión gratis y preguntas frecuentes en un solo lugar
+NE	年間プラン（1,980円）と、月額・年間の7日間無料お試しを始めました。買い切りは2,980円になりました。すでに購入した方は、そのまま使えます	Added a yearly plan (¥1,980) and a 7-day free trial for monthly and yearly. Lifetime is now ¥2,980. If you already bought it, nothing changes	新增年度方案（1,980日元）以及月度、年度方案的7天免费试用。买断价格改为2,980日元。已购买的用户可照常使用	연간 플랜(1,980엔)과 월간·연간 7일 무료 체험을 시작했습니다. 평생 이용권은 2,980엔이 되었습니다. 이미 구매한 분은 그대로 쓸 수 있습니다	Nuevo plan anual (¥1980) y prueba gratis de 7 días en mensual y anual. De por vida cuesta ahora ¥2980. Si ya lo compraste, nada cambia
+NE	← 設定へ	← Settings	← 设置	← 설정	← Ajustes
+NE	株価の通知が全銘柄に	Price alerts for every stock	所有股票的股价通知	모든 종목의 주가 알림	Alertas de precio en todos los valores
+NE	決めた株価に届いたら、取引時間中にスマホへ通知します（株価は約15分遅れ）。無料版は1銘柄だけです。	Get a phone alert during market hours when your price is hit (quotes are about 15 minutes delayed). The free version covers one stock.	交易时段内达到设定股价时通知手机（股价约延迟15分钟）。免费版仅限1只股票。	정한 주가에 도달하면 거래 시간 중에 스마트폰으로 알립니다(주가는 약 15분 지연). 무료 버전은 1종목만 됩니다.	Aviso en el móvil durante la sesión cuando se alcanza tu precio (cotización con unos 15 min de retraso). La versión gratis cubre un solo valor.
+NE	取引時間中の株価の通知	Intraday price alerts	盘中股价通知	장중 주가 알림	Alertas en sesión
+NE	通知の条件の数	Alert conditions	通知条件数量	알림 조건 수	Condiciones de alerta
+NE	全銘柄	All	全部	전 종목	Todos
+NE	1銘柄	1 stock	1只	1종목	1 valor
+NE	30個	30	30个	30개	30
+NE	200個	200	200个	200개	200
+NE	広告が消えて、通知は全銘柄に。資産の成績表も見られます。	No ads, alerts for every stock, and a performance report.	无广告，所有股票都有通知，还能查看资产成绩单。	광고 없이 모든 종목 알림과 자산 성적표까지.	Sin anuncios, alertas para todos los valores e informe de resultados.
+NE	資産の成績表	Performance report	资产成绩单	자산 성적표	Informe de resultados
+NE	預り金も入れた資産の推移、日経平均との差、年間の予想配当をグラフで見られます。	Charts of your assets including cash, how you compare with the Nikkei 225, and expected yearly dividends.	用图表查看含现金的资产走势、与日经平均的差距和全年预计股息。	예수금을 포함한 자산 추이, 닛케이 평균과의 차이, 연간 예상 배당을 그래프로 볼 수 있습니다.	Gráficos de tu patrimonio con efectivo, tu diferencia con el Nikkei 225 y los dividendos previstos del año.
