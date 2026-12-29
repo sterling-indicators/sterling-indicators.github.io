@@ -29,10 +29,10 @@ a{display:block;text-align:center;padding:13px;border-radius:10px;background:#e8
   try {
     const r = await fetch("data/xpost.json", { cache: "no-cache" }); if (!r.ok) throw 0;
     const o = await r.json();
-    d.textContent = `${o.asof.replace(/-/g, "/")} の終値の分です。押すと、文章の入ったXの画面が開きます。`;
+    d.textContent = `${o.run.replace(/-/g, "/")} に作った分です。押すと、文章の入ったXの画面が開きます。`;
     for (const p of o.posts) {
       const s = document.createElement("section"), t = document.createElement("pre"), a = document.createElement("a");
-      const text = p.k === "today" ? `${p.text}\n${location.origin}/` : p.text;
+      const text = p.k.endsWith("today") ? `${p.text}\n${location.origin}/` : p.text;
       t.textContent = text; a.textContent = "Xで開く"; a.target = "_blank"; a.rel = "noopener";
       a.href = "https://x.com/intent/post?text=" + encodeURIComponent(text);
       s.append(t, a); v.append(s);
