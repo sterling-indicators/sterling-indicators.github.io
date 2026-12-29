@@ -184,9 +184,9 @@ async function newTalk(st, t = Date.now()) {
   for (let k = st ? 1 : 12; k > 0; k--) { const s = st || R(POOL), x = await stk(s); if (!x) continue; const c = talk(x, await peerOf(s), t, SEEN, st ? 0 : 3); if (c) return c; }
   return null;
 }
-// 自分（管理人）の書き込み p への返信を1〜2件。つながる文がなければ付けない
+// 自分（管理人）の書き込み p への返信を1件。つながる文がないとき・最近使った文しかないときは付けない
 function answerMine(p, st, val) {
-  return toHuman(p.text, st, val, true).slice(0, RI(1, 2)).map(text => ({ ...someone(p.uid), text, r: p.no }));
+  return toHuman(p.text, st, val, true).filter(t => !SEEN.has(t)).slice(0, 1).map(text => { SEEN.add(text); return { ...someone(p.uid), text, r: p.no }; });
 }
 
 // ===== 自分（ME）=====
