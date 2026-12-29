@@ -849,7 +849,7 @@ html,body,button,a,input,label,select{touch-action:manipulation}
 .rc-ax{grid-column:2;display:flex;justify-content:space-between;margin-top:8px;font:11px/1.2 var(--num);color:var(--mute)}.rc-x{position:absolute;top:0;bottom:0;width:1px;background:var(--mute);pointer-events:none}.rc-d{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;box-shadow:0 0 0 2px var(--card);pointer-events:none}.rc-d.rc-m,.rc-t i.rc-m,.rc-k.rc-m{background:var(--acc)}.rc-d.rc-n,.rc-t i.rc-n,.rc-k.rc-n{background:var(--mute)}:is(.rc-x,.rc-d,.rc-t)[hidden]{display:none}
 .rc-t{position:absolute;top:0;z-index:2;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--pop);color:var(--ink);font-size:12.5px;line-height:1.5;white-space:nowrap;pointer-events:none}.rc-t small{color:var(--mute)}.rc-t div{display:flex;align-items:center;gap:6px}.rc-t i{width:10px;height:3px;border-radius:2px}.rc-t b{margin-left:auto;padding-left:8px;font-variant-numeric:tabular-nums}
 .rc-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:10px}.rc-h strong{font-size:26px;font-weight:600}.rc-h>span{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--mute)}.rc-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:7px 0;font-size:14px}.rc-r em{font-style:normal;font-variant-numeric:tabular-nums}.rc-r i{grid-column:1/-1;height:8px}.rc-r i b{display:block;height:100%;min-width:2px;border-radius:0 4px 4px 0;background:var(--acc)}
-.pf-yen small{font-size:.6em}@media(max-width:430px){.ft.rc-tb{font-size:12px}.ft.rc-tb :is(th,td){padding:9px 5px}.ft.rc-tb :is(th,td):first-child{padding-left:12px}.ft.rc-tb :is(th,td):last-child{padding-right:12px}.ft.rc-tb thead th{font-size:11px}}.rc-tb td.up{color:var(--up)}.rc-tb td.dn{color:var(--dn)}.rc-go{display:grid;place-items:center;text-decoration:none}.rc-s{display:flex;align-items:center;gap:8px;margin:18px 0 0;font-size:13px;color:var(--mute)}.rc-s b{padding:2px 10px;border-radius:999px;background:var(--warn);color:var(--bg)}
+.pf-yen small{font-size:.6em}@media(max-width:430px){.ft.rc-tb{font-size:12px}.ft.rc-tb :is(th,td){padding:9px 5px}.ft.rc-tb :is(th,td):first-child{padding-left:12px}.ft.rc-tb :is(th,td):last-child{padding-right:12px}.ft.rc-tb thead th{font-size:11px}}.rc-tb .dgs{letter-spacing:0}:is(.rc-tb,.rc-t) .dgp{all:unset;margin:0 .06em 0 .14em}.rc-tb td.up{color:var(--up)}.rc-tb td.dn{color:var(--dn)}.rc-go{display:grid;place-items:center;text-decoration:none}.rc-s{display:flex;align-items:center;gap:8px;margin:18px 0 0;font-size:13px;color:var(--mute)}.rc-s b{padding:2px 10px;border-radius:999px;background:var(--warn);color:var(--bg)}
 .x-ok{margin:8px 0;color:var(--acc)}
 
 .x-pw{max-width:560px;margin:0;padding:18px 16px 8px;border-radius:24px;background:var(--card)}.x-pie path{stroke:var(--card)}
@@ -4593,7 +4593,7 @@ function recPoint(el, i) {
   i = Math.max(0, Math.min(D.n, i)); el.dataset.i = i; const l = i / D.n * 100; x.style.left = l + "%";
   ds.forEach((e, k) => { const v = D.ser[k].v[i]; e.style.left = l + "%"; e.style.top = D.Y(v) + "%"; });
   const tr = window.T16TR || (s => s);
-  t.innerHTML = `<small>${D.days[i].replace(/-/g, "/")}</small>${D.ser.map(s => `<div><i class="${s.k}"></i><span>${esc(tr(s.n))}</span><b>${D.tip(s.v[i])}</b></div>`).join("")}`;
+  t.innerHTML = `<small>${D.days[i].replace(/-/g, "/")}</small>${D.ser.map(s => `<div><i class="${s.k}"></i><span>${esc(tr(s.n))}</span><b class="dgs">${dgD(D.tip(s.v[i]))}</b></div>`).join("")}`;
   const w = el.clientWidth, tw = t.offsetWidth, px = l / 100 * w; t.style.left = Math.max(0, Math.min(w - tw, px > w / 2 ? px - tw - 12 : px + 12)) + "px";
 }
 const recMove = e => {
@@ -4626,14 +4626,14 @@ function recDiv(rows, val) {
   const a = rows.filter(r => r.div > 0).sort((p, q) => q.div - p.div), sum = a.reduce((s, r) => s + r.div, 0);
   if (!a.length) return `<h4 class="scr-sh">年間の予想配当</h4><p class="note">配当のデータがある保有株がまだありません。</p>`;
   const top = a.length > 10 ? a.slice(0, 9) : a, rest = a.slice(top.length).reduce((s, r) => s + r.div, 0), mx = Math.max(top[0].div, rest);
-  const bar = (n, v) => `<div class="rc-r"><span>${esc(n)}</span><em>${Math.round(v).toLocaleString()}円</em><i><b style="width:${(v / mx * 100).toFixed(1)}%"></b></i></div>`;
-  return `<h4 class="scr-sh">年間の予想配当</h4><div class="pf-ch rc-c"><div class="rc-h"><strong>${Math.round(sum).toLocaleString()}円</strong><span>${val > 0 ? `<span>評価額に対して${(sum / val * 100).toFixed(2)}%</span>` : ""}<span>税引き後の目安 ${Math.round(sum * (1 - .20315)).toLocaleString()}円</span></span></div>${top.map(r => bar(pfName(r.code), r.div)).join("")}${rest ? bar("その他", rest) : ""}</div>`;
+  const bar = (n, v) => `<div class="rc-r"><span>${esc(n)}</span><em class="dgs">${Math.round(v).toLocaleString()}円</em><i><b style="width:${(v / mx * 100).toFixed(1)}%"></b></i></div>`;
+  return `<h4 class="scr-sh">年間の予想配当</h4><div class="pf-ch rc-c"><div class="rc-h"><strong class="dgt" data-dk="cv" data-dv="${Math.round(sum)}">${dgH(Math.round(sum).toLocaleString() + "円")}</strong><span>${val > 0 ? `<span>評価額に対して${(sum / val * 100).toFixed(2)}%</span>` : ""}<span>税引き後の目安 ${Math.round(sum * (1 - .20315)).toLocaleString()}円</span></span></div>${top.map(r => bar(pfName(r.code), r.div)).join("")}${rest ? bar("その他", rest) : ""}</div>`;
 }
 // 月ごとの表。増減は前の月末（最初の月は表示の始まり）と比べる
 function recMonths(r) {
   const idx = []; r.days.forEach((d, i) => { if (i && (i === r.days.length - 1 || r.days[i + 1].slice(0, 7) !== d.slice(0, 7))) idx.push(i); });
   const g = (a, i, j) => a && j < a.length ? recPc(((1 + a[j] / 100) / (1 + a[i] / 100) - 1) * 100) : "−", y = v => Math.round(v).toLocaleString();
-  const tr = idx.map((j, k) => { const i = k ? idx[k - 1] : 0, df = r.total[j] - r.total[i]; return `<tr><th>${r.days[j].slice(0, 7).replace("-", "/")}</th><td>${y(r.total[j])}</td><td class="${clX(Math.round(df))}">${df > 0 ? "+" : df < 0 ? "−" : ""}${y(Math.abs(df))}</td><td>${g(r.ret, i, j)}</td><td>${g(r.nk, i, Math.min(j, r.nk ? Math.max(i, r.nk.length - 1) : j))}</td></tr>`; }).reverse().join("");
+  const tr = idx.map((j, k) => { const i = k ? idx[k - 1] : 0, df = r.total[j] - r.total[i]; return `<tr><th>${r.days[j].slice(0, 7).replace("-", "/")}</th><td class="dgs">${y(r.total[j])}</td><td class="dgs ${clX(Math.round(df))}">${df > 0 ? "+" : df < 0 ? "−" : ""}${y(Math.abs(df))}</td><td class="dgs">${dgD(g(r.ret, i, j))}</td><td class="dgs">${dgD(g(r.nk, i, Math.min(j, r.nk ? Math.max(i, r.nk.length - 1) : j)))}</td></tr>`; }).reverse().join("");
   return `<div class="ftw"><table class="ft rc-tb"><thead><tr><th>月</th><th>資産（円）</th><th>増減（円）</th><th>保有株</th><th>日経平均</th></tr></thead><tbody>${tr}</tbody></table></div>`;
 }
 // 加入していない人に見せる見本（数字は作りもの）
@@ -4665,8 +4665,9 @@ function recView() {
   const e = r.days.length - 1, now = r.total[e], df = now - r.total[0], cut = r.days.findIndex(d => d >= start), est = r.days[0] < start;
   const k = r.nk ? r.nk.length - 1 : 0, gap = r.nk ? r.ret[k] - r.nk[k] : 0, hasSt = r.ret.some(v => v);
   const cur = hdGet().map(x => { const f = S.fund[x.code], q = f && f.q, dps = q ? (q.dpsf != null ? q.dpsf : q.dps) : null, b = bars[x.code]; return { ...x, div: dps ? dps * x.qty : 0, val: b ? b[b.length - 1].c * x.qty : 0 }; });
-  const card = (l, v, s, c) => `<div class="tk-c ${!c ? "" : c > 0 ? "b" : "s"}"><div class="tk-l">${l}</div><div class="tk-n pf-yen ${c == null ? "" : clX(c)}">${v}</div><div class="tk-s">${s}</div></div>`;
-  const cards = `<div class="tk-g">${card("資産合計", Math.round(now).toLocaleString() + "円", "株の評価額＋預り金")}${card("期間の増減", yenX(df), r.total[0] > 0 ? pctX(df / r.total[0] * 100) : "", Math.round(df))}${hasSt ? card("保有株の値動き", recPc(r.ret[k || e]), "売買・入金の影響を除く", r.ret[k || e]) + (r.nk ? card("日経平均との差", `${gap > 0 ? "+" : gap < 0 ? "−" : "±"}${Math.abs(gap).toFixed(1)}<small>ポイント</small>`, `日経平均 ${recPc(r.nk[k])}`, gap) : "") : ""}</div>`;
+  // 数字はほかのページと同じデジタル数字（k は動かすときの名前、dv はその数）
+  const card = (l, k, dv, v, s, c, u = "") => `<div class="tk-c ${!c ? "" : c > 0 ? "b" : "s"}"><div class="tk-l">${l}</div><div class="tk-n pf-yen ${c == null ? "" : clX(c)}"><span class="dgt" data-dk="${k}" data-dv="${dv}">${dgH(v)}</span>${u}</div><div class="tk-s">${s}</div></div>`;
+  const cards = `<div class="tk-g">${card("資産合計", "ca", Math.round(now), Math.round(now).toLocaleString() + "円", "株の評価額＋預り金")}${card("期間の増減", "cd", Math.round(df), yenX(df), r.total[0] > 0 ? pctX(df / r.total[0] * 100) : "", Math.round(df))}${hasSt ? card("保有株の値動き", "cr", r.ret[k || e].toFixed(1), recPc(r.ret[k || e]), "売買・入金の影響を除く", r.ret[k || e]) + (r.nk ? card("日経平均との差", "cg", gap.toFixed(1), `${gap > 0 ? "+" : gap < 0 ? "−" : "±"}${Math.abs(gap).toFixed(1)}`, `日経平均 ${recPc(r.nk[k])}`, gap, "<small>ポイント</small>") : "") : ""}</div>`;
   const seg = `<div class="scr-bar tk-f"><div class="seg">${rs.map(([v, t]) => `<button type="button" data-recr="${v}"${v === rg ? ' class="on" aria-pressed="true"' : ""}>${t}</button>`).join("")}</div></div>`;
   return head + seg + cards + (est ? `<p class="note">点線は、記録を始めた日（${fd(start)}）より前です。最初に記録した保有株と預り金を、ずっと持っていたとして計算しています。</p>` : "") + `<div class="lay2">${recCharts(r, cut < 0 ? e : cut)}</div>
   <div class="lay2"><div>${cur.length ? recDiv(cur, cur.reduce((s, x) => s + x.val, 0)) : ""}</div><div><h4 class="scr-sh">月ごとの成績</h4>${recMonths(r)}</div></div>
