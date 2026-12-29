@@ -7676,7 +7676,8 @@ paint();
       const s = c = { uid: u.uid, st: "load", code: codeOf(u), n: 0, got: null, no };
       try {
         const [a, b] = await Promise.all([fb.fs.getDoc(R("invcode", s.code)), fb.fs.getDoc(R("invited", u.uid))]);
-        if (!a.exists()) await fb.fs.setDoc(R("invcode", s.code), { uid: u.uid, ts: fb.fs.serverTimestamp() });
+        // 同時に2回開いて先に登録されていたら、もう一度読めれば成功とみなす
+        if (!a.exists()) await fb.fs.setDoc(R("invcode", s.code), { uid: u.uid, ts: fb.fs.serverTimestamp() }).catch(async e => { if (!(await fb.fs.getDoc(R("invcode", s.code))).exists()) throw e; });
         s.n = a.exists() && a.data().n || 0; s.got = b.exists() ? b.data() : null; s.st = "ok";
       } catch (e) { s.st = "err"; console.warn("invite", e); }
       s.t = Date.now(); if (c === s) show();
