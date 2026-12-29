@@ -2820,7 +2820,8 @@ function adsBox() {
   if (a.paid || a.life) return adsBuy(a) || `<div class="ads-box"><b>広告オフ</b><p class="note">広告オフを購入済みです。広告は出ません。</p></div>`;
   if (!a.admin) return adsBuy(a);
   const off = adsOff();
-  return `<div class="ads-box"><b>広告（管理人だけ）</b><p class="note">いまは広告を${off ? "出していません" : "出しています"}。この端末でだけ切り替わります。</p><button type="button" id="adstg" class="thrst">${off ? "広告を出す" : "広告を出さない"}</button></div>`;
+  // 管理人にも、ほかの人と同じ購入ボタンを下に出す（見た目を確かめられるように）
+  return `<div class="ads-box"><b>広告（管理人だけ）</b><p class="note">いまは広告を${off ? "出していません" : "出しています"}。この端末でだけ切り替わります。</p><button type="button" id="adstg" class="thrst">${off ? "広告を出す" : "広告を出さない"}</button></div>` + adsBuy(a);
 }
 document.addEventListener("click", async e => {
   const i = e.target.closest("#acctin"), o = e.target.closest("#acctout"); if (!i && !o) return;
