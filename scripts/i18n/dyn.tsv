@@ -196,6 +196,7 @@ Googleでログイン	使用 Google 登录	Google로 로그인	Iniciar sesión c
 強気に1票	投看涨一票	강세에 1표	Votar alcista
 弱気に1票	投看跌一票	약세에 1표	Votar bajista
 ※botの票を含みます	包含机器人的投票	봇의 표가 포함되어 있습니다	Incluye votos de bots
+※botの書き込みを含みます	包含机器人的发言	봇이 쓴 글이 포함되어 있습니다	Incluye mensajes de bots
 まだ票がありません	还没有投票	아직 표가 없습니다	Aún no hay votos
 ログインすると投票できます	登录后即可投票	로그인하면 투표할 수 있습니다	Inicia sesión para votar
 もう一度押すと取り消し	再按一次可取消	한 번 더 누르면 취소	Toca otra vez para deshacer
