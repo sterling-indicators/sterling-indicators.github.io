@@ -829,7 +829,6 @@ NE	ほかの方法	More options	其他方式	다른 방법	Más opciones
 NE	コピーできませんでした。リンクを長押ししてコピーしてください	Couldn't copy. Press and hold the link to copy it	无法复制，请长按链接复制	복사하지 못했습니다. 링크를 길게 눌러 복사해 주세요	No se pudo copiar. Mantén pulsado el enlace para copiarlo
 NE	招待した人数	Friends invited	已邀请人数	초대한 인원	Amigos invitados
 NE	招待した人の勲章	Medals for inviting	邀请人的勋章	초대한 사람의 훈장	Medallas por invitar
-NR	^(\d+)人を招待$	Invite $1	邀请$1人	$1명 초대	Invita a $1
 NE	3日使う	Use the app on 3 days	使用3天	3일 사용	Usa la app 3 días
 NE	友達がリンクから開き、初めてGoogleでログインして、60日以内の別々の日に3日使うと、1人と数えます。	A friend counts when they open your link, sign in with Google for the first time, and use the app on 3 separate days within 60 days.	好友通过链接打开、首次用Google登录，并在60天内的3个不同日期使用，即计为1人。	친구가 링크로 열어 처음 Google로 로그인하고 60일 안에 서로 다른 3일 동안 사용하면 1명으로 셉니다.	Un amigo cuenta cuando abre tu enlace, inicia sesión con Google por primera vez y usa la app 3 días distintos en 60 días.
 NE	リンクを開いた端末とブラウザで、そのままログインしてください。	Sign in on the same device and browser where the link was opened.	请在打开链接的同一设备和浏览器中登录。	링크를 연 기기와 브라우저에서 그대로 로그인해 주세요.	Inicia sesión en el mismo dispositivo y navegador donde se abrió el enlace.
@@ -838,7 +837,6 @@ NE	友達に、あなたの名前やメールアドレスは伝わりません�
 NE	友達を招待	Invited a friend	邀请好友	친구 초대	Invitó a un amigo
 NE	招待で始めた	Joined by invitation	受邀加入	초대로 시작	Se unió por invitación
 NE	友達の招待で始めた人の勲章です。	A medal for people who joined through a friend's invitation.	通过好友邀请加入的人获得的勋章。	친구 초대로 시작한 사람의 훈장입니다.	Una medalla para quienes se unieron por invitación de un amigo.
-NR	^友達を(\d+)人招待した人の勲章です。$	A medal for inviting $1 or more friends.	邀请了$1位好友的人获得的勋章。	친구를 $1명 초대한 사람의 훈장입니다.	Una medalla por invitar a $1 o más amigos.
 NE	絆	Bond	羁绊	인연	Vínculo
 NE	架け橋	Bridge	桥梁	가교	Puente
 NE	仲間	Companions	伙伴	동료	Compañeros
@@ -929,7 +927,7 @@ NE	紅葉	Autumn leaves	红叶	단풍	Hojas de otoño
 NE	銀河	Galaxy	银河	은하	Galaxia
 NE	花火	Fireworks	烟花	불꽃놀이	Fuegos artificiales
 NE	限定の着せ替えと交換できる「コイン」を追加しました。毎日のログイン、友達の招待、アプリの応援でもらえます。設定の「コイン」から確認できます。	Added coins you can trade for exclusive themes. Get them by opening the app daily, inviting friends or supporting the app. See "Coins" in Settings.	新增可兑换限定主题的“金币”。每日登录、邀请好友、支持本应用均可获得。可在设置的“金币”中查看。	한정 테마와 교환할 수 있는 '코인'을 추가했습니다. 매일 로그인, 친구 초대, 앱 응원으로 받을 수 있습니다. 설정의 '코인'에서 확인할 수 있습니다.	Añadimos monedas canjeables por temas exclusivos. Consíguelas al entrar cada día, invitar a amigos o apoyar la app. Míralas en «Monedas», en Ajustes.
-NE	友達の招待と、アプリの応援でもらえるものを、勲章からコインに変更しました。すでに受け取った勲章は、そのまま使えます。	Inviting friends and supporting the app now give coins instead of medals. Medals you already have keep working.	邀请好友和支持本应用的奖励由勋章改为金币。已获得的勋章可继续使用。	친구 초대와 앱 응원의 보상을 훈장에서 코인으로 바꿨습니다. 이미 받은 훈장은 그대로 쓸 수 있습니다.	Invitar a amigos y apoyar la app ahora da monedas en vez de medallas. Las medallas que ya tienes siguen funcionando.
+NE	友達の招待と、アプリの応援でもらえるものを、勲章からコインに変更しました。応援と招待の勲章は廃止しました。	Inviting friends and supporting the app now give coins instead of medals. The supporter and invitation medals have been retired.	邀请好友和支持应用的奖励由勋章改为金币。支持和邀请勋章已停用。	친구 초대와 앱 응원의 보상을 훈장에서 코인으로 변경했습니다. 응원·초대 훈장은 폐지했습니다.	Invitar a amigos y apoyar la app ahora da monedas en lugar de medallas. Las medallas de apoyo y de invitación se han retirado.
 NE	コインと、保有株の総収支に対応	Coins and total holdings profit	新增金币与持仓总收支	코인과 보유 주식 총수지 지원	Monedas y resultado total de la cartera
 NR	^あと([\d,]+)コイン$	$1 more coins	还差$1金币	$1코인 부족	Faltan $1 monedas
 NR	^([\d,]+)コイン$	$1 coins	$1金币	$1코인	$1 monedas
@@ -966,3 +964,4 @@ NE	プレミアムプランの料金を、月額480円、年間3,980円に変更
 NE	残りの着せ替えに必要な枚数より多くなります	More than you need for the remaining themes	超过兑换剩余主题所需的数量	남은 테마에 필요한 수보다 많습니다	Más de lo necesario para los temas restantes
 NE	ログアウトしました。登録銘柄や保有株などはアカウントに保存されていて、次にログインすると、通知の設定も含めて元に戻ります。	Signed out. Your list, holdings and other data are saved to your account and come back, along with your notification settings, the next time you sign in.	已退出登录。自选股和持仓等数据保存在您的账户中，下次登录时会连同通知设置一起恢复。	로그아웃했습니다. 등록 종목과 보유 주식 등은 계정에 저장되어 있으며, 다음에 로그인하면 알림 설정까지 원래대로 돌아옵니다.	Sesión cerrada. Tu lista, tu cartera y demás datos están guardados en tu cuenta y volverán, junto con tus ajustes de notificaciones, la próxima vez que inicies sesión.
 NE	Googleアカウントを切り替えても、前のアカウントの登録銘柄、保有株、クイズの成績などが残り、次のアカウントに保存されてしまう不具合を修正しました。ログアウトすると、この端末の表示は初期の状態に戻り、通知も止まります。	Fixed an issue where switching Google accounts kept the previous account's list, holdings and quiz results, and saved them to the next account. Signing out now resets this device to its initial state and stops notifications.	修复了切换 Google 账户后，前一个账户的自选股、持仓和答题成绩等仍然保留，并被保存到下一个账户的问题。退出登录后，此设备会恢复初始状态，通知也会停止。	Google 계정을 바꿔도 이전 계정의 등록 종목, 보유 주식, 퀴즈 성적 등이 남아 다음 계정에 저장되던 문제를 수정했습니다. 로그아웃하면 이 기기의 화면은 초기 상태로 돌아가고 알림도 중지됩니다.	Corregimos un error por el que, al cambiar de cuenta de Google, la lista, la cartera y los resultados del quiz de la cuenta anterior se conservaban y se guardaban en la siguiente. Al cerrar sesión, este dispositivo vuelve a su estado inicial y se detienen las notificaciones.
+NE	無制限	Unlimited	无限制	무제한	Ilimitado
