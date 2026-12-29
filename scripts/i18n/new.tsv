@@ -946,3 +946,4 @@ NE	@（英数字と _ で4〜20文字）	@ (4–20 letters, numbers or _)	@（4�
 NE	@は、英数字と _ で4〜20文字にしてください	Use 4–20 letters, numbers or _ for your @	@ 请使用4–20位字母、数字或 _	@는 영문, 숫자, _로 4~20자로 정해 주세요	Usa entre 4 y 20 letras, números o _ para tu @
 NE	プロフィールの@を、英数字と _ の4〜20文字で決める形に変更しました。すでに決めた@は、そのまま使えます。	Profile @ names now use 4–20 letters, numbers or _. An @ you already set keeps working.	个人资料的 @ 现改为由4–20位字母、数字或 _ 组成。已设定的 @ 可继续使用。	프로필의 @를 영문, 숫자, _ 4~20자로 정하도록 바꿨습니다. 이미 정한 @는 그대로 쓸 수 있습니다.	El @ del perfil ahora se forma con 4-20 letras, números o _. El @ que ya elegiste sigue funcionando.
 NE	名前（40文字まで）	Name (up to 40 characters)	名字（最多40字）	이름(40자까지)	Nombre (hasta 40 caracteres)
+NE	プロフィールの誕生日を、一度入れると空に戻せない不具合を修正しました。	Fixed an issue where the birthday in your profile could not be cleared once set.	修复了个人资料中的生日一旦填写便无法清空的问题。	프로필의 생일을 한 번 입력하면 비울 수 없던 문제를 수정했습니다.	Se corrigió un error por el que no se podía borrar el cumpleaños del perfil una vez introducido.
