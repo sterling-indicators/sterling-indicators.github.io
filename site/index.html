@@ -862,7 +862,7 @@ body.gm .tb-t th{background:#e9edfa}body.gm .bk-i.on{outline:4px solid #ffb300;o
 .qz-tag{padding:1px 10px;border-radius:999px;font-size:12px;background:var(--upbg);color:var(--up)}.qz-tag.d{background:var(--dnbg);color:var(--dn)}
 .x-alink{width:100%;margin-top:12px}.x-alink .menu-t{flex-direction:column!important;align-items:flex-start!important;gap:0!important}.x-alink .menu-t small{font-size:12px;color:var(--mute);font-weight:400}.x-alink .note{margin-left:auto;flex:0 0 auto}
 .aff{margin:18px 0 8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.aff-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.aff-pr{font-size:11px;padding:0 6px;border:1px solid var(--mute);border-radius:4px;color:var(--mute)}
-.aff-b{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 8px}.rows .adrow{display:flex;height:var(--cardh,150px);background:var(--card);border-bottom:1px solid var(--line);overflow:hidden}.rows .adrow .aff-b{margin:0;width:100%;height:100%;gap:0}.rows .adrow .aff-ba{height:100%;max-width:none!important}.rows .adrow .aff-ba img{width:100%;height:100%;object-fit:contain;border-radius:0}.rows .adrow:last-child{border-bottom:0}.blist>.aff-b{margin:0}.ads-box{margin:14px 0 4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}.ads-box>b{display:block;margin-bottom:4px}.ads-buy{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:4px 0}.ads-opt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aff-b{align-items:center}.aff-ba{position:relative;display:block;width:100%;line-height:0}.aff-ba img{display:block;width:100%;height:auto;border-radius:14px}.aff-ba .aff-pr{position:absolute;top:4px;right:4px;z-index:1;line-height:1.5;background:rgba(0,0,0,.55);color:#fff;border-color:rgba(255,255,255,.7)}
+.aff-b{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 8px}.rows .adrow{display:flex;height:var(--cardh,150px);background:var(--card);border-bottom:1px solid var(--line);overflow:hidden}.rows .adrow .aff-b{margin:0;width:100%;height:100%;gap:0}.rows .adrow .aff-ba{height:100%;max-width:none!important}.rows .adrow .aff-ba img{width:100%;height:100%;object-fit:contain;border-radius:0}.rows .adrow:last-child{border-bottom:0}.blist>.aff-b{margin:0}.secb>.ads-box:first-child{margin-top:0;padding-top:0;border-top:0}.ads-box{margin:14px 0 4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}.ads-box>b{display:block;margin-bottom:4px}.ads-buy{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:4px 0}.ads-opt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aff-b{align-items:center}.aff-ba{position:relative;display:block;width:100%;line-height:0}.aff-ba img{display:block;width:100%;height:auto;border-radius:14px}.aff-ba .aff-pr{position:absolute;top:4px;right:4px;z-index:1;line-height:1.5;background:rgba(0,0,0,.55);color:#fff;border-color:rgba(255,255,255,.7)}
 .aff-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.aff-i{display:flex;flex-direction:column;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}.aff-i span{font-size:12px;color:var(--acc)}.aff .note{margin:8px 0 0;font-size:11.5px}
 .brule{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:999px;background:var(--acc);color:#0a0c0f!important;font-weight:700;text-decoration:none;font-size:13px}
 .menu-ic{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(var(--acc2r),.12);color:var(--acc)}
@@ -2113,7 +2113,7 @@ document.addEventListener("submit", e => {
 });
 // メニュー：銘柄を探す・売買を試す・保有株・ローソク足の入り口
 // 項目の色。探す＝橙、試す＝水色、持ち株＝緑、学ぶ＝紫
-const ST_C = { lang: "#1590bd", acct: "#1c9443", push: "#ff6a00", color: "#d92378", tabs: "#7b5cf0", info: "#f5b800", admin: "#c0392b" };
+const ST_C = { lang: "#1590bd", acct: "#1c9443", prem: "#e0a800", push: "#ff6a00", color: "#d92378", tabs: "#7b5cf0", info: "#f5b800", admin: "#c0392b" };
 const MI_C = { sig: "#ff6a00", pf: "#1590bd", hold: "#1c9443", candle: "#7b5cf0" };
 // [項目, 名前, 絵, まとめたページ]。まとめたページは、開いたページの上のボタンで切り替える（mTabs）
 const MENU_ITEMS = [
@@ -2128,7 +2128,7 @@ function mTabs(h) {
 }
 // メニューと設定の並び順（長押しで変えられる）。端末に保存し、ログイン中はアカウントにも保存する（T16Prefs の t16menu・t16setord）
 // 保存した順番にない項目（あとから増えたもの）は、初期の位置に入れる
-const SORT_ALL = { t16menu: MENU_ITEMS.map(x => x[0]), t16setord: ["lang", "acct", "push", "color", "tabs", "info", "admin"] };
+const SORT_ALL = { t16menu: MENU_ITEMS.map(x => x[0]), t16setord: ["lang", "acct", "prem", "push", "color", "tabs", "info", "admin"] };
 function sortOf(key) {
   let o = []; try { o = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
   const all = SORT_ALL[key];
@@ -2788,7 +2788,7 @@ document.addEventListener("click", async e => {
 function acctBox() {
   const A = window.T16Acct, u = A && A.user();
   const body = u
-    ? `<p class="note">${esc(u.email || u.name || "Googleアカウント")} でログイン中です。登録銘柄と、初期から変えた設定（基準値・指標・色・タブ・言語・保有株・売買ルールなど）はすべてアカウントに保存され、ほかの端末でログインしても同じになります。</p><button type="button" id="acctout" class="thrst">ログアウト</button>${adsBox()}${blkBox()}`
+    ? `<p class="note">${esc(u.email || u.name || "Googleアカウント")} でログイン中です。登録銘柄と、初期から変えた設定（基準値・指標・色・タブ・言語・保有株・売買ルールなど）はすべてアカウントに保存され、ほかの端末でログインしても同じになります。</p><button type="button" id="acctout" class="thrst">ログアウト</button>${blkBox()}`
     : `<p class="note">Googleでログインすると、登録銘柄と、初期から変えた設定（基準値・指標・色・タブ・言語・保有株・売買ルールなど）がすべてアカウントに保存され、ほかの端末でも同じになります。今この端末に登録している銘柄も引き継がれます。</p><button type="button" id="acctin" class="pushbtn">Googleでログイン</button>`;
   return body + (S.acctMsg ? `<p class="note pmsg">${esc(S.acctMsg)}</p>` : "");
 }
@@ -2814,10 +2814,13 @@ function adsBuy(a) {
   if (!life && !sub) return "";
   return `<div class="ads-box"><b>広告オフ</b><p class="note">このアカウントでは広告が出なくなります。ほかの端末でも、同じアカウントでログインすれば広告は出ません。支払いはStripe（クレジットカードなど）で、反映まで最大30分ほどかかります。</p><div class="ads-opt">${sub ? btn(c.subUrl, `月額 ${String(c.subPrice || "").replace(/^月/, "")}`) : ""}${life ? btn(c.url, `買い切り ${c.price || ""}`) : ""}</div>${sub ? `<p class="note">月額はいつでも解約でき、支払い済みの期間が終わると広告が戻ります。${portal ? "解約は購入後にここから行えます。" : ""}</p>` : ""}${pl}</div>`;
 }
-// アカウントの欄の「広告」。課金した人には購入済みと出し、ほかの人（管理人も）には購入ボタンを出す
-function adsBox() {
-  const a = S.ads; if (!a) return "";
-  return adsBuy(a) || (a.paid || a.life ? `<div class="ads-box"><b>広告オフ</b><p class="note">広告オフを購入済みです。広告は出ません。</p></div>` : "");
+// 設定の「プレミアムプラン」。広告オフの購入（月額・買い切り）と、購入済みの表示・解約の入口
+function premSub() { const a = S.ads; return a && a.life ? "買い切り購入済み" : a && a.sub && a.paid ? "月額で加入中" : a && a.paid ? "購入済み" : "広告オフ"; }
+function premBox() {
+  const A = window.T16Acct, u = A && A.user(), a = S.ads;
+  if (!u) return `<p class="note">プレミアムプランでは、アプリの広告が出なくなります（月額か買い切り）。購入にはGoogleでのログインが必要です。</p><button type="button" id="acctin" class="pushbtn">Googleでログイン</button>`;
+  if (!a) return `<p class="note">読み込み中…</p>`;
+  return adsBuy(a) || (a.paid || a.life ? `<div class="ads-box"><b>広告オフ</b><p class="note">広告オフを購入済みです。広告は出ません。</p></div>` : `<p class="note">いまは購入できません。しばらくしてからもう一度開いてください。</p>`);
 }
 // 設定の「管理人」。管理人だけに見える。管理人だけが使うボタンはここに置く
 const isAdm = () => !!(S.ads && S.ads.admin);
@@ -2873,6 +2876,7 @@ function setView() {
   const cards = {
     lang: card("lang", "言語", `<span data-notr>${esc(langName())}</span>`, '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>', langBox()),
     acct: card("acct", "アカウント", u ? "ログイン中" : "未ログイン", '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>', acctBox()),
+    prem: card("prem", "プレミアムプラン", premSub(), '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>', premBox()),
     push: card("push", "通知", pon ? "オン" : "オフ", '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>', pushBox()),
     color: card("color", "カラー", colSub(), '<circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/>', colBox()),
     tabs: card("tabs", "タブ", tabSub(), '<rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7.5 17.5h.01M12 17.5h.01M16.5 17.5h.01M3 4h18M3 9h18"/>', tabsBox()),
