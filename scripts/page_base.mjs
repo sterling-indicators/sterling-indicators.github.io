@@ -18,6 +18,7 @@ export const HEAD = (title, desc, url, ld) => `<!DOCTYPE html>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 <link rel="icon" href="/icon-192.png?v=3">
 <link rel="stylesheet" href="/page.css">
+<script src="/hold.js" defer></script>
 <script>try{if(JSON.parse(localStorage.getItem("t16color")||"{}").bg==="white")document.documentElement.dataset.bg="white"}catch(e){}</script>
 </head>
 <body>
