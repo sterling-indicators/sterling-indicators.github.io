@@ -451,7 +451,7 @@ button.rbtn[disabled]{opacity:.6;cursor:default}
 .snt-l{display:flex;justify-content:space-between;font-size:13px;font-weight:700;font-family:var(--num)}.snt-l .u{color:var(--up)}.snt-l .d{color:var(--dn)}
 .snt-b{display:flex;gap:8px;margin-top:8px}.snt-b button{flex:1;min-height:36px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .snt-b button.u.on{border-color:var(--up);background:var(--upbg);color:var(--up)}.snt-b button.d.on{border-color:var(--dn);background:var(--dnbg);color:var(--dn)}
-.snt .note:empty{display:none}.snt>.note{margin:6px 0 0}
+.snt .note:empty{display:none}.snt>.note{margin:6px 0 0}.snt>.snt-bot{font-size:12px;margin-top:4px}
 .fig{position:relative;height:340px;background:var(--plot);border-radius:6px;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .ivw{display:flex;align-items:center;gap:10px;margin:10px 0 6px}
 .ivb{min-height:40px;padding:0 16px;border:0;border-radius:8px;background:#4a4e55;color:var(--ink);font-weight:700;font-size:16px;cursor:pointer}
@@ -6299,18 +6299,22 @@ document.getElementById("tabmsg").addEventListener("click", async () => {
 });
 // ===== みんなの予想（銘柄ごとの強気・弱気）。判定の下に並べて出す =====
 // 数は sent/{code} の up / down（誰でも読める）、自分の票は sent/{code}/v/{uid}（ルールで票の変化と数の変化が一致するか確かめる）
+// botの票は data/botvote.json（scripts/botvote.mjs が指標の判定から作る）。割合と票数に足し、足した銘柄では必ず「※botの票を含みます」を出す
 const sentC = {}, sentMy = {};
+let sentBot = null, sentBotP = null;
+const sentBotLoad = () => sentBotP = sentBotP || fetch("data/botvote.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { sentBot = (j && j.d) || {}; }).catch(() => { sentBot = {}; sentBotP = null; }).then(() => sentPaint());
 let sentCur = null, sentUn = null, sentBusy = false, sentErr = "";
-Object.assign(window.T16DYN, { "みんなの予想": "Community outlook", "強気に1票": "Vote bullish", "弱気に1票": "Vote bearish", "まだ票がありません": "No votes yet", "ログインすると投票できます": "Sign in to vote", "もう一度押すと取り消し": "Tap again to undo" });
+Object.assign(window.T16DYN, { "みんなの予想": "Community outlook", "強気に1票": "Vote bullish", "弱気に1票": "Vote bearish", "まだ票がありません": "No votes yet", "※botの票を含みます": "Includes bot votes", "ログインすると投票できます": "Sign in to vote", "もう一度押すと取り消し": "Tap again to undo" });
 function sentPaint() {
   const el = document.getElementById("sent"); if (!el || el.dataset.code !== sentCur) return;
-  const c = sentC[sentCur] || {}, my = sentMy[sentCur], up = c.up || 0, dn = c.down || 0, n = up + dn, pu = n ? Math.round(up / n * 100) : 50;
-  const ov = el.dataset.ov, mood = n < 3 ? "" : pu >= 55 ? "b" : pu <= 45 ? "s" : "n";
+  const c = sentC[sentCur] || {}, my = sentMy[sentCur], bv = (sentBot && sentBot[sentCur]) || [0, 0], bot = bv[0] + bv[1] > 0, up = (c.up || 0) + bv[0], dn = (c.down || 0) + bv[1], n = up + dn, pu = n ? Math.round(up / n * 100) : 50;
+  const ov = el.dataset.ov, mood = n < 3 || bot ? "" : pu >= 55 ? "b" : pu <= 45 ? "s" : "n";
+  // botは判定をもとに投票するので、botの票が入っているときは判定との比べっこは出さない
   const cmp = !mood || ov === "n" || mood === "n" ? "" : mood === ov ? "判定と同じ向き" : "判定と逆の向き";
   if (cmp) window.T16DYN[cmp] = mood === ov ? "Same direction as the signal" : "Opposite to the signal";
-  el.innerHTML = `<div class="snt-h"><b>みんなの予想</b>${cmp ? `<span class="pill ${mood === ov ? ov : "n"}">${cmp}</span>` : ""}<span class="note snt-n">${n ? n.toLocaleString() + "票" : "まだ票がありません"}</span></div>
+  el.innerHTML = `<div class="snt-h"><b>みんなの予想</b>${cmp ? `<span class="pill ${mood === ov ? ov : "n"}">${cmp}</span>` : ""}<span class="note snt-n">${n ? n.toLocaleString() + "票" : sentBot ? "まだ票がありません" : ""}</span></div>
     <div class="snt-bar" role="img" aria-label="強気${n ? pu : 0}%・弱気${n ? 100 - pu : 0}%">${n ? `<i class="u" style="width:${pu}%"></i><i class="d" style="width:${100 - pu}%"></i>` : ""}</div>
-    <div class="snt-l"><span class="u">強気 ${n ? pu + "%" : "−"}</span><span class="d">弱気 ${n ? 100 - pu + "%" : "−"}</span></div>
+    <div class="snt-l"><span class="u">強気 ${n ? pu + "%" : "−"}</span><span class="d">弱気 ${n ? 100 - pu + "%" : "−"}</span></div>${bot ? `<p class="note snt-bot">※botの票を含みます</p>` : ""}
     <div class="snt-b"><button type="button" data-sv="1" class="u${my === 1 ? " on" : ""}"${sentBusy ? " disabled" : ""}>強気に1票</button><button type="button" data-sv="-1" class="d${my === -1 ? " on" : ""}"${sentBusy ? " disabled" : ""}>弱気に1票</button></div>
     <p class="note">${sentErr ? esc(sentErr) : !user ? "ログインすると投票できます" : my ? "もう一度押すと取り消し" : ""}</p>`;
 }
@@ -6324,7 +6328,7 @@ window.T16Sent = async (code, ov) => {
   const se = document.getElementById("sent"); if (se) { se.dataset.code = code; se.dataset.ov = ov || "n"; se.hidden = false; }
   if (code === sentCur) { sentPaint(); return; }
   sentCur = code; sentErr = ""; if (sentUn) { sentUn(); sentUn = null; }
-  sentPaint();
+  sentPaint(); sentBotLoad();
   try { await init(); } catch (e) { return; }
   if (sentCur !== code) return;
   sentUn = fb.fs.onSnapshot(fb.fs.doc(fb.D, "sent", code), d => { sentC[code] = d.exists() ? d.data() : {}; sentPaint(); }, () => {});
