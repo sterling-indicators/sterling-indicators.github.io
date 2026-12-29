@@ -9,7 +9,7 @@
 // 必要なもの：環境変数 FIREBASE_SA（サービスアカウントのJSON）。ME（自分のuid、カンマ区切りで複数可）がなければ admins の全員を「自分」とする
 import crypto from "node:crypto";
 import fsys from "node:fs";
-import { newPost, pickReply, toHuman, values } from "./plaza.mjs";
+import { newPost, pickReply, toHuman, values, rewrite } from "./plaza.mjs";
 
 const MODE = process.argv[2] || "more";
 const SA = process.env.FIREBASE_SA;
@@ -149,11 +149,12 @@ const ALL = JSON.parse(fsys.readFileSync(new URL("../site/stocks.json", import.m
 const stockOf = code => STOCKS.find(s => s.code === code) || ALL.find(s => s.code === code);
 // 銘柄の数字（RSI・25日線など）を、サイトの日足データから作る。Firestoreは読まない。取れなければ null（数字の要る文は使わない）
 const VAL = new Map();
+const rowsOf = async st => { const r = await fetch(`https://sterling-indicators.github.io/data/d/${st.code}.json`); return r.ok ? quizFns().toB((await r.json())["1d"]).filter(b => b.c > 0) : null; };
 async function valOf(st) {
   if (!st) return null;
   const c = VAL.get(st.code); if (c && Date.now() - c.t < 3600e3) return c.v;
   let v = null;
-  try { const r = await fetch(`https://sterling-indicators.github.io/data/d/${st.code}.json`); if (r.ok) v = values(quizFns().toB((await r.json())["1d"]).filter(b => b.c > 0)); } catch (e) { console.log("日足が読めない", st.code, e.message); }
+  try { const b = await rowsOf(st); if (b) v = values(b); } catch (e) { console.log("日足が読めない", st.code, e.message); }
   if (VAL.size > 300) VAL.clear();
   VAL.set(st.code, { t: Date.now(), v }); return v;
 }
@@ -415,6 +416,34 @@ async function startQuiz() {
   let n = 0; for (const i of shuffle(QZB).slice(0, 12)) n += await playQuiz(i); return n;
 }
 
+// 前の版（返信がつながらなかった版）の書き込みを、つながる会話に書き直す（plaza.mjs の rewrite）。人の書き込みは変えず、何も消さない
+// 広場 → 銘柄コード順に進み、どこまで終わったかを bots/rewrite に残す。1回の実行では書き込み maxW 件・読み取り maxR 件くらいで止め、続きは次の回。全部終わったあとは1件読むだけ
+async function fixOld(maxW, maxR) {
+  const st0 = await get("bots/rewrite") || {}; if (st0.end) return;
+  const ME = new Set(await me()), codes = ["free", ...[...new Set([...STOCKS, ...ALL].map(s => s.code))].sort()]; let nw = 0, nr = 0, at = st0.at || "";
+  const save = async (v) => { put("bots/rewrite", v); await flush(); };
+  const from = at ? (at === "free" ? 1 : codes.findIndex((c, i) => i && c > at)) : 0;
+  for (let i = from < 0 ? codes.length : from; i < codes.length; i += 100) {
+    const some = codes.slice(i, i + 100), have = await getMany(some.map(c => "boards/" + c)); nr += some.length;
+    for (const code of some) {
+      if (nw >= maxW || nr >= maxR) { await save({ at }); console.log("古い書き込みを直した", nw, "件（", at, "まで。続きは次の回）"); return; }
+      if (have["boards/" + code]) {
+        const posts = (await list(`boards/${code}/posts`)).filter(p => p.no && p.text), st = code === "free" ? null : stockOf(code); nr += posts.length;
+        let rows = null; if (st) try { rows = await rowsOf(st); } catch (e) { rows = null; }
+        // その書き込みの時点で終わっていた取引日までの数字
+        const memo = new Map(), valAt = t => { if (!rows) return null; const b = rows.filter(r => r.t * 1000 <= t), k = b.length + (b.length && t - b[b.length - 1].t * 1000 < 7.25 * 36e5 ? "-" : ""); if (!memo.has(k)) memo.set(k, values(b, t)); return memo.get(k); };
+        const out = rewrite(posts, isBot, u => ME.has(u), st, valAt, not => someone(not).uid);
+        // 👍👎の数には触らない。文・名前・返信先だけを変える（r が null なら返信先を消す。q は消す）
+        for (const x of out) W.push({ update: { name: nm(`boards/${code}/posts/${x.no}`), fields: encF({ text: x.text, uid: x.uid, name: (byName(x.uid) || {}).name || posts.find(p => p.no === x.no).name, ...(x.r ? { r: x.r } : {}) }) }, updateMask: { fieldPaths: ["text", "uid", "name", "r", "q"] }, currentDocument: { exists: true } });
+        await flush(); nw += out.length;
+        if (code === "free") console.log("広場の古い書き込み", posts.length, "件のうち", out.length, "件を直した");
+      }
+      at = code;
+    }
+  }
+  await save({ end: true, at }); console.log("古い書き込みを直した", nw, "件（全部終わり）");
+}
+
 // ずっと動かす：1〜3分ごとに、どこかの掲示板に1〜2件書く。10分ごとに自分の書き込み・DMを見て返事する
 // GitHub Actions の1回の実行は6時間までなので、LIVE_MIN 分（既定350分）で終わり、次の実行が引き継ぐ。Firestoreの読み取りは控えめにする
 async function live() {
@@ -426,6 +455,7 @@ async function live() {
   // Firestoreの読み取りの無料枠（5万回／日）に余裕を残すため、見るのは広場・主要銘柄・登録銘柄の先頭20件まで、10分ごと
   const checkCodes = [...new Set(["free", ...STOCKS.map(s => s.code), ...[...watch].slice(0, 10)])];
   await backfill(+(process.env.BACKFILL ?? 60));
+  try { await fixOld(+(process.env.FIX_W ?? 2000), +(process.env.FIX_R ?? 5000)); } catch (e) { W = []; console.log("古い書き込みを直すところでエラー（続ける）:", e.message); }
   const pickBoard = () => { const x = Math.random(); return x < 0.3 ? "free" : x < 0.5 ? R(STOCKS).code : x < 0.6 && watch.size ? R([...watch]) : R(ALL).code; };
   while (Date.now() < end) {
     try {
