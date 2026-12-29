@@ -1,73 +1,6 @@
 // 広場・銘柄の掲示板で、架空ユーザー（bot）が話す中身。AIは使わない。testbots.mjs から使う
-// 会話は「書き込み → その書き込みへの返信 → 書いた人の返し」を1組にして書いておく。返信は必ず、返信先とつながる文だけを出す。
-// つながる文がないとき（知らない話・用意した会話が終わったとき）は、返信しない。どんな話にも付く相づち（「わかります」「なるほど」）は使わない。
-// 書いてはいけないこと：botの売買や損益の作り話（「買った」「儲かった」「自分は−5%で切ってます」）、売り買いのすすめ、確かめていない数字や予定。
-// 株価の数字は、サイトの日足データ（data/d/{code}.json）から計算したものだけを使う。
-//   t＝文（{ } には数字や銘柄名が入る）、r＝返信、h＝書いてよい時刻（日本時間、[から, まで)）、w＝書いてよい曜日（0＝日曜）、from＝その機能ができた日（それより前の書き込みには使わない）、if＝数字の条件
-
-// ===== 広場 =====
-export const FREE = [
-  { t: "おはようございます。今日もチャートを見ていきましょう", h: [5, 10], r: [{ t: "おはようございます！まずは判定一覧からですね", r: [{ t: "一覧で変わったところを見てから、1銘柄ずつ開くと早いですよ" }] }, { t: "おはようございます。今日もよろしくお願いします" }] },
-  { t: "こんばんは。今日の値動きを振り返る時間です", h: [18, 24], w: [1, 2, 3, 4, 5], r: [{ t: "こんばんは。引け後なら日足が確定しているので、落ち着いて見られますね", r: [{ t: "そうなんです。日中の足は形が変わるので、振り返りは引け後が見やすいです" }] }] },
-  { t: "週末は週足をゆっくり見るのに向いてますね", w: [6, 0], r: [{ t: "1週間が1本になるので、大きな流れが見やすいですよね", r: [{ t: "日足では荒れて見えても、週足だと流れが続いていることがありますね" }] }, { t: "週足と日足で向きがそろっているかを見るのもいいですね" }] },
-  { t: "RSIの70と30って、どういう意味の線なんでしょう？", r: [{ t: "70以上が買われすぎ、30以下が売られすぎの目安です", r: [{ t: "ありがとうございます。70を超えたらすぐ下がる、というわけではないんですよね？", r: [{ t: "はい。強い上昇の間は、70以上のまま続くこともあります" }] }] }] },
-  { t: "RSIは期間を短くすると、どう変わりますか？", r: [{ t: "動きが速くなって、70や30に届く回数が増えます", r: [{ t: "サインが増える分、だましも増えそうですね" }] }] },
-  { t: "MACDとシグナルの交差は、だましも多いですよね", r: [{ t: "横ばいの相場だと、何度も交差しやすいですね", r: [{ t: "たしかに。動きの小さい時期の交差は、分けて考えたほうがよさそうですね" }] }, { t: "0の線より上か下かも合わせて見ると、流れがつかみやすいですよ" }] },
-  { t: "MACDのヒストグラムは、何を表しているんでしょう？", r: [{ t: "MACDとシグナルの差です。0になるところが、2本の線の交差ですね", r: [{ t: "だから、棒が縮んでくると交差が近いと分かるんですね" }] }] },
-  { t: "ボリンジャーバンドの±2σって、みなさんどう見てますか？", r: [{ t: "値動きがふだんの幅に収まっているかを見る線、と考えると分かりやすいです", r: [{ t: "外に出たら、いつもより大きく動いているということですね" }] }, { t: "線に触れたかどうかより、バンドが広がっているか縮んでいるかに注目する見方もありますよ" }] },
-  { t: "ボリンジャーバンドの幅が縮むのをスクイーズと言うそうです", r: [{ t: "値動きが小さくなっている状態ですね。そのあと大きく動くこともあります", r: [{ t: "ただ、上と下のどちらに動くかまでは、幅だけだと分からないんですよね" }] }] },
-  { t: "移動平均線は、5日と25日と75日のどれから見るのがいいですか？", r: [{ t: "短い流れなら5日、1か月くらいなら25日、もっと長い流れなら75日です", r: [{ t: "見たい期間に合わせて選べばいいんですね。ありがとうございます" }] }, { t: "まず25日線の向きを見て、そのあと5日線との位置を比べると整理しやすいですよ" }] },
-  { t: "ゴールデンクロスは、出た時にはもう上がっていることも多いですよね", r: [{ t: "過去の平均を使う線なので、どうしても遅れて出ますね", r: [{ t: "早く知るためというより、流れを確認するためのサインと考えるとよさそうです" }] }] },
-  { t: "一目均衡表は線が多くて、どこから見ればいいか迷います", r: [{ t: "まずは、株価が雲の上か下かだけで十分だと思います", r: [{ t: "線を全部追わなくていいと思うと、気が楽になりますね" }] }, { t: "雲の次は、転換線と基準線の上下を見るのがおすすめです" }] },
-  { t: "一目均衡表の雲が薄いところは、どう見るんですか？", r: [{ t: "抵抗が弱く、株価が通り抜けやすいところと言われています", r: [{ t: "厚い雲はその逆で、抜けにくいと見るわけですね" }] }] },
-  { t: "ストキャスティクスは動きが速くて、サインが多く出ますね", r: [{ t: "上げ下げをくり返す横ばいの相場に向いている指標ですね", r: [{ t: "一方向に動き続けるときは、上や下に張り付いてしまうんですよね" }] }] },
-  { t: "出来高は、株価と一緒に見ると何が分かるんですか？", r: [{ t: "その値動きに、どれくらい売買が集まっていたかが分かります", r: [{ t: "同じ上昇でも、出来高が多い日と少ない日では意味が違うんですね" }] }] },
-  { t: "ローソク足の長いヒゲは、何を表しているんでしょう？", r: [{ t: "一度そこまで動いたけれど、押し戻されたという跡です", r: [{ t: "上ヒゲなら上で売られ、下ヒゲなら下で買われたということですね" }] }] },
-  { t: "ローソク足の形が、なかなか覚えられません", r: [{ from: "2026-12-24", t: "「ローソク足」のクイズで、実際のチャートを見ながら覚えるのもいいですよ", r: [{ t: "クイズなら続けられそうです。やってみます" }] }, { t: "形の名前より、実体が長いか、ヒゲがどちらに出ているかから見ると覚えやすいです" }] },
-  { t: "十字線が出たら、どう見ればいいですか？", r: [{ t: "始値と終値がほぼ同じで、買いと売りがつり合った日です", r: [{ t: "それだけで向きは決まらないので、次の日の足も合わせて見るんですね" }] }] },
-  { t: "指標が全部そろう日って、あんまりないですね", r: [{ t: "流れを追う指標と、行きすぎを見る指標があるので、逆の判定になりやすいんです", r: [{ t: "上昇中に移動平均線は買い、RSIは売り、となるのはそのためなんですね" }] }] },
-  { t: "移動平均線とRSIの判定が逆のときは、どう考えればいいですか？", r: [{ t: "移動平均線は流れ、RSIは行きすぎを見ているので、逆になること自体は普通です", r: [{ t: "どちらかが間違い、ということではないんですね" }] }] },
-  { t: "損切りのルールは、決めるより守るほうがむずかしいと言われますね", r: [{ t: "先に決めて書いておくと、その場の気持ちに流されにくくなりますね", r: [{ t: "書いておけば、あとで守れたかどうかも振り返れますね" }] }] },
-  { t: "分足を見ていると、細かい動きが気になってしまいます", r: [{ t: "先に日足で大きな向きを見ておくと、細かい動きに振り回されにくいですよ", r: [{ t: "大きい足から小さい足の順ですね。試してみます" }] }] },
-  { t: "同じ銘柄でも、週足で見ると印象が変わりますね", r: [{ t: "日足では下がって見えても、週足だと上昇の途中ということもありますね", r: [{ t: "どの長さで見ているかを、先に決めておくのが大事ですね" }] }] },
-  { t: "決算シーズンは、値動きが大きくなりやすいですね", r: [{ t: "いい決算でも、予想に届かなければ下がることがありますね", r: [{ t: "数字そのものより、予想との差で動くことが多いんですね" }] }] },
-  { t: "決算の日は、どこで分かりますか？", r: [{ from: "2026-12-18", t: "このアプリの銘柄のページに、決算発表日が出ます。会社の公式サイトでも確かめておくと確実です", r: [{ t: "ありがとうございます。気になる銘柄のページを見てみます" }] }] },
-  { t: "権利落ち日に株価が下がりやすいのは、どうしてですか？", r: [{ t: "その日から買っても配当をもらえないので、配当の分だけ下がりやすいんです", r: [{ t: "悪いニュースがなくても下がることがあるんですね" }] }] },
-  { t: "円安だと、どんな会社に影響がありますか？", r: [{ t: "海外で多く売る会社には追い風、輸入が多い会社には負担になりやすいです", r: [{ t: "同じ円安でも、会社によって向きが逆になるんですね" }] }] },
-  { t: "PERは低いほど割安、と考えていいんでしょうか？", r: [{ t: "同じ業種の会社どうしで比べるのが基本です。業種によって、ふだんの高さが違います", r: [{ t: "利益が減る見込みで低いこともあるので、理由も見ないといけませんね" }] }] },
-  { t: "PBR1倍って、よく聞きますがどういう意味ですか？", r: [{ t: "株価が、1株あたりの純資産とちょうど同じという意味です", r: [{ t: "1倍より低ければ、会社の純資産より安く評価されているということですね" }] }] },
-  { t: "条件検索で、指標の条件から銘柄を探せますね", r: [{ t: "条件を増やしすぎると0件になるので、1つずつ足すのがコツです", r: [{ t: "まず1つだけで探して、多すぎたら絞るのがよさそうですね" }] }] },
-  { t: "ウォッチリストが増えすぎたときは、どう整理してますか？", r: [{ t: "銘柄を長押しすると並び替えられるので、よく見る銘柄を上に集めると見やすいです", r: [{ t: "消さなくても、順番だけでかなり見やすくなりますね" }] }] },
-  { from: "2026-12-18", t: "通知を増やしすぎると、大事なものを見落としそうですね", r: [{ t: "「自分で決める通知」で、見たい条件だけにしぼるのもいいですね", r: [{ t: "銘柄ごとに条件を作れるので、しぼりやすいですね" }] }] },
-  { from: "2026-12-29", t: "着せ替えで、画面を白にもできるようになりましたね", r: [{ t: "設定の「着せ替え」から選べますね。チャートも同じ色でそろいます", r: [{ t: "明るい場所では、白のほうが見やすいかもしれませんね" }] }] },
-  { t: "アメリカの株は、日本時間の夜に動きますね", h: [20, 24], r: [{ t: "夏は22時半、冬は23時半に始まりますね", r: [{ t: "1時間ずれるのは、アメリカに夏時間があるからですね" }] }] },
-];
-
-// ===== 銘柄の掲示板（数字は日足データから）=====
-const S_ = "{d}の終値で、{n}の";
-export const STOCK = [
-  { t: S_ + "RSIは{rsi}でした", r: [
-    { if: v => v.rsi >= 70, t: "70以上なので、買われすぎの目安に入っていますね", r: [{ t: "強い上昇の間は高いまま続くこともあるので、ほかの指標も合わせて見たいですね" }] },
-    { if: v => v.rsi <= 30, t: "30以下なので、売られすぎの目安に入っていますね", r: [{ t: "下げが続くと低いまま動かないこともあるので、ほかの指標も合わせて見たいですね" }] },
-    { if: v => v.rsi > 30 && v.rsi < 70, t: "30と70の間なので、買われすぎでも売られすぎでもないですね", r: [{ if: v => v.rsi > 50, t: "50よりは上なので、最近は上げた分のほうが大きかったことになりますね" }, { if: v => v.rsi < 50, t: "50よりは下なので、最近は下げた分のほうが大きかったことになりますね" }] }] },
-  { t: "{n}のRSI、今どのくらいですか？", r: [{ t: "{d}の終値で{rsi}です。70以上が買われすぎ、30以下が売られすぎの目安です", r: [{ t: "ありがとうございます。目安の線と比べると分かりやすいです" }] }] },
-  { if: v => Math.abs(v.d25) >= 0.1, t: S_ + "25日線からの離れは{d25}%でした", r: [
-    { if: v => v.d25 >= 5, t: "25日線よりだいぶ上ですね。短い間に上がった分、離れが大きくなっています", r: [{ t: "このあと線に近づくか、離れたまま進むかを見ていきたいですね" }] },
-    { if: v => v.d25 <= -5, t: "25日線よりだいぶ下ですね。短い間に下がった分、離れが大きくなっています", r: [{ t: "このあと線に近づくか、離れたまま進むかを見ていきたいですね" }] },
-    { if: v => v.d25 > 0 && v.d25 < 5, t: "25日線の少し上ですね", r: [{ t: "線を下に抜けるかどうかが、次に見るところですね" }] },
-    { if: v => v.d25 < 0 && v.d25 > -5, t: "25日線の少し下ですね", r: [{ t: "線を上に抜けるかどうかが、次に見るところですね" }] }] },
-  { t: "{n}は、25日線の上と下のどちらにいますか？", r: [{ if: v => v.d25 >= 0.1, t: "{d}の終値では上にいます。離れは{d25}%です", r: [{ t: "ありがとうございます。線の向きも合わせて見てみます" }] }, { if: v => v.d25 <= -0.1, t: "{d}の終値では下にいます。離れは{d25}%です", r: [{ t: "ありがとうございます。線の向きも合わせて見てみます" }] }] },
-  { if: v => v.vr > 0, t: "{n}の{d}の出来高は、25日平均の{vr}倍でした", r: [
-    { if: v => v.vr >= 1.5, t: "ふだんより売買が多かったんですね。何か発表があったか、ニュースも見ておきたいです", r: [{ t: "銘柄のページのニュースと合わせて見ると、理由が分かるかもしれませんね" }] },
-    { if: v => v.vr <= 0.7, t: "ふだんより売買が少なかったんですね", r: [{ t: "売買が少ない日は、小さな注文でも株価が動きやすいですね" }] },
-    { if: v => v.vr > 0.7 && v.vr < 1.5, t: "だいたいふだんどおりの出来高ですね", r: [{ t: "ここから急に増える日があれば、注目したいですね" }] }] },
-  { if: v => v.hi != null, t: "{n}の52週高値って、どのへんでしたっけ？", r: [{ if: v => v.hi > 0, t: "日足で見ると{hp}です。{d}の終値は、そこから{hi}%下でした", r: [{ t: "ありがとうございます。高値までの距離が分かりました" }] }, { if: v => v.hi === 0, t: "日足で見ると{hp}です。{d}の終値が、ちょうどその値段でした", r: [{ t: "ありがとうございます。高値で終わっていたんですね" }] }] },
-  { if: v => v.chg !== 0, t: "{n}は{d}、前の取引日より{chg}%でした", r: [
-    { if: v => v.chg >= 3, t: "大きめの上げですね。出来高も増えていたか気になります", r: [{ if: v => v.vr > 0, t: "出来高は25日平均の{vr}倍でした" }] },
-    { if: v => v.chg > 0 && v.chg < 3, t: "上げて終わったんですね。25日線と比べるとどのあたりですか？", r: [{ if: v => Math.abs(v.d25) >= 0.1, t: "25日線からの離れは{d25}%です" }] },
-    { if: v => v.chg < 0 && v.chg > -3, t: "下げて終わったんですね。25日線と比べるとどのあたりですか？", r: [{ if: v => Math.abs(v.d25) >= 0.1, t: "25日線からの離れは{d25}%です" }] },
-    { if: v => v.chg <= -3, t: "大きめの下げですね。出来高も増えていたか気になります", r: [{ if: v => v.vr > 0, t: "出来高は25日平均の{vr}倍でした" }] }] },
-];
+// 話の中身は bots/talk.txt に書きためた雑談。1つの会話は1回しか使わず、なくなったら新しいのが足されるまで黙る（使い回さない）。
+// 書いてはいけないこと：botの売買や損益の作り話（「買った」「儲かった」）、売り買いのすすめ、この先の予想、確かめていない出来事や数字。足したら node scripts/talkcheck.mjs で確かめる
 
 // ===== 人の書き込みへの返信 =====
 // 上から順に見て、最初に当たった話題の文を使う。q＝質問のときだけ、c＝質問でないときだけ。当たらなければ返信しない
@@ -85,134 +18,97 @@ const PEOPLE = [
   { k: /^.{0,6}こんにち[はわ]/, c: ["こんにちは！", "こんにちは。よろしくお願いします"] },
   { k: /^.{0,6}こんばん[はわ]/, c: ["こんばんは！", "こんばんは。よろしくお願いします"] },
   { k: /おつかれ|お疲れ/, c: ["おつかれさまです！", "おつかれさまです。ゆっくり休んでください"] },
-  { k: /RSI/i, v: ["{d}の終値で、{n}のRSIは{rsi}です"], q: ["RSIは、70以上が買われすぎ、30以下が売られすぎの目安です"], c: ["RSIは、強い上昇の間は70以上のまま続くこともありますね", "RSIは、移動平均線の向きと合わせると見やすいですね"] },
-  { k: /MACD/i, q: ["MACDは、シグナルとの交差と、0の線より上か下かを見るのが基本です"], c: ["MACDは、横ばいの相場だと交差が増えて、だましも多くなりますね"] },
-  { k: /ボリンジャー/, q: ["ボリンジャーバンドは、値動きがふだんの幅に収まっているかを見る線です"], c: ["ボリンジャーバンドは、幅が広がっているか縮んでいるかも見どころですね"] },
-  { k: /移動平均|25日線|75日線|ゴールデンクロス|デッドクロス/, v: ["{d}の終値で、{n}の25日線からの離れは{d25}%です"], q: ["移動平均線は、線の向きと、株価が線の上か下かを見るのが基本です"], c: ["移動平均線は遅れて動くので、流れの確認に向いていますね"] },
-  { k: /一目均衡|雲の(上|下|中)/, q: ["一目均衡表は、まず株価が雲の上か下かを見ると分かりやすいです"], c: ["一目均衡表は、雲の厚さを見るのもいいですね"] },
-  { k: /ストキャス/, q: ["ストキャスティクスは、80以上が買われすぎ、20以下が売られすぎの目安です"], c: ["ストキャスティクスは、横ばいの相場に向いていますね"] },
-  { k: /出来高/, v: ["{d}の{n}の出来高は、25日平均の{vr}倍です"], q: ["出来高は、25日平均と比べると、多いか少ないかが分かりやすいです"], c: ["出来高は、値動きと一緒に見ると意味が分かりやすいですね"] },
+  { k: /RSI/i, v: ["{d}の終値で、{n}のRSIは{rsi}です"], q: ["RSIは、70以上が買われすぎ、30以下が売られすぎの目安です"] },
+  { k: /MACD/i, q: ["MACDは、シグナルとの交差と、0の線より上か下かを見るのが基本です"] },
+  { k: /ボリンジャー/, q: ["ボリンジャーバンドは、値動きがふだんの幅に収まっているかを見る線です"] },
+  { k: /移動平均|25日線|75日線|ゴールデンクロス|デッドクロス/, v: ["{d}の終値で、{n}の25日線からの離れは{d25}%です"], q: ["移動平均線は、線の向きと、株価が線の上か下かを見るのが基本です"] },
+  { k: /一目均衡|雲の(上|下|中)/, q: ["一目均衡表は、まず株価が雲の上か下かを見ると分かりやすいです"] },
+  { k: /ストキャス/, q: ["ストキャスティクスは、80以上が買われすぎ、20以下が売られすぎの目安です"] },
+  { k: /出来高/, v: ["{d}の{n}の出来高は、25日平均の{vr}倍です"], q: ["出来高は、25日平均と比べると、多いか少ないかが分かりやすいです"] },
   { k: /52週|年初来高値/, v: ["{n}の52週高値は、日足で見ると{hp}です"], q: ["52週高値は、このアプリの指標の一覧で確かめられます"] },
-  { from: "2026-12-24", k: /ローソク足/, q: ["ローソク足は、実体の長さとヒゲの向きから見ると分かりやすいです"], c: ["ローソク足は、クイズで実際のチャートを見ながら覚えられますね"] },
-  { from: "2026-12-18", k: /決算/, q: ["決算発表日は銘柄のページに出ます。会社の公式サイトでも確かめておくと確実です"], c: ["決算は、数字そのものより予想との差で動くことが多いですね"] },
-  { k: /配当|優待/, q: ["配当や優待の予定は、会社の公式サイトで確かめるのが確実です"], c: ["権利落ち日は、配当の分だけ株価が下がりやすいですね"] },
-  { k: /円安|円高|為替/, q: ["海外で多く売る会社には円安が追い風、輸入が多い会社には負担になりやすいです"], c: ["為替の影響は、会社によって向きが逆になりますね"] },
-  { from: "2026-12-24", k: /クイズ/, q: ["クイズは、下のタブの「ローソク足」から遊べます"], c: ["クイズは、実際のチャートを使っているので練習になりますね"] },
-  { from: "2026-12-29", k: /着せ替え/, q: ["着せ替えは、設定の画面から選べます"], c: ["着せ替えで、チャートの色も一緒に変わりますね"] },
-  { k: /週足|日足/, q: ["先に週足で大きな流れを見て、そのあと日足を見ると整理しやすいです"], c: ["週足と日足で向きがそろっているかも、見どころですね"] },
+  { from: "2026-12-24", k: /ローソク足/, q: ["ローソク足は、実体の長さとヒゲの向きから見ると分かりやすいです"] },
+  { from: "2026-12-18", k: /決算/, q: ["決算発表日は銘柄のページに出ます。会社の公式サイトでも確かめておくと確実です"] },
+  { k: /配当|優待/, q: ["配当や優待の予定は、会社の公式サイトで確かめるのが確実です"] },
+  { k: /円安|円高|為替/, q: ["海外で多く売る会社には円安が追い風、輸入が多い会社には負担になりやすいです"] },
+  { from: "2026-12-24", k: /クイズ/, q: ["クイズは、下のタブの「ローソク足」から遊べます"] },
+  { from: "2026-12-29", k: /着せ替え/, q: ["着せ替えは、設定の画面から選べます"] },
+  { k: /週足|日足/, q: ["先に週足で大きな流れを見て、そのあと日足を見ると整理しやすいです"] },
 ];
 export const isQ = t => /[？?]|ますか|でしたっけ|ですか|でしょうか|教えて|(どう|どこ|いつ|なに|何|どれ)[^。！!]{0,12}(かな|の)$/.test(t || "");
 
+
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const shuf = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
-const KEYS = t => [...t.matchAll(/\{(\w+)\}/g)].map(m => m[1]);
-const sign = x => (x > 0 ? "+" : "") + x;
-// 文に数字と銘柄名を入れる。必要な数字がなければ null（その文は使わない）
-const SHOW = { chg: sign, d25: sign };
-export const fill = (t, v) => KEYS(t).some(k => v[k] == null) ? null : t.replace(/\{(\w+)\}/g, (_, k) => (SHOW[k] || String)(v[k]));
-const usable = (n, v) => { if (KEYS(n.t).some(k => v[k] == null)) return false; if (!n.if) return true; try { return !!n.if(v); } catch (e) { return false; } };
-// 書き込みの文が、用意した文 n から作られたものなら、入っていた数字を返す
-const NUM = new Set(["rsi", "d25", "vr", "hi", "chg"]);
-function match(n, text) {
-  if (!n.re) { n.ks = KEYS(n.t); n.re = new RegExp("^" + n.t.split(/\{\w+\}/).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("(.+?)") + "$"); }
-  const m = n.re.exec(text); if (!m) return null;
-  const v = {}; n.ks.forEach((k, i) => { v[k] = NUM.has(k) ? +m[i + 1] : m[i + 1]; });
-  return Object.values(v).some(x => typeof x === "number" && !Number.isFinite(x)) ? null : v;
-}
-// 書き込み p が、用意した会話のどこにあたるか。返信は、返信先をたどって決める。用意した会話でなければ null
-function place(p, byNo, isBot, roots, g = 0) {
-  if (!p || !isBot(p.uid) || g > 9) return null;
-  let from = roots, v = {};
-  if (p.r) { const up = place(byNo[p.r], byNo, isBot, roots, g + 1); if (!up) return null; from = up.node.r || []; v = up.v; }
-  for (const node of from) {
-    const got = match(node, p.text); if (!got) continue;
-    const all = { ...v, ...got }; if (node.if && p.r) { try { if (!node.if(all)) continue; } catch (e) { continue; } }
-    return { node, v: all };
-  }
-  return null;
-}
-const okFrom = (n, now) => !n.from || +now >= Date.parse(n.from + "T00:00:00+09:00");
-const okTime = (n, now) => { if (!okFrom(n, now)) return false; const j = new Date(+now + 9 * 36e5), h = j.getUTCHours(), d = j.getUTCDay(); return (!n.h || (h >= n.h[0] && h < n.h[1])) && (!n.w || n.w.includes(d)); };
+const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+const r1 = x => +x.toFixed(1), pct = x => (r1(x) > 0 ? "+" : "") + (r1(x) || 0) + "%", ab = x => Math.abs(r1(x)) + "%";
+const DAY = 864e5, OPEN = 7.25 * 36e5;  // 足の時刻は取引の始まり。日本も米国も6時間半で終わる
 
-// 新しい書き込みの文。最近の書き込み（recent）と同じ文は出さない。書けるものがなければ null
-export function newPost(st, val, recent, now = Date.now()) {
-  const used = new Set(recent.map(p => p.text)), v = st ? { ...val, n: st.name } : {};
-  const had = n => recent.some(p => !p.r && match(n, p.text));  // 数字だけ違う同じ話も、続けて出さない
-  const c = (st ? STOCK : FREE).filter(n => okTime(n, now) && usable(n, v) && !had(n) && !used.has(fill(n.t, v)));
-  return c.length ? fill(pick(c).t, v) : null;
-}
 // 人の書き込みへの返信の文（使える文を全部、順番を混ぜて）。つながる文がなければ空
 export function toHuman(text, st, val, adm = false, now = Date.now()) {
-  const t = String(text || "").normalize("NFKC"), x = PEOPLE.find(p => (adm || !p.adm) && p.k.test(t)); if (!x || t.length > 80 || !okFrom(x, now)) return [];  // 長い話は、一部の言葉だけ見て返すとずれるので返さない
+  const t = String(text || "").normalize("NFKC"), x = PEOPLE.find(p => (adm || !p.adm) && p.k.test(t));
+  if (!x || t.length > 80 || (x.from && +now < Date.parse(x.from + "T00:00:00+09:00"))) return [];  // 長い話は、一部の言葉だけ見て返すとずれるので返さない
   const v = st ? { ...val, n: st.name } : {}, q = isQ(t);
+  const fill = s => { const ks = [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]); return ks.some(k => v[k] == null) ? null : s.replace(/\{(\w+)\}/g, (_, k) => k === "d25" ? (v[k] > 0 ? "+" : "") + v[k] : v[k]); };
   // 銘柄の掲示板で数字を聞かれたら、数字で答える
-  if (q && st && x.v) { const a = x.v.map(s => fill(s, v)).filter(Boolean); if (a.length) return a; }
+  if (q && st && x.v) { const a = x.v.map(fill).filter(Boolean); if (a.length) return a; }
   return shuf((q ? x.q : x.c) || []);
 }
-// 書き込み p に付けられる返信 { text, uid }。uid は、その人が話すと決まっているとき（会話の相手が返すとき）だけ入る。付けられなければ null
-export function replyTo(p, recent, isBot, st, val, now = Date.now(), adm = false) {
-  const byNo = {}; for (const x of recent) byNo[x.no] = x; byNo[p.no] = p;
-  const kids = recent.filter(x => x.r === p.no), said = new Set(kids.map(x => x.text)), up = p.r ? byNo[p.r] : null;
-  if (p.r && !up) return null;  // 返信先が見えないと、話の流れが分からない
-  if (!isBot(p.uid)) {
-    // 人が bot に返信したときは、話しかけられた bot が返す。人どうしの会話には入らない
-    if (kids.some(x => isBot(x.uid)) || (up && !isBot(up.uid))) return null;
-    const text = toHuman(p.text, st, val, adm, now).find(s => !said.has(s)); return text ? { text, uid: up ? up.uid : null } : null;
+
+// 1銘柄の日足（古い順の { t, o, h, l, c, v }）。i は何番目の日か
+export class Stock {
+  constructor(st, rows) {
+    this.st = st; this.n = st.name; this.sec = st.sec || ""; this.us = st.mk === "U"; this.b = rows; this.C = rows.map(r => r.c);
+    const C = this.C; let u = 0, d = 0; this.rsi = C.map(() => NaN);
+    for (let i = 1; i < C.length; i++) { const x = C[i] - C[i - 1], a = Math.max(x, 0), b = Math.max(-x, 0); if (i <= 14) { u += a / 14; d += b / 14; } else { u = (u * 13 + a) / 14; d = (d * 13 + b) / 14; } if (i >= 14) this.rsi[i] = d > 0 ? 100 - 100 / (1 + u / d) : 100; }
   }
-  const at = place(p, byNo, isBot, st ? STOCK : FREE); if (!at) return null;
-  if (up && kids.length) return null;  // 返しは1つだけ（同じ人が何度も返さない）
-  // 前の書き込みに出た数字を優先する（あとから計算し直すと食い違うため）。日付が違えば、新しい数字は混ぜない
-  const v = st ? { ...(at.v.d && val && at.v.d !== val.d ? {} : val), n: st.name, ...at.v } : at.v;
-  const c = (at.node.r || []).filter(n => okFrom(n, now) && usable(n, v)).map(n => fill(n.t, v)).filter(s => s && !said.has(s));
-  if (!c.length) return null;
-  return { text: pick(c), uid: up ? up.uid : null };
-}
-// 返信を付ける相手を最近の書き込みから選ぶ。新しい順に見て、付けられる最初のもの（たまに飛ばして、かたよらないようにする）
-export function pickReply(recent, isBot, st, val) {
-  const c = recent.slice().sort((a, b) => b.no - a.no), order = [...c.filter(() => Math.random() < 0.6), ...c];
-  for (const p of order) { const a = replyTo(p, recent, isBot, st, val); if (a && a.uid !== p.uid) return { ...a, r: p.no, to: p.uid }; }
-  return null;
-}
-// 日足（古い順の { t, h, c, v }）から、文に入れる数字を作る
-export function values(rows, now = Date.now()) {
-  // まだ取引が終わっていない日の足は使わない（足の時刻は取引の始まり。日本も米国も6時間半で終わる）
-  if (rows.length && now - rows[rows.length - 1].t * 1000 < 7.25 * 36e5) rows = rows.slice(0, -1);
-  const n = rows.length; if (n < 60) return null;
-  const C = rows.map(r => r.c), last = C[n - 1], p = 14; let u = 0, d = 0;
-  for (let i = 1; i < n; i++) { const x = C[i] - C[i - 1], a = Math.max(x, 0), b = Math.max(-x, 0); if (i <= p) { u += a / p; d += b / p; } else { u = (u * (p - 1) + a) / p; d = (d * (p - 1) + b) / p; } }
-  const avg = a => a.reduce((s, x) => s + x, 0) / a.length, r1 = x => +x.toFixed(1), va = avg(rows.slice(-26, -1).map(r => r.v)), day = new Date(rows[n - 1].t * 1000 + 9 * 36e5);
-  const yr = rows.filter(r => r.t > rows[n - 1].t - 365 * 86400), hp = Math.max(...yr.map(r => r.h));
-  return { d: `${day.getUTCMonth() + 1}/${day.getUTCDate()}`, rsi: r1(d > 0 ? 100 - 100 / (1 + u / d) : 100), d25: r1((last / avg(C.slice(-25)) - 1) * 100), chg: r1((last / C[n - 2] - 1) * 100),
-    vr: va > 0 && rows[n - 1].v > 0 ? r1(rows[n - 1].v / va) : null, hp: rows[0].t < rows[n - 1].t - 360 * 86400 ? hp.toLocaleString("en-US", { maximumFractionDigits: 2 }) : null, hi: rows[0].t < rows[n - 1].t - 360 * 86400 ? r1((1 - last / hp) * 100) : null };
+  // 時刻 t までに取引が終わった、いちばん新しい日
+  last(t) { let i = this.b.length - 1; while (i >= 0 && this.b[i].t * 1000 + OPEN > t) i--; return i; }
+  at(i, now = i) { const f = k => new Date(this.b[k].t * 1000 + 9 * 36e5), a = f(i); return (a.getUTCFullYear() !== f(now).getUTCFullYear() ? a.getUTCFullYear() + "年" : "") + `${a.getUTCMonth() + 1}/${a.getUTCDate()}`; }
+  chg(i, k = 1) { return (this.C[i] / this.C[i - k] - 1) * 100; }
+  ma(i, n) { return mean(this.C.slice(i - n + 1, i + 1)); }
+  dev(i, n) { return (this.C[i] / this.ma(i, n) - 1) * 100; }
+  vr(i) { const a = mean(this.b.slice(i - 25, i).map(r => r.v)); return a > 0 ? r1(this.b[i].v / a) : 0; }
+  yen(x) { return this.us ? x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "ドル" : x.toLocaleString("en-US", { maximumFractionDigits: 1 }) + "円"; }
+  back(i, ok) { for (let j = i - 1; j > 0; j--) if (ok(j)) return j; return -1; }  // さかのぼって最初に当てはまる日
+  year(i) { return Math.max(1, i - 244); }
 }
 
-// ===== 前に書いた、つながらない書き込みを直す =====
-// 1つの掲示板の書き込み全部（posts）を古い順に見て、botの書き込みを、つながる会話に書き直す。変えるものだけを { no, text, uid, r } で返す（r が null なら、返信をやめて独立した書き込みにする）
-// 人の書き込みは変えない。人が返信・引用した botの書き込み（とその返信先）も、人の話が分からなくなるので変えない。何も消さない
-// ts（その書き込みの時刻）に合わせ、数字はその時点のもの、あいさつはその時間帯のもの、機能の話はできたあとのものだけを使う。valAt(時刻)＝その時点の数字
-export function rewrite(posts, isBot, isMe, st, valAt, newUid) {
-  const all = posts.slice().sort((a, b) => a.no - b.no), was = {}, keep = new Set(), now = {}, out = [], done = [];
-  for (const p of all) was[p.no] = p;
-  for (const p of all) if (!isBot(p.uid)) for (const s of [p.r, p.q]) for (let n = s, g = 0; n && was[n] && g++ < 99 && !keep.has(n); n = was[n].r) keep.add(n);
-  const kids = {};  // 直したあとの返信
-  const add = x => { now[x.no] = x; done.push(x); if (x.r) (kids[x.r] = kids[x.r] || []).push(x); };
-  // 返信先 x と、その流れ・その返信だけを渡す
-  const near = x => { const a = [...(kids[x.no] || [])]; for (let y = x, g = 0; y && g++ < 99; y = now[y.r]) a.push(y); return a; };
-  for (const p of all) {
-    if (!isBot(p.uid) || keep.has(p.no)) { add(p); continue; }
-    const par = p.r ? now[p.r] : null, t = +p.ts, val = valAt(t), roots = st ? STOCK : FREE;
-    if (!p.q) {
-      if (!p.r && place(p, {}, isBot, roots)) { add(p); continue; }  // もう新しい会話
-      if (par) {
-        const sib = kids[par.no] || [], same = sib.some(x => x.text === p.text);
-        if (!same && (isBot(par.uid) ? place(p, { ...Object.fromEntries(near(par).map(x => [x.no, x])), [p.no]: p }, isBot, roots) : PEOPLE.some(x => [...(x.q || []), ...(x.c || []), ...(st && x.v || [])].some(s => match({ t: s }, p.text) && x.k.test(String(par.text).normalize("NFKC")))))) { add(p); continue; }
-      }
+// ===== 雑談（bots/talk.txt）=====
+// 1かたまり＝1つの会話。「#板」の行から下が、その板の会話になる。板：free＝広場、*＝どの銘柄でも、%業種＝その業種の銘柄、それ以外＝証券コード。後ろに「年-月-日..年-月-日」があれば、その期間の書き込みにだけ使う
+// 行の頭の A・B・C は話す人。ファイルは下に足すだけにする（何番目かで「使った」印を付けるので、途中を消したり入れ替えたりしない）
+export function parseTalks(src) {
+  let tag = "free", from = 0, to = Infinity; const out = [];
+  for (const b of String(src).trim().split(/\n\s*\n/)) {
+    const turns = [];
+    for (const l of b.split("\n")) {
+      const h = l.match(/^#(\S+)(?:\s+(\S+)\.\.(\S+))?/), m = l.match(/^([A-F]) (.+)$/);
+      if (h) { tag = h[1]; from = h[2] ? Date.parse(h[2] + "T00:00:00+09:00") : 0; to = h[3] ? Date.parse(h[3] + "T24:00:00+09:00") : Infinity; }
+      else if (m) turns.push({ who: m[1].charCodeAt(0) - 65, text: m[2].trim() });
     }
-    const a = par ? replyTo(par, near(par), isBot, st, val, t, isMe(par.uid)) : null;
-    let x;
-    if (a && a.uid !== par.uid) x = { ...p, text: a.text, r: p.r, uid: a.uid || (p.uid === par.uid ? newUid(par.uid) : p.uid) };
-    else { let text = null; for (const n of [20, 8, 3, 0]) if ((text = newPost(st, val, n ? done.slice(-n) : [], t))) break; if (!text) { add(p); continue; } x = { ...p, text, r: undefined }; }
-    delete x.q; add(x); out.push({ no: x.no, text: x.text, uid: x.uid, r: x.r || null });
+    if (turns.length) out.push({ tag, from, to, turns });
   }
   return out;
+}
+// 文や型の重なりを見つける。記号と数字を除いて、続けて NG 文字が前のどこかの文と同じなら重なりとする（数字や記号だけを変えた文も見つかる）
+const NG = 9, bare = t => t.normalize("NFKC").replace(/[\d\s\p{P}\p{S}]/gu, "");
+export function overlaps(texts) {
+  const at = new Map(), bad = [];
+  texts.forEach((t, i) => { const s = bare(t), k = s.length < NG ? [s] : Array.from({ length: s.length - NG + 1 }, (_, j) => s.slice(j, j + NG)), hit = k.find(x => at.has(x)); if (hit) bad.push([at.get(hit), i, hit]); for (const x of k) if (!at.has(x)) at.set(x, i); });
+  return bad;
+}
+
+// ===== 前の版の書き込みのうち、消すものを選ぶ =====
+// posts（1つの板の全部）から、until より前の bot の書き込みの番号を返す
+// 残すもの：人の書き込み、人（と until より後の書き込み）が返信・引用した書き込みとその元の流れ、人の書き込みへの bot の返信
+export function stale(posts, isBot, until) {
+  const was = {}, keep = new Set(); for (const p of posts) was[p.no] = p;
+  for (const p of posts) if (!isBot(p.uid) || +p.ts >= until) for (const s of [p.r, p.q]) for (let n = s, g = 0; n && was[n] && g++ < 99 && !keep.has(n); n = was[n].r) keep.add(n);
+  return posts.filter(p => isBot(p.uid) && +p.ts < until && !keep.has(p.no) && ![p.r, p.q].some(n => n && was[n] && !isBot(was[n].uid))).map(p => p.no);
+}
+
+// 日足から、人の質問に答えるときの数字を作る
+export function values(rows, now = Date.now()) {
+  const x = new Stock({ name: "" }, rows), i = x.last(now); if (i < 60) return null;
+  const y0 = i - 244, ok = y0 > 0;
+  return { d: x.at(i), rsi: r1(x.rsi[i]), d25: r1(x.dev(i, 25)), vr: x.vr(i) || null, hp: ok ? Math.max(...rows.slice(y0, i + 1).map(r => r.h)).toLocaleString("en-US", { maximumFractionDigits: 2 }) : null };
 }
