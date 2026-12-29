@@ -10,7 +10,7 @@ if (!fs.existsSync(dir)) { console.log("cache/all がないのでスキップ");
 const ch = s => s === "買" ? "b" : s === "売" ? "s" : "n";
 const d = {}; let last = "", ng = 0; const t0 = Date.now();
 for (const f of fs.readdirSync(dir)) {
-  if (!/^[0-9A-Z]{4,5}\.json$/.test(f)) continue;
+  if (!/^[0-9A-Z][0-9A-Z.-]*\.json$/.test(f)) continue;
   try {
     const o = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
     let bars = toBars(dec(o["1d"])).filter(b => b.c > 0);
