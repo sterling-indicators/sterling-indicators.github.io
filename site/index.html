@@ -215,6 +215,16 @@ body.chon .wrap{display:none}.bpv.bch:not(.inroom){position:static;min-height:10
 .bh{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:13px;flex-wrap:wrap}.bh .bblock{border:1px solid var(--line);background:none;color:var(--mute,#9a9fa6);border-radius:999px;cursor:pointer}
 .bt{white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.6}
 .berr{color:#e5484d}
+.bsrch,.bord{display:flex;align-items:center;gap:8px;margin:0 0 12px}.bsrch[hidden],.bord[hidden],.bmore[hidden]{display:none}
+.bsrch label{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 12px;min-height:44px;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--mute)}.bsrch label svg{flex:none}
+.bsrch input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}.bsrch label:focus-within{border-color:var(--acc)}
+.bsrch button,.bord button,.bmore button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer}
+.bord{justify-content:space-between}.bord button{min-height:36px;font-size:13px}.bordt{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere}
+.bseg{display:flex;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}.bseg button{border:0;border-radius:0;background:none}.bseg button+button{border-left:1px solid var(--line)}.bseg button.on{background:var(--on,var(--card2));font-weight:900}
+.bmore{display:flex;flex-direction:column;align-items:center;gap:10px;margin:16px 0;text-align:center}.bmore:empty{display:none}.bmore button{width:100%}.bmore button:disabled{opacity:.6}
+.btalk{display:block;margin-top:8px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+::highlight(bfind){background-color:#ffd54a;color:#111}
+.pg-free .bsrch,.pg-free .bord{margin:0 2px 14px}.pg-free .bmore{margin:16px 2px}.pg-free .bsrch label{border:1.5px solid var(--fldb);background:var(--fld)}
 .ptabs{display:flex;gap:22px;margin:14px -16px 12px;padding:0 16px;overflow:hidden;touch-action:pan-y;scrollbar-width:none;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
 .ptabs::-webkit-scrollbar{display:none}
 .ptabs button{position:relative;flex:none;padding:12px 2px 11px;border:0;background:none;color:var(--mute,#9a9fa6);font-weight:500;font-size:16px;cursor:pointer;white-space:nowrap}
@@ -5648,20 +5658,21 @@ Object.assign(window.T16DYN = window.T16DYN || {}, { "掲示板": "Board", "Goog
   "送信": "Send", "既読": "Read", "入力中": "Typing", "送信を取り消す": "Unsend", "写真": "Photo", "📷 写真": "📷 Photo", "写真が大きすぎます": "The photo is too large", "写真を読み込めませんでした": "Couldn't read the photo",
   "送れませんでした。お互いにフォローしているか確かめてください。": "Couldn't send. Check that you both follow each other.",
   "フォローされています。フォローし返すとメッセージを送れます。": "Follows you. Follow back to send messages.",
-  "広場": "Plaza", "検索": "Search", "メニュー": "Menu", "株": "sh", "仮想売買する銘柄": "Stock to paper-trade", "株数": "Shares", "お知らせ": "News", "最新": "Latest", "みんな": "Everyone", "なんでも自由に書き込む（500文字まで）": "Write about anything (up to 500 characters)", "フォロー中の人の書き込みはまだありません。": "No posts from people you follow yet.", "銘柄に関係なく、なんでも自由に書き込めます。": "Post about anything, not tied to a stock.", "相手からもフォローされるとメッセージを送れます。": "You can message once they follow you back." });
+  "広場": "Plaza", "検索": "Search", "メニュー": "Menu", "株": "sh", "書き込みを検索": "Search posts", "検索をやめる": "Clear search", "件見つかりました": " found", "見つかりませんでした。": "Nothing found.", "探しています…": "Searching…", "もっと前を探す": "Search older posts", "ここまで探しました：": "Searched back to: ", "最初の書き込みまで全部探しました。": "Searched every post back to the first one.", "新しい順": "Newest first", "最初から": "From the start", "← 戻る": "← Back", "会話を見る": "View conversation", "もっと前の書き込みを見る": "Show older posts", "続きを読む": "Keep reading", "いちばん最初の書き込みまで表示しました。": "You've reached the very first post.", "最新の書き込みまで表示しました。": "You're up to date.", "仮想売買する銘柄": "Stock to paper-trade", "株数": "Shares", "お知らせ": "News", "最新": "Latest", "みんな": "Everyone", "なんでも自由に書き込む（500文字まで）": "Write about anything (up to 500 characters)", "フォロー中の人の書き込みはまだありません。": "No posts from people you follow yet.", "銘柄に関係なく、なんでも自由に書き込めます。": "Post about anything, not tied to a stock.", "相手からもフォローされるとメッセージを送れます。": "You can message once they follow you back." });
 el.innerHTML = `<div class="snt" id="sent" hidden></div><div class="bbar"></div><div class="bflt" hidden><button type="button" data-f="all"><span>最新</span></button><button type="button" data-f="fol"><span>フォロー中</span></button></div>
+<form class="bsrch" role="search" hidden><label><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input type="search" maxlength="50" placeholder="書き込みを検索" aria-label="書き込みを検索" autocomplete="off" enterkeyhint="search"></label><button type="submit">検索</button></form>
 <form class="bname" hidden><span class="note">ニックネームを決めてください（20文字まで）</span><div class="brow"><input maxlength="20" placeholder="ニックネーム"><button type="submit">保存</button></div></form>
 <form class="bform" hidden><div class="bqprev"></div><textarea maxlength="500" rows="3" placeholder="この銘柄について書き込む（500文字まで）"></textarea>
 <div class="bwarn" hidden><span class="note">書き込みは後から消したり直したりできません。ほかの人を傷つける書き込みや個人情報は書かないでください。</span><button type="button" class="bwok">確認しました</button></div><div class="brow"><span></span><button type="submit">投稿</button></div></form>
-<div class="berr note"></div><div class="blist"></div><div class="bblk"></div>`;
+<div class="berr note"></div><div class="bord" hidden></div><div class="blist"></div><div class="bmore" hidden></div><div class="bblk"></div>`;
 const $ = s => el.querySelector(s);
 // 書き込みの注意は最初の1回だけ。「確認しました」を押したらこの端末では二度と出さない
 { const w = el.querySelector(".bwarn"); let ok = false; try { ok = localStorage.getItem("t16postok") === "1"; } catch (x) {}
   w.hidden = ok; w.querySelector(".bwok").addEventListener("click", () => { try { localStorage.setItem("t16postok", "1"); } catch (x) {} w.hidden = true; }); }
-const qprev = $(".bqprev"), bar = $(".bbar"), nform = $(".bname"), nin = nform.querySelector("input"), form = $(".bform"), ta = form.querySelector("textarea"), list = $(".blist"), errEl = $(".berr"), blk = $(".bblk");
+const qprev = $(".bqprev"), bar = $(".bbar"), nform = $(".bname"), nin = nform.querySelector("input"), form = $(".bform"), ta = form.querySelector("textarea"), list = $(".blist"), errEl = $(".berr"), blk = $(".bblk"), sform = $(".bsrch"), sin = sform.querySelector("input"), ordEl = $(".bord"), moreEl = $(".bmore");
 const when = t => { if (!t) return "たった今"; const d = t.toDate ? t.toDate() : new Date(t); return d.toLocaleString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }); };
 const blocked = () => new Set((prof && prof.blocked) || []);
-function findNo(no) { return (posts || []).find(x => x.no === no) || qcache[no]; }
+function findNo(no) { return hist.all.get(String(no)) || qcache[no]; }
 function needQuote(no) {
   if (findNo(no) || qcache[no] === null || !fb) return;
   qcache[no] = null;
@@ -5683,7 +5694,7 @@ function paint() {
   if (window.T16HdrMe) window.T16HdrMe();
   if (window.T16Quiz) window.T16Quiz.changed();
   nform.hidden = !user || admin || prof === null || (hasName && !editName);
-  form.hidden = !user || !hasName || editName;
+  form.hidden = !user || !hasName || editName || ((hist.mode === "find" || hist.mode === "talk") && !reply && !quote);  // 検索の結果は、検索欄のすぐ下に出す
   errEl.textContent = err;
   const rp = reply && findNo(reply);
   qprev.innerHTML = (reply ? `<div class="brw"><span><span class="brl">&gt;&gt;${reply}</span> ${rp && !rp.gone ? esc(whoName(rp.uid, rp.name)) + " さんへの返信" : "への返信"}</span><button type="button" class="brxx" aria-label="返信をやめる">×</button></div>` : "")
@@ -5700,10 +5711,12 @@ function paint() {
   const byNo = {}; for (const x of vis || []) if (x.no) byNo[x.no] = x;
   const rootOf = x => { let c = x, g = 0; while (c.r && byNo[c.r] && g++ < 50) c = byNo[c.r]; return c; };
   const kids = {}, roots = [];
-  for (const x of vis || []) { const r = x.r ? rootOf(x) : x; if (r !== x) (kids[r.no] = kids[r.no] || []).push(x); else roots.push(x); }
-  const card = (p, sub, rootNo) => `<div class="${sub ? "bpost bsub" : "bpost"}" id="bp${p.no || ""}"><div class="bh">${p.no ? `<span class="bno">${p.no}</span>` : ""}<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="${esc(whoName(p.uid, p.name))}">${avatar(p.uid, p.name)}<b>${esc(whoName(p.uid, p.name))}</b></button>${tag(p.uid)}<span class="note bts">${when(p.ts)}</span>${admin ? (delAsk === p.id ? `<button type="button" class="badel on" data-id="${esc(p.id)}">本当に削除</button>` : `<button type="button" class="badel" data-id="${esc(p.id)}">削除</button>`) : ""}${user && p.uid !== user.uid ? (done.has(p.id) ? `<span class="note">通報しました</span>` : `<button type="button" class="brep" data-id="${esc(p.id)}">通報</button>`) + `<button type="button" class="bblock" data-uid="${esc(p.uid)}" data-name="${esc(p.name)}">ブロック</button>` : ""}</div>${p.r && (!sub || p.r !== rootNo) ? `<a class="brl" data-jump="${p.r}">&gt;&gt;${p.r}</a>` : ""}<div class="bt">${esc(p.text).replace(/#rule=([A-Za-z0-9_-]{4,600})/g, '<a class="brule" href="#rule=$1">▶ このルールを試す</a>')}</div>${p.q ? qbox(p.q) : ""}${user && p.no ? `<div class="bfoot">${voteBtns(p)}<span class="bsp"></span>${prof && prof.name ? `<button type="button" class="breply" data-no="${p.no}">返信</button><button type="button" class="bquote" data-no="${p.no}">引用する</button>` : ""}</div>` : ""}${rep === p.id ? `<div class="brr"><span class="note">通報の理由：</span>${REASONS.map((r, i) => `<button type="button" class="brs" data-id="${esc(p.id)}" data-r="${i}">${r}</button>`).join("")}<button type="button" class="brx">やめる</button></div>` : ""}</div>`;
+  for (const x of vis || []) { const r = x.r && hist.mode !== "find" ? rootOf(x) : x; if (r !== x) (kids[r.no] = kids[r.no] || []).push(x); else roots.push(x); }
+  const card = (p, sub, rootNo) => `<div class="${sub ? "bpost bsub" : "bpost"}" id="bp${p.no || ""}"><div class="bh">${p.no ? `<span class="bno">${p.no}</span>` : ""}<button type="button" class="bu" data-uid="${esc(p.uid)}" data-name="${esc(whoName(p.uid, p.name))}">${avatar(p.uid, p.name)}<b>${esc(whoName(p.uid, p.name))}</b></button>${tag(p.uid)}<span class="note bts">${when(p.ts)}</span>${admin ? (delAsk === p.id ? `<button type="button" class="badel on" data-id="${esc(p.id)}">本当に削除</button>` : `<button type="button" class="badel" data-id="${esc(p.id)}">削除</button>`) : ""}${user && p.uid !== user.uid ? (done.has(p.id) ? `<span class="note">通報しました</span>` : `<button type="button" class="brep" data-id="${esc(p.id)}">通報</button>`) + `<button type="button" class="bblock" data-uid="${esc(p.uid)}" data-name="${esc(p.name)}">ブロック</button>` : ""}</div>${p.r && (!sub || p.r !== rootNo) ? `<a class="brl" data-jump="${p.r}">&gt;&gt;${p.r}</a>` : ""}<div class="bt">${esc(p.text).replace(/#rule=([A-Za-z0-9_-]{4,600})/g, '<a class="brule" href="#rule=$1">▶ このルールを試す</a>')}</div>${p.q ? qbox(p.q) : ""}${hist.mode === "find" && (p.r || hist.rs.has(p.no)) ? `<button type="button" class="btalk" data-no="${p.no}">会話を見る</button>` : ""}${user && p.no ? `<div class="bfoot">${voteBtns(p)}<span class="bsp"></span>${prof && prof.name ? `<button type="button" class="breply" data-no="${p.no}">返信</button><button type="button" class="bquote" data-no="${p.no}">引用する</button>` : ""}</div>` : ""}${rep === p.id ? `<div class="brr"><span class="note">通報の理由：</span>${REASONS.map((r, i) => `<button type="button" class="brs" data-id="${esc(p.id)}" data-r="${i}">${r}</button>`).join("")}<button type="button" class="brx">やめる</button></div>` : ""}</div>`;
+  histPaint(vis);
   if (!user) { list.innerHTML = ""; blk.innerHTML = ""; return; }
-  list.innerHTML = vis === null ? `<p class="note">読み込み中…</p>` : roots.length ? roots.map((p, i) => `<div class="bthread">${card(p, false)}${kids[p.no] ? `<div class="btree">${kids[p.no].slice().sort((a, b) => a.no - b.no).map(x => card(x, true, p.no)).join("")}</div>` : ""}</div>` + (isFree && i % 10 === 9 && window.T16AffHTML ? window.T16AffHTML("証券口座を開く", (i + 1) / 10) : "")).join("") : `<p class="note">${onlyF ? "フォロー中の人の書き込みはまだありません。" : "まだ書き込みはありません。"}</p>`;
+  list.innerHTML = vis === null ? `<p class="note">読み込み中…</p>` : roots.length ? roots.map((p, i) => `<div class="bthread">${card(p, false)}${kids[p.no] ? `<div class="btree">${kids[p.no].slice().sort((a, b) => a.no - b.no).map(x => card(x, true, p.no)).join("")}</div>` : ""}</div>` + (isFree && i % 10 === 9 && window.T16AffHTML ? window.T16AffHTML("証券口座を開く", (i + 1) / 10) : "")).join("") : `<p class="note">${hist.mode === "find" ? hist.busy ? "探しています…" : "見つかりませんでした。" : hist.mode === "talk" ? hist.busy ? "読み込み中…" : "この書き込みは削除されました" : onlyF ? "フォロー中の人の書き込みはまだありません。" : "まだ書き込みはありません。"}</p>`;
+  if (hist.mode === "find") histMark();
   const bn = (prof && prof.bnames) || {};
   blk.innerHTML = user && bl.size ? `<details><summary>ブロック中のユーザー（${bl.size}人）</summary>${[...bl].map(u => `<div class="brow"><span>${esc(bn[u] || "")}${tag(u)}</span><button type="button" class="bunb" data-uid="${esc(u)}">解除</button></div>`).join("")}</details>` : "";
 }
@@ -5747,14 +5760,162 @@ async function gLogin() {
 try { if (sessionStorage.getItem("t16redir")) { sessionStorage.removeItem("t16redir"); init().then(({ auth, A }) => auth.getRedirectResult(A)).catch(x => { err = "ログインできませんでした（" + (x.code || x.message) + "）"; paint(); }); } } catch (e) {}
 async function sub(code) {
   if (unsub) { unsub(); unsub = null; }
-  posts = null; paint();
+  const h = hist = newHist(); posts = null; paint();
   try {
-    const { fs, D, A } = await init(); if (code !== cur) return;
+    const { fs, D, A } = await init(); if (code !== cur || h !== hist) return;
     if (!A.currentUser) { posts = []; paint(); return; }  // 掲示板はログインした人だけが見られる
-    const q = fs.query(fs.collection(D, "boards", code, "posts"), fs.orderBy("ts", "desc"), fs.limit(100));
-    unsub = fs.onSnapshot(q, s => { posts = s.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })); paint(); }, e => { err = "読み込めませんでした（" + e.code + "）"; posts = []; paint(); });
+    const q = fs.query(fs.collection(D, "boards", code, "posts"), fs.orderBy("ts", "desc"), fs.limit(PAGE));
+    unsub = fs.onSnapshot(q, s => { if (h === hist) { histLive(s); pick(); paint(); } }, e => { err = "読み込めませんでした（" + e.code + "）"; posts = []; paint(); });
   } catch (e) { err = "掲示板を読み込めませんでした"; posts = []; paint(); }
 }
+// ===== 昔の書き込み（さかのぼる・最初から読む）と検索 =====
+// 最新の100件だけを見張り、それより前は押されたときに読み足す。Firestoreには文章の検索がないので、検索は書き込みを新しい順に読みながら端末の中で探す。
+// 一度読んだ分は掲示板を閉じるまで覚えておき、同じ書き込みを読み直さない（1日の読み取りの上限があるため）
+//   all＝読んだ書き込み全部（番号 → 中身）、ids＝最新から切れ目なく読めている番号、at・atMs＝そのいちばん古い所、end＝1番まで読めたか、from＝画面に出す範囲の下の端
+//   ups＝1番から順に読めている番号、upAt・upEnd＝その続きの場所と、最新まで読めたか
+//   mode＝new（新しい順）・old（最初から）・find（検索）・talk（1つの会話）
+var PAGE, hist;
+PAGE = 100;
+function newHist() { return { all: new Map(), live: false, ids: new Set(), at: null, atMs: Infinity, end: false, from: Infinity, paged: false, ups: new Set(), upAt: null, upEnd: false, mode: "new", words: [], word: "", rs: new Set(), run: 0, talk: 0, back: null, busy: false }; }
+hist = newHist();
+const pRow = d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) });
+function histLive(s) {
+  const h = hist, w = s.docs.map(pRow), lo = w.length ? tsMs(w[w.length - 1].ts) : 0, full = w.length >= PAGE;
+  // しばらく離れていて、前に読んだ分と新しい100件の間が空いたときは、新しい100件から読み直す
+  if (h.live && full && !w.some(p => h.ids.has(p.id))) { h.ids.clear(); h.at = null; h.atMs = h.from = Infinity; h.end = false; }
+  // 100件から外れただけのものは残し、消された書き込みだけ外す
+  for (const c of s.docChanges()) if (c.type === "removed" && (!full || tsMs(c.doc.data().ts) > lo)) histDrop(c.doc.id);
+  for (const p of w) { h.all.set(p.id, p); h.ids.add(p.id); }
+  if (w.length && lo < h.atMs) { h.at = s.docs[s.docs.length - 1]; h.atMs = lo; h.from = Math.min(h.from, lo); }
+  if (!full && !s.metadata.fromCache) h.end = true;
+  h.live = true;
+}
+function histDrop(id) { const h = hist; h.all.delete(id); h.ids.delete(id); h.ups.delete(id); }
+// 続きを1回読む。up：1番から新しいほうへ。読めなかったとき（掲示板が変わったなど）は false
+async function histPage(up, n = PAGE) {
+  const h = hist, { fs, D } = fb, at = up ? h.upAt : h.at;
+  const s = await fs.getDocsFromServer(fs.query(fs.collection(D, "boards", cur, "posts"), fs.orderBy("ts", up ? "asc" : "desc"), ...(at ? [fs.startAfter(at)] : []), fs.limit(n)));
+  if (h !== hist || at !== (up ? h.upAt : h.at)) return false;
+  for (const d of s.docs) { if (!h.all.has(d.id) || !h.ids.has(d.id)) h.all.set(d.id, pRow(d)); (up ? h.ups : h.ids).add(d.id); }
+  const l = s.docs[s.docs.length - 1];
+  if (up) { if (l) h.upAt = l; h.upEnd = s.docs.length < n; }
+  else { if (l) { h.at = l; h.atMs = tsMs(pRow(l).ts); } h.end = s.docs.length < n; }
+  return true;
+}
+// 全角・半角、大文字・小文字、カタカナ・ひらがなの違いを無視して探す
+const fNorm = s => String(s || "").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96));
+function histHit(p) {
+  // 名前と@は、もう読んであるプロフィールだけを見る（探すためだけに1人ずつ読みにいかない）
+  const c = profC[p.uid], pr = c && c !== "loading" ? c : {}, t = fNorm([p.text, admins.has(p.uid) ? pr.name || ADMIN_NAME : p.name, pr.name, "@" + (okAt(pr.at) ? pr.at : String(p.uid || "").slice(0, 4))].join("\n"));
+  return hist.words.every(w => t.includes(w));
+}
+// 今の見方に合わせて、画面に出す書き込みを選ぶ
+function pick() {
+  const h = hist, rows = ids => [...ids].map(i => h.all.get(i)).filter(Boolean), desc = (a, b) => tsMs(b.ts) - tsMs(a.ts) || b.no - a.no;
+  if (!h.live) { posts = null; return; }
+  h.rs = new Set();
+  if (h.mode === "old") {
+    if (!h.ups.size && !h.upEnd) { posts = null; return; }
+    const s = new Set(h.upEnd ? [...h.ups, ...h.ids] : h.ups);
+    posts = rows(s).sort((a, b) => desc(b, a));
+  } else if (h.mode === "find") {
+    for (const p of h.all.values()) if (p.r) h.rs.add(p.r);
+    posts = rows(h.ids).filter(histHit).sort(desc);
+  } else if (h.mode === "talk") {
+    let p = h.all.get(String(h.talk)); for (let g = 0; p && p.r && h.all.has(String(p.r)) && g++ < 100;) p = h.all.get(String(p.r));
+    const s = new Set(p ? [p.no] : []);
+    posts = [...h.all.values()].sort((a, b) => a.no - b.no).filter(x => s.has(x.no) || (x.r && s.has(x.r) && s.add(x.no)));
+  } else posts = rows(h.ids).filter(p => tsMs(p.ts) >= h.from).sort(desc);
+}
+async function histRun(f) {
+  const h = hist, run = h.run; if (h.busy) return;
+  h.busy = true; err = ""; pick(); paint();
+  try { await f(h); } finally { if (run === h.run) h.busy = false; if (h === hist) { pick(); paint(); } }
+}
+// 前の100件を出す。「フォロー中」では、その人たちの書き込みが見つかるまで3回まで続けて読む
+const histMore = () => histRun(async h => {
+  h.paged = true;
+  const seen = () => { pick(); return (posts || []).filter(p => flt !== "fol" || cur !== FREE || p.uid === user.uid || fset.has(p.uid)).length; }, n = seen();
+  for (let i = 0; i < 3 && seen() === n; i++) {
+    let rest = [...h.ids].map(id => h.all.get(id)).filter(p => p && tsMs(p.ts) < h.from);
+    if (!rest.length) { if (h.end || !await histPage(false)) return; rest = [...h.ids].map(id => h.all.get(id)).filter(p => p && tsMs(p.ts) < h.from); }
+    if (!rest.length) return;
+    rest = rest.map(p => tsMs(p.ts)).sort((a, b) => b - a); h.from = rest[Math.min(PAGE, rest.length) - 1];
+  }
+});
+function histMode(m) {
+  const h = hist; h.mode = m; h.run++; h.busy = false; h.back = null; if (m !== "find") { sin.value = ""; h.words = []; h.word = ""; }
+  pick(); paint();
+  if (m === "old" && !h.ups.size && !h.upEnd) return histRun(() => histPage(true));
+}
+// 1回の検索で読むのは500件まで。20件見つかったら止まる。続きは「もっと前を探す」で読む
+async function histFind(word) {
+  const h = hist, w = String(word || "").trim();
+  if (!w) return histMode("new");
+  h.mode = "find"; h.run++; h.busy = false; h.back = null; h.word = w; h.words = fNorm(w).split(/\s+/).filter(Boolean); pick(); paint();
+  if ((posts || []).length < 20) await histScan();
+}
+async function histScan() {
+  const h = hist, run = ++h.run; h.busy = true; err = ""; pick(); paint();
+  try {
+    const n = (posts || []).length;
+    for (let i = 0; i < 2 && !h.end && (posts || []).length < n + 20; i++) {
+      if (!await histPage(false, 250) || run !== h.run) return;
+      pick(); paint();
+    }
+  } finally { if (run === h.run) h.busy = false; if (h === hist) { pick(); paint(); } }
+}
+// 1つの会話（返信先をさかのぼった最初の書き込みと、それにつながる返信）を出す
+async function histTalk(no) {
+  const h = hist, { fs, D } = fb, c = fs.collection(D, "boards", cur, "posts");
+  if (h.mode !== "talk") h.back = { mode: h.mode, y: scrollY };
+  h.run++; h.busy = false; h.mode = "talk"; h.talk = no;
+  await histRun(async () => {
+    let n = no, top = no;
+    for (let g = 0; n && g < 50; g++) {
+      if (!h.all.has(String(n))) { const d = await fs.getDoc(fs.doc(c, String(n))); if (!d.exists()) break; h.all.set(d.id, pRow(d)); }
+      top = n; n = h.all.get(String(n)).r;
+    }
+    // 最新から読めている範囲にあれば、返信も全部手元にある。それより昔のものだけ、返信を順に読む
+    if (!h.ids.has(String(top))) for (let nos = [top], seen = new Set(nos); nos.length && seen.size < 300;) {
+      const got = []; for (let i = 0; i < nos.length; i += 30) got.push(...(await fs.getDocs(fs.query(c, fs.where("r", "in", nos.slice(i, i + 30)), fs.limit(200)))).docs.map(pRow));
+      nos = []; for (const p of got) if (!seen.has(p.no)) { seen.add(p.no); nos.push(p.no); h.all.set(p.id, p); }
+    }
+  });
+  if (h === hist && h.mode === "talk") histFlash(no);
+}
+function histFlash(no) { const x = document.getElementById("bp" + no); if (x) { x.scrollIntoView({ block: "center", behavior: "smooth" }); x.classList.remove("flash"); void x.offsetWidth; x.classList.add("flash"); } }
+function histBack() { const h = hist, b = h.back || { mode: "new", y: 0 }; h.run++; h.busy = false; h.mode = b.mode; h.back = null; pick(); paint(); scrollTo(0, b.y); }
+// 検索の欄・並べ替え・「もっと前」のボタン。vis：いま出している書き込み
+function histPaint(vis) {
+  const h = hist, m = h.mode, on = !!user && h.live && (m !== "new" || !!(vis && vis.length) || h.ids.size > 0);
+  sform.hidden = !on; ordEl.hidden = !on; moreEl.hidden = !on || vis === null;
+  if (!on) return;
+  const btn = (k, t) => `<button type="button" data-hist="${k}"${h.busy ? " disabled" : ""}>${h.busy ? m === "find" ? "探しています…" : "読み込み中…" : t}</button>`, note = t => `<span class="note">${t}</span>`;
+  ordEl.innerHTML = m === "find" ? `<span class="bordt"><b data-notr>「${esc(h.word)}」</b> <b data-notr>${(vis || []).length}</b><span>件見つかりました</span></span><button type="button" data-hist="new">検索をやめる</button>`
+    : m === "talk" ? `<button type="button" data-hist="back">← 戻る</button><span class="bordt"></span>`
+    : `<div class="bseg" role="group" aria-label="並べ替え">${[["new", "新しい順"], ["old", "最初から"]].map(([k, t]) => `<button type="button" data-hist="${k}" class="${m === k ? "on" : ""}" aria-pressed="${m === k}">${t}</button>`).join("")}</div>`;
+  const upTo = () => note(`<span>ここまで探しました：</span><span data-notr>${new Date(h.atMs).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" })}</span>`);
+  moreEl.innerHTML = m === "talk" ? h.busy ? note("読み込み中…") : ""
+    : m === "find" ? h.end ? note("最初の書き込みまで全部探しました。") : (h.busy ? "" : upTo()) + btn("scan", "もっと前を探す")
+    : m === "old" ? h.upEnd ? note("最新の書き込みまで表示しました。") : btn("next", "続きを読む")
+    : !h.end || [...h.ids].some(i => h.all.has(i) && tsMs(h.all.get(i).ts) < h.from) ? btn("more", "もっと前の書き込みを見る") : h.paged ? note("いちばん最初の書き込みまで表示しました。") : "";
+}
+// 見つかった言葉に色を付ける。本文のHTMLは変えない（使えないブラウザでは色が付かないだけ）
+function histMark() {
+  if (!window.Highlight || !CSS.highlights) return;
+  const rs = [];
+  for (const b of list.querySelectorAll(".bt")) {
+    const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) {
+      const n = w.currentNode, at = []; let t = "", i = 0;
+      for (const c of n.nodeValue) { const x = fNorm(c); for (let k = 0; k < x.length; k++) at.push([i, i + c.length]); t += x; i += c.length; }
+      for (const q of hist.words) for (let j = t.indexOf(q); j >= 0; j = t.indexOf(q, j + q.length)) { const r = new Range(); r.setStart(n, at[j][0]); r.setEnd(n, at[j + q.length - 1][1]); rs.push(r); }
+    }
+  }
+  CSS.highlights.set("bfind", new Highlight(...rs));
+}
+sform.addEventListener("submit", async e => { e.preventDefault(); sin.blur(); try { await histFind(sin.value); } catch (x) { err = "うまくいきませんでした（" + (x.code || x.message) + "）"; paint(); } });
 async function saveProf(patch) {
   const p = { name: (prof && prof.name) || "", blocked: (prof && prof.blocked) || [], bnames: (prof && prof.bnames) || {}, ...patch };
   await fb.fs.setDoc(fb.fs.doc(fb.D, "users", user.uid), p);
@@ -5783,15 +5944,18 @@ function voteBtns(p) {
 async function vote(id, v) {
   const { fs, D } = fb, code = cur, k = voteKey(id);
   const pref = fs.doc(D, "boards", code, "posts", id), vref = fs.doc(D, "boards", code, "posts", id, "votes", user.uid);
+  let now = null;
   const nv = await fs.runTransaction(D, async tx => {
     const ps = await tx.get(pref), vs = await tx.get(vref);
     if (!ps.exists()) return 0;
     const b = vs.exists() ? vs.data().v : 0, a = b === v ? 0 : v, d = ps.data();
-    tx.update(pref, { up: (d.up || 0) + (a === 1) - (b === 1), down: (d.down || 0) + (a === -1) - (b === -1) });
+    tx.update(pref, now = { up: (d.up || 0) + (a === 1) - (b === 1), down: (d.down || 0) + (a === -1) - (b === -1) });
     if (a) tx.set(vref, { v: a }); else tx.delete(vref);
     return a;
   });
   if (nv) myVote[k] = nv; else delete myVote[k];
+  // 昔の書き込みは見張っていないので、数を自分で直す
+  if (now && code === cur && hist.all.has(id)) { hist.all.set(id, { ...hist.all.get(id), ...now }); pick(); }
   saveVotes(); paint();
 }
 
@@ -6368,7 +6532,7 @@ async function sentVote(v) {
 }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#sent [data-sv]"); if (b && !b.disabled) sentVote(+b.dataset.sv); });
 
-window.T16Board = code => { if (code === cur) return; cur = code; err = ""; ta.value = ""; quote = null; reply = null; openR = new Set(); qcache = {}; sub(code); };
+window.T16Board = code => { if (code === cur) return; cur = code; err = ""; ta.value = ""; sin.value = ""; quote = null; reply = null; openR = new Set(); qcache = {}; sub(code); };
 el.addEventListener("click", async e => {
   const t = e.target;
   if (!fb && (t.closest(".bin") || t.closest(".bout"))) await init();
@@ -6379,15 +6543,20 @@ el.addEventListener("click", async e => {
     else if (t.closest(".badel")) {
       const id = t.closest(".badel").dataset.id;
       if (delAsk !== id) { delAsk = id; paint(); return; }
-      delAsk = null; await fb.fs.deleteDoc(fb.fs.doc(fb.D, "boards", cur, "posts", id));
+      delAsk = null; await fb.fs.deleteDoc(fb.fs.doc(fb.D, "boards", cur, "posts", id)); histDrop(id); pick(); paint();
     }
+    else if (t.closest("[data-hist]")) {
+      const k = t.closest("[data-hist]").dataset.hist;
+      if (k === "more") await histMore(); else if (k === "next") await histRun(() => histPage(true)); else if (k === "scan") await histScan(); else if (k === "back") histBack(); else await histMode(k);
+    }
+    else if (t.closest(".btalk")) await histTalk(+t.closest(".btalk").dataset.no);
     else if (t.closest(".bflt button")) { flt = t.closest(".bflt button").dataset.f; paint(); }
     else if (t.closest(".bquote")) { quote = +t.closest(".bquote").dataset.no; paint(); form.scrollIntoView({ block: "center", behavior: "smooth" }); ta.focus(); }
     else if (t.closest(".bqx")) { quote = null; paint(); }
     else if (t.closest(".breply")) { reply = +t.closest(".breply").dataset.no; paint(); form.scrollIntoView({ block: "center", behavior: "smooth" }); ta.focus(); }
     else if (t.closest(".brxx")) { reply = null; paint(); }
     else if (t.closest(".bshow")) { const n = +t.closest(".bshow").dataset.no; openR.has(n) ? openR.delete(n) : openR.add(n); paint(); }
-    else if (t.closest("[data-jump]") && !t.closest(".bqprev")) { const x = document.getElementById("bp" + t.closest("[data-jump]").dataset.jump); if (x) { x.scrollIntoView({ block: "center", behavior: "smooth" }); x.classList.remove("flash"); void x.offsetWidth; x.classList.add("flash"); } }
+    else if (t.closest("[data-jump]") && !t.closest(".bqprev")) { const n = +t.closest("[data-jump]").dataset.jump, q = qcache[n]; if (document.getElementById("bp" + n)) histFlash(n); else if (!(q && q.gone)) await histTalk(n); }
     else if (t.closest(".brep")) { rep = t.closest(".brep").dataset.id; paint(); }
     else if (t.closest(".brx")) { rep = null; paint(); }
     else if (t.closest(".brs")) {
@@ -6432,6 +6601,8 @@ form.addEventListener("submit", async e => {
       tx.set(fs.doc(D, "boards", code, "posts", String(n)), d);
     });
     ta.value = ""; quote = null; reply = null; last = Date.now();
+    // 検索や昔の書き込みを見ているときは、書いたものが見える所へ移る（返信ならその会話、それ以外は新しい順）
+    if (code === cur && hist.mode !== "new") { if (r) histTalk(r).catch(x => console.warn("talk", x)); else histMode("new"); }
   } catch (x) { err = "書き込めませんでした（" + (x.code || x.message) + "）"; }
   busy = false; paint();
 });
