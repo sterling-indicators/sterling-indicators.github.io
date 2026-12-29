@@ -833,3 +833,41 @@ NE	解決しないときは	Still need help?	仍未解决时	해결되지 않을
 NE	お困りの内容を、メールでお知らせください。カード番号は書かないでください。	Tell us about the problem by email. Please don't include your card number.	请通过邮件告诉我们遇到的问题，请勿写明卡号。	곤란한 내용을 이메일로 알려 주세요. 카드 번호는 적지 마세요.	Cuéntanos el problema por correo. No incluyas el número de tu tarjeta.
 NE	お問い合わせ	Contact us	联系我们	문의	Contacto
 NE	プレミアムプランの「よくある質問」を増やし、解約の手順や返金、支払い方法を詳しく説明しました。	Expanded the Premium FAQ with details on how to cancel, refunds and payment methods.	扩充了高级方案的“常见问题”，详细说明了取消步骤、退款和付款方式。	프리미엄 '자주 묻는 질문'을 늘려 해지 방법, 환불, 결제 수단을 자세히 설명했습니다.	Ampliamos las preguntas frecuentes de Premium con detalles sobre cómo cancelar, reembolsos y métodos de pago.
+NE	成績をXに出す	Share on X	分享到 X	X에 공유	Compartir en X
+NE	Xに出す	Post to X	发布到 X	X에 올리기	Publicar en X
+NE	画像を保存	Save image	保存图片	이미지 저장	Guardar imagen
+NE	画像を作っています…	Creating image…	正在生成图片…	이미지를 만드는 중…	Creando la imagen…
+NE	画像を作れませんでした。もう一度お試しください。	Couldn't create the image. Please try again.	无法生成图片，请重试。	이미지를 만들지 못했습니다. 다시 시도해 주세요.	No se pudo crear la imagen. Inténtalo de nuevo.
+NE	まだ画像にできる成績がありません。	No results to share yet.	还没有可分享的成绩。	아직 공유할 성적이 없습니다.	Aún no hay resultados para compartir.
+NE	次に開く画面で、Xを選んでください。	Choose X on the next screen.	请在接下来的画面中选择 X。	다음 화면에서 X를 선택해 주세요.	Elige X en la siguiente pantalla.
+NE	画像をコピーして、Xの投稿画面を開きます。投稿の欄に貼り付けてください。	This copies the image and opens X. Paste it into your post.	将复制图片并打开 X 的发帖画面，请粘贴到帖子中。	이미지를 복사하고 X의 게시 화면을 엽니다. 게시물에 붙여넣어 주세요.	Copia la imagen y abre X. Pégala en tu publicación.
+NE	金額・株数・銘柄名は、画像に入りません。次に開く画面で、Xを選んでください。	Amounts, share counts and stock names are not included. Choose X on the next screen.	图片中不包含金额、股数和股票名称。请在接下来的画面中选择 X。	금액, 주식 수, 종목명은 이미지에 들어가지 않습니다. 다음 화면에서 X를 선택해 주세요.	No se incluyen importes, cantidades ni nombres de acciones. Elige X en la siguiente pantalla.
+NE	金額・株数・銘柄名は、画像に入りません。画像をコピーして、Xの投稿画面を開きます。投稿の欄に貼り付けてください。	Amounts, share counts and stock names are not included. This copies the image and opens X. Paste it into your post.	图片中不包含金额、股数和股票名称。将复制图片并打开 X 的发帖画面，请粘贴到帖子中。	금액, 주식 수, 종목명은 이미지에 들어가지 않습니다. 이미지를 복사하고 X의 게시 화면을 엽니다. 게시물에 붙여넣어 주세요.	No se incluyen importes, cantidades ni nombres de acciones. Copia la imagen y abre X. Pégala en tu publicación.
+NE	共有の画面を開けませんでした。もう一度押すと、Xの投稿画面を開きます。	Couldn't open the share sheet. Tap again to open X.	无法打开分享画面。再按一次将打开 X 的发帖画面。	공유 화면을 열지 못했습니다. 다시 누르면 X의 게시 화면을 엽니다.	No se pudo abrir el menú de compartir. Pulsa otra vez para abrir X.
+NE	画像をコピーしました。Xの投稿の欄に貼り付けてください。	Image copied. Paste it into your post on X.	已复制图片，请粘贴到 X 的帖子中。	이미지를 복사했습니다. X 게시물에 붙여넣어 주세요.	Imagen copiada. Pégala en tu publicación de X.
+NE	画像を保存しました。Xの投稿に付けてください。	Image saved. Attach it to your post on X.	已保存图片，请添加到 X 的帖子中。	이미지를 저장했습니다. X 게시물에 첨부해 주세요.	Imagen guardada. Adjúntala a tu publicación de X.
+NE	Xの投稿画面を開く	Open X	打开 X 的发帖画面	X 게시 화면 열기	Abrir X
+NE	保有株の成績	My holdings	持仓成绩	보유 주식 성적	Mi cartera
+NE	株の成績表	My stock results	股票成绩单	주식 성적표	Mis resultados
+NE	含み損益（取得額に対する割合）	Unrealized return on cost	浮动盈亏（相对买入金额）	평가손익(매수 금액 대비)	Rentabilidad latente sobre el coste
+NE	プラスの銘柄	Stocks in profit	盈利的股票	수익 중인 종목	En ganancias
+NE	最近の答え	Recent answers	最近的答题	최근 답	Últimas respuestas
+NE	手数料・税金は含みません	Excludes fees and taxes	不含手续费和税金	수수료·세금 제외	Sin comisiones ni impuestos
+NE	点線は、記録を始める前の試算です	Dotted line: estimate before tracking began	虚线为开始记录之前的估算	점선은 기록 시작 전의 추산입니다	Línea de puntos: estimación previa al registro
+NE	売買・入金の影響を除いた値動きです	Excludes the effect of trades and deposits	已剔除买卖和入金的影响	매매·입금의 영향을 제외한 등락입니다	Sin el efecto de operaciones ni depósitos
+NE	10日後の株価、上がるか下がるか当てられる？	Can you guess if the price will be up or down in 10 days?	你能猜中10天后股价是涨还是跌吗？	10일 뒤 주가, 오를지 내릴지 맞힐 수 있나요?	¿Adivinas si la acción subirá o bajará en 10 días?
+NE	クイズの成績、保有株、成績表に「成績をXに出す」を追加しました。成績を1枚の画像にして、Xへの投稿や保存ができます。金額、株数、銘柄名は画像に入りません。	Added "Share on X" to the quiz, Holdings and Performance. Turn your results into an image to post on X or save. Amounts, share counts and stock names are not included.	在测验、持仓和成绩单中新增了“分享到 X”。可将成绩生成一张图片，发布到 X 或保存。图片中不包含金额、股数和股票名称。	퀴즈, 보유 주식, 성적표에 'X에 공유'를 추가했습니다. 성적을 이미지 한 장으로 만들어 X에 올리거나 저장할 수 있습니다. 금액, 주식 수, 종목명은 이미지에 들어가지 않습니다.	Añadimos «Compartir en X» al quiz, la cartera y los resultados. Convierte tus resultados en una imagen para publicarla en X o guardarla. No se incluyen importes, cantidades ni nombres de acciones.
+NR	^(\d+)問連続正解$	$1 in a row	连续答对$1题	$1문제 연속 정답	$1 seguidas
+NR	^正解率(\d+)%$	$1% correct	正确率$1%	정답률 $1%	$1% de aciertos
+NR	^ローソク足クイズで(\d+)問連続正解中！$	I'm on a $1-answer streak in the candlestick quiz!	我在K线测验中连续答对$1题！	캔들 퀴즈에서 $1문제 연속 정답 중!	¡Llevo $1 aciertos seguidos en el quiz de velas!
+NR	^ローソク足クイズの正解率は(\d+)%（(\d+)\/(\d+)）$	My candlestick quiz accuracy: $1% ($2/$3)	我的K线测验正确率：$1%（$2/$3）	캔들 퀴즈 정답률 $1% ($2/$3)	Mis aciertos en el quiz de velas: $1% ($2/$3)
+NR	^保有株の含み損益は(.+?)（前日比(.+?)）$	My holdings: $1 unrealized ($2 on the day)	我的持仓浮动盈亏：$1（较前一日$2）	보유 주식 평가손익 $1 (전일 대비 $2)	Mi cartera: $1 latente ($2 en el día)
+NR	^保有株の値動き（1か月）は(.+)$	My holdings over 1 month: $1	我的持仓涨跌（1个月）：$1	보유 주식 등락(1개월): $1	Mi cartera en 1 mes: $1
+NR	^保有株の値動き（(3|6)か月）は(.+)$	My holdings over $1 months: $2	我的持仓涨跌（$1个月）：$2	보유 주식 등락($1개월): $2	Mi cartera en $1 meses: $2
+NR	^保有株の値動き（1年）は(.+)$	My holdings over 1 year: $1	我的持仓涨跌（1年）：$1	보유 주식 등락(1년): $1	Mi cartera en 1 año: $1
+NR	^保有株の値動き（全部）は(.+)$	My holdings since I started: $1	我的持仓涨跌（全部）：$1	보유 주식 등락(전체): $1	Mi cartera desde el inicio: $1
+NR	^日経平均は(.+)$	Nikkei 225: $1	日经平均：$1	닛케이 평균: $1	Nikkei 225: $1
+NE	日付	Date	日期	날짜	Fecha
+NE	期間	Period	期间	기간	Periodo
+NE	10日後の株価は、上がる？下がる？	Up or down in 10 days?	10天后，涨还是跌？	10일 뒤, 오를까 내릴까?	¿Subirá o bajará en 10 días?
+NE	正解数	Correct	答对题数	정답 수	Aciertos
