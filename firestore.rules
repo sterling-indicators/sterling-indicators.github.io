@@ -164,10 +164,25 @@ service cloud.firestore {
     function atChars(v) { return v.matches('^[^\\s/@\\p{C}\\p{Z}]{1,20}$') && !v.matches('^([.]{1,2}|__.*__)$'); }
     function atOk(uid) { return !('at' in request.resource.data) || (request.resource.data.at is string && atChars(request.resource.data.at) && getAfter(handlePath(request.resource.data.at.lower())).data.uid == uid); }
     function oldAtFreed(now) { return resource == null || !('at' in resource.data) || resource.data.at.lower() == now.lower() || !existsAfter(handlePath(resource.data.at.lower())); }
+    // プレミアム限定の、名前の飾り（fx.n）と勲章（fx.m）。新しく付ける・変えるのは、広告オフを買った人（adfree）と運営者だけ
+    // 前と同じままなら誰でも通す（月額が終わった人も、ほかの項目は直せる）。月額が終わった人の飾りは scripts/adfree.mjs が消す
+    function adfreeOn(uid) {
+      let p = /databases/$(database)/documents/adfree/$(uid);
+      return exists(p) && (get(p).data.get('life', false) == true || !(get(p).data.get('until', '') is int) || get(p).data.until > request.time.toMillis());
+    }
+    function fxOk(uid) {
+      return !('fx' in request.resource.data)
+        || (resource != null && resource.data.get('fx', {}) == request.resource.data.fx)
+        || (request.resource.data.fx is map && request.resource.data.fx.keys().hasOnly(['n', 'm'])
+          && request.resource.data.fx.get('n', 'a') is string && request.resource.data.fx.get('n', 'a').matches('^[a-z]{1,12}$')
+          && request.resource.data.fx.get('m', 'a') is string && request.resource.data.fx.get('m', 'a').matches('^[a-z]{1,12}$')
+          && (adfreeOn(uid) || exists(/databases/$(database)/documents/admins/$(uid))));
+    }
     match /profiles/{uid} {
       allow read: if request.auth != null;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'bio', 'bioEn', 'icon', 'loc', 'url', 'birth', 'since', 'hd', 'ti', 'at', 'ts'])
+        && request.resource.data.keys().hasOnly(['name', 'bio', 'bioEn', 'icon', 'loc', 'url', 'birth', 'since', 'hd', 'ti', 'at', 'fx', 'ts'])
+        && fxOk(uid)
         && atOk(uid) && oldAtFreed(request.resource.data.get('at', ''))
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 20

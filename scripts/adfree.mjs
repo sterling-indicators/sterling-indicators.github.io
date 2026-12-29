@@ -75,3 +75,12 @@ for (const [uid, d] of Object.entries(have)) {
   }
 }
 console.log("月額を延ばした人:", ext, "月額が終わった人:", end);
+// 月額が切れた人の、プレミアム限定の名前の飾りと勲章（profiles/{uid} の fx）を消す。同じ期限で何度も消しに行かないよう、済んだ期限を clr に覚える
+let clr = 0;
+for (const [uid, d] of Object.entries(have)) {
+  if (d.life || typeof d.until !== "number" || d.until >= NOW || d.clr === d.until) continue;
+  const r = await fetch(`${base}/profiles/${uid}?updateMask.fieldPaths=fx&currentDocument.exists=true`, { method: "PATCH", ...FS, body: '{"fields":{}}' });
+  if (!r.ok && r.status !== 404) throw new Error("firestore: " + r.status + " " + await r.text());  // 404 はプロフィールがない人
+  await put(uid, { clr: d.until }); clr++;
+}
+console.log("特典を外した人:", clr);

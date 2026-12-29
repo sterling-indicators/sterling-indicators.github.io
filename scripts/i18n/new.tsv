@@ -571,3 +571,23 @@ NR	^資産の([\d.]+)%$	$1% of assets	占资产的$1%	자산의 $1%	$1% del patr
 NR	^預り金を([\d,]+)円にしました$	Cash set to ¥$1	现金余额已设为$1日元	예수금을 $1엔으로 저장했습니다	Efectivo guardado: ¥$1
 NE	預り金は数字で入れてください（例：500000）	Enter cash as a number (e.g. 500000)	请用数字输入现金余额（例：500000）	예수금은 숫자로 입력해 주세요(예: 500000)	Introduce el efectivo con números (p. ej., 500000)
 NE	保有株のページに、預り金（証券口座の現金）を入れられるようにしました。入れると、株と合わせた資産合計が出て、構成比の円グラフにも入ります	You can now enter cash held in your brokerage account on the Holdings page. It shows your total assets with stocks and is included in the breakdown pie chart	持仓页面现在可以输入现金余额（证券账户内的现金）。输入后会显示与股票合计的资产总额，并计入构成比饼图	보유 주식 페이지에 예수금(증권 계좌의 현금)을 넣을 수 있게 했습니다. 넣으면 주식과 합친 총자산이 나오고 구성비 원그래프에도 포함됩니다	Ahora puedes introducir el efectivo de tu cuenta de valores en Mi cartera. Verás el patrimonio total junto con las acciones y se incluirá en el gráfico de composición
+NE	プレミアム限定の背景	Premium backgrounds	高级版专属背景	프리미엄 전용 배경	Fondos Premium
+NE	プレミアム限定の名前の飾り	Premium name styles	高级版专属名字装饰	프리미엄 전용 이름 꾸미기	Estilos de nombre Premium
+NE	プレミアム限定の勲章	Premium medals	高级版专属勋章	프리미엄 전용 훈장	Medallas Premium
+NE	黒金	Black & gold	黑金	블랙 골드	Negro y oro
+NE	オーロラ	Aurora	极光	오로라	Aurora
+NE	夜桜	Night sakura	夜樱	밤 벚꽃	Sakura nocturno
+NE	深海	Deep sea	深海	심해	Mar profundo
+NE	ゴールド	Gold	金色	골드	Dorado
+NE	プラチナ	Platinum	铂金	플래티넘	Platino
+NE	桜	Sakura	樱花	벚꽃	Sakura
+NE	炎	Flame	火焰	불꽃	Llama
+NE	青空	Blue sky	蓝天	푸른 하늘	Cielo azul
+NE	ルビー	Ruby	红宝石	루비	Rubí
+NE	サファイア	Sapphire	蓝宝石	사파이어	Zafiro
+NE	エメラルド	Emerald	祖母绿	에메랄드	Esmeralda
+NE	名前の飾りと勲章は、広場・掲示板・メッセージ・ランキングで、ほかの人にも見えます。	Other people can see your name style and medal in the Plaza, boards, messages and rankings.	名字装饰和勋章会在广场、论坛、消息和排行榜中显示给其他人。	이름 꾸미기와 훈장은 광장, 게시판, 메시지, 랭킹에서 다른 사람에게도 보입니다.	Los demás pueden ver tu estilo de nombre y tu medalla en la Plaza, los foros, los mensajes y las clasificaciones.
+NE	限定の背景・飾り・勲章は、プレミアムプランの人だけが選べます。押すと、プランの内容を見られます。	These backgrounds, name styles and medals are for Premium members. Tap one to see the plan.	这些背景、装饰和勋章仅限高级版会员选择。点按可查看方案内容。	전용 배경, 꾸미기, 훈장은 프리미엄 플랜 회원만 고를 수 있습니다. 누르면 플랜 내용을 볼 수 있습니다.	Estos fondos, estilos y medallas son solo para miembros Premium. Toca uno para ver el plan.
+NE	プレミアムプランの人が付けられる勲章です。	A medal for Premium members.	高级版会员可佩戴的勋章。	프리미엄 플랜 회원이 달 수 있는 훈장입니다.	Una medalla para miembros Premium.
+NE	先に、広場でニックネームを決めてください。	Please choose a nickname in the Plaza first.	请先在广场设置昵称。	먼저 광장에서 닉네임을 정해 주세요.	Primero elige un apodo en la Plaza.
+NE	プレミアムプランに、限定の特典を足しました。着せ替え4種類、名前の飾り6種類、宝石の勲章3種類を選べます。値段は変わりません。買っている人は、設定の「着せ替え」からすぐ選べます	Added exclusive perks to the Premium plan: 4 themes, 6 name styles and 3 jewel medals. The price is unchanged. Members can choose them now under Theme in Settings	高级版新增专属特典：4种主题、6种名字装饰和3种宝石勋章。价格不变。会员可立即在设置的“主题”中选择	프리미엄 플랜에 전용 특전을 추가했습니다. 테마 4종, 이름 꾸미기 6종, 보석 훈장 3종을 고를 수 있습니다. 가격은 그대로입니다. 구매한 분은 설정의 테마에서 바로 고를 수 있습니다	Nuevas ventajas exclusivas en el plan Premium: 4 temas, 6 estilos de nombre y 3 medallas de gemas. El precio no cambia. Los miembros ya pueden elegirlas en Tema, dentro de Ajustes
