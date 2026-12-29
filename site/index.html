@@ -727,7 +727,9 @@ body.gm{--gl:#0b0f3a;--card:#111a66;--ink:#fff;--mute:#c3ccf5;--line:#3a49a8;--n
 body.gm header.top,body.gm:not(.gs) .foot{display:none}
 body.gm .wrap{padding-top:calc(8px + env(safe-area-inset-top))}
 body.gm .back{min-height:38px;padding:0 14px;border:3px solid #fff;border-radius:10px;background:#0d5a4c;color:#fff;font-size:13px;font-weight:800;box-shadow:0 0 0 2px var(--gl)}
-body.gm .scr-h{margin:14px 0 10px;padding:7px 24px 7px 18px;background:radial-gradient(circle,rgba(0,0,0,.28) 1.6px,transparent 2px) 0 0/7px 7px,#1d2bb0;border:3px solid #fff;outline:3px solid var(--gl);font-size:19px;font-weight:900;color:#fff}
+body.gm .scr-h{margin:14px 0 10px}
+/* ページのタイトルの帯。メッセージの見出しも含めて、どのページも同じ色にする */
+body.gm .scr-h,body .bch .scr-h{padding:9px 24px 9px 18px;font-size:19px;font-weight:900}body.gm .scr-h,body .bch .scr-h,.bch .chhead{background:linear-gradient(180deg,#1b2a4b,#121d37);border:1.5px solid #dfe5f1;outline:0;border-radius:6px;color:#fff}
 body.gm .note{color:#fff;font-weight:600;text-shadow:0 1px 3px rgba(0,20,60,.75)}
 body.gm .pf-go{border:3px solid var(--gl);border-radius:12px;background:#ffd21f;color:#15183f;box-shadow:0 0 0 2px #fff,0 6px 0 2px var(--gl);transition:transform .08s}
 body.gm .pf-go.tb-w{background:#fff;color:#15183f}
@@ -805,7 +807,6 @@ body.pg-free header.top{display:grid;padding-top:10px;padding-bottom:16px}
 /* メッセージ */
 .bch .chtop{display:flex;gap:10px;padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:12px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.bch .chtop .scr-h{flex:1;min-width:0;margin:0}
 .bch .chtop .chme{position:absolute;right:28px}
-body .bch .scr-h,.bch .chhead{background:linear-gradient(180deg,#1b2a4b,#121d37);border:1.5px solid #dfe5f1;outline:0;border-radius:6px;color:#fff}body .bch .scr-h{padding:9px 24px 9px 18px;font-size:19px;font-weight:900}
 .bch .chback{width:40px;height:40px;border:1.5px solid #dfe5f1;border-radius:8px;background:#16233f;font-weight:900}
 .bch .chq{height:48px;margin:4px 0 16px;border:1.5px solid #dfe5f1;border-radius:8px;background:#0f1930}
 .bch .chrow{margin:0 2px 12px;width:calc(100% - 4px);min-height:72px;padding:8px 12px}.bch .chrow+.chrow{border-top:1px solid var(--fr)}.bch .chrow:active{background:#1b294a}.bch .chres .chrow.un{border-color:#fff;background:#1b294a}.bch .chrow>i{width:50px;height:50px;color:#fff}.bch .chrh b{font-weight:900}.bch .chrl mark{background:var(--on);color:#fff}
