@@ -4766,13 +4766,12 @@ function pieSvg(parts, sum) {
   };
   const inn = [], out = [];
   if (ja) for (const c of cut) {
-    // 4割をこえる大きい部分は、円の右（右がちがう色なら左）の、真ん中の高さに書く。入らなければほかと同じ
-    const side = c.p.v / sum > .4 ? [PI2 / 4, PI2 * .75].find(a => c.t < a - .4 && c.u > a + .4) : null;
-    const mid = one ? [Math.PI] : [0, -.1, .1, -.2, .2, -.3, .3].map(k => c.m + (c.u - c.t) * k), near = a => a.flatMap(m => [M, M + 5, M - 4].map(r => xy(r, m)));
+    // その部分のちょうど真ん中に書く。入らなければ、真ん中のすぐ近くまでを探す
     let hit = null;
-    const TRY = [[0, 11], [3, 11], [4, 10], [4, 9.5]], P = near(mid);
-    if (side) for (const [over, fs] of [[0, 11], [0, 10], ...TRY]) for (const at of near([side])) if (!hit && fits(c, c.p.name, at, over, fs)) hit = { ...c, at, fs };
-    for (const [over, fs] of TRY) for (const at of P) if (!hit && fits(c, c.p.name, at, over, fs)) hit = { ...c, at, fs };
+    for (const k of one ? [0] : [0, -.05, .05, -.1, .1]) for (const [over, fs] of [[0, 11], [0, 10], [3, 11], [4, 10], [4, 9.5]]) for (const r of [M, M + 4, M - 3]) {
+      const at = xy(r, c.m + (c.u - c.t) * k);
+      if (!hit && fits(c, c.p.name, at, over, fs)) hit = { ...c, at, fs };
+    }
     if (hit) inn.push(hit); else out.push(c);
   }
   let txt = inn.map(({ p, fs, at: [x, y] }) => `<text class="${p.col[1] === "#fff" ? "w" : "k"}" style="font-size:${fs}px" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" fill="${p.col[1]}" stroke="${p.col[0]}">${esc(p.name)}</text>`).join("");
