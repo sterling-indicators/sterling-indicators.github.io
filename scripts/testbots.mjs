@@ -413,11 +413,11 @@ async function startQuiz() {
 
 // 前の版（同じ文を使い回していた版）の bot の書き込みを消す（Rさんの指示、2026-12-30）。何を残すかは plaza.mjs の stale
 // 広場 → 主要銘柄 → ほかの銘柄の順。1回の実行では、消すのは maxW 件・読むのは maxR 件くらいで止め（1日の無料枠：消す2万・読む5万）、次の板 at を bots/clean に残して続きは次の回
-// 書き込みの番号は振り直さない。全部終わったあとは1件読むだけ
+// 動かすのは1日1回。書き込みの番号は振り直さない。全部終わったあとは1件読むだけ
 async function cleanOld(maxW, maxR) {
-  const d = await get("bots/clean") || { t0: new Date(), at: "free" }; if (d.end) return;
+  const d = await get("bots/clean") || { t0: new Date(), at: "free" }; if (d.end || (d.last && Date.now() - d.last < 20 * 3600e3)) return;  // 1日1回だけ。実行のたびに動かすと、本物の利用者と共有の無料枠を使い切る（2026-12-30 に上限に当たった）
   const until = +d.t0, codes = ["free", ...new Set([...STOCKS.map(s => s.code), ...ALL.map(s => s.code).sort()])]; let nw = 0, nr = 0, i = Math.max(0, codes.indexOf(d.at));
-  put("bots/clean", { t0: d.t0, at: codes[i] }); await flush();
+  put("bots/clean", { t0: d.t0, at: codes[i], last: new Date() }); await flush();
   const full = () => nw >= maxW || nr >= maxR;
   while (i < codes.length && !full()) {
     const some = codes.slice(i, i + 100), have = await getMany(some.map(c => "boards/" + c)); nr += some.length;
@@ -430,7 +430,7 @@ async function cleanOld(maxW, maxR) {
       }
       i++;
     }
-    const end = i >= codes.length; put("bots/clean", { t0: d.t0, ...(end ? { end: true } : { at: codes[i] }) }); await flush();
+    const end = i >= codes.length; put("bots/clean", { t0: d.t0, last: new Date(), ...(end ? { end: true } : { at: codes[i] }) }); await flush();
   }
   console.log("古い bot の書き込みを消した", nw, "件・読んだ", nr, "件", i >= codes.length ? "（全部終わり）" : `（次は ${codes[i]} から）`);
 }
@@ -446,7 +446,7 @@ async function live() {
   // Firestoreの読み取りの無料枠（5万回／日）に余裕を残すため、見るのは広場・主要銘柄・登録銘柄の先頭20件まで、10分ごと
   const checkCodes = [...new Set(["free", ...STOCKS.map(s => s.code), ...[...watch].slice(0, 10)])];
   await loadTalks();
-  try { await cleanOld(+(process.env.CLEAN_W ?? 3500), +(process.env.CLEAN_R ?? 6000)); } catch (e) { W = []; console.log("古い書き込みを消すところでエラー（続ける）:", e.message); }
+  try { await cleanOld(+(process.env.CLEAN_W ?? 3500), +(process.env.CLEAN_R ?? 5000)); } catch (e) { W = []; console.log("古い書き込みを消すところでエラー（続ける）:", e.message); }
   const pickBoard = () => { const x = Math.random(); return x < 0.3 ? "free" : x < 0.5 ? R(STOCKS).code : x < 0.6 && watch.size ? R([...watch]) : R(ALL).code; };
   while (Date.now() < end) {
     try {
