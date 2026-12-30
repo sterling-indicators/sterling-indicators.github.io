@@ -4760,17 +4760,17 @@ function pieWrap(name, max, n) {
   return best ? [best[1], cut(best[2])] : [cut(name)];
 }
 function pieSvg(parts, sum) {
-  const O = 82, I = 28, M = (O + I) / 2, W = 330, LH = 13, one = parts.length === 1, PI2 = 2 * Math.PI, ja = document.documentElement.lang === "ja";
+  const O = 82, I = 41, M = (O + I) / 2, W = 330, LH = 13, one = parts.length === 1, PI2 = 2 * Math.PI, ja = document.documentElement.lang === "ja";
   const xy = (r, t) => [r * Math.sin(t), -r * Math.cos(t)], at = (r, t) => xy(r, t).map(v => v.toFixed(2)).join(" ");
   let f = 0;
   const cut = parts.map(p => { const t = f / sum * PI2; f += p.v; const u = f / sum * PI2; return { p, t, u, m: one ? Math.PI : (t + u) / 2 }; });
   const arc = one ? `<circle r="${M}" fill="none" stroke="${parts[0].col[0]}" stroke-width="${O - I}"/>`
     : cut.map(({ p, t, u }) => { const big = u - t > Math.PI ? 1 : 0; return `<path d="M${at(O, t)}A${O} ${O} 0 ${big} 1 ${at(O, u)}L${at(I, u)}A${I} ${I} 0 ${big} 0 ${at(I, t)}Z" fill="${p.col[0]}" stroke="#fff" stroke-width="2"/>`; }).join("");
-  // 文字の四角のふちが、全部その色の中にあるか。左右は over だけはみ出してよい
+  // 文字の四角のふちが、全部その色の中にあるか。輪の内と外へは over だけはみ出してよい。となりの色にはかからないようにする
   const fits = ({ t, u }, ls, [x, y], over) => {
-    const w = Math.max(...ls.map(pieW)) / 2 - over, h = ls.length * LH / 2 + 1;
-    for (let i = -8; i <= 8; i++) for (const [a, b] of [[x + w * i / 8, y - h], [x + w * i / 8, y + h], [x - w, y + h * i / 8], [x + w, y + h * i / 8]]) {
-      const r = Math.hypot(a, b), g = (Math.atan2(a, -b) + PI2) % PI2;
+    const w = Math.max(...ls.map(pieW)) / 2, h = ls.length * LH / 2 + 1;
+    for (let i = -8; i <= 8; i++) for (const [dx, dy] of [[w * i / 8, -h], [w * i / 8, h], [-w, h * i / 8], [w, h * i / 8]]) {
+      const r = Math.hypot(x + dx * (1 - over / w), y + dy), g = (Math.atan2(x + dx, -y - dy) + PI2) % PI2;
       if (r < I || r > O || (!one && (g < t || g > u))) return false;
     }
     return true;
@@ -4781,7 +4781,7 @@ function pieSvg(parts, sum) {
     if (q && !q.endsWith("…") && (PIE_BR.test(q) || pieKind(p[p.length - 1]) !== pieKind(q[0]))) L.push(two);  // 語の途中で切れる2行は使わない
     const A = one ? [Math.PI] : [0, -.1, .1, -.2, .2, -.3, .3].map(k => c.m + (c.u - c.t) * k), P = A.flatMap(m => [M, M + 5, M - 4].map(r => xy(r, m)));
     let hit = null;
-    for (const over of [0, 4]) for (const ls of L) for (const at of P) if (!hit && fits(c, ls, at, over)) hit = { ...c, ls, at };
+    for (const over of [0, 3, 6]) for (const ls of L) for (const at of P) if (!hit && fits(c, ls, at, over)) hit = { ...c, ls, at };
     if (hit) inn.push(hit); else out.push(c);
   }
   let txt = inn.map(({ p, ls, at: [x, y] }) => ls.map((s, i) => `<text x="${x.toFixed(1)}" y="${(y + (i - (ls.length - 1) / 2) * LH).toFixed(1)}" text-anchor="middle" fill="${p.col[1]}" stroke="${p.col[0]}">${esc(s)}</text>`).join("")).join("");
