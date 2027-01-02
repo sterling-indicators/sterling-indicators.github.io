@@ -823,12 +823,10 @@ NE	別の日にアプリを開くと、1日ずつ進みます。	Open the app on
 NE	Googleでログインして始める	Sign in with Google to start	用Google登录并开始	Google로 로그인하고 시작하기	Inicia sesión con Google para empezar
 NE	Googleでログインして招待する	Sign in with Google to invite	用Google登录后邀请	Google로 로그인하고 초대하기	Inicia sesión con Google para invitar
 NE	招待リンクを用意できませんでした。通信状況を確認してください。	Couldn't prepare your invitation link. Check your connection.	无法生成邀请链接，请检查网络。	초대 링크를 준비하지 못했습니다. 통신 상태를 확인해 주세요.	No se pudo preparar tu enlace. Comprueba tu conexión.
-NE	あなたの招待リンク	Your invitation link	你的邀请链接	내 초대 링크	Tu enlace de invitación
 NE	リンクをコピー	Copy link	复制链接	링크 복사	Copiar enlace
 NE	LINEで送る	Send on LINE	用LINE发送	LINE으로 보내기	Enviar por LINE
 NE	Xで送る	Share on X	分享到X	X에 공유	Compartir en X
 NE	ほかの方法	More options	其他方式	다른 방법	Más opciones
-NE	コピーできませんでした。リンクを長押ししてコピーしてください	Couldn't copy. Press and hold the link to copy it	无法复制，请长按链接复制	복사하지 못했습니다. 링크를 길게 눌러 복사해 주세요	No se pudo copiar. Mantén pulsado el enlace para copiarlo
 NE	招待した人数	Friends invited	已邀请人数	초대한 인원	Amigos invitados
 NE	招待した人の勲章	Medals for inviting	邀请人的勋章	초대한 사람의 훈장	Medallas por invitar
 NE	3日使う	Use the app on 3 days	使用3天	3일 사용	Usa la app 3 días
@@ -970,3 +968,6 @@ NE	無制限	Unlimited	无限制	무제한	Ilimitado
 NE	決算カレンダーに企業ロゴを追加	Company logos in the earnings calendar	财报日历新增企业标志	실적 발표 캘린더에 기업 로고 추가	Logotipos de empresas en el calendario de resultados
 NE	決算カレンダーに、企業のロゴを追加しました。	Added company logos to the earnings calendar.	财报日历中新增了企业标志。	실적 발표 캘린더에 기업 로고를 추가했습니다.	Se añadieron los logotipos de las empresas al calendario de resultados.
 NE	掲示板と広場の投稿の番号を、削除した投稿の分を詰めて、1から続く番号に変更しました。	Post numbers on the boards and the Plaza now run from 1 without the gaps left by deleted posts.	留言板和广场的帖子编号已改为从1开始连续编号，不再留有已删除帖子的空缺。	게시판과 광장의 글 번호를 삭제된 글만큼 당겨 1부터 이어지도록 변경했습니다.	Los números de las publicaciones de los foros y la Plaza ahora van desde el 1 sin los huecos de las publicaciones eliminadas.
+NE	招待リンクをコピー	Copy invitation link	复制邀请链接	초대 링크 복사	Copiar enlace de invitación
+NE	コピーできませんでした	Couldn't copy	无法复制	복사하지 못했습니다	No se pudo copiar
+NE	友達の招待で、招待リンクのURLを画面に表示しない形に変更しました。ボタンからコピー、または送信できます。	The invite page no longer shows the link's URL. Use the buttons to copy or send it.	邀请朋友页面不再显示邀请链接的网址，可通过按钮复制或发送。	친구 초대 화면에 초대 링크의 URL을 표시하지 않도록 변경했습니다. 버튼으로 복사하거나 보낼 수 있습니다.	La página de invitación ya no muestra la URL del enlace. Usa los botones para copiarlo o enviarlo.
