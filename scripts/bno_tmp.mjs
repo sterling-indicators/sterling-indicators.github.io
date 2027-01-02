@@ -16,7 +16,7 @@ const hist = JSON.parse(fs.readFileSync("cache/all/_boards.json", "utf8")), day 
 for (const c of new Set([...Object.keys(n), ...Object.keys(live)])) {
   const a = (live[c] || []).sort((x, y) => x - y), gone = []; let p = 0;
   for (const x of a) { if (x > p + 1) gone.push(p + 1, x - 1); p = x; }
-  if (!a.length && n[c]) gone.push(1, n[c]);
+  if ((n[c] || 0) > p) gone.push(p + 1, n[c]);
   if (gone.length) out[c] = gone.length === 2 && gone[0] === 1 ? gone[1] : gone;
 }
 console.log("読んだ", reads, "残っている板", Object.keys(live).length, "広場", (live.free || []).length, "記録の日", day, "板の記録", Object.keys(n).length);
