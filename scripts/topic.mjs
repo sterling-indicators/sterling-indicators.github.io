@@ -38,7 +38,11 @@ hist[today] = Object.fromEntries(Object.entries(boards).map(([c, o]) => [c, o.n]
 const days = Object.keys(hist).sort().slice(-14); hist = Object.fromEntries(days.map(d => [d, hist[d]]));
 const wk = new Date(Date.now() + 9 * 3600e3 - 7 * 864e5).toISOString().slice(0, 10);
 const since = days.filter(d => d <= wk).pop() || days[0], old = since === today ? {} : hist[since];
-const posts = Object.entries(boards).map(([c, o]) => [c, o.n - (old[c] || 0), o.n]).filter(r => r[1] > 0).sort((a, b) => b[1] - a[1] || b[2] - a[2]).slice(0, 50);
+// まとめて消したbotの書き込み（site/bno.json）は数えない。gone(c, 番号)：その番号までに消えた数
+let bno = {}; try { bno = JSON.parse(fs.readFileSync(path.join(ROOT, "site", "bno.json"), "utf8")); } catch (e) {}
+const gone = (c, no) => { const g = bno[c], a = typeof g === "number" ? [1, g] : g || []; let k = 0; for (let i = 0; i < a.length && a[i] <= no; i += 2) k += Math.min(no, a[i + 1]) - a[i] + 1; return k; };
+const left = (c, no) => no - gone(c, no);
+const posts = Object.entries(boards).map(([c, o]) => [c, left(c, o.n) - left(c, old[c] || 0), left(c, o.n)]).filter(r => r[1] > 0).sort((a, b) => b[1] - a[1] || b[2] - a[2]).slice(0, 50);
 const votes = Object.entries(sent).map(([c, o]) => [c, o.up, o.down]).filter(r => r[1] + r[2] > 0).sort((a, b) => (b[1] + b[2]) - (a[1] + a[2])).slice(0, 300);
 fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(hf, JSON.stringify(hist));
