@@ -1,0 +1,21 @@
+name: 書き込みの番号を数える（一度だけ・読み取りだけ）
+on:
+  push:
+    branches: [claude/project-thread-1boumn]
+    paths: [scripts/bno_tmp.mjs]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: cache/all
+          key: all-none
+          restore-keys: all-
+      - run: node scripts/bno_tmp.mjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
